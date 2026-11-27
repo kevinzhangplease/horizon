@@ -1,5 +1,5 @@
 // POST /api/topics — saves the topic list (PIN required) by committing data/topics.json.
-import { guard, send, github, readBody, config } from './_lib.js';
+import { guard, send, github, readBody, targetBranch } from './_lib.js';
 
 const FILE = 'data/topics.json';
 const ID_RE = /^[a-z0-9][a-z0-9-]{0,39}$/;
@@ -40,7 +40,7 @@ export default async function handler(req, res) {
   if (!(await guard(req, res))) return;
   try {
     const body = await readBody(req);
-    const { branch } = config();
+    const branch = await targetBranch();
     const current = await github(`/contents/${FILE}?ref=${encodeURIComponent(branch)}`);
     if (!current.ok) return send(res, 502, { error: `Could not read topics from GitHub (${current.status})` });
     const previous = JSON.parse(Buffer.from(current.data.content, 'base64').toString('utf8'));

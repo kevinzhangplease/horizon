@@ -68,7 +68,7 @@ This lets the website's Edit and Update buttons talk to GitHub. It works only fo
 1. Open your site, click **Edit**, and enter your PIN.
 2. Click **Update all**. The first run takes about 5–10 minutes, because the free AI plan has to go slowly. The events then appear by themselves.
 
-> **Note on branches:** automatic twice-weekly updates only run once this code is on the repo's main branch. Until then, the site and the manual buttons work from whichever branch Vercel deploys.
+> Automatic updates run on the repo's default branch, which is already set up.
 
 ---
 

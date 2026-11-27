@@ -8,7 +8,7 @@ export function config() {
     pin: process.env.ADMIN_PIN || '',
     token: process.env.GITHUB_TOKEN || '',
     repo: process.env.GITHUB_REPO || '',
-    branch: process.env.GITHUB_BRANCH || 'main',
+    branch: process.env.GITHUB_BRANCH || '',
   };
 }
 
@@ -46,6 +46,14 @@ export async function github(pathname, { method = 'GET', body } = {}) {
   let data = null;
   try { data = text ? JSON.parse(text) : null; } catch { data = { raw: text }; }
   return { ok: res.ok, status: res.status, data };
+}
+
+/** Branch to save to: GITHUB_BRANCH if set, otherwise the repo's default branch. */
+export async function targetBranch() {
+  const { branch } = config();
+  if (branch) return branch;
+  const r = await github('');
+  return (r.ok && r.data?.default_branch) || 'main';
 }
 
 export async function readBody(req) {

@@ -9,6 +9,7 @@ process.env.GITHUB_REPO = 'me/horizon';
 const calls = [];
 globalThis.fetch = async (url, opts = {}) => {
   calls.push({ url, method: opts.method || 'GET', body: opts.body && JSON.parse(opts.body) });
+  if (url.endsWith('/repos/me/horizon')) return new Response(JSON.stringify({ default_branch: 'main' }), { status: 200 });
   if (url.includes('/contents/') && (opts.method || 'GET') === 'GET') {
     const content = Buffer.from(JSON.stringify({ topics: [] })).toString('base64');
     return new Response(JSON.stringify({ content, sha: 'abc' }), { status: 200 });
@@ -40,8 +41,8 @@ test('correct PIN starts the workflow for one topic', async () => {
   const r = res();
   await refresh(req('POST', '4821', { topic: 'f1' }), r);
   assert.equal(r.statusCode, 202);
-  assert.match(calls[0].url, /actions\/workflows\/update.yml\/dispatches$/);
-  assert.deepEqual(calls[0].body, { ref: 'main', inputs: { topic: 'f1' } });
+  const dispatch = calls.find((c) => c.url.endsWith('/actions/workflows/update.yml/dispatches'));
+  assert.deepEqual(dispatch.body, { ref: 'main', inputs: { topic: 'f1' } });
 });
 
 test('saving topics commits cleaned JSON with the previous sha', async () => {
