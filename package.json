@@ -1,0 +1,14 @@
+{
+  "name": "horizon",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Personal tracker of upcoming major events over a rolling 12-month window.",
+  "type": "module",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "test": "node --test tests/*.test.mjs",
+    "update": "node scripts/update.mjs",
+    "update:dry": "node scripts/update.mjs --dry-run --fixture tests/fixtures/gemini-sample.json",
+    "dev": "node scripts/dev-server.mjs"
+  }
+}

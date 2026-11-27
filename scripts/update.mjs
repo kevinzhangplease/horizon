@@ -1,0 +1,253 @@
+#!/usr/bin/env node
+// The "researcher": asks Gemini (with Google Search) for each topic's key events,
+// then runs deterministic checks, merges with saved data and writes the files.
+//
+// Usage:
+//   node scripts/update.mjs                 # all enabled topics
+//   node scripts/update.mjs --topic f1      # one topic
+//   node scripts/update.mjs --dry-run --fixture tests/fixtures/gemini-sample.json [--out file]
+//
+// Env: GEMINI_API_KEY (required unless --fixture), GEMINI_MODEL (optional)
+
+import { readFile, writeFile } from 'node:fs/promises';
+import { fileURLToPath } from 'node:url';
+import path from 'node:path';
+import { todayIn, windowFor } from '../lib/dates.mjs';
+import { buildICS } from '../lib/ics.mjs';
+import { normalizeEvent, extractJsonArray } from './lib/validate.mjs';
+import { mergeTopic, applyVerdicts, applyLinkResults, sortEvents, isPast } from './lib/merge.mjs';
+
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const TOPICS_FILE = path.join(ROOT, 'data/topics.json');
+const EVENTS_FILE = path.join(ROOT, 'data/events.json');
+const ICS_FILE = path.join(ROOT, 'calendar.ics');
+
+const DEFAULT_MODELS = ['gemini-2.5-flash', 'gemini-flash-latest', 'gemini-2.0-flash'];
+const PAUSE_MS = Number(process.env.GEMINI_PAUSE_MS || 7000); // stay under free-tier per-minute limits
+const VERIFY_BATCH = 12;
+
+// ---------- args ----------
+const args = process.argv.slice(2);
+const argVal = (name) => { const i = args.indexOf(name); return i === -1 ? null : args[i + 1]; };
+const DRY_RUN = args.includes('--dry-run');
+const ONLY_TOPIC = (argVal('--topic') || process.env.TOPIC || '').trim() || null;
+const FIXTURE = argVal('--fixture');
+const OUT = argVal('--out');
+
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+const log = (...a) => console.log(...a);
+
+// ---------- Gemini ----------
+let fixture = null;
+let workingModel = null;
+
+async function askGemini(prompt, fixtureKey) {
+  if (fixture) {
+    let text = fixture[fixtureKey];
+    if (text === '*agree-all*') { // test helper: agree with every id in the prompt
+      text = JSON.stringify([...prompt.matchAll(/"id":"([^"]+)"/g)].map((m) => ({ id: m[1], verdict: 'agree' })));
+    }
+    if (text === undefined) throw new Error(`fixture has no entry for "${fixtureKey}"`);
+    return { text: typeof text === 'string' ? text : JSON.stringify(text), groundedHosts: new Set() };
+  }
+  const key = process.env.GEMINI_API_KEY;
+  if (!key) throw new Error('GEMINI_API_KEY is not set');
+  const models = workingModel ? [workingModel]
+    : (process.env.GEMINI_MODEL ? [process.env.GEMINI_MODEL] : DEFAULT_MODELS);
+
+  let lastErr;
+  for (const model of models) {
+    for (let attempt = 0; attempt < 5; attempt++) {
+      const res = await fetch(
+        `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`,
+        {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'x-goog-api-key': key },
+          body: JSON.stringify({
+            contents: [{ role: 'user', parts: [{ text: prompt }] }],
+            tools: [{ google_search: {} }],
+            generationConfig: { temperature: 0.1 },
+          }),
+        },
+      ).catch((e) => ({ ok: false, status: 0, text: async () => String(e) }));
+
+      if (res.ok) {
+        workingModel = model;
+        const data = await res.json();
+        const cand = data.candidates?.[0];
+        const text = (cand?.content?.parts || []).map((p) => p.text || '').join('');
+        const groundedHosts = new Set();
+        for (const ch of cand?.groundingMetadata?.groundingChunks || []) {
+          const t = ch.web?.title || '';
+          if (t) groundedHosts.add(t.toLowerCase().replace(/^www\./, ''));
+        }
+        return { text, groundedHosts };
+      }
+      const body = await res.text();
+      lastErr = new Error(`Gemini ${model} HTTP ${res.status}: ${body.slice(0, 300)}`);
+      if (res.status === 404 || res.status === 400) break; // try next model
+      if ([0, 429, 500, 502, 503, 504].includes(res.status)) {
+        const wait = 15000 * (attempt + 1);
+        log(`   … Gemini busy (${res.status}), retrying in ${wait / 1000}s`);
+        await sleep(wait);
+        continue;
+      }
+      throw lastErr;
+    }
+  }
+  throw lastErr || new Error('Gemini request failed');
+}
+
+function researchPrompt(topic, today, windowEnd) {
+  return `You are a meticulous research assistant building a personal calendar of MAJOR upcoming events.
+Today is ${today}. Find every event for the topic below that starts between ${today} and ${windowEnd} (inclusive), or is already under way today.
+Use Google Search and prefer OFFICIAL sources (governing bodies, organisers, election authorities, space agencies, company newsrooms).
+
+TOPIC: ${topic.name}
+WHAT COUNTS AS A KEY EVENT: ${topic.rules}
+WHAT TO IGNORE: ${topic.ignore || '(nothing specified)'}
+
+Status rules — follow strictly, never guess:
+- "confirmed": the exact date is officially published. "sourceUrl" must be the specific page that states the date.
+- "tentative": a date is reported or provisional but not officially final. Give "start" and explain in "expectedWindow".
+- "tbd": the event is expected in the window but no date has been announced. Set "start" to null and give "expectedMonth" (YYYY-MM, your best estimate from past editions) and "expectedWindow" (e.g. "Expected early June 2027 — date not announced").
+Do NOT invent dates. If unsure, use "tbd".
+
+Return ONLY a JSON array (no prose), each item exactly:
+{"title": string, "status": "confirmed"|"tentative"|"tbd", "start": "YYYY-MM-DD"|null, "end": "YYYY-MM-DD"|null,
+ "startTimeUtc": "HH:MM"|null, "expectedMonth": "YYYY-MM"|null, "expectedWindow": string|null,
+ "location": string|null, "sourceUrl": string|null, "sourceName": string|null, "notes": string|null}
+Keep titles short and specific (e.g. "Monaco Grand Prix", "Super Bowl LXII", "Apple WWDC 2027"). "notes" is one short sentence or null.`;
+}
+
+function verifyPrompt(items, today) {
+  return `Today is ${today}. Using Google Search, independently check each event date below against an official or highly reputable source.
+For each item answer "agree" only if you find the same start date (and end date, if given). Answer "disagree" if a source gives a different date, otherwise "unsure".
+${JSON.stringify(items, null, 0)}
+Return ONLY a JSON array of {"id": string, "verdict": "agree"|"disagree"|"unsure", "note": string|null}.`;
+}
+
+// ---------- link checks ----------
+async function checkUrl(url, groundedHosts) {
+  const host = (() => { try { return new URL(url).hostname.replace(/^www\./, ''); } catch { return ''; } })();
+  const grounded = [...groundedHosts].some((h) => host === h || host.endsWith(`.${h}`));
+  try {
+    const ctrl = new AbortController();
+    const timer = setTimeout(() => ctrl.abort(), 12000);
+    const res = await fetch(url, {
+      method: 'GET',
+      redirect: 'follow',
+      signal: ctrl.signal,
+      headers: { 'User-Agent': 'Mozilla/5.0 (compatible; HorizonEventsTracker/1.0)', Accept: 'text/html,*/*' },
+    });
+    clearTimeout(timer);
+    res.body?.cancel?.();
+    const blockedButExists = [401, 403, 405, 429, 451, 999].includes(res.status);
+    return { ok: res.status < 400 || blockedButExists, finalUrl: res.url || url, status: res.status };
+  } catch (e) {
+    // Network hiccup: trust it only if Google Search actually cited that site.
+    return { ok: grounded, finalUrl: url, status: 0 };
+  }
+}
+
+// ---------- main ----------
+async function readJson(file, fallback) {
+  try { return JSON.parse(await readFile(file, 'utf8')); } catch { return fallback; }
+}
+
+async function main() {
+  if (FIXTURE) fixture = JSON.parse(await readFile(path.resolve(FIXTURE), 'utf8'));
+  const runAt = new Date().toISOString();
+  const today = process.env.TODAY || todayIn();
+  const window = windowFor(today);
+
+  const topicsDoc = await readJson(TOPICS_FILE, { topics: [] });
+  const saved = await readJson(EVENTS_FILE, { events: [], topics: {} });
+  const topics = topicsDoc.topics || [];
+  const topicIds = new Set(topics.map((t) => t.id));
+  const meta = { ...(saved.topics || {}) };
+
+  const targets = topics.filter((t) => t.enabled !== false && (!ONLY_TOPIC || t.id === ONLY_TOPIC));
+  if (ONLY_TOPIC && !targets.length) throw new Error(`No enabled topic with id "${ONLY_TOPIC}"`);
+
+  // Start from saved events, minus deleted topics and anything already over.
+  let all = (saved.events || []).filter((e) => topicIds.has(e.topicId) && !isPast(e, today));
+  const before = all.length;
+  log(`Horizon update · today ${today} · window to ${window.end} · ${targets.length} topic(s)`);
+
+  let failures = 0;
+  for (const [idx, topic] of targets.entries()) {
+    if (idx > 0) await sleep(fixture ? 0 : PAUSE_MS);
+    log(`\n▶ ${topic.name}`);
+    const prevMeta = meta[topic.id] || {};
+    meta[topic.id] = { ...prevMeta, lastAttempt: runAt };
+    try {
+      const { text, groundedHosts } = await askGemini(researchPrompt(topic, today, window.end), topic.id);
+      const rawItems = extractJsonArray(text);
+      if (!rawItems) throw new Error('Could not read a JSON list from the AI answer');
+
+      const fresh = [];
+      const rejected = {};
+      for (const raw of rawItems) {
+        const { event, reason } = normalizeEvent(raw, topic.id, { today, windowEnd: window.end });
+        if (event) fresh.push(event); else rejected[reason] = (rejected[reason] || 0) + 1;
+      }
+
+      // Link checks (confirmed events only matter, but cheap enough to check all).
+      if (!fixture) {
+        const urls = [...new Set(fresh.map((e) => e.sourceUrl).filter(Boolean))];
+        const results = new Map();
+        await Promise.all(urls.map(async (u) => results.set(u, await checkUrl(u, groundedHosts))));
+        applyLinkResults(fresh, results);
+      }
+
+      // If the rules were edited since the last good run, don't carry over old leftovers.
+      const rulesChanged = topic.updatedAt && prevMeta.lastSuccess && topic.updatedAt > prevMeta.lastSuccess;
+      const oldForTopic = rulesChanged ? [] : all.filter((e) => e.topicId === topic.id);
+      const { events, changed, stats } = mergeTopic(oldForTopic, fresh, { today, runAt });
+
+      // Second opinion for new or moved confirmed dates.
+      for (let i = 0; i < changed.length; i += VERIFY_BATCH) {
+        const batch = changed.slice(i, i + VERIFY_BATCH);
+        await sleep(fixture ? 0 : PAUSE_MS);
+        try {
+          const items = batch.map((e) => ({ id: e.id, title: e.title, start: e.start, end: e.end }));
+          const { text: vText } = await askGemini(verifyPrompt(items, today), 'verify');
+          applyVerdicts(batch, extractJsonArray(vText) || [], runAt);
+        } catch (e) {
+          log(`   ! second check failed: ${e.message}`);
+          applyVerdicts(batch, [], runAt);
+        }
+      }
+
+      all = all.filter((e) => e.topicId !== topic.id).concat(events);
+      const counts = events.reduce((m, e) => ({ ...m, [e.status]: (m[e.status] || 0) + 1 }), {});
+      meta[topic.id] = { ...meta[topic.id], lastSuccess: runAt, lastError: null, count: events.length };
+      log(`   AI items: ${rawItems.length} · accepted: ${fresh.length} · rejected: ${JSON.stringify(rejected)}`);
+      log(`   kept from before: ${stats.keptFromBefore} · dropped (no longer reported): ${stats.droppedMissing}`);
+      log(`   double-checked: ${changed.length} · result: ${JSON.stringify(counts)}`);
+    } catch (e) {
+      failures++;
+      meta[topic.id] = { ...meta[topic.id], lastError: e.message.slice(0, 300) };
+      log(`   ✗ failed, keeping previous events for this topic: ${e.message}`);
+    }
+  }
+
+  for (const id of Object.keys(meta)) if (!topicIds.has(id)) delete meta[id];
+  const sorted = sortEvents(all);
+  const doc = { generatedAt: runAt, window, topics: meta, events: sorted };
+  const topicsById = Object.fromEntries(topics.map((t) => [t.id, t]));
+  log(`\nTotal events: ${before} before → ${sorted.length} after (${failures} topic failure(s)).`);
+
+  const allFailed = failures > 0 && failures === targets.length;
+  if (DRY_RUN && !OUT) { log('(dry run — nothing written)'); return allFailed; }
+  const eventsOut = OUT ? path.resolve(OUT) : EVENTS_FILE;
+  await writeFile(eventsOut, JSON.stringify(doc, null, 2) + '\n');
+  if (!DRY_RUN) await writeFile(ICS_FILE, buildICS(sorted, topicsById));
+  log(`Wrote ${path.relative(ROOT, eventsOut)}${DRY_RUN ? '' : ' and calendar.ics'}`);
+  return allFailed;
+}
+
+main()
+  .then((allFailed) => { process.exitCode = allFailed ? 1 : 0; })
+  .catch((e) => { console.error(e); process.exitCode = 1; });

@@ -1,0 +1,128 @@
+// Deterministic checks applied to every event the AI proposes.
+// The AI suggests; these rules decide what is allowed onto the page.
+
+import { isISODate, isISOMonth, daysBetween } from '../../lib/dates.mjs';
+
+export const STATUSES = ['confirmed', 'tentative', 'tbd'];
+const MAX_EVENT_DAYS = 60; // e.g. Olympics ~17 days; anything longer is suspicious
+const STOPWORDS = new Set([
+  'the', 'of', 'and', 'a', 'an', 'in', 'at', 'for', 'to', 'on',
+  'formula', '1', 'f1', 'grand', 'prix', 'gp', 'bwf', 'event', 'edition', 'annual',
+]);
+
+export function slugTokens(title) {
+  return String(title || '')
+    .toLowerCase()
+    .normalize('NFKD').replace(/[̀-ͯ]/g, '')
+    .replace(/\b(19|20)\d{2}\b/g, ' ')
+    .replace(/[^a-z0-9]+/g, ' ')
+    .split(' ')
+    .filter((t) => t && !STOPWORDS.has(t));
+}
+
+export function makeId(topicId, title, yearHint) {
+  const slug = slugTokens(title).join('-').slice(0, 60) || 'event';
+  return `${topicId}--${slug}${yearHint ? `--${yearHint}` : ''}`;
+}
+
+function cleanText(v, max) {
+  if (v === null || v === undefined) return null;
+  const s = String(v).replace(/\s+/g, ' ').trim();
+  return s ? s.slice(0, max) : null;
+}
+
+export function isHttpUrl(u) {
+  try {
+    const url = new URL(u);
+    return url.protocol === 'https:' || url.protocol === 'http:';
+  } catch {
+    return false;
+  }
+}
+
+/**
+ * Turn one raw AI item into a clean event, or reject it.
+ * @returns {{event: object|null, reason?: string}}
+ */
+export function normalizeEvent(raw, topicId, { today, windowEnd }) {
+  if (!raw || typeof raw !== 'object') return { event: null, reason: 'not an object' };
+  const title = cleanText(raw.title, 140);
+  if (!title) return { event: null, reason: 'missing title' };
+
+  let status = String(raw.status || '').toLowerCase().trim();
+  if (!STATUSES.includes(status)) status = 'tbd';
+
+  const notes = [];
+  const add = cleanText(raw.notes, 300);
+  if (add) notes.push(add);
+
+  let start = isISODate(raw.start) ? raw.start : null;
+  let end = isISODate(raw.end) ? raw.end : null;
+  let expectedMonth = isISOMonth(raw.expectedMonth) ? raw.expectedMonth : null;
+  const timeUtc = typeof raw.startTimeUtc === 'string' && /^([01]\d|2[0-3]):[0-5]\d$/.test(raw.startTimeUtc)
+    ? raw.startTimeUtc : null;
+
+  if (start) {
+    if (end && (end < start || daysBetween(start, end) > MAX_EVENT_DAYS)) end = null;
+    if (end === start) end = null;
+    const lastDay = end || start;
+    if (lastDay < today) return { event: null, reason: 'already over' };
+    if (start > windowEnd) return { event: null, reason: 'beyond 12-month window' };
+    if (status === 'tbd') status = 'tentative';
+    expectedMonth = start.slice(0, 7);
+  } else {
+    status = 'tbd';
+    end = null;
+    if (expectedMonth) {
+      if (expectedMonth < today.slice(0, 7)) return { event: null, reason: 'expected month already past' };
+      if (expectedMonth > windowEnd.slice(0, 7)) return { event: null, reason: 'beyond 12-month window' };
+    }
+  }
+
+  let sourceUrl = isHttpUrl(raw.sourceUrl) ? String(raw.sourceUrl).trim() : null;
+  if (status === 'confirmed' && !sourceUrl) {
+    status = 'tentative';
+    notes.push('No source link provided, so not shown as confirmed.');
+  }
+
+  const yearHint = (start || expectedMonth || '').slice(0, 4) || null;
+  const event = {
+    id: makeId(topicId, title, yearHint),
+    topicId,
+    title,
+    status,
+    start,
+    end,
+    timeUtc: start ? timeUtc : null,
+    expectedMonth,
+    windowLabel: status === 'confirmed' ? null : cleanText(raw.expectedWindow, 60),
+    location: cleanText(raw.location, 100),
+    sourceUrl,
+    sourceName: cleanText(raw.sourceName, 80),
+    notes: notes.length ? notes.join(' ') : null,
+  };
+  return { event };
+}
+
+/** Pull a JSON array out of model text (tolerates ```json fences and chatter). */
+export function extractJsonArray(text) {
+  if (typeof text !== 'string') return null;
+  const fenced = text.match(/```(?:json)?\s*([\s\S]*?)```/i);
+  const candidates = [];
+  if (fenced) candidates.push(fenced[1]);
+  const first = text.indexOf('[');
+  const last = text.lastIndexOf(']');
+  if (first !== -1 && last > first) candidates.push(text.slice(first, last + 1));
+  const objFirst = text.indexOf('{');
+  const objLast = text.lastIndexOf('}');
+  if (objFirst !== -1 && objLast > objFirst) candidates.push(text.slice(objFirst, objLast + 1));
+  for (const c of candidates) {
+    try {
+      const parsed = JSON.parse(c.trim());
+      if (Array.isArray(parsed)) return parsed;
+      if (parsed && Array.isArray(parsed.events)) return parsed.events;
+      if (parsed && Array.isArray(parsed.results)) return parsed.results;
+    } catch { /* try next */ }
+  }
+  return null;
+}

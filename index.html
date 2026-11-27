@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Horizon — Major Events</title>
+  <meta name="description" content="Upcoming major events over the next 12 months.">
+  <meta name="color-scheme" content="light dark">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%23111827'/><path d='M6 21h20' stroke='white' stroke-width='2.5' stroke-linecap='round'/><circle cx='16' cy='21' r='6' fill='none' stroke='%23F59E0B' stroke-width='2.5'/></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <div>
+          <h1>Horizon</h1>
+          <p class="brand-sub" id="subtitle">Major events · next 12 months</p>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <button class="btn btn-ghost" id="subscribeBtn" type="button">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>
+          <span class="hide-sm">Subscribe</span>
+        </button>
+        <button class="btn btn-ghost" id="editBtn" type="button" aria-label="Edit topics">
+          <svg viewBox="0 0 24 24" aria-hidden="true" id="lockIcon"><rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/></svg>
+          <span class="hide-sm" id="editLabel">Edit</span>
+        </button>
+      </div>
+    </header>
+
+    <div class="controls">
+      <div class="segmented" role="tablist" aria-label="View">
+        <button role="tab" data-view="dashboard" aria-selected="true">Dashboard</button>
+        <button role="tab" data-view="agenda" aria-selected="false">Agenda</button>
+        <button role="tab" data-view="calendar" aria-selected="false">Calendar</button>
+      </div>
+      <label class="search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/></svg>
+        <input id="search" type="search" placeholder="Search events" autocomplete="off">
+      </label>
+    </div>
+    <div class="chips" id="chips" role="group" aria-label="Filter by topic"></div>
+
+    <div id="adminBar" class="admin-bar" hidden></div>
+
+    <main id="view" tabindex="-1"></main>
+
+    <footer class="footer">
+      <p>Every date links to its source. <span class="badge badge-tentative">Tentative</span> = reported but not official. <span class="badge badge-tbd">TBD</span> = expected, date not announced.</p>
+      <p id="updatedLine" class="muted"></p>
+    </footer>
+  </div>
+
+  <!-- Event details drawer -->
+  <div class="scrim" id="scrim" hidden></div>
+  <aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="drawerTitle" hidden></aside>
+
+  <!-- Generic modal -->
+  <dialog class="modal" id="modal"></dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script type="module" src="/app.js"></script>
+</body>
+</html>
