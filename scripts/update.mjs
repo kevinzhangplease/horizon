@@ -16,7 +16,7 @@ import { todayIn, windowFor } from '../lib/dates.mjs';
 import { buildICS } from '../lib/ics.mjs';
 import { normalizeEvent, extractJsonArray } from './lib/validate.mjs';
 import { mergeTopic, applyVerdicts, applyLinkResults, sortEvents, isPast } from './lib/merge.mjs';
-import { rankModels, classifyError, errorSummary } from './lib/gemini.mjs';
+import { rankModels, classifyError, errorSummary, quotaDetails } from './lib/gemini.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const TOPICS_FILE = path.join(ROOT, 'data/topics.json');
@@ -59,21 +59,10 @@ async function askGemini(prompt, fixtureKey) {
   if (!models.length) throw new Error('No usable Gemini model is available for this API key');
 
   let lastErr;
+  let quotaRefusals = 0;
   for (const model of models) {
-    for (let attempt = 0; attempt < 4; attempt++) {
-      const res = await fetch(
-        `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`,
-        {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json', 'x-goog-api-key': key },
-          body: JSON.stringify({
-            contents: [{ role: 'user', parts: [{ text: prompt }] }],
-            tools: [{ google_search: {} }],
-            generationConfig: { temperature: 0.1 },
-          }),
-        },
-      ).catch((e) => ({ ok: false, status: 0, text: async () => String(e) }));
-
+    for (let attempt = 0; attempt < 3; attempt++) {
+      const res = await callGemini(key, model, prompt, true);
       if (res.ok) {
         if (workingModel !== model) log(`   (using model ${model})`);
         workingModel = model;
@@ -90,20 +79,54 @@ async function askGemini(prompt, fixtureKey) {
       const body = await res.text();
       const summary = errorSummary(body);
       lastErr = new Error(`Gemini ${model} HTTP ${res.status}: ${summary}`);
-      const { action, waitMs } = classifyError(res.status, body);
+      const { action, waitMs, noQuota } = classifyError(res.status, body);
       if (action === 'fatal') { lastErr.fatal = true; throw lastErr; }
       if (action === 'next-model') {
+        if (noQuota) { quotaRefusals++; await diagnoseQuota(key, model, body); }
         log(`   … ${model} unavailable (${res.status}: ${summary.slice(0, 120)}) — trying another model`);
-        unusable.add(model);
-        if (workingModel === model) workingModel = null;
         break;
       }
-      if (attempt === 3) break;
+      if (attempt === 2) break;
       log(`   … Gemini busy (${res.status}), retrying in ${Math.round(waitMs / 1000)}s`);
       await sleep(waitMs);
     }
+    unusable.add(model); // don't try this model again for the rest of the run
+    if (workingModel === model) workingModel = null;
+  }
+  if (quotaRefusals && unusable.size >= modelList.length) {
+    lastErr = new Error('Google refused every model for this API key: no free allowance left (or none available). '
+      + 'See "Diagnosis" lines above. Nothing was changed on the site.');
+    lastErr.fatal = true;
   }
   throw lastErr || new Error('Gemini request failed');
+}
+
+function callGemini(key, model, prompt, withSearch) {
+  return fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', 'x-goog-api-key': key },
+    body: JSON.stringify({
+      contents: [{ role: 'user', parts: [{ text: prompt }] }],
+      ...(withSearch ? { tools: [{ google_search: {} }] } : {}),
+      generationConfig: { temperature: 0.1 },
+    }),
+  }).catch((e) => ({ ok: false, status: 0, text: async () => String(e) }));
+}
+
+// The first time a model says "no quota", explain exactly which limit, and whether
+// it's the web-search feature or the key itself (by trying once without web search).
+let diagnosed = false;
+async function diagnoseQuota(key, model, body) {
+  if (diagnosed) return;
+  diagnosed = true;
+  log(`   Diagnosis: quota hit → ${quotaDetails(body) || 'Google gave no details'}`);
+  const plain = await callGemini(key, model, 'Reply with the single word OK.', false);
+  if (plain.ok) {
+    log('   Diagnosis: the same model WORKS without web search → the free tier does not include "Grounding with Google Search" for this key.');
+  } else {
+    const b = await plain.text();
+    log(`   Diagnosis: the model is refused even without web search (HTTP ${plain.status}: ${errorSummary(b).slice(0, 140)}) → this key/project has no free allowance.`);
+  }
 }
 
 // Ask Google which models this key can use (once per run), best first.
@@ -292,7 +315,7 @@ async function main() {
       failures++;
       meta[topic.id] = { ...meta[topic.id], lastError: e.message.slice(0, 300) };
       log(`   ✗ failed, keeping previous events for this topic: ${e.message}`);
-      if (e.fatal) { log('Stopping: the API key or request was rejected.'); skipped = targets.length - idx - 1; break; }
+      if (e.fatal) { log('Stopping this run early (see the reason above).'); skipped = targets.length - idx - 1; break; }
     }
   }
 

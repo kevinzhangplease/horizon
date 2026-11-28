@@ -17,6 +17,12 @@ globalThis.fetch = async (url, opts = {}) => {
       { name: 'models/gemini-embedding-2', supportedGenerationMethods: ['embedContent'] },
     ] });
   }
+  if (process.env.MOCK_MODE === 'noquota' && url.includes(':generateContent')) {
+    const withSearch = Boolean(JSON.parse(opts.body).tools);
+    if (!withSearch) return ok({ candidates: [{ content: { parts: [{ text: 'OK' }] } }] });
+    return new Response(JSON.stringify({ error: { code: 429, message: 'You exceeded your current quota, please check your plan and billing details.',
+      details: [{ violations: [{ quotaMetric: 'generativelanguage.googleapis.com/search_grounding_free_tier_requests', quotaId: 'SearchGroundingFreeTier', quotaValue: '0' }] }] } }), { status: 429 });
+  }
   if (url.includes('gemini-2.5-flash:generateContent')) {
     return new Response(JSON.stringify({ error: { code: 429, message: 'Quota exceeded for metric: generate_content_free_tier_requests, limit: 0' } }), { status: 429 });
   }

@@ -47,8 +47,13 @@ export function classifyError(status, body) {
   if (status === 400 && /model|not supported|not found|unsupported/i.test(text)) return { action: 'next-model' };
   if (status === 401 || status === 403 || (status === 400 && /api key/i.test(text))) return { action: 'fatal' };
   if (status === 429) {
-    // A free-tier limit of 0, or a daily cap, won't recover by waiting a minute.
-    if (/limit:\s*0\b/i.test(text) || /PerDay|per day|daily/i.test(text)) return { action: 'next-model' };
+    // Short per-minute limits recover by waiting; anything else (no free allowance,
+    // daily cap, "check your plan and billing") will not recover within this run.
+    const perMinute = /PerMinute|per minute/i.test(text);
+    if (/limit:\s*0\b/i.test(text) || /PerDay|per day|daily/i.test(text)
+      || (!perMinute && /exceeded your current quota|plan and billing/i.test(text))) {
+      return { action: 'next-model', noQuota: true };
+    }
     const delay = text.match(/"retryDelay"\s*:\s*"(\d+(?:\.\d+)?)s"/);
     const waitMs = delay ? Math.ceil(Number(delay[1]) * 1000) + 1000 : 20000;
     if (waitMs > 65000) return { action: 'next-model' };
@@ -56,6 +61,25 @@ export function classifyError(status, body) {
   }
   if ([0, 500, 502, 503, 504].includes(status)) return { action: 'retry', waitMs: 15000 };
   return { action: 'fatal' };
+}
+
+/** Which quota(s) Google says were hit, e.g. "generate_content_free_tier_requests (limit 0)". */
+export function quotaDetails(body) {
+  try {
+    const j = JSON.parse(body);
+    const out = [];
+    for (const d of j.error?.details || []) {
+      for (const v of d.violations || []) {
+        const metric = String(v.quotaMetric || v.subject || '').split('/').pop();
+        const id = v.quotaId ? ` [${v.quotaId}]` : '';
+        const limit = v.quotaValue !== undefined ? ` limit ${v.quotaValue}` : '';
+        if (metric || id) out.push(`${metric}${id}${limit}`);
+      }
+    }
+    return out.join('; ') || null;
+  } catch {
+    return null;
+  }
 }
 
 /** First readable line of an API error, for the log (never includes the key). */
