@@ -16,15 +16,18 @@ import { todayIn, windowFor } from '../lib/dates.mjs';
 import { buildICS } from '../lib/ics.mjs';
 import { normalizeEvent, extractJsonArray } from './lib/validate.mjs';
 import { mergeTopic, applyVerdicts, applyLinkResults, sortEvents, isPast } from './lib/merge.mjs';
+import { rankModels, classifyError, errorSummary } from './lib/gemini.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const TOPICS_FILE = path.join(ROOT, 'data/topics.json');
 const EVENTS_FILE = path.join(ROOT, 'data/events.json');
 const ICS_FILE = path.join(ROOT, 'calendar.ics');
 
-const DEFAULT_MODELS = ['gemini-2.5-flash', 'gemini-flash-latest', 'gemini-2.0-flash'];
+// Only used if Google's model list can't be read. The real choice is made by asking the API.
+const FALLBACK_MODELS = ['gemini-flash-latest'];
 const PAUSE_MS = Number(process.env.GEMINI_PAUSE_MS || 7000); // stay under free-tier per-minute limits
 const VERIFY_BATCH = 12;
+const TIME_BUDGET_MS = Number(process.env.TIME_BUDGET_MIN || 22) * 60000; // stop starting new topics after this
 
 // ---------- args ----------
 const args = process.argv.slice(2);
@@ -52,12 +55,12 @@ async function askGemini(prompt, fixtureKey) {
   }
   const key = process.env.GEMINI_API_KEY;
   if (!key) throw new Error('GEMINI_API_KEY is not set');
-  const models = workingModel ? [workingModel]
-    : (process.env.GEMINI_MODEL ? [process.env.GEMINI_MODEL] : DEFAULT_MODELS);
+  const models = await candidateModels(key);
+  if (!models.length) throw new Error('No usable Gemini model is available for this API key');
 
   let lastErr;
   for (const model of models) {
-    for (let attempt = 0; attempt < 5; attempt++) {
+    for (let attempt = 0; attempt < 4; attempt++) {
       const res = await fetch(
         `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`,
         {
@@ -72,6 +75,7 @@ async function askGemini(prompt, fixtureKey) {
       ).catch((e) => ({ ok: false, status: 0, text: async () => String(e) }));
 
       if (res.ok) {
+        if (workingModel !== model) log(`   (using model ${model})`);
         workingModel = model;
         const data = await res.json();
         const cand = data.candidates?.[0];
@@ -84,18 +88,52 @@ async function askGemini(prompt, fixtureKey) {
         return { text, groundedHosts };
       }
       const body = await res.text();
-      lastErr = new Error(`Gemini ${model} HTTP ${res.status}: ${body.slice(0, 300)}`);
-      if (res.status === 404 || res.status === 400) break; // try next model
-      if ([0, 429, 500, 502, 503, 504].includes(res.status)) {
-        const wait = 15000 * (attempt + 1);
-        log(`   … Gemini busy (${res.status}), retrying in ${wait / 1000}s`);
-        await sleep(wait);
-        continue;
+      const summary = errorSummary(body);
+      lastErr = new Error(`Gemini ${model} HTTP ${res.status}: ${summary}`);
+      const { action, waitMs } = classifyError(res.status, body);
+      if (action === 'fatal') { lastErr.fatal = true; throw lastErr; }
+      if (action === 'next-model') {
+        log(`   … ${model} unavailable (${res.status}: ${summary.slice(0, 120)}) — trying another model`);
+        unusable.add(model);
+        if (workingModel === model) workingModel = null;
+        break;
       }
-      throw lastErr;
+      if (attempt === 3) break;
+      log(`   … Gemini busy (${res.status}), retrying in ${Math.round(waitMs / 1000)}s`);
+      await sleep(waitMs);
     }
   }
   throw lastErr || new Error('Gemini request failed');
+}
+
+// Ask Google which models this key can use (once per run), best first.
+const unusable = new Set();
+let modelList = null;
+async function candidateModels(key) {
+  if (modelList === null) {
+    modelList = [];
+    if (process.env.GEMINI_MODEL) modelList.push(process.env.GEMINI_MODEL.trim());
+    try {
+      const res = await fetch('https://generativelanguage.googleapis.com/v1beta/models?pageSize=200', {
+        headers: { 'x-goog-api-key': key },
+      });
+      if (res.ok) {
+        const ranked = rankModels((await res.json()).models);
+        modelList.push(...ranked);
+        log(`Models available to this key (best first): ${ranked.slice(0, 5).join(', ') || 'none found'}`);
+      } else {
+        log(`Could not list models (HTTP ${res.status}: ${errorSummary(await res.text())})`);
+      }
+    } catch (e) {
+      log(`Could not list models: ${e.message}`);
+    }
+    modelList.push(...FALLBACK_MODELS);
+    modelList = [...new Set(modelList)];
+  }
+  const usable = modelList.filter((m) => !unusable.has(m));
+  return workingModel && !unusable.has(workingModel)
+    ? [workingModel, ...usable.filter((m) => m !== workingModel)]
+    : usable;
 }
 
 function researchPrompt(topic, today, windowEnd) {
@@ -156,6 +194,7 @@ async function readJson(file, fallback) {
 }
 
 async function main() {
+  if (process.env.FETCH_MOCK) await import(path.resolve(process.env.FETCH_MOCK)); // tests only
   if (FIXTURE) fixture = JSON.parse(await readFile(path.resolve(FIXTURE), 'utf8'));
   const runAt = new Date().toISOString();
   const today = process.env.TODAY || todayIn();
@@ -175,8 +214,29 @@ async function main() {
   const before = all.length;
   log(`Horizon update · today ${today} · window to ${window.end} · ${targets.length} topic(s)`);
 
+  const topicsById = Object.fromEntries(topics.map((t) => [t.id, t]));
+  const eventsOut = OUT ? path.resolve(OUT) : EVENTS_FILE;
+  let successes = 0;
+  // Save after every topic, so a slow or interrupted run never loses finished work.
+  async function save() {
+    for (const id of Object.keys(meta)) if (!topicIds.has(id)) delete meta[id];
+    const sorted = sortEvents(all);
+    const doc = { generatedAt: successes ? runAt : (saved.generatedAt || null), window, topics: meta, events: sorted };
+    if (DRY_RUN && !OUT) return sorted;
+    await writeFile(eventsOut, JSON.stringify(doc, null, 2) + '\n');
+    if (!DRY_RUN) await writeFile(ICS_FILE, buildICS(sorted, topicsById));
+    return sorted;
+  }
+
+  const started = Date.now();
   let failures = 0;
+  let skipped = 0;
   for (const [idx, topic] of targets.entries()) {
+    if (!fixture && Date.now() - started > TIME_BUDGET_MS) {
+      skipped = targets.length - idx;
+      log(`\n⏱ Time budget reached — skipping ${skipped} topic(s) this run (their previous events are kept).`);
+      break;
+    }
     if (idx > 0) await sleep(fixture ? 0 : PAUSE_MS);
     log(`\n▶ ${topic.name}`);
     const prevMeta = meta[topic.id] || {};
@@ -226,26 +286,21 @@ async function main() {
       log(`   AI items: ${rawItems.length} · accepted: ${fresh.length} · rejected: ${JSON.stringify(rejected)}`);
       log(`   kept from before: ${stats.keptFromBefore} · dropped (no longer reported): ${stats.droppedMissing}`);
       log(`   double-checked: ${changed.length} · result: ${JSON.stringify(counts)}`);
+      successes++;
+      await save();
     } catch (e) {
       failures++;
       meta[topic.id] = { ...meta[topic.id], lastError: e.message.slice(0, 300) };
       log(`   ✗ failed, keeping previous events for this topic: ${e.message}`);
+      if (e.fatal) { log('Stopping: the API key or request was rejected.'); skipped = targets.length - idx - 1; break; }
     }
   }
 
-  for (const id of Object.keys(meta)) if (!topicIds.has(id)) delete meta[id];
-  const sorted = sortEvents(all);
-  const doc = { generatedAt: runAt, window, topics: meta, events: sorted };
-  const topicsById = Object.fromEntries(topics.map((t) => [t.id, t]));
-  log(`\nTotal events: ${before} before → ${sorted.length} after (${failures} topic failure(s)).`);
-
-  const allFailed = failures > 0 && failures === targets.length;
-  if (DRY_RUN && !OUT) { log('(dry run — nothing written)'); return allFailed; }
-  const eventsOut = OUT ? path.resolve(OUT) : EVENTS_FILE;
-  await writeFile(eventsOut, JSON.stringify(doc, null, 2) + '\n');
-  if (!DRY_RUN) await writeFile(ICS_FILE, buildICS(sorted, topicsById));
-  log(`Wrote ${path.relative(ROOT, eventsOut)}${DRY_RUN ? '' : ' and calendar.ics'}`);
-  return allFailed;
+  const sorted = await save();
+  log(`\nTotal events: ${before} before → ${sorted.length} after · ${successes} topic(s) updated, ${failures} failed, ${skipped} skipped.`);
+  if (DRY_RUN && !OUT) log('(dry run — nothing written)');
+  else log(`Wrote ${path.relative(ROOT, eventsOut)}${DRY_RUN ? '' : ' and calendar.ics'}`);
+  return successes === 0 && targets.length > 0;
 }
 
 main()

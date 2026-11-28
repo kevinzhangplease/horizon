@@ -84,7 +84,7 @@ This lets the website's Edit and Update buttons talk to GitHub. It works only fo
 ## Troubleshooting
 - **"Site not fully set up"** → one of the Step 4 variables is missing in Vercel (Project → Settings → Environment Variables). Redeploy after adding it.
 - **Update failed** → the edit bar has a "See details" link to the GitHub log. Each topic's line shows what was accepted and rejected.
-- **Gemini model retired** → in GitHub → Settings → Secrets and variables → Actions → **Variables**, add `GEMINI_MODEL` with the current free "flash" model name.
+- **AI model problems** → the researcher asks Google which models your key can use and picks the newest free "flash" model automatically, so retired models fix themselves. To force a specific one: GitHub → Settings → Secrets and variables → Actions → **Variables** → add `GEMINI_MODEL`.
 - **Token expired** → create a new one (Step 3) and replace `GITHUB_TOKEN` in Vercel.
 
 ## For developers
