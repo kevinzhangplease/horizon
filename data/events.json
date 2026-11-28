@@ -1,6 +1,26 @@
 {
   "generatedAt": null,
-  "window": null,
-  "topics": {},
+  "window": {
+    "start": "2026-11-27",
+    "end": "2027-11-27"
+  },
+  "topics": {
+    "bwf": {
+      "lastAttempt": "2026-11-28T02:51:05.804Z",
+      "lastError": "Gemini gemini-flash-latest HTTP 429: You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.d"
+    },
+    "f1": {
+      "lastAttempt": "2026-11-28T02:51:05.804Z",
+      "lastError": "Gemini gemini-flash-latest HTTP 429: You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.d"
+    },
+    "nfl-nba": {
+      "lastAttempt": "2026-11-28T02:51:05.804Z",
+      "lastError": "Gemini gemini-flash-latest HTTP 429: You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.d"
+    },
+    "tech": {
+      "lastAttempt": "2026-11-28T02:51:05.804Z",
+      "lastError": "Gemini gemini-flash-latest HTTP 429: You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.d"
+    }
+  },
   "events": []
 }
