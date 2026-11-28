@@ -14,7 +14,7 @@ import './lib/proxy.mjs';
 import { readFile, writeFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
-import { todayIn, windowFor } from '../lib/dates.mjs';
+import { todayIn, windowFor, addDays } from '../lib/dates.mjs';
 import { writeFeeds } from './lib/outputs.mjs';
 import { normalizeEvent } from './lib/validate.mjs';
 import { mergeTopic, sortEvents, isPast, diffTopic } from './lib/merge.mjs';
@@ -36,11 +36,12 @@ async function main() {
   const runAt = new Date().toISOString();
   const today = process.env.TODAY || val('--today') || todayIn();
   const window = windowFor(today);
+  const keepFrom = addDays(today, -7); // events stay for a week after they finish (the site can show "the past 7 days")
   const topics = (await readJson(TOPICS_FILE, { topics: [] })).topics || [];
   const topicIds = new Set(topics.map((t) => t.id));
   const saved = await readJson(EVENTS_FILE, { events: [], topics: {}, generatedAt: null });
   const meta = { ...(saved.topics || {}) };
-  let all = (saved.events || []).filter((e) => topicIds.has(e.topicId) && !isPast(e, today));
+  let all = (saved.events || []).filter((e) => topicIds.has(e.topicId) && !isPast(e, keepFrom));
   const before = (saved.events || []).length;
   let generatedAt = saved.generatedAt || null;
   let problems = 0;
@@ -80,7 +81,7 @@ async function main() {
 
       const before = all.filter((e) => e.topicId === id);
       const old = flag('--replace') ? [] : before;
-      const { events, stats } = mergeTopic(old, fresh, { today, runAt, partial });
+      const { events, stats } = mergeTopic(old, fresh, { today: keepFrom, runAt, partial });
       for (const e of events) if (e.status === 'confirmed' && e.lastSeen === runAt) e.verifiedAt = runAt;
 
       all = all.filter((e) => e.topicId !== id).concat(events);

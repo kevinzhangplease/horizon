@@ -1,13 +1,14 @@
 import { todayIn, addDays, daysBetween, TIME_ZONE } from '/lib/dates.mjs';
 import { iconSvg } from '/lib/icons.mjs';
 import { buildICS, googleCalendarUrl, isExportable } from '/lib/ics.mjs';
+import { esc, safeUrl, parse, fmt, monthName, ICON } from '/lib/format.mjs';
 
 // ---------------------------------------------------------------- state
 const store = {
   get(k, d) { try { const v = localStorage.getItem(`horizon:${k}`); return v === null ? d : JSON.parse(v); } catch { return d; } },
   set(k, v) { try { localStorage.setItem(`horizon:${k}`, JSON.stringify(v)); } catch { /* private mode */ } },
 };
-const PREF_DEFAULTS = { theme: 'system', weekStart: 0, tz: 'pacific', startView: 'last', showTbd: true, reduceMotion: false };
+const PREF_DEFAULTS = { theme: 'system', weekStart: 0, tz: 'pacific', startView: 'last', showTbd: true, reduceMotion: false, showPast: false, density: 'comfortable', textSize: 'normal', contrast: 'normal' };
 let prefs = { ...PREF_DEFAULTS, ...store.get('prefs', {}) };
 const tzOpt = () => (prefs.tz === 'local' ? {} : { timeZone: TIME_ZONE });
 const tzLabel = () => (prefs.tz === 'local' ? 'your time zone' : 'Pacific time');
@@ -28,18 +29,19 @@ const state = {
   calDay: null,
   hoverDay: null,
   yearMonth: today.slice(0, 7),
+  changes: [],
+  status: 'all', // all | confirmed | tentative | tbd
+  starred: new Set(store.get('starred', [])),
+  onlyStarred: false,
+  loadedAt: Date.now(),
 };
+const STALE_DAYS = 14; // a category not re-checked for this long is flagged
 
 const $ = (s, el = document) => el.querySelector(s);
-const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-const safeUrl = (u) => { try { const x = new URL(u); return /^https?:$/.test(x.protocol) ? x.href : null; } catch { return null; } };
 const ticon = (t) => `<span class="ticon" style="--c:${esc(t.color)}">${iconSvg(t.icon)}</span>`;
 const topicOf = (e) => state.topics.find((t) => t.id === e.topicId) || { name: e.topicId, color: '#94A3B8' };
 
 // ---------------------------------------------------------------- formatting
-const parse = (d) => { const [y, m, dd] = d.split('-').map(Number); return new Date(Date.UTC(y, m - 1, dd, 12)); };
-const fmt = (d, opts) => new Intl.DateTimeFormat('en-CA', { timeZone: 'UTC', ...opts }).format(parse(d));
-const monthName = (ym, withYear = true) => fmt(`${ym}-01`, { month: 'long', ...(withYear ? { year: 'numeric' } : {}) });
 const thisYear = today.slice(0, 4);
 
 function dateRange(e, { long = false } = {}) {
@@ -78,28 +80,17 @@ function statusBadge(e) {
   return '';
 }
 
-const ICON = {
-  chev: '<svg class="chev" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg>',
-  left: '<svg viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></svg>',
-  right: '<svg viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg>',
-  close: '<svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg>',
-  cal: '<svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>',
-  clock: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>',
-  pin: '<svg viewBox="0 0 24 24"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></svg>',
-  link: '<svg viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg>',
-  check: '<svg viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>',
-  down: '<svg viewBox="0 0 24 24"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 19.5h14"/></svg>',
-  info: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5M12 8h.01"/></svg>',
-};
-
 // ---------------------------------------------------------------- data
 async function loadData() {
   const get = (u) => fetch(u, { cache: 'no-store' }).then((r) => (r.ok ? r.json() : null)).catch(() => null);
-  const [t, e] = await Promise.all([get('/data/topics.json'), get('/data/events.json')]);
+  const [t, e, c] = await Promise.all([get('/data/topics.json'), get('/data/events.json'), get('/data/changes.json')]);
   state.topics = t?.topics || [];
+  const keepFrom = addDays(today, -7); // the last week stays loaded so "Show the past 7 days" works
   state.events = (e?.events || []).filter((ev) => (ev.start
-    ? (ev.end || ev.start) >= today
+    ? (ev.end || ev.start) >= keepFrom
     : !ev.expectedMonth || ev.expectedMonth >= today.slice(0, 7)));
+  state.changes = c?.changes || [];
+  state.loadedAt = Date.now();
   state.meta = e?.topics || {};
   state.generatedAt = e?.generatedAt || null;
   for (const id of [...state.selected]) if (!state.topics.some((tp) => tp.id === id)) state.selected.delete(id);
@@ -113,15 +104,106 @@ function filtered({ ignoreTopicFilter = false } = {}) {
   return state.events.filter((e) => {
     if (!enabled.has(e.topicId)) return false;
     if (!prefs.showTbd && !e.start) return false;
+    if (!prefs.showPast && e.start && (e.end || e.start) < today) return false;
+    if (state.status !== 'all' && e.status !== state.status) return false;
+    if (state.onlyStarred && !state.starred.has(e.id)) return false;
     if (!ignoreTopicFilter && state.selected.size && !state.selected.has(e.topicId)) return false;
     if (!q) return true;
-    return [e.title, e.location, topicOf(e).name, e.notes, e.windowLabel].some((v) => v && v.toLowerCase().includes(q));
+    return [e.title, e.location, topicOf(e).name, e.notes, e.windowLabel, e.sourceName, e.expectedBasis, ...(e.related || []).map((r) => r.label)].some((v) => v && v.toLowerCase().includes(q));
   });
 }
 
 const sortKey = (e) => e.start || (e.expectedMonth ? `${e.expectedMonth}-32` : '9999-99-99');
 const byDate = (a, b) => sortKey(a).localeCompare(sortKey(b)) || a.title.localeCompare(b.title);
 const monthOf = (e) => (e.start ? e.start.slice(0, 7) : e.expectedMonth || 'later');
+
+// ---------------------------------------------------------------- trust helpers
+const daysAgo = (iso) => Math.max(0, Math.floor((Date.now() - Date.parse(iso)) / 864e5));
+const ago = (iso) => { const n = daysAgo(iso); return n === 0 ? 'today' : n === 1 ? 'yesterday' : `${n} days ago`; };
+const lastDayOf = (e) => e.end || e.start;
+
+/** Recent edits to the data (new, moved, removed, status), newest first. */
+function recentChanges(days = 21) {
+  return state.changes.filter((c) => daysAgo(c.at) <= days);
+}
+/** "New" or "Moved" badge for an event changed in the last 14 days. */
+function changeBadge(e) {
+  const c = state.changes.find((x) => x.eventId === e.id && daysAgo(x.at) <= 14 && (x.type === 'new' || x.type === 'moved'));
+  if (!c) return '';
+  return c.type === 'moved' ? '<span class="badge badge-moved" title="The date changed recently">Moved</span>' : '<span class="badge badge-new" title="Added recently">New</span>';
+}
+function freshness(t) {
+  const m = state.meta[t.id];
+  const at = m?.lastFull || m?.lastSuccess;
+  if (!at) return { at: null, days: null, stale: !t.manual };
+  const days = daysAgo(at);
+  return { at, days, stale: days > STALE_DAYS && !t.manual };
+}
+const monthIndex = (ym) => Number(ym.slice(0, 4)) * 12 + Number(ym.slice(5, 7));
+
+/** Things that need a human look: dates about to matter but still unannounced or unverified, broken links, stale categories. */
+function attentionItems() {
+  const items = [];
+  const nowM = monthIndex(today.slice(0, 7));
+  const enabled = new Set(enabledTopics().map((t) => t.id));
+  for (const e of state.events) {
+    if (!enabled.has(e.topicId) || e.personal) continue;
+    if (e.status === 'tbd' && e.expectedMonth && monthIndex(e.expectedMonth) - nowM <= 1) items.push({ e, text: `Expected ${monthName(e.expectedMonth)} but no date announced yet`, rank: 2 });
+    else if (e.status === 'tentative' && e.start && daysBetween(today, e.start) <= 90 && daysBetween(today, e.start) >= 0) items.push({ e, text: `Still unverified, ${daysBetween(today, e.start)} days away`, rank: 1 });
+    if (e.linkState === 'dead') items.push({ e, text: 'Source link no longer opens', rank: 0 });
+  }
+  for (const t of enabledTopics()) {
+    const f = freshness(t);
+    if (f.stale) items.push({ topic: t, text: f.at ? `Not re-checked for ${f.days} days` : 'Never researched', rank: 3 });
+  }
+  return items.sort((a, b) => a.rank - b.rank);
+}
+
+/** Registration and other deadlines attached to events, soonest first. */
+function upcomingDeadlines(list) {
+  const out = [];
+  for (const e of list) for (const r of e.related || []) if (r.date && r.date >= today) out.push({ e, r });
+  return out.sort((a, b) => a.r.date.localeCompare(b.r.date));
+}
+
+// ---------------------------------------------------------------- shareable links
+// The address bar holds the view, filters, month, pinned day and open event, so any page can be bookmarked or shared.
+function urlFromState() {
+  const p = new URLSearchParams();
+  if (state.view !== 'dashboard') p.set('v', state.view);
+  if (state.selected.size) p.set('t', [...state.selected].join(','));
+  if (state.query.trim()) p.set('q', state.query.trim());
+  if (state.status !== 'all') p.set('s', state.status);
+  if (state.onlyStarred) p.set('star', '1');
+  if (state.view === 'calendar' && state.calMonth !== today.slice(0, 7)) p.set('m', state.calMonth);
+  if ((state.view === 'calendar' || state.view === 'year') && state.calDay) p.set('d', state.calDay);
+  const open = !$('#drawer').hidden && $('#drawer').dataset.eventId;
+  if (open) p.set('e', open);
+  const str = p.toString();
+  return str ? `#${str}` : location.pathname + location.search;
+}
+function syncUrl(push = false) {
+  const url = urlFromState();
+  if (url === (location.hash || location.pathname + location.search)) return;
+  try { history[push ? 'pushState' : 'replaceState'](null, '', url); } catch { /* sandboxed frame */ }
+}
+function stateFromUrl() {
+  const p = new URLSearchParams(location.hash.slice(1));
+  const views = ['dashboard', 'agenda', 'calendar', 'year'];
+  state.view = views.includes(p.get('v')) ? p.get('v') : (prefs.startView && prefs.startView !== 'last' ? prefs.startView : store.get('view', 'dashboard'));
+  if (location.hash) state.view = views.includes(p.get('v')) ? p.get('v') : 'dashboard';
+  state.selected = new Set((p.get('t') || '').split(',').filter((id) => state.topics.some((t) => t.id === id)));
+  if (!location.hash) state.selected = new Set(store.get('topics', []).filter((id) => state.topics.some((t) => t.id === id)));
+  state.query = p.get('q') || '';
+  state.status = ['confirmed', 'tentative', 'tbd'].includes(p.get('s')) ? p.get('s') : 'all';
+  state.onlyStarred = p.get('star') === '1';
+  state.calMonth = calMonths().includes(p.get('m')) ? p.get('m') : today.slice(0, 7);
+  state.calDay = /^\d{4}-\d{2}-\d{2}$/.test(p.get('d') || '') ? p.get('d') : null;
+  if (state.calDay) { state.calMonth = state.calDay.slice(0, 7); state.yearMonth = state.calMonth; }
+  const search = $('#search');
+  if (search) search.value = state.query;
+  return p.get('e');
+}
 
 // ---------------------------------------------------------------- chrome
 function renderChips() {
@@ -130,8 +212,16 @@ function renderChips() {
   const all = !state.selected.size;
   $('#chips').innerHTML = [
     `<button class="chip" data-topic="" aria-pressed="${all}">All <span class="count">${base.length}</span></button>`,
-    ...enabledTopics().map((t) => `<button class="chip" data-topic="${esc(t.id)}" aria-pressed="${state.selected.has(t.id)}">
-      ${ticon(t)}${esc(t.name)} <span class="count">${count(t.id)}</span></button>`),
+    ...enabledTopics().map((t) => {
+      const f = freshness(t);
+      const tip = f.at ? `Checked ${ago(f.at)}${f.stale ? ' — overdue for a re-check' : ''}` : (t.manual ? 'Your own dates' : 'Not researched yet');
+      return `<button class="chip${f.stale ? ' stale' : ''}" data-topic="${esc(t.id)}" aria-pressed="${state.selected.has(t.id)}" title="${esc(tip)}">
+      ${ticon(t)}${esc(t.name)} <span class="count">${count(t.id)}</span></button>`;
+    }),
+    `<span class="chip-sep" aria-hidden="true"></span>`,
+    `<button class="chip" data-starred-toggle aria-pressed="${state.onlyStarred}" title="Show only events you starred">★ Starred <span class="count">${state.starred.size}</span></button>`,
+    `<span class="segmented mini" role="group" aria-label="Filter by status">${[['all', 'Any status'], ['confirmed', 'Confirmed'], ['tentative', 'Tentative'], ['tbd', 'TBD']].map(([v, l]) =>
+      `<button type="button" data-status="${v}" aria-pressed="${state.status === v}">${l}</button>`).join('')}</span>`,
   ].join('');
 }
 
@@ -150,6 +240,7 @@ function renderFooter() {
 
 function render() {
   state.hoverDay = null;
+  syncUrl();
   document.body.classList.toggle('fit', state.view === 'calendar' || state.view === 'year'); // month and year views fit the screen
   renderTabs();
   renderChips();
@@ -184,7 +275,8 @@ function row(e, { showRelative = true } = {}) {
   const meta = [`${ticon(t)}${esc(t.name)}`];
   if (e.location) meta.push(esc(e.location));
   if (e.status !== 'confirmed' && e.windowLabel) meta.push(esc(e.windowLabel));
-  const end = [statusBadge(e)];
+  const end = [changeBadge(e), statusBadge(e)];
+  if (state.starred.has(e.id)) end.unshift('<span class="star-on" title="Starred" aria-label="Starred">★</span>');
   if (showRelative && rel && e.status !== 'tbd') end.push(rel.unit === 'now' ? '<span class="badge badge-live">Live</span>' : `<span class="hide-sm num">${esc(rel.label)}</span>`);
   return `<button class="row" data-event="${esc(e.id)}">
     <span class="datebox">${box}</span>
@@ -226,6 +318,11 @@ function renderDashboard(list) {
     </section>`;
   }
 
+  const changesHtml = renderChangesStrip();
+  const nextPer = renderNextPerTopic(list);
+  const deadlines = renderDeadlines(list);
+  const attention = renderAttention();
+
   const { key, dir } = state.sort;
   const sorted = [...list].sort((a, b) => {
     let c = 0;
@@ -239,8 +336,8 @@ function renderDashboard(list) {
   const rows = sorted.map((e) => {
     let divider = '';
     if (key === 'date') {
-      const m = monthOf(e);
-      if (m !== lastMonth) { lastMonth = m; divider = `<tr class="month-row"><td colspan="4">${m === 'later' ? 'Later · date not announced' : esc(monthName(m))}</td></tr>`; }
+      const m = bucketOf(e);
+      if (m !== lastMonth) { lastMonth = m; divider = `<tr class="month-row"><td colspan="4">${esc(m)}</td></tr>`; }
     }
     const t = topicOf(e);
     const lt = localTime(e);
@@ -249,11 +346,11 @@ function renderDashboard(list) {
       <td class="c-date">${esc(dateRange(e))}${lt && !e.end ? `<span class="muted"> · ${esc(lt.time.replace(/ (PST|PDT)$/, ''))}</span>` : ''}</td>
       <td class="c-title">${esc(e.title)}${sub ? `<span class="sub">${esc(sub)}</span>` : ''}</td>
       <td class="c-topic"><span class="inline">${ticon(t)}${esc(t.name)}</span></td>
-      <td class="c-status">${statusBadge(e)}</td>
+      <td class="c-status">${changeBadge(e)}${statusBadge(e)}</td>
     </tr>`;
   }).join('');
 
-  return `${spot}
+  return `${changesHtml}${spot}${nextPer}${deadlines}${attention}
   <section class="section" aria-labelledby="allHead">
     <div class="section-head"><h2 class="eyebrow" id="allHead">All events · ${list.length}</h2></div>
     <div class="table-card"><table class="events">
@@ -265,7 +362,74 @@ function renderDashboard(list) {
       </tr></thead>
       <tbody>${rows}</tbody>
     </table></div>
-  </section>`;
+  </section>${renderCoverage()}`;
+}
+
+/** Group label for the dashboard table: how soon an event is. */
+function bucketOf(e) {
+  if (!e.start) return 'Not yet scheduled';
+  if (lastDayOf(e) < today) return 'Just finished (past 7 days)';
+  const n = daysBetween(today, e.start);
+  if (e.start <= today || n <= 7) return 'This week';
+  if (n <= 30) return 'Next 30 days';
+  if (n <= 90) return 'Next 3 months';
+  return 'Later';
+}
+
+function renderChangesStrip() {
+  const ch = recentChanges().filter((c) => state.topics.some((t) => t.id === c.topicId && t.enabled !== false)).slice(0, 8);
+  if (!ch.length) return '';
+  const line = (c) => {
+    const t = state.topics.find((x) => x.id === c.topicId);
+    const what = { new: `New: ${c.title} — ${c.to}`, moved: `Moved: ${c.title} — ${c.from} → ${c.to}`, status: `${c.title}: ${c.from} → ${c.to}`, removed: `Removed: ${c.title} (was ${c.from})`, 'new-topic': `${t?.name || c.topicId}: ${c.title}` }[c.type] || c.title;
+    const open = c.type !== 'removed' && state.events.some((x) => x.id === c.eventId);
+    return `<${open ? `button class="chg-row" data-event="${esc(c.eventId)}"` : 'div class="chg-row"'}>${t ? ticon(t) : ''}<span class="chg-text">${esc(what)}</span><span class="muted chg-when">${esc(ago(c.at))}</span></${open ? 'button' : 'div'}>`;
+  };
+  return `<section class="section" aria-labelledby="chgHead">
+    <div class="section-head"><h2 class="eyebrow" id="chgHead">What changed recently</h2></div>
+    <div class="card-list">${ch.map(line).join('')}</div></section>`;
+}
+
+function renderNextPerTopic(list) {
+  const cards = enabledTopics().map((t) => {
+    const next = list.filter((e) => e.topicId === t.id && e.start && lastDayOf(e) >= today).sort(byDate)[0];
+    if (!next) return '';
+    const rel = relative(next);
+    return `<button class="np" data-event="${esc(next.id)}" style="--c:${esc(t.color)}">
+      <span class="np-top">${ticon(t)}<span>${esc(t.name)}</span></span>
+      <span class="np-title">${esc(next.title)}</span>
+      <span class="np-meta num">${esc(dateRange(next))}${rel ? ` · ${esc(rel.label)}` : ''}</span></button>`;
+  }).join('');
+  if (!cards) return '';
+  return `<section class="section" aria-labelledby="npHead"><div class="section-head"><h2 class="eyebrow" id="npHead">Next up in each category</h2></div><div class="np-grid">${cards}</div></section>`;
+}
+
+function renderDeadlines(list) {
+  const items = upcomingDeadlines(list).slice(0, 6);
+  const waiting = list.flatMap((e) => (e.related || []).filter((r) => !r.date).map((r) => ({ e, r }))).slice(0, 4);
+  if (!items.length && !waiting.length) return '';
+  const rowOf = ({ e, r }) => `<button class="row" data-event="${esc(e.id)}"><span class="datebox"><span class="mon">${r.date ? esc(fmt(r.date, { month: 'short' })) : 'Soon'}</span><span class="day small">${r.date ? esc(fmt(r.date, { day: 'numeric' })) : 'TBA'}</span></span>
+    <span class="row-main"><span class="row-title">${esc(r.label)}</span><span class="row-meta">${esc(e.title)}${r.when ? `<span class="sep">·</span>${esc(r.when)}` : ''}</span></span><span class="row-end">${ICON.chev}</span></button>`;
+  return `<section class="section" aria-labelledby="dlHead"><div class="section-head"><h2 class="eyebrow" id="dlHead">Registration &amp; deadlines</h2></div><div class="card-list">${items.map(rowOf).join('')}${waiting.map(rowOf).join('')}</div></section>`;
+}
+
+function renderAttention() {
+  const items = attentionItems();
+  if (!items.length) return '';
+  const rows = items.slice(0, 8).map((i) => i.e
+    ? `<button class="chg-row" data-event="${esc(i.e.id)}">${ticon(topicOf(i.e))}<span class="chg-text"><strong>${esc(i.e.title)}</strong> — ${esc(i.text)}</span></button>`
+    : `<button class="chg-row" data-topic="${esc(i.topic.id)}">${ticon(i.topic)}<span class="chg-text"><strong>${esc(i.topic.name)}</strong> — ${esc(i.text)}</span></button>`).join('');
+  return `<section class="section" aria-labelledby="attHead"><div class="section-head"><h2 class="eyebrow" id="attHead">Needs attention · ${items.length}</h2></div><div class="card-list">${rows}</div>
+    <p class="fine">Run <strong>/horizon-update soon</strong> in Claude Code to refresh these.</p></section>`;
+}
+
+function renderCoverage() {
+  const rows = enabledTopics().map((t) => {
+    const f = freshness(t);
+    const n = state.events.filter((e) => e.topicId === t.id && (!e.start || lastDayOf(e) >= today)).length;
+    return `<div class="cov${f.stale ? ' stale' : ''}">${ticon(t)}<span class="cov-name">${esc(t.name)}</span><span class="muted">${n} event${n === 1 ? '' : 's'}</span><span class="cov-when">${f.at ? `Checked ${esc(ago(f.at))}` : (t.manual ? 'Personal' : 'Not researched')}${f.stale ? ' · overdue' : ''}</span></div>`;
+  }).join('');
+  return `<section class="section" aria-labelledby="covHead"><div class="section-head"><h2 class="eyebrow" id="covHead">Coverage &amp; freshness</h2></div><div class="cov-grid">${rows}</div></section>`;
 }
 
 // ---------------------------------------------------------------- agenda
@@ -433,11 +597,14 @@ function initCalendar() {
       state.calMonth = months[idx];
       if (state.calDay && state.calDay.slice(0, 7) !== state.calMonth) state.calDay = null;
       syncCalendar();
+      syncUrl();
     });
   }, { passive: true });
 }
 
 let hoverClear = null;
+let lastPointerDay = null; // the day the mouse is over, so the preview returns after unpinning
+document.addEventListener('mouseover', (ev) => { lastPointerDay = ev.target.closest?.('[data-day], [data-yday]')?.dataset.day || ev.target.closest?.('[data-yday]')?.dataset.yday || null; });
 function updateSide() {
   const side = $('#calSide');
   if (side) side.innerHTML = state.view === 'year' ? yearSide(filtered()) : calSide(filtered());
@@ -552,7 +719,7 @@ const syncPane = () => (state.view === 'year' ? syncYear() : syncCalendar());
 
 // ---------------------------------------------------------------- drawer
 let lastFocus = null;
-function openEvent(id) {
+function openEvent(id, { fromUrl = false } = {}) {
   const e = state.events.find((x) => x.id === id);
   if (!e) return;
   lastFocus = document.activeElement;
@@ -565,7 +732,8 @@ function openEvent(id) {
 
   let callout = '';
   if (e.status === 'tentative') callout = `<div class="callout tentative"><strong>Tentative date</strong>${esc(e.windowLabel || 'Reported, but not yet officially confirmed.')}</div>`;
-  if (e.status === 'tbd') callout = `<div class="callout tbd"><strong>Date not announced yet</strong>${esc(e.windowLabel || (e.expectedMonth ? `Expected around ${monthName(e.expectedMonth)}.` : 'Expected within the next 12 months.'))}</div>`;
+  if (e.status === 'tbd') callout = `<div class="callout tbd"><strong>Date not announced yet</strong>${esc(e.windowLabel || (e.expectedMonth ? `Expected around ${monthName(e.expectedMonth)}.` : 'Expected within the next 12 months.'))}${e.expectedBasis ? `<br><span class="muted">Basis: ${esc(e.expectedBasis)}. Not an official announcement.</span>` : '<br><span class="muted">Estimate from past editions, not an official announcement.</span>'}</div>`;
+  if (e.linkState === 'dead') callout += '<div class="callout tentative"><strong>Source link is broken</strong>The page this date came from no longer opens.</div>';
 
   const facts = [
     `<div class="fact">${ICON.cal}<div><div>${esc(dateRange(e, { long: true }))}</div>${rel ? `<div class="label">${esc(rel.label)}</div>` : ''}</div></div>`,
@@ -576,7 +744,13 @@ function openEvent(id) {
   if (e.previousStart) facts.push(`<div class="fact">${ICON.info}<div>Date changed — previously ${esc(fmt(e.previousStart, { month: 'short', day: 'numeric', year: 'numeric' }))}</div></div>`);
 
   const exportable = isExportable(e);
-  const verified = e.verifiedAt ? `Double-checked ${new Intl.DateTimeFormat('en-CA', { ...tzOpt(), month: 'short', day: 'numeric' }).format(new Date(e.verifiedAt))}.` : '';
+  const verified = e.personal ? 'Added by you.' : (e.verifiedAt ? `Verified against the source ${ago(e.verifiedAt)}.` : '');
+  if (e.derived) facts.push(`<div class="fact">${ICON.info}<div><span class="badge badge-derived">derived</span> The headline day was worked out from the official dates; the source states the full event span.</div></div>`);
+  const deadlines = (e.related || []).map((r) => `<li><strong>${esc(r.label)}</strong> · ${r.date ? esc(fmt(r.date, { weekday: 'short', month: 'short', day: 'numeric', year: 'numeric' })) : esc(r.when)}${safeUrl(r.sourceUrl) ? ` · <a href="${esc(safeUrl(r.sourceUrl))}" target="_blank" rel="noopener noreferrer">source</a>` : ''}</li>`).join('');
+  const history = state.changes.filter((c) => c.eventId === e.id && c.type !== 'new-topic').slice(0, 5)
+    .map((c) => `<li>${esc(ago(c.at))}: ${esc({ new: `added (${c.to})`, moved: `moved ${c.from} → ${c.to}`, status: `${c.from} → ${c.to}`, removed: 'removed' }[c.type] || c.type)}</li>`).join('');
+  const siblings = state.events.filter((x) => x.topicId === e.topicId && x.id !== e.id && x.start && lastDayOf(x) >= today).sort(byDate).slice(0, 3)
+    .map((x) => `<button class="chg-row" data-event="${esc(x.id)}"><span class="chg-text">${esc(x.title)}</span><span class="muted chg-when">${esc(dateRange(x))}</span></button>`).join('');
 
   const drawer = $('#drawer');
   drawer.innerHTML = `
@@ -594,20 +768,31 @@ function openEvent(id) {
         <button class="btn" data-ics="${esc(e.id)}">${ICON.down} .ics file</button>
       </div>` : '<p class="fine" style="margin:0">Calendar export becomes available once a date is announced.</p>'}
     </div>
+    <div class="two" style="margin-top:10px">
+      <button class="btn btn-sm" data-star="${esc(e.id)}" aria-pressed="${state.starred.has(e.id)}">${state.starred.has(e.id) ? '★ Starred' : '☆ Star this event'}</button>
+      <button class="btn btn-sm" data-copy-link="${esc(e.id)}">${ICON.link} Copy link</button>
+    </div>
+    ${deadlines ? `<h3 class="eyebrow dr-h">Registration &amp; deadlines</h3><ul class="dr-list">${deadlines}</ul>` : ''}
     ${e.notes ? `<p class="fine">${esc(e.notes)}</p>` : ''}
-    ${verified ? `<p class="fine">${esc(verified)}</p>` : ''}`;
+    ${verified ? `<p class="fine">${esc(verified)}</p>` : ''}
+    ${history ? `<h3 class="eyebrow dr-h">History</h3><ul class="dr-list">${history}</ul>` : ''}
+    ${siblings ? `<h3 class="eyebrow dr-h">Next in ${esc(t.name)}</h3><div class="card-list">${siblings}</div>` : ''}`;
+  drawer.dataset.eventId = e.id;
   drawer.hidden = false;
   $('#scrim').hidden = false;
   document.body.style.overflow = 'hidden';
   $('[data-close]', drawer).focus();
+  if (!fromUrl) syncUrl(true);
 }
 
 function closeDrawer() {
   if ($('#drawer').hidden) return;
+  delete $('#drawer').dataset.eventId;
   $('#drawer').hidden = true;
   $('#scrim').hidden = true;
   document.body.style.overflow = '';
   lastFocus?.focus?.();
+  syncUrl();
 }
 
 function downloadICS(events, filename) {
@@ -656,7 +841,10 @@ function openSubscribe() {
       <label for="feedUrl">Or copy the feed address <span class="hint">— paste into any calendar app's "subscribe by URL"</span></label>
       <div class="copy-row"><input class="input" id="feedUrl" readonly value="${esc(https)}"><button class="btn" data-copy>Copy</button></div>
     </div>
-    <p class="fine" style="margin-top:4px">One-off download: <button class="btn btn-sm" data-download-filtered>${ICON.down} ${list.length} event${list.length === 1 ? '' : 's'} currently shown (.ics)</button></p>
+    <details class="feeds"><summary>Just some categories</summary>
+      ${enabledTopics().filter((t) => !t.manual).map((t) => { const u = `${location.origin}/calendar-${t.id}.ics`; return `<div class="feed-row">${ticon(t)}<span>${esc(t.name)}</span><a class="btn btn-sm" href="${esc(`https://calendar.google.com/calendar/r?cid=${encodeURIComponent(u.replace(/^https?:/, 'webcal:'))}`)}" target="_blank" rel="noopener noreferrer">Google</a><a class="btn btn-sm" href="${esc(u.replace(/^https?:/, 'webcal:'))}">Apple / Outlook</a><button class="btn btn-sm" data-copy-text="${esc(u)}">Copy</button></div>`; }).join('')}
+    </details>
+    <p class="fine" style="margin-top:4px">${state.starred.size ? `<button class="btn btn-sm" data-download-starred>${ICON.down} My ${state.starred.size} starred event${state.starred.size === 1 ? '' : 's'} (.ics)</button> ` : ''}One-off download: <button class="btn btn-sm" data-download-filtered>${ICON.down} ${list.length} event${list.length === 1 ? '' : 's'} currently shown (.ics)</button></p>
   </div>
   <div class="modal-foot"><button class="btn" data-modal-close>Done</button></div>`);
 }
@@ -699,6 +887,15 @@ function setView(v) {
   state.view = v;
   store.set('view', v);
   render();
+  syncUrl(true);
+}
+
+/** Tell screen readers which day was pinned (the side pane updates silently). */
+function announceDay() {
+  const d = state.calDay;
+  const n = d ? eventsOnDay(filtered(), d).length : 0;
+  const sr = $('#sr');
+  if (sr) sr.textContent = d ? `${fmt(d, { weekday: 'long', month: 'long', day: 'numeric' })} pinned: ${n} event${n === 1 ? '' : 's'}.` : 'Day released.';
 }
 
 document.addEventListener('click', async (ev) => {
@@ -710,6 +907,24 @@ document.addEventListener('click', async (ev) => {
   if (el.dataset.prefReset !== undefined) { prefs = { ...PREF_DEFAULTS }; savePrefs(); renderOptions(); return render(); }
 
   if (el.dataset.view) return setView(el.dataset.view);
+  if (el.dataset.topic && el.classList.contains('chg-row')) { state.selected = new Set([el.dataset.topic]); store.set('topics', [...state.selected]); state.view = 'dashboard'; return render(); }
+  if (el.dataset.status) { state.status = el.dataset.status; return render(); }
+  if (el.dataset.starredToggle !== undefined) { state.onlyStarred = !state.onlyStarred; return render(); }
+  if (el.dataset.star) {
+    const id = el.dataset.star;
+    if (state.starred.has(id)) state.starred.delete(id); else state.starred.add(id);
+    store.set('starred', [...state.starred]);
+    el.setAttribute('aria-pressed', String(state.starred.has(id)));
+    el.textContent = state.starred.has(id) ? '★ Starred' : '☆ Star this event';
+    return render();
+  }
+  if (el.dataset.copyLink) {
+    const url = `${location.origin}/#e=${encodeURIComponent(el.dataset.copyLink)}`;
+    try { await navigator.clipboard.writeText(url); toast('Link copied.'); } catch { toast(url, 6000); }
+    return;
+  }
+  if (el.dataset.copyText) { try { await navigator.clipboard.writeText(el.dataset.copyText); toast('Feed address copied.'); } catch { toast(el.dataset.copyText, 6000); } return; }
+  if (el.dataset.downloadStarred !== undefined) return downloadICS(state.events.filter((e) => state.starred.has(e.id) && isExportable(e)), 'horizon-starred.ics');
   if (el.dataset.topic !== undefined && el.classList.contains('chip')) {
     const id = el.dataset.topic;
     if (!id) state.selected.clear();
@@ -737,6 +952,8 @@ document.addEventListener('click', async (ev) => {
     state.hoverDay = null;
     state.yearMonth = d.slice(0, 7);
     syncYear();
+    syncUrl();
+    announceDay();
     if (state.calDay && !window.matchMedia('(min-width: 960px)').matches) $('#calSide')?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
     return;
   }
@@ -752,10 +969,12 @@ document.addEventListener('click', async (ev) => {
     state.calDay = state.calDay === el.dataset.day ? null : el.dataset.day;
     state.hoverDay = null;
     syncCalendar();
+    syncUrl();
+    announceDay();
     if (state.calDay && !window.matchMedia('(min-width: 960px)').matches) $('#calSide')?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
     return;
   }
-  if (el.dataset.unpin !== undefined) { state.calDay = null; return syncPane(); }
+  if (el.dataset.unpin !== undefined) { state.calDay = null; syncUrl(); return syncPane(); }
   if (el.dataset.close !== undefined) return closeDrawer();
   if (el.dataset.ics) {
     const e = state.events.find((x) => x.id === el.dataset.ics);
@@ -775,11 +994,26 @@ document.addEventListener('keydown', (ev) => {
   if (ev.key === 'Escape') {
     if (!optsPanel.hidden) { closeOptions(); $('#optionsBtn')?.focus(); }
     else if (!$('#drawer').hidden) closeDrawer();
-    else if ((state.view === 'calendar' || state.view === 'year') && state.calDay) { state.calDay = null; syncPane(); }
+    else if ((state.view === 'calendar' || state.view === 'year') && state.calDay) { state.calDay = null; state.hoverDay = lastPointerDay; syncPane(); syncUrl(); }
   }
   if ((ev.key === 'Enter' || ev.key === ' ') && ev.target.matches('tr[data-event], .cal-cell, .pill')) {
     ev.preventDefault();
     ev.target.click();
+  }
+  if (ev.key === 'Tab' && !$('#drawer').hidden) { // keep keyboard focus inside the open details panel
+    const f = [...$('#drawer').querySelectorAll('a[href], button:not([disabled])')];
+    if (f.length) {
+      const first = f[0], last = f[f.length - 1];
+      if (!$('#drawer').contains(document.activeElement)) { ev.preventDefault(); first.focus(); }
+      else if (ev.shiftKey && document.activeElement === first) { ev.preventDefault(); last.focus(); }
+      else if (!ev.shiftKey && document.activeElement === last) { ev.preventDefault(); first.focus(); }
+    }
+  }
+  const arrow = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: -7, ArrowDown: 7 }[ev.key];
+  if (arrow && ev.target.matches?.('.cal-cell[data-day]')) { // move between days with the arrow keys
+    ev.preventDefault();
+    const next = $(`.cal-cell[data-day="${addDays(ev.target.dataset.day, arrow)}"]`);
+    if (next) next.focus();
   }
   if (ev.key === '/' && !ev.target.matches('input, textarea')) { ev.preventDefault(); $('#search').focus(); }
 });
@@ -800,6 +1034,9 @@ function applyPrefs() {
   const r = document.documentElement;
   if (prefs.theme === 'light' || prefs.theme === 'dark') r.setAttribute('data-theme', prefs.theme); else r.removeAttribute('data-theme');
   if (prefs.reduceMotion) r.setAttribute('data-motion', 'reduce'); else r.removeAttribute('data-motion');
+  for (const [k, attr, normal] of [['density', 'data-density', 'comfortable'], ['textSize', 'data-text', 'normal'], ['contrast', 'data-contrast', 'normal']]) {
+    if (prefs[k] && prefs[k] !== normal) r.setAttribute(attr, prefs[k]); else r.removeAttribute(attr);
+  }
 }
 
 function savePrefs() {
@@ -811,7 +1048,7 @@ function setPref(key, val) {
   prefs[key] = key === 'weekStart' ? Number(val) : val;
   savePrefs();
   renderOptions();
-  if (['weekStart', 'tz', 'showTbd'].includes(key)) render(); // these change what the views show
+  if (['weekStart', 'tz', 'showTbd', 'showPast', 'density'].includes(key)) render(); // these change what the views show
 }
 
 function renderOptions() {
@@ -824,7 +1061,11 @@ function renderOptions() {
     <div class="opt"><span class="opt-label">Times shown in</span>${seg('tz', [['pacific', 'Pacific (Vancouver)'], ['local', 'This device']])}</div>
     <div class="opt"><label for="optStart">Open on</label>
       <select id="optStart" class="input" data-pref-select="startView">${views.map(([v, l]) => `<option value="${v}" ${prefs.startView === v ? 'selected' : ''}>${l}</option>`).join('')}</select></div>
+    <div class="opt"><span class="opt-label">Spacing</span>${seg('density', [['comfortable', 'Comfortable'], ['compact', 'Compact']])}</div>
+    <div class="opt"><span class="opt-label">Text size</span>${seg('textSize', [['normal', 'Normal'], ['large', 'Large'], ['xlarge', 'Larger']])}</div>
+    <div class="opt"><span class="opt-label">Contrast</span>${seg('contrast', [['normal', 'Standard'], ['high', 'High']])}</div>
     <div class="opt">
+      <div class="switch-row"><span>Also show the past 7 days</span><input type="checkbox" class="toggle" data-pref-toggle="showPast" aria-label="Also show the past 7 days" ${prefs.showPast ? 'checked' : ''}></div>
       <div class="switch-row"><span>Show events with no date yet (TBD)</span><input type="checkbox" class="toggle" data-pref-toggle="showTbd" aria-label="Show events with no date yet" ${prefs.showTbd ? 'checked' : ''}></div>
       <div class="switch-row"><span>Reduce animations</span><input type="checkbox" class="toggle" data-pref-toggle="reduceMotion" aria-label="Reduce animations" ${prefs.reduceMotion ? 'checked' : ''}></div>
     </div>
@@ -862,8 +1103,27 @@ window.addEventListener('resize', () => {
 });
 
 // ---------------------------------------------------------------- boot
+async function refreshData() {
+  if (todayIn() !== today) return location.reload(); // the day rolled over while the tab was open
+  await loadData();
+  render();
+}
+document.addEventListener('visibilitychange', () => { // coming back to an old tab: pick up new data
+  if (document.visibilityState === 'visible' && Date.now() - state.loadedAt > 5 * 60 * 1000) refreshData();
+});
+window.addEventListener('popstate', () => { // the Back button restores the earlier view / event
+  const open = stateFromUrl();
+  render();
+  if (open && state.events.some((e) => e.id === open)) { if ($('#drawer').dataset.eventId !== open) openEvent(open, { fromUrl: true }); }
+  else if (!$('#drawer').hidden) closeDrawer();
+});
+
+if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('/sw.js').catch(() => {});
+
 (async function boot() {
   applyPrefs();
   await loadData();
+  const open = stateFromUrl();
   render();
+  if (open && state.events.some((e) => e.id === open)) openEvent(open, { fromUrl: true });
 })();

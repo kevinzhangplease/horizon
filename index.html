@@ -6,11 +6,11 @@
   <title>Horizon — Major Events</title>
   <meta name="description" content="Upcoming major events over the next 12 months.">
   <meta name="color-scheme" content="light dark">
+  <link rel="manifest" href="/manifest.webmanifest">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%23111827'/><path d='M6 21h20' stroke='white' stroke-width='2.5' stroke-linecap='round'/><circle cx='16' cy='21' r='6' fill='none' stroke='%23F59E0B' stroke-width='2.5'/></svg>">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <script>try{var p=JSON.parse(localStorage.getItem("horizon:prefs")||"{}");if(p.theme&&p.theme!=="system")document.documentElement.setAttribute("data-theme",p.theme);if(p.reduceMotion)document.documentElement.setAttribute("data-motion","reduce")}catch(e){}</script>
+  <link rel="preload" href="/fonts/inter-latin-0.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/fonts/inter.css">
+  <script>try{var p=JSON.parse(localStorage.getItem("horizon:prefs")||"{}");if(p.theme&&p.theme!=="system")document.documentElement.setAttribute("data-theme",p.theme);if(p.reduceMotion)document.documentElement.setAttribute("data-motion","reduce");if(p.density==="compact")document.documentElement.setAttribute("data-density","compact");if(p.textSize&&p.textSize!=="normal")document.documentElement.setAttribute("data-text",p.textSize);if(p.contrast==="high")document.documentElement.setAttribute("data-contrast","high")}catch(e){}</script>
   <link rel="stylesheet" href="/styles.css">
 </head>
 <body>
@@ -61,6 +61,7 @@
   <!-- Generic modal -->
   <dialog class="modal" id="modal"></dialog>
 
+  <div class="sr" id="sr" role="status" aria-live="polite"></div>
   <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 
   <script type="module" src="/app.js"></script>

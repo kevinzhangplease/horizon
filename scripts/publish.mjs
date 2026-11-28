@@ -30,7 +30,7 @@ const base = (sym.match(/ref: refs\/heads\/(\S+)\s+HEAD/) || [])[1];
 if (!base) fail('Could not find the repository default branch (is the network available?).');
 
 // 3. Commit data changes. If there are none, still publish any earlier commits the production branch lacks.
-git('add', 'data', 'calendar.ics');
+git('add', 'data', 'calendar.ics', 'calendar-*.ics');
 if (git('diff', '--cached', '--quiet').status === 0) {
   git('fetch', 'origin', base);
   const ahead = Number(out(git('rev-list', '--count', `origin/${base}..HEAD`)) || 0);

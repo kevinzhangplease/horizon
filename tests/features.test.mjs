@@ -90,3 +90,14 @@ test('personal events survive research runs; rename keeps events attached', () =
   assert.ok(existsSync(path.join(root, 'calendar-bc-planning.ics')));
   assert.ok(!existsSync(path.join(root, 'calendar-planning.ics')));
 });
+
+test('finished events stay for 7 days, then go', () => {
+  const root = scratch();
+  const base = { topicId: 'f1', status: 'confirmed', end: null, sourceUrl: 'https://x.com', verifiedAt: 'now', expectedMonth: '2026-11', missedRuns: 0 };
+  writeFileSync(path.join(root, 'data/events.json'), JSON.stringify({ generatedAt: null, window: null, topics: {}, events: [
+    { ...base, id: 'f1--recent--2026', title: 'Recent GP', start: '2026-11-25' },
+    { ...base, id: 'f1--old--2026', title: 'Old GP', start: '2026-11-18' },
+  ] }));
+  assert.equal(run(root, 'scripts/ingest.mjs', ['--rebuild']).status, 0);
+  assert.deepEqual(read(root, 'data/events.json').events.map((e) => e.title), ['Recent GP']);
+});

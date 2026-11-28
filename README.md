@@ -19,6 +19,17 @@ To fix a single wrong event, just ask Claude in the same session ("move the Mona
 
 Each run uses your Claude plan's usage, not a separate bill. A full `/horizon-update` is a long, search-heavy run, so do it when you want fresh data (for example once a week).
 
+## What the site shows (beyond the dates)
+- **What changed recently**: new, moved and removed events from the last three weeks, plus New / Moved badges.
+- **Needs attention**: dates about to matter but still unannounced or unverified, broken source links, and categories that have not been re-checked in 14 days. A **Coverage & freshness** panel shows when each category was last checked.
+- **Registration & deadlines**: early-bird and registration dates attached to events (mainly Planning).
+- **Shareable links**: the address bar holds the view, filters, month, pinned day and open event, so any page can be bookmarked or sent to someone.
+- **Starred events**, status filter, optional "past 7 days", per-category calendar feeds (Subscribe), density / text size / contrast options, and offline support (the last copy opens without a connection).
+- Small tags: **derived** (the headline day was worked out from the official dates), and for TBD events the **basis** of the expected month.
+
+## Skills
+`/horizon-update` (everything, `soon` for a quick check of the next 60 days, or named topics) · `/horizon-topic` · `/horizon-check` (source-link health, no research) · `/horizon-event` (your own dates).
+
 ## How "confirmed" works
 
 An event is shown as confirmed only if it has a source link and Claude opened that official page and saw the date. Otherwise it shows as **Tentative** (date reported, not verified) or **TBD** (expected, date not announced). The checking is done by small scripts, not by AI judgement, so it is the same every time.

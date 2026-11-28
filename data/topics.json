@@ -1,10 +1,10 @@
 {
-  "updatedAt": "2026-11-28T17:04:44.846Z",
+  "updatedAt": "2026-11-28T17:09:04.162Z",
   "topics": [
     {
       "id": "bwf",
       "name": "BWF",
-      "color": "#0EA5A4",
+      "color": "#0072B2",
       "icon": "shuttlecock",
       "enabled": true,
       "rules": "BWF World Tour Super 1000 tournaments (All England Open, Indonesia Open, China Open, Malaysia Open, Denmark Open), the BWF World Tour Finals, the BWF World Championships, and the major team championships (Thomas Cup, Uber Cup, Sudirman Cup). Include badminton at the Olympic Games if it falls in the window. Show ONLY the finals weekend (Saturday and Sunday) of each event, not the whole tournament; put the full tournament dates in the notes.",
@@ -14,7 +14,7 @@
     {
       "id": "f1",
       "name": "F1",
-      "color": "#E11D48",
+      "color": "#D55E00",
       "icon": "race-car",
       "enabled": true,
       "rules": "Every Formula 1 World Championship Grand Prix. Show ONLY the Sunday race day, as a single date (add the race start time in UTC if the official schedule gives it). Do not list practice, qualifying or sprint days.",
@@ -24,7 +24,7 @@
     {
       "id": "sports",
       "name": "Sports",
-      "color": "#F59E0B",
+      "color": "#009E73",
       "icon": "trophy",
       "enabled": true,
       "rules": "The championship final of the major North American pro leagues only: the Super Bowl (NFL), the NBA Finals, the Stanley Cup Final (NHL), and the World Series (MLB). Show only each final's start: the game day for the Super Bowl, and Game 1 for the three series, not the whole series window.",
@@ -34,7 +34,7 @@
     {
       "id": "tech",
       "name": "Tech",
-      "color": "#6366F1",
+      "color": "#7B3FA0",
       "icon": "chip",
       "enabled": true,
       "rules": "Major flagship AI keynotes, frontier model launches, and developer conferences—including Google I/O, NVIDIA GTC, AI Engineer World's Fair, GitHub Universe, AWS re:Invent. Show only the headline day(s): the main keynote day where the official schedule names it, otherwise the main conference days (not pre-conference workshops, training or side events). List a frontier model launch only if an official launch event or date has been announced.",
@@ -44,7 +44,7 @@
     {
       "id": "elections",
       "name": "Elections",
-      "color": "#2563EB",
+      "color": "#CC79A7",
       "icon": "ballot",
       "enabled": true,
       "rules": "National general/presidential/parliamentary elections in G20 countries and other major democracies, plus nationally significant referendums. Always include Canadian federal and British Columbia provincial elections if any fall in the window. Show only election day (a runoff is its own date), not the campaign period.",
@@ -54,7 +54,7 @@
     {
       "id": "science",
       "name": "Science & Space",
-      "color": "#8B5CF6",
+      "color": "#56B4E9",
       "icon": "rocket",
       "enabled": true,
       "rules": "Major space and science milestones: crewed missions (e.g. Artemis), launches/landings/flybys of major science missions and telescopes, total and annular solar eclipses, total lunar eclipses, the Nobel Prize announcements, and other once-in-years events. Show only the headline day: the event day for eclipses, the launch day for missions, and the first announcement day for the Nobel Prizes.",
@@ -64,7 +64,7 @@
     {
       "id": "planning",
       "name": "Planning",
-      "color": "#16A34A",
+      "color": "#8C6D1F",
       "icon": "building",
       "enabled": true,
       "rules": "Annual British Columbia municipal and land-use planning milestones—including the PIBC Annual Conference, LGMA Annual Conference, UBCM Convention, and CIP conference. Show only the main conference days (not pre-conference workshops, tours, receptions or board meetings).",
@@ -74,7 +74,7 @@
     {
       "id": "sc2",
       "name": "SC2",
-      "color": "#DB2777",
+      "color": "#E69F00",
       "icon": "gamepad",
       "enabled": true,
       "rules": "Premier StarCraft II and StarCraft: Brood War tournaments, offline finals, and official franchise announcements—including GSL, GSTL, RSL, HomeStory Cup, ASL (Brood War), Blizzard Classic Cup, and BlizzCon news. Show only the finals (the offline finals day or finals weekend), not group stages or earlier rounds; for BlizzCon show the event dates.",
