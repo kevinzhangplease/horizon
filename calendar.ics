@@ -6,4 +6,517 @@ METHOD:PUBLISH
 X-WR-CALNAME:Horizon — Major Events
 REFRESH-INTERVAL;VALUE=DURATION:PT12H
 X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:elections--spain-general-election--2026@horizon
+DTSTAMP:20261128T154210Z
+DTSTART;VALUE=DATE:20261129
+DTEND;VALUE=DATE:20261130
+SUMMARY:Spain general election · Elections
+LOCATION:Spain
+DESCRIPTION:Snap election called on 5 Oct 2026.\nSource: https://www.lamonc
+ loa.gob.es/lang/en/presidente/news/Paginas/2026/20261005-institutional-sta
+ tement.aspx
+URL:https://www.lamoncloa.gob.es/lang/en/presidente/news/Paginas/2026/20261
+ 005-institutional-statement.aspx
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:tech--aws-re-invent--2026@horizon
+DTSTAMP:20261128T154210Z
+DTSTART;VALUE=DATE:20261130
+DTEND;VALUE=DATE:20261205
+SUMMARY:AWS re:Invent 2026 · Tech
+LOCATION:Las Vegas
+DESCRIPTION:Source: https://aws.amazon.com/events/reinvent/
+URL:https://aws.amazon.com/events/reinvent/
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:bwf--world-tour-finals--2026@horizon
+DTSTAMP:20261128T154210Z
+DTSTART;VALUE=DATE:20261209
+DTEND;VALUE=DATE:20261214
+SUMMARY:BWF World Tour Finals 2026 · Badminton (BWF)
+LOCATION:Hangzhou\, China
+DESCRIPTION:Source: https://bwfworldtourfinals.bwfbadminton.com/info/
+URL:https://bwfworldtourfinals.bwfbadminton.com/info/
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:tech--ces--2027@horizon
+DTSTAMP:20261128T154210Z
+DTSTART;VALUE=DATE:20270106
+DTEND;VALUE=DATE:20270110
+SUMMARY:CES 2027 · Tech
+LOCATION:Las Vegas
+DESCRIPTION:Source: https://www.ces.tech/
+URL:https://www.ces.tech/
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:elections--nigeria-presidential-national-assembly-elections--2027@horiz
+ on
+DTSTAMP:20261128T154210Z
+DTSTART;VALUE=DATE:20270116
+DTEND;VALUE=DATE:20270117
+SUMMARY:Nigeria presidential & National Assembly elections · Elections
+LOCATION:Nigeria
+DESCRIPTION:Some sites still show the earlier February date\; INEC's own si
+ te shows 16 Jan.\nSource: https://inecnigeria.org/
+URL:https://inecnigeria.org/
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:bwf--malaysia-open-super-1000--2027@horizon
+DTSTAMP:20261128T154210Z
+DTSTART;VALUE=DATE:20270121
+DTEND;VALUE=DATE:20270201
+SUMMARY:Malaysia Open (Super 1000) · Badminton (BWF)
+LOCATION:Kuala Lumpur\, Malaysia
+DESCRIPTION:Source: https://res.cloudinary.com/badminton/images/v1782784055
+ /wordpress_assets_test/BWF-World-Tour-Calendar-2027-2028/BWF-World-Tour-Ca
+ lendar-2027-2028.pdf
+URL:https://res.cloudinary.com/badminton/images/v1782784055/wordpress_asset
+ s_test/BWF-World-Tour-Calendar-2027-2028/BWF-World-Tour-Calendar-2027-2028
+ .pdf
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:nfl-nba--super-bowl-lxi--2027@horizon
+DTSTAMP:20261128T154210Z
+DTSTART;VALUE=DATE:20270214
+DTEND;VALUE=DATE:20270215
+SUMMARY:Super Bowl LXI · NFL & NBA
+LOCATION:SoFi Stadium\, Inglewood\, California
+DESCRIPTION:Source: https://www.nfl.com/news/2026-27-national-football-leag
+ ue-important-dates
+URL:https://www.nfl.com/news/2026-27-national-football-league-important-dat
+ es
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:tech--mwc-barcelona--2027@horizon
+DTSTAMP:20261128T154210Z
+DTSTART;VALUE=DATE:20270301
+DTEND;VALUE=DATE:20270305
+SUMMARY:MWC Barcelona 2027 · Tech
+LOCATION:Barcelona
+DESCRIPTION:Source: https://www.mwcbarcelona.com/
+URL:https://www.mwcbarcelona.com/
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:bwf--all-england-open-super-1000--2027@horizon
+DTSTAMP:20261128T154210Z
+DTSTART;VALUE=DATE:20270304
+DTEND;VALUE=DATE:20270315
+SUMMARY:All England Open (Super 1000) · Badminton (BWF)
+LOCATION:Birmingham\, England
+DESCRIPTION:Source: https://res.cloudinary.com/badminton/images/v1782784055
+ /wordpress_assets_test/BWF-World-Tour-Calendar-2027-2028/BWF-World-Tour-Ca
+ lendar-2027-2028.pdf
+URL:https://res.cloudinary.com/badminton/images/v1782784055/wordpress_asset
+ s_test/BWF-World-Tour-Calendar-2027-2028/BWF-World-Tour-Calendar-2027-2028
+ .pdf
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:f1--bahrain--2027@horizon
+DTSTAMP:20261128T154210Z
+DTSTART;VALUE=DATE:20270312
+DTEND;VALUE=DATE:20270315
+SUMMARY:Bahrain Grand Prix · Formula 1
+LOCATION:Sakhir\, Bahrain
+DESCRIPTION:Source: https://www.formula1.com/en/racing/2027
+URL:https://www.formula1.com/en/racing/2027
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:tech--nvidia-gtc--2027@horizon
+DTSTAMP:20261128T154210Z
+DTSTART;VALUE=DATE:20270315
+DTEND;VALUE=DATE:20270319
+SUMMARY:NVIDIA GTC 2027 · Tech
+LOCATION:San Jose\, California
+DESCRIPTION:Source: https://www.nvidia.com/gtc/
+URL:https://www.nvidia.com/gtc/
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:f1--saudi-arabian--2027@horizon
+DTSTAMP:20261128T154210Z
+DTSTART;VALUE=DATE:20270319
+DTEND;VALUE=DATE:20270322
+SUMMARY:Saudi Arabian Grand Prix · Formula 1
+LOCATION:Jeddah\, Saudi Arabia
+DESCRIPTION:Source: https://www.formula1.com/en/racing/2027
+URL:https://www.formula1.com/en/racing/2027
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:f1--australian--2027@horizon
+DTSTAMP:20261128T154210Z
+DTSTART;VALUE=DATE:20270402
+DTEND;VALUE=DATE:20270405
+SUMMARY:Australian Grand Prix · Formula 1
+LOCATION:Melbourne\, Australia
+DESCRIPTION:Source: https://www.formula1.com/en/racing/2027
+URL:https://www.formula1.com/en/racing/2027
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:f1--japanese--2027@horizon
+DTSTAMP:20261128T154210Z
+DTSTART;VALUE=DATE:20270409
+DTEND;VALUE=DATE:20270412
+SUMMARY:Japanese Grand Prix · Formula 1
+LOCATION:Suzuka\, Japan
+DESCRIPTION:Source: https://www.formula1.com/en/racing/2027
+URL:https://www.formula1.com/en/racing/2027
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:f1--chinese--2027@horizon
+DTSTAMP:20261128T154210Z
+DTSTART;VALUE=DATE:20270416
+DTEND;VALUE=DATE:20270419
+SUMMARY:Chinese Grand Prix · Formula 1
+LOCATION:Shanghai\, China
+DESCRIPTION:Source: https://www.formula1.com/en/racing/2027
+URL:https://www.formula1.com/en/racing/2027
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:elections--france-presidential-election-first-round--2027@horizon
+DTSTAMP:20261128T154210Z
+DTSTART;VALUE=DATE:20270418
+DTEND;VALUE=DATE:20270419
+SUMMARY:France presidential election — first round · Elections
+LOCATION:France
+DESCRIPTION:Source: https://www.service-public.gouv.fr/particuliers/vosdroi
+ ts/F1939?lang=en
+URL:https://www.service-public.gouv.fr/particuliers/vosdroits/F1939?lang=en
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:bwf--sudirman-cup-finals--2027@horizon
+DTSTAMP:20261128T154210Z
+DTSTART;VALUE=DATE:20270421
+DTEND;VALUE=DATE:20270503
+SUMMARY:Sudirman Cup Finals · Badminton (BWF)
+LOCATION:Beijing\, China
+DESCRIPTION:Source: https://bwfbadminton.com/news-single/2026/10/14/beijing
+ -to-host-bwf-sudirman-cup-finals-2027/
+URL:https://bwfbadminton.com/news-single/2026/10/14/beijing-to-host-bwf-sud
+ irman-cup-finals-2027/
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:f1--miami--2027@horizon
+DTSTAMP:20261128T154210Z
+DTSTART;VALUE=DATE:20270430
+DTEND;VALUE=DATE:20270503
+SUMMARY:Miami Grand Prix · Formula 1
+LOCATION:Miami\, USA
+DESCRIPTION:Source: https://www.formula1.com/en/racing/2027
+URL:https://www.formula1.com/en/racing/2027
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:elections--france-presidential-election-runoff--2027@horizon
+DTSTAMP:20261128T154210Z
+DTSTART;VALUE=DATE:20270502
+DTEND;VALUE=DATE:20270503
+SUMMARY:France presidential election — runoff · Elections
+LOCATION:France
+DESCRIPTION:Source: https://www.service-public.gouv.fr/particuliers/vosdroi
+ ts/F1939?lang=en
+URL:https://www.service-public.gouv.fr/particuliers/vosdroits/F1939?lang=en
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:f1--canadian--2027@horizon
+DTSTAMP:20261128T154210Z
+DTSTART;VALUE=DATE:20270521
+DTEND;VALUE=DATE:20270524
+SUMMARY:Canadian Grand Prix · Formula 1
+LOCATION:Montréal\, Canada
+DESCRIPTION:Source: https://www.formula1.com/en/racing/2027
+URL:https://www.formula1.com/en/racing/2027
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:bwf--indonesia-open-super-1000--2027@horizon
+DTSTAMP:20261128T154210Z
+DTSTART;VALUE=DATE:20270527
+DTEND;VALUE=DATE:20270607
+SUMMARY:Indonesia Open (Super 1000) · Badminton (BWF)
+LOCATION:Jakarta\, Indonesia
+DESCRIPTION:Source: https://res.cloudinary.com/badminton/images/v1782784055
+ /wordpress_assets_test/BWF-World-Tour-Calendar-2027-2028/BWF-World-Tour-Ca
+ lendar-2027-2028.pdf
+URL:https://res.cloudinary.com/badminton/images/v1782784055/wordpress_asset
+ s_test/BWF-World-Tour-Calendar-2027-2028/BWF-World-Tour-Calendar-2027-2028
+ .pdf
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:f1--monaco--2027@horizon
+DTSTAMP:20261128T154210Z
+DTSTART;VALUE=DATE:20270604
+DTEND;VALUE=DATE:20270607
+SUMMARY:Monaco Grand Prix · Formula 1
+LOCATION:Monaco
+DESCRIPTION:Source: https://www.formula1.com/en/racing/2027
+URL:https://www.formula1.com/en/racing/2027
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:f1--portuguese--2027@horizon
+DTSTAMP:20261128T154210Z
+DTSTART;VALUE=DATE:20270618
+DTEND;VALUE=DATE:20270621
+SUMMARY:Portuguese Grand Prix · Formula 1
+LOCATION:Portimão\, Portugal
+DESCRIPTION:Source: https://www.formula1.com/en/racing/2027
+URL:https://www.formula1.com/en/racing/2027
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:f1--british--2027@horizon
+DTSTAMP:20261128T154210Z
+DTSTART;VALUE=DATE:20270702
+DTEND;VALUE=DATE:20270705
+SUMMARY:British Grand Prix · Formula 1
+LOCATION:Silverstone\, Great Britain
+DESCRIPTION:Source: https://www.formula1.com/en/racing/2027
+URL:https://www.formula1.com/en/racing/2027
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:f1--austrian--2027@horizon
+DTSTAMP:20261128T154210Z
+DTSTART;VALUE=DATE:20270709
+DTEND;VALUE=DATE:20270712
+SUMMARY:Austrian Grand Prix · Formula 1
+LOCATION:Spielberg\, Austria
+DESCRIPTION:Source: https://www.formula1.com/en/racing/2027
+URL:https://www.formula1.com/en/racing/2027
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:f1--belgian--2027@horizon
+DTSTAMP:20261128T154210Z
+DTSTART;VALUE=DATE:20270723
+DTEND;VALUE=DATE:20270726
+SUMMARY:Belgian Grand Prix · Formula 1
+LOCATION:Spa-Francorchamps\, Belgium
+DESCRIPTION:Source: https://www.formula1.com/en/racing/2027
+URL:https://www.formula1.com/en/racing/2027
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:f1--hungarian--2027@horizon
+DTSTAMP:20261128T154210Z
+DTSTART;VALUE=DATE:20270730
+DTEND;VALUE=DATE:20270802
+SUMMARY:Hungarian Grand Prix · Formula 1
+LOCATION:Budapest\, Hungary
+DESCRIPTION:Source: https://www.formula1.com/en/racing/2027
+URL:https://www.formula1.com/en/racing/2027
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:science--total-solar-eclipse--2027@horizon
+DTSTAMP:20261128T154210Z
+DTSTART;VALUE=DATE:20270802
+DTEND;VALUE=DATE:20270803
+SUMMARY:Total solar eclipse · Science & Space
+LOCATION:Spain\, North Africa\, Middle East
+DESCRIPTION:Up to about 6 min 23 s of totality\; not visible from North Ame
+ rica.\nSource: https://eclipse.gsfc.nasa.gov/OH/OH2027.html
+URL:https://eclipse.gsfc.nasa.gov/OH/OH2027.html
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:bwf--china-open-super-1000--2027@horizon
+DTSTAMP:20261128T154210Z
+DTSTART;VALUE=DATE:20270902
+DTEND;VALUE=DATE:20270913
+SUMMARY:China Open (Super 1000) · Badminton (BWF)
+LOCATION:Chengdu\, China
+DESCRIPTION:Source: https://res.cloudinary.com/badminton/images/v1782784055
+ /wordpress_assets_test/BWF-World-Tour-Calendar-2027-2028/BWF-World-Tour-Ca
+ lendar-2027-2028.pdf
+URL:https://res.cloudinary.com/badminton/images/v1782784055/wordpress_asset
+ s_test/BWF-World-Tour-Calendar-2027-2028/BWF-World-Tour-Calendar-2027-2028
+ .pdf
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:f1--italian--2027@horizon
+DTSTAMP:20261128T154210Z
+DTSTART;VALUE=DATE:20270903
+DTEND;VALUE=DATE:20270906
+SUMMARY:Italian Grand Prix · Formula 1
+LOCATION:Monza\, Italy
+DESCRIPTION:Source: https://www.formula1.com/en/racing/2027
+URL:https://www.formula1.com/en/racing/2027
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:f1--spanish--2027@horizon
+DTSTAMP:20261128T154210Z
+DTSTART;VALUE=DATE:20270910
+DTEND;VALUE=DATE:20270913
+SUMMARY:Spanish Grand Prix · Formula 1
+LOCATION:Madrid\, Spain
+DESCRIPTION:Source: https://www.formula1.com/en/racing/2027
+URL:https://www.formula1.com/en/racing/2027
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:f1--azerbaijan--2027@horizon
+DTSTAMP:20261128T154210Z
+DTSTART;VALUE=DATE:20270924
+DTEND;VALUE=DATE:20270927
+SUMMARY:Azerbaijan Grand Prix · Formula 1
+LOCATION:Baku\, Azerbaijan
+DESCRIPTION:Source: https://www.formula1.com/en/racing/2027
+URL:https://www.formula1.com/en/racing/2027
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:f1--turkish--2027@horizon
+DTSTAMP:20261128T154210Z
+DTSTART;VALUE=DATE:20271001
+DTEND;VALUE=DATE:20271004
+SUMMARY:Turkish Grand Prix · Formula 1
+LOCATION:Istanbul\, Türkiye
+DESCRIPTION:Source: https://www.formula1.com/en/racing/2027
+URL:https://www.formula1.com/en/racing/2027
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:f1--singapore--2027@horizon
+DTSTAMP:20261128T154210Z
+DTSTART;VALUE=DATE:20271008
+DTEND;VALUE=DATE:20271011
+SUMMARY:Singapore Grand Prix · Formula 1
+LOCATION:Singapore
+DESCRIPTION:Source: https://www.formula1.com/en/racing/2027
+URL:https://www.formula1.com/en/racing/2027
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:bwf--denmark-open-super-1000--2027@horizon
+DTSTAMP:20261128T154210Z
+DTSTART;VALUE=DATE:20271014
+DTEND;VALUE=DATE:20271025
+SUMMARY:Denmark Open (Super 1000) · Badminton (BWF)
+LOCATION:Odense\, Denmark
+DESCRIPTION:Source: https://res.cloudinary.com/badminton/images/v1782784055
+ /wordpress_assets_test/BWF-World-Tour-Calendar-2027-2028/BWF-World-Tour-Ca
+ lendar-2027-2028.pdf
+URL:https://res.cloudinary.com/badminton/images/v1782784055/wordpress_asset
+ s_test/BWF-World-Tour-Calendar-2027-2028/BWF-World-Tour-Calendar-2027-2028
+ .pdf
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:f1--united-states--2027@horizon
+DTSTAMP:20261128T154210Z
+DTSTART;VALUE=DATE:20271022
+DTEND;VALUE=DATE:20271025
+SUMMARY:United States Grand Prix · Formula 1
+LOCATION:Austin\, USA
+DESCRIPTION:Source: https://www.formula1.com/en/racing/2027
+URL:https://www.formula1.com/en/racing/2027
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:elections--argentina-general-election--2027@horizon
+DTSTAMP:20261128T154210Z
+DTSTART;VALUE=DATE:20271024
+DTEND;VALUE=DATE:20271025
+SUMMARY:(Tentative) Argentina general election · Elections
+LOCATION:Argentina
+DESCRIPTION:Tentative: Fixed by Argentina's Electoral Code\; no official ca
+ ll yet.\nDate from the Electoral Code as reported by election calendars\; 
+ not yet formally called.
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:f1--mexico-city--2027@horizon
+DTSTAMP:20261128T154210Z
+DTSTART;VALUE=DATE:20271029
+DTEND;VALUE=DATE:20271101
+SUMMARY:Mexico City Grand Prix · Formula 1
+LOCATION:Mexico City\, Mexico
+DESCRIPTION:Source: https://www.formula1.com/en/racing/2027
+URL:https://www.formula1.com/en/racing/2027
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:f1--sao-paulo--2027@horizon
+DTSTAMP:20261128T154210Z
+DTSTART;VALUE=DATE:20271105
+DTEND;VALUE=DATE:20271108
+SUMMARY:São Paulo Grand Prix · Formula 1
+LOCATION:São Paulo\, Brazil
+DESCRIPTION:Source: https://www.formula1.com/en/racing/2027
+URL:https://www.formula1.com/en/racing/2027
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:f1--las-vegas--2027@horizon
+DTSTAMP:20261128T154210Z
+DTSTART;VALUE=DATE:20271118
+DTEND;VALUE=DATE:20271121
+SUMMARY:Las Vegas Grand Prix · Formula 1
+LOCATION:Las Vegas\, USA
+DESCRIPTION:Source: https://www.formula1.com/en/racing/2027
+URL:https://www.formula1.com/en/racing/2027
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+END:VEVENT
 END:VCALENDAR
