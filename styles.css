@@ -766,7 +766,7 @@ html.mobile .datebox { align-self: center; padding-top: 0; }
 html.mobile .row-meta .cat-name { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 html.mobile .row-meta .cat { gap: 0; }
 html.mobile .row-meta .cat + *::before { content: none; }
-html.mobile .row-meta .cat { margin-right: 7px; }
+html.mobile .row-meta .cat { margin-right: 0; }
 
 /* cards for today are highlighted, finished ones are greyed out */
 .row.is-today { background: color-mix(in srgb, var(--accent) 11%, var(--surface)); box-shadow: inset 4px 0 0 var(--accent); }
@@ -776,3 +776,13 @@ html.mobile .row-meta .cat { margin-right: 7px; }
 .dp-row.is-today { background: color-mix(in srgb, var(--accent) 11%, var(--surface)); }
 .row.is-past, .events tr.is-past, .dp-row.is-past { opacity: .5; filter: grayscale(1); }
 .row.is-past:hover, .events tr.is-past:hover, .dp-row.is-past:hover { opacity: .8; }
+
+.loc-tbd { font-style: italic; }
+/* phone: while the category chips scroll sideways, "All" stays put at the left */
+
+/* the chip strip: on a wide screen its contents just wrap with "All"; on a phone "All" is fixed and the rest scrolls */
+.chips-scroll { display: contents; }
+html.mobile .chips { flex-wrap: nowrap; overflow: visible; margin: 0 -10px 10px; padding: 0 0 2px 10px; gap: 6px; align-items: center; }
+html.mobile .chips > .chip[data-topic=""] { flex: none; }
+html.mobile .chips-scroll { display: flex; align-items: center; gap: 6px; flex: 1; min-width: 0; overflow-x: auto; scrollbar-width: none; padding-right: 10px; scroll-snap-type: x proximity; }
+html.mobile .chips-scroll::-webkit-scrollbar { display: none; }

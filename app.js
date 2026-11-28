@@ -329,8 +329,10 @@ function renderChips() {
   const base = filtered({ ignoreTopicFilter: true });
   const count = (id) => base.filter((e) => e.topicId === id).length;
   const all = !state.selected.size;
+  // "All" sits outside the scrolling strip, so on a phone it stays put while the other chips slide sideways
   $('#chips').innerHTML = [
     `<button class="chip" data-topic="" aria-pressed="${all}">All <span class="count">${base.length}</span></button>`,
+    '<div class="chips-scroll">',
     ...enabledTopics().map((t) => {
       const f = freshness(t);
       const tip = f.at ? `Checked ${ago(f.at)}${f.stale ? ' — overdue for a re-check' : ''}` : (t.manual ? 'Your own dates' : 'Not researched yet');
@@ -342,6 +344,7 @@ function renderChips() {
     `<button class="chip" data-mine-toggle aria-pressed="${state.onlyMine}" title="Show only events you marked Going or Maybe">✓ Mine <span class="count">${mineCount()}</span></button>`,
     `<span class="segmented mini" role="group" aria-label="Filter by status">${[['all', 'Any status'], ['confirmed', 'Confirmed'], ['tentative', 'Tentative'], ['tbd', 'TBD']].map(([v, l]) =>
       `<button type="button" data-status="${v}" aria-pressed="${state.status === v}">${l}</button>`).join('')}</span>`,
+    '</div>',
   ].join('');
 }
 
@@ -403,7 +406,7 @@ function row(e, { showRelative = true } = {}) {
   if (off) extras.push({ cls: 'off-meta', html: esc(off.kind === 'break' ? 'School break' : off.kind === 'pd' ? 'No school' : off.label), phone: true });
   if (dl) extras.push({ cls: 'dl-meta', html: `${esc(dl.label)} ${esc(fmt(dl.date, { month: 'short', day: 'numeric' }))}`, phone: true });
   const meta = [`<span class="cat" title="${esc(t.name)}">${ticon(t)}<span class="cat-name">${esc(t.name)}</span></span>`];
-  if (e.location) meta.push(`<span class="loc">${esc(e.location)}</span>`);
+  meta.push(e.location ? `<span class="loc">${esc(e.location)}</span>` : '<span class="loc loc-tbd">Location TBD</span>');
   if (e.result && e.start && lastDayOf(e) < today) meta.unshift(`<span class="result-meta">Result: ${esc(e.result.text)}</span>`);
   for (const x of extras) meta.push(`<span class="${x.cls} desk-only">${x.html}</span>`);
   // the third line of a row: what matters first (live now, answer, certainty), then tags, then the countdown.
@@ -907,7 +910,7 @@ function openEvent(id, { fromUrl = false } = {}) {
   if (e.result) facts.push(`<div class="fact">${ICON.check}<div><strong>Result:</strong> ${safeUrl(e.result.url) ? `<a href="${esc(safeUrl(e.result.url))}" target="_blank" rel="noopener noreferrer">${esc(e.result.text)}</a>` : esc(e.result.text)}</div></div>`);
   const offDay = offSchool(e);
   if (offDay) facts.push(`<div class="fact">${ICON.info}<div><span class="lay-chip lay-${esc(offDay.kind)}">${esc(KIND_TEXT[offDay.kind])}</span> ${esc(offDay.label)}: no school that day.</div></div>`);
-  if (e.location) facts.push(`<div class="fact">${ICON.pin}<div>${esc(e.location)}</div></div>`);
+  facts.push(`<div class="fact">${ICON.pin}<div>${e.location ? esc(e.location) : '<span class="muted">Location TBD</span>'}</div></div>`);
   if (src) facts.push(`<div class="fact">${ICON.link}<div><a href="${esc(src)}" target="_blank" rel="noopener noreferrer">${esc(e.sourceName || host)}</a><div class="label">${esc(host)}</div></div></div>`);
   if (e.previousStart) facts.push(`<div class="fact">${ICON.info}<div>Date changed — previously ${esc(fmt(e.previousStart, { month: 'short', day: 'numeric', year: 'numeric' }))}</div></div>`);
 
