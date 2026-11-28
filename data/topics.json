@@ -1,59 +1,65 @@
 {
-  "updatedAt": "2026-11-27T00:00:00Z",
+  "updatedAt": "2026-11-28T15:52:03.414Z",
   "topics": [
     {
       "id": "bwf",
       "name": "Badminton (BWF)",
       "color": "#0EA5A4",
+      "icon": "shuttlecock",
       "enabled": true,
-      "rules": "BWF World Tour Super 1000 tournaments (All England Open, Indonesia Open, China Open, Malaysia Open), the BWF World Tour Finals, the BWF World Championships, and the major team championships (Thomas Cup, Uber Cup, Sudirman Cup). Include badminton at the Olympic Games if it falls in the window. Show the full tournament dates.",
+      "rules": "BWF World Tour Super 1000 tournaments (All England Open, Indonesia Open, China Open, Malaysia Open, Denmark Open), the BWF World Tour Finals, the BWF World Championships, and the major team championships (Thomas Cup, Uber Cup, Sudirman Cup). Include badminton at the Olympic Games if it falls in the window. Show ONLY the finals weekend (Saturday and Sunday) of each event, not the whole tournament; put the full tournament dates in the notes.",
       "ignore": "Super 750, Super 500, Super 300 and lower tournaments, junior and para events, continental championships, individual match schedules, player news.",
-      "icon": "shuttlecock"
+      "updatedAt": "2026-11-28T15:52:03.378Z"
     },
     {
       "id": "f1",
       "name": "Formula 1",
       "color": "#E11D48",
+      "icon": "race-car",
       "enabled": true,
-      "rules": "Every Formula 1 World Championship Grand Prix race weekend. Show the weekend as Friday to Sunday and the race start time (UTC) when the official schedule gives it.",
-      "ignore": "Pre-season testing, car launches, individual practice or qualifying sessions as separate events, F2/F3/F1 Academy, driver or team news.",
-      "icon": "race-car"
+      "rules": "Every Formula 1 World Championship Grand Prix. Show ONLY the Sunday race day, as a single date (add the race start time in UTC if the official schedule gives it). Do not list practice, qualifying or sprint days.",
+      "ignore": "Pre-season testing, car launches, practice/qualifying/sprint sessions as separate events, F2/F3/F1 Academy, driver or team news.",
+      "updatedAt": "2026-11-28T15:52:03.414Z"
     },
     {
       "id": "nfl-nba",
       "name": "NFL & NBA",
       "color": "#F59E0B",
+      "icon": "trophy",
       "enabled": true,
       "rules": "The Super Bowl and the NBA Finals only. For the NBA Finals show the scheduled window from Game 1 to the latest possible Game 7.",
       "ignore": "Regular season, playoff rounds before the finals, conference championships, drafts, all-star games, trades.",
-      "icon": "trophy"
+      "updatedAt": "2026-11-28T15:52:03.378Z"
     },
     {
       "id": "tech",
       "name": "Tech",
       "color": "#6366F1",
+      "icon": "chip",
       "enabled": true,
       "rules": "Major flagship keynotes and industry events: CES, Apple WWDC and Apple's September iPhone event, Google I/O, Microsoft Build, Samsung Galaxy Unpacked (flagship phones), NVIDIA GTC keynote, Meta Connect, OpenAI DevDay, AWS re:Invent, Mobile World Congress.",
       "ignore": "Earnings calls, minor product launches, software updates, smaller conferences, rumours without an expected event.",
-      "icon": "chip"
+      "updatedAt": "2026-11-28T15:52:03.378Z"
     },
     {
       "id": "elections",
       "name": "Elections",
       "color": "#2563EB",
+      "icon": "ballot",
       "enabled": true,
       "rules": "National general/presidential/parliamentary elections in G20 countries and other major democracies, plus nationally significant referendums. Always include Canadian federal and British Columbia provincial elections if any fall in the window.",
       "ignore": "By-elections, party leadership races, primaries, local and municipal elections (outside BC), small-state elections with little international impact.",
-      "icon": "ballot"
+      "updatedAt": "2026-11-28T15:52:03.378Z"
     },
     {
       "id": "science",
       "name": "Science & Space",
       "color": "#8B5CF6",
+      "icon": "rocket",
       "enabled": true,
       "rules": "Major space and science milestones: crewed missions (e.g. Artemis), launches/landings/flybys of major science missions and telescopes, total and annular solar eclipses, total lunar eclipses, the Nobel Prize announcement week, and other once-in-years events.",
       "ignore": "Routine satellite launches (Starlink, resupply missions), annual meteor showers, conferences, individual paper publications, minor test flights.",
-      "icon": "rocket"
+      "updatedAt": "2026-11-28T15:52:03.378Z"
     }
   ]
 }
