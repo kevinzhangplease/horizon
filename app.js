@@ -393,20 +393,22 @@ function row(e, { showRelative = true } = {}) {
   if (e.cost) extras.push({ cls: 'cost-meta', html: esc(e.cost), phone: true });
   if (off) extras.push({ cls: 'off-meta', html: esc(off.kind === 'break' ? 'School break' : off.kind === 'pd' ? 'No school' : off.label), phone: true });
   if (dl) extras.push({ cls: 'dl-meta', html: `${esc(dl.label)} ${esc(fmt(dl.date, { month: 'short', day: 'numeric' }))}`, phone: true });
-  const meta = [`<span class="cat">${ticon(t)}${esc(t.name)}</span>`];
+  const meta = [`<span class="cat" title="${esc(t.name)}">${ticon(t)}<span class="cat-name">${esc(t.name)}</span></span>`];
   if (e.location) meta.push(`<span class="loc">${esc(e.location)}</span>`);
   if (e.result && e.start && lastDayOf(e) < today) meta.unshift(`<span class="result-meta">Result: ${esc(e.result.text)}</span>`);
   for (const x of extras) meta.push(`<span class="${x.cls} desk-only">${x.html}</span>`);
   // the third line of a row: what matters first (live now, answer, certainty), then tags, then the countdown.
   // "TBD" is not repeated here because the date box already says it.
   const end = [];
+  const priceX = extras.find((y) => y.cls === 'cost-meta');
+  if (priceX) end.push(`<span class="${priceX.cls} mob-only">${priceX.html}</span>`); // price first on a phone
   const rs = rsvpOf(e);
   if (rs) end.push(`<span class="rsvp-mark rsvp-${rs}" title="${RSVP_MARK[rs][1]}" aria-label="${RSVP_MARK[rs][1]}">${RSVP_MARK[rs][0]}</span>`);
   if (showRelative && rel && rel.unit === 'now' && e.status !== 'tbd') end.push('<span class="badge badge-live">Live</span>');
   if (e.status !== 'tbd') end.push(statusBadge(e));
   end.push(changeBadge(e));
   if (e.kids) end.push('<span class="badge badge-kids" title="Aimed at kids and families">Kids</span>');
-  for (const x of extras.filter((y) => y.phone)) end.push(`<span class="${x.cls} mob-only">${x.html}</span>`);
+  for (const x of extras.filter((y) => y.phone && y.cls !== 'cost-meta')) end.push(`<span class="${x.cls} mob-only">${x.html}</span>`);
   if (showRelative && rel && e.status !== 'tbd' && rel.unit !== 'now') end.push(`<span class="rel num">${esc(rel.label)}</span>`);
   return `<button class="row" data-event="${esc(evId(e))}">
     <span class="datebox">${box}</span>

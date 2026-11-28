@@ -760,3 +760,10 @@ html.mobile .np-grid { margin-left: -10px; margin-right: -10px; padding-left: 10
 .row-meta .cat { display: inline-flex; align-items: center; gap: 6px; }
 .row-meta .cat::before { content: none; }
 .row-meta .result-meta + .cat::before { content: "·"; }
+
+/* phone: the date column is centred vertically in the row; the category shows as its icon only */
+html.mobile .datebox { align-self: center; padding-top: 0; }
+html.mobile .row-meta .cat-name { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+html.mobile .row-meta .cat { gap: 0; }
+html.mobile .row-meta .cat + *::before { content: none; }
+html.mobile .row-meta .cat { margin-right: 7px; }
