@@ -19,6 +19,7 @@ const state = {
   sort: { key: 'date', dir: 1 },
   calMonth: today.slice(0, 7),
   calDay: null,
+  hoverDay: null,
 };
 
 const $ = (s, el = document) => el.querySelector(s);
@@ -141,6 +142,7 @@ function renderFooter() {
 
 function render() {
   hidePop();
+  state.hoverDay = null;
   renderTabs();
   renderChips();
   renderFooter();
@@ -319,35 +321,28 @@ function monthPage(list, ym) {
     <div class="cal-dows">${dows}</div><div class="cal-grid" style="--rows:${weeks}">${cells}</div></section>`;
 }
 
-function calBelow(list) {
+function calSide(list) {
   const ym = state.calMonth;
   const tbd = list.filter((e) => !e.start && e.expectedMonth === ym).sort(byDate);
   const tray = `<section>
       <div class="section-head"><h2 class="eyebrow">Expected in ${esc(monthName(ym, false))} · date TBD</h2></div>
       <div class="card-list">${tbd.map((e) => row(e, { showRelative: false })).join('') || '<div class="tray-empty">Nothing waiting on an announcement this month.</div>'}</div>
     </section>`;
-  let dayPanel;
-  if (state.calDay && state.calDay.slice(0, 7) === ym) {
-    const evs = eventsOnDay(list, state.calDay).sort(byDate);
-    dayPanel = `<section>
-      <div class="section-head"><h2 class="eyebrow">${esc(fmt(state.calDay, { weekday: 'long', month: 'long', day: 'numeric' }))}</h2></div>
-      <div class="card-list">${evs.map((e) => row(e)).join('') || '<div class="tray-empty">No events this day.</div>'}</div>
-    </section>`;
-  } else {
-    const monthEvs = list.filter((e) => e.start && e.start.slice(0, 7) <= ym && (e.end || e.start).slice(0, 7) >= ym).sort(byDate);
-    dayPanel = `<section>
-      <div class="section-head"><h2 class="eyebrow">In ${esc(monthName(ym, false))} · ${monthEvs.length}</h2></div>
+  const day = state.calDay || state.hoverDay;
+  const detail = day && day.slice(0, 7) === ym ? `<div class="daycard">${dayCardHtml(day, 'pane', Boolean(state.calDay))}</div>` : '';
+  const monthEvs = list.filter((e) => e.start && e.start.slice(0, 7) <= ym && (e.end || e.start).slice(0, 7) >= ym).sort(byDate);
+  const agenda = `<section>
+      <div class="section-head"><h2 class="eyebrow">Agenda · ${esc(monthName(ym, false))} · ${monthEvs.length}</h2></div>
       <div class="card-list">${monthEvs.map((e) => row(e)).join('') || '<div class="tray-empty">No dated events this month.</div>'}</div>
     </section>`;
-  }
-  return dayPanel + tray;
+  return detail + agenda + tray;
 }
 
 function renderCalendar(list) {
   const months = calMonths();
   if (!months.includes(state.calMonth)) state.calMonth = months[0];
   const i = months.indexOf(state.calMonth);
-  return `<div class="cal-head">
+  return `<div class="cal-layout"><div class="cal-main"><div class="cal-head">
       <h3 id="calTitle">${esc(monthName(state.calMonth))}</h3>
       <div class="cal-nav">
         <button class="btn icon-btn" data-cal="-1" aria-label="Previous month" ${i === 0 ? 'disabled' : ''}>${ICON.left}</button>
@@ -356,8 +351,8 @@ function renderCalendar(list) {
       </div>
     </div>
     <div class="cal-scroller" id="calScroller" tabindex="0" aria-label="Months, scroll to move between them">${months.map((ym) => monthPage(list, ym)).join('')}</div>
-    <p class="fine cal-hint">Scroll to move between months.</p>
-    <div class="cal-below" id="calBelow">${calBelow(list)}</div>`;
+    <p class="fine cal-hint">Scroll to move between months. Hover a day to preview it; click to keep it open.</p></div>
+    <aside class="cal-side" id="calSide" aria-label="Agenda and day details">${calSide(list)}</aside></div>`;
 }
 
 const reduceMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -368,6 +363,14 @@ function initCalendar() {
   if (!sc) return;
   const months = calMonths();
   sc.scrollTop = months.indexOf(state.calMonth) * sc.clientHeight;
+  const cellOf = (el) => el?.closest?.('.cal-cell[data-day]');
+  sc.addEventListener('mouseover', (ev) => { const c = cellOf(ev.target); if (c) setHoverDay(c.dataset.day); });
+  sc.addEventListener('mouseleave', clearHoverSoon);
+  sc.addEventListener('focusin', (ev) => { const c = cellOf(ev.target); if (c) setHoverDay(c.dataset.day); });
+  sc.addEventListener('focusout', clearHoverSoon);
+  const side = $('#calSide');
+  side?.addEventListener('mouseenter', () => clearTimeout(hoverClear)); // let the pointer travel into the pane
+  side?.addEventListener('mouseleave', clearHoverSoon);
   let raf = 0;
   sc.addEventListener('scroll', () => {
     hidePop();
@@ -382,7 +385,24 @@ function initCalendar() {
   }, { passive: true });
 }
 
-/** Update the title, arrows, selected day and the panels under the calendar without redrawing the months. */
+let hoverClear = null;
+function updateSide() {
+  const side = $('#calSide');
+  if (side) side.innerHTML = calSide(filtered());
+}
+/** Hovering a day previews it in the side pane (unless a day is pinned). */
+function setHoverDay(d) {
+  clearTimeout(hoverClear);
+  if (state.calDay || state.hoverDay === d) return;
+  state.hoverDay = d;
+  updateSide();
+}
+function clearHoverSoon() {
+  clearTimeout(hoverClear);
+  hoverClear = setTimeout(() => { if (state.hoverDay) { state.hoverDay = null; updateSide(); } }, 260);
+}
+
+/** Update the title, arrows, selected day and the side pane without redrawing the months. */
 function syncCalendar() {
   const months = calMonths();
   const i = months.indexOf(state.calMonth);
@@ -399,8 +419,8 @@ function syncCalendar() {
   if (next) next.disabled = i === months.length - 1;
   document.querySelectorAll('.cal-cell.selected').forEach((c) => c.classList.remove('selected'));
   if (state.calDay) $(`.cal-cell[data-day="${state.calDay}"]`)?.classList.add('selected');
-  const below = $('#calBelow');
-  if (below) below.innerHTML = calBelow(filtered());
+  if (state.hoverDay && state.hoverDay.slice(0, 7) !== state.calMonth) state.hoverDay = null;
+  updateSide();
 }
 
 function scrollToMonth(ym, smooth = true) {
@@ -573,33 +593,40 @@ document.body.appendChild(pop);
 let popTimer = null;
 let popFor = null;
 
-function dayCardHtml(d) {
+function dayCardHtml(d, mode = 'pop', pinned = false) {
   const evs = eventsOnDay(filtered(), d).sort(byDate);
-  if (!evs.length) return null;
+  const pane = mode === 'pane';
+  if (!evs.length && !pane) return null;
   const colors = [...new Set(evs.map((e) => topicOf(e).color))];
-  const rows = evs.slice(0, 6).map((e) => {
+  const max = pane ? 12 : 6;
+  const rows = evs.slice(0, max).map((e) => {
     const t = topicOf(e);
     const days = e.end && e.end !== e.start ? daysBetween(e.start, e.end) + 1 : 1;
     const dayOf = days > 1 ? `Day ${daysBetween(e.start, d) + 1} of ${days}` : null;
     const lt = days === 1 ? localTime(e) : null;
     const meta = [t.name, e.location, dayOf, lt ? `Starts ${lt.time}` : null].filter(Boolean).map(esc).join(' · ');
     const note = e.status !== 'confirmed' && e.windowLabel ? `<span class="dp-note">${esc(e.windowLabel)}</span>` : '';
-    return `<div class="dp-row" style="--c:${esc(t.color)}">
+    const attrs = pane ? ` data-event="${esc(e.id)}" role="button" tabindex="0"` : '';
+    return `<div class="dp-row"${attrs} style="--c:${esc(t.color)}">
       <span class="dp-ic">${iconSvg(t.icon)}</span>
       <span class="dp-main"><span class="dp-title">${esc(e.title)}</span><span class="dp-meta">${meta}</span>${note}</span>
       ${statusBadge(e)}
     </div>`;
   }).join('');
-  const more = evs.length > 6 ? `<div class="dp-more">+${evs.length - 6} more</div>` : '';
-  return `<div class="dp-bar" style="background:${colors.length === 1 ? esc(colors[0]) : `linear-gradient(90deg, ${colors.map(esc).join(', ')})`}"></div>
+  const more = evs.length > max ? `<div class="dp-more">+${evs.length - max} more</div>` : '';
+  const bar = colors.length ? (colors.length === 1 ? esc(colors[0]) : `linear-gradient(90deg, ${colors.map(esc).join(', ')})`) : 'var(--border-strong)';
+  const foot = !pane ? '<div class="dp-foot">Click for details</div>'
+    : pinned ? '<div class="dp-foot dp-pinned"><span>Pinned. Click the day again, or press Esc, to release.</span><button type="button" class="btn btn-sm" data-unpin>Unpin</button></div>'
+      : '<div class="dp-foot">Click the day to keep this open.</div>';
+  return `<div class="dp-bar" style="background:${bar}"></div>
     <div class="dp-head"><strong>${esc(fmt(d, { weekday: 'long', month: 'long', day: 'numeric' }))}</strong>
-      <span>${evs.length} event${evs.length > 1 ? 's' : ''}</span></div>
-    <div class="dp-list">${rows}${more}</div>
-    <div class="dp-foot">Click for details</div>`;
+      <span>${evs.length ? `${evs.length} event${evs.length > 1 ? 's' : ''}` : 'No events'}</span></div>
+    ${evs.length ? `<div class="dp-list">${rows}${more}</div>` : '<div class="dp-empty">Nothing scheduled this day.</div>'}
+    ${foot}`;
 }
 
 function showPop(cell) {
-  const d = cell.dataset.day || cell.dataset.yday;
+  const d = cell.dataset.yday;
   const html = d && dayCardHtml(d);
   if (!html) return hidePop();
   popFor = cell;
@@ -631,7 +658,7 @@ function hidePop() {
   popFor = null;
 }
 
-const dayCell = (el) => el?.closest?.('[data-day], [data-yday]');
+const dayCell = (el) => el?.closest?.('[data-yday]'); // the floating card is for the year view; the month view uses the side pane
 if (canHover) {
   document.addEventListener('mouseover', (ev) => {
     const cell = dayCell(ev.target);
@@ -699,8 +726,12 @@ document.addEventListener('click', async (ev) => {
   }
   if (el.dataset.day) {
     state.calDay = state.calDay === el.dataset.day ? null : el.dataset.day;
-    return syncCalendar();
+    state.hoverDay = null;
+    syncCalendar();
+    if (state.calDay && !window.matchMedia('(min-width: 960px)').matches) $('#calSide')?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    return;
   }
+  if (el.dataset.unpin !== undefined) { state.calDay = null; return syncCalendar(); }
   if (el.dataset.close !== undefined) return closeDrawer();
   if (el.dataset.ics) {
     const e = state.events.find((x) => x.id === el.dataset.ics);
@@ -717,7 +748,10 @@ document.addEventListener('click', async (ev) => {
 });
 
 document.addEventListener('keydown', (ev) => {
-  if (ev.key === 'Escape') closeDrawer();
+  if (ev.key === 'Escape') {
+    if (!$('#drawer').hidden) closeDrawer();
+    else if (state.view === 'calendar' && state.calDay) { state.calDay = null; syncCalendar(); }
+  }
   if ((ev.key === 'Enter' || ev.key === ' ') && ev.target.matches('tr[data-event], .cal-cell, .pill')) {
     ev.preventDefault();
     ev.target.click();
