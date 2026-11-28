@@ -3,7 +3,7 @@
 A personal, read-only website of **major upcoming events** (next 12 months) by topic. Hosted on Vercel from this GitHub repo; data is updated by hand through Claude Code skills.
 
 - Data: `data/topics.json` (topics + plain-English definition of a "key event"), `data/events.json` (researched events), `calendar.ics` (generated feed). The site (`index.html`, `app.js`, `styles.css`) just reads these.
-- Skills: `/horizon-update` (re-research everything, `soon` for a quick check, or named topics), `/horizon-topic` (add / edit / remove a topic), `/horizon-check` (link health), `/horizon-event` (personal events). Both finish by publishing, which must reach the repo's default branch so Vercel deploys.
+- Skills: `/horizon-update` (re-research everything, `soon` for a quick check, or named topics), `/horizon-topic` (add / edit / remove a topic), `/horizon-check` (link health), `/horizon-event` (personal events), `/horizon-school` (school days off and holidays, yearly). Both finish by publishing, which must reach the repo's default branch so Vercel deploys.
 - Rules for researching and for what "confirmed" means: `.claude/horizon/research-rules.md`. Publishing steps: `.claude/horizon/publish.md`.
 - Tools (do the checking; do not hand-edit data to bypass them): `scripts/ingest.mjs`, `scripts/topics.mjs`, `scripts/publish.mjs`; `scripts/check.mjs` checks every source link; `scripts/event.mjs` handles personal events; `scripts/readpage.mjs` opens an official page or PDF to read a date. Tests: `npm test`. Local preview: `npm run preview`.
 

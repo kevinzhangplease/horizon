@@ -1,5 +1,5 @@
 {
-  "note": "Days that change family plans: BC statutory holidays and North Vancouver School District (SD44) days off. Shown as shading on the month and year views. Update yearly (see .claude/horizon/research-rules.md).",
+  "note": "Days that change family plans: BC statutory holidays and North Vancouver School District (SD44) days off. Shown as shading on the month and year views. Update yearly with the /horizon-school skill (.claude/skills/horizon-school/SKILL.md).",
   "updatedAt": "2026-11-28",
   "sources": [
     { "name": "North Vancouver School District 2026/27 calendar", "url": "https://www.sd44.ca/district/calendar/" },
