@@ -9,6 +9,7 @@ process.env.GITHUB_REPO = 'me/horizon';
 const calls = [];
 globalThis.fetch = async (url, opts = {}) => {
   calls.push({ url, method: opts.method || 'GET', body: opts.body && JSON.parse(opts.body) });
+  if (url.includes('/runs?') && globalThis.__busy) return new Response(JSON.stringify({ workflow_runs: [{ status: 'in_progress' }] }), { status: 200 });
   if (url.endsWith('/repos/me/horizon')) return new Response(JSON.stringify({ default_branch: 'main' }), { status: 200 });
   if (url.includes('/contents/') && (opts.method || 'GET') === 'GET') {
     const content = Buffer.from(JSON.stringify({ topics: [] })).toString('base64');
@@ -62,4 +63,15 @@ test('GET on a write endpoint is refused', async () => {
   const r = res();
   await topics(req('GET', '4821'), r);
   assert.equal(r.statusCode, 405);
+});
+
+test('refuses to start a second update while one is running', async () => {
+  const { default: refresh } = await import('../api/refresh.js');
+  globalThis.__busy = true;
+  calls.length = 0;
+  const r = res();
+  await refresh(req('POST', '4821'), r);
+  globalThis.__busy = false;
+  assert.equal(r.statusCode, 409);
+  assert.ok(!calls.some((c) => c.url.endsWith('/dispatches')));
 });

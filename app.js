@@ -507,7 +507,7 @@ function renderAdminBar() {
   bar.innerHTML = `<div class="status">${status}</div>
     <div class="actions">
       <button class="btn btn-sm" data-admin="topics">Manage topics</button>
-      <button class="btn btn-sm btn-primary" data-admin="update" ${r?.status && r.status !== 'completed' ? 'disabled' : ''}>Update all</button>
+      <button class="btn btn-sm btn-primary" data-admin="update" ${(r?.status && r.status !== 'completed') || state.waitingForData ? 'disabled' : ''}>Update all</button>
       <button class="btn btn-sm btn-ghost" data-admin="lock">Lock</button>
     </div>`;
 }
@@ -515,12 +515,15 @@ function renderAdminBar() {
 let pollTimer = null;
 async function pollStatus(startedAt) {
   clearTimeout(pollTimer);
+  let latest = state.run;
   try {
     const s = await fetch('/api/status', { cache: 'no-store' }).then((r) => r.json());
-    state.run = s.run || null;
+    latest = s.run || null;
   } catch { /* offline */ }
+  // Right after starting, GitHub may still list the previous run; keep showing "queued" until the new one appears.
+  const stale = startedAt && (!latest || new Date(latest.createdAt) < new Date(startedAt) - 60000);
+  state.run = stale ? { status: 'queued' } : latest;
   const running = state.run && state.run.status !== 'completed';
-  const stale = startedAt && (!state.run || new Date(state.run.createdAt) < new Date(startedAt) - 60000);
   if (running || stale) {
     renderAdminBar();
     pollTimer = setTimeout(() => pollStatus(stale ? startedAt : null), 10000);
@@ -545,14 +548,20 @@ async function waitForNewData(prevGenerated, since) {
   pollTimer = setTimeout(() => waitForNewData(prevGenerated, since), 15000);
 }
 
+let starting = false;
 async function startUpdate(topic) {
+  if (starting) return;
+  starting = true;
+  state.run = { status: 'queued' };
+  renderAdminBar();
   try {
     const { startedAt } = await api('/api/refresh', topic ? { topic } : {});
-    state.run = { status: 'queued' };
-    renderAdminBar();
     toast(topic ? 'Refreshing this topic — a few minutes.' : 'Update started — a few minutes.');
     pollStatus(startedAt);
-  } catch (e) { toast(e.message, 5000); }
+  } catch (e) {
+    toast(e.message, 5000);
+    pollStatus();
+  } finally { starting = false; }
 }
 
 // Topic editor

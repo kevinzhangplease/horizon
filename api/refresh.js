@@ -7,6 +7,10 @@ export default async function handler(req, res) {
     const body = await readBody(req);
     const topic = typeof body.topic === 'string' && /^[a-z0-9-]{1,40}$/.test(body.topic) ? body.topic : '';
     const branch = await targetBranch();
+    // Don't start a second update while one is queued or running.
+    const runs = await github(`/actions/workflows/${WORKFLOW_FILE}/runs?per_page=5`);
+    const busy = runs.ok && (runs.data.workflow_runs || []).some((x) => x.status !== 'completed');
+    if (busy) return send(res, 409, { error: 'An update is already running — please wait for it to finish.' });
     const r = await github(`/actions/workflows/${WORKFLOW_FILE}/dispatches`, {
       method: 'POST',
       body: { ref: branch, inputs: { topic } },
