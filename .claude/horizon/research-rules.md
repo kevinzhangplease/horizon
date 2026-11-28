@@ -8,6 +8,14 @@ Every date must be traceable to a source. Never guess a date.
 - Window: from **today** to **today + 12 months**. Include events already under way today. Skip anything outside the window.
 - First look at the events already saved for the topic (`data/events.json`) and re-check them: dates move, events get cancelled.
 
+## Which days to show (keep the list uncluttered)
+List only the **headline day(s)** of an event, not its whole span, whenever the topic's definition says which they are:
+- Tournaments: the **finals weekend** (normally Saturday and Sunday), e.g. badminton. Put the full tournament dates in `notes` ("Finals weekend (Sat–Sun). Full event runs 4–14 March 2027.").
+- Race weekends: the **race day only** as a single date (normally Sunday; if the official weekend ends on another day, such as Saturday, use the day the race is held and say so in `notes`). No practice, qualifying or sprint days.
+- Conferences/festivals and other multi-day events: use the full official dates **unless** the topic's definition names a key day (keynote day, opening night). Do not guess a key day that no official page states.
+- The topic definition is the authority. If it does not say, show the full official span.
+Derive the headline day from the official dates (for example a tournament that ends on Sunday has its finals on the last Saturday and Sunday) and check the weekday of every date you write.
+
 ## How to find and verify
 1. **WebSearch** to find the event and its organiser/governing body. Prefer official sources: the organiser's own site, governing bodies (e.g. BWF, FIA/Formula 1, NFL/NBA, election authorities, space agencies, company newsrooms). News articles and Wikipedia are fine for leads, not for confirmation.
 2. **Open the official page and read the date on it** before calling an event `confirmed`; only then set `"sourceChecked": true`. Use the WebFetch tool if you have it. If it is missing or blocked for that site, use `node scripts/readpage.mjs <url> "<regex>"` (prints the page's text, works for PDFs too; official calendars are often a linked PDF). Many sites show dates only in a graphic or a downloadable calendar: look for the PDF/calendar link on the page.

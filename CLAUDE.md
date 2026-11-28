@@ -11,4 +11,4 @@ A personal, read-only website of **major upcoming events** (next 12 months) by t
 Edit that event in `data/events.json` (fix `start`/`end`/`sourceUrl`/etc.), run `node scripts/ingest.mjs --rebuild`, then publish per `.claude/horizon/publish.md`. A date may only stay `confirmed` if you opened the official source and saw it; otherwise set `status` to `tentative`.
 
 ## Principles
-Never guess a date: unannounced dates are `tbd` with an expected month. Keep the list short: only events matching the topic definition. Every event shows its source link. The user is not a programmer: explain in plain English.
+Never guess a date: unannounced dates are `tbd` with an expected month. Keep the list short: only events matching the topic definition, and only their headline days (finals weekend, race day), with the full span in `notes` — see `.claude/horizon/research-rules.md`. Every event shows its source link. The user is not a programmer: explain in plain English.
