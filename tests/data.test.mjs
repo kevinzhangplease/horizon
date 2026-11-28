@@ -23,7 +23,7 @@ test('verification rule: confirmed needs a checked source', () => {
   const mk = (o) => ({ status: 'confirmed', sourceUrl: 'https://a.com/x', notes: null, windowLabel: null, ...o });
   const cases = [
     [mk({ sourceChecked: true }), undefined, 'confirmed'],
-    [mk({ sourceChecked: false }), { state: 'ok' }, 'confirmed'],
+    [mk({ sourceChecked: false }), { state: 'ok' }, 'tentative'], // a loading link alone never confirms a date
     [mk({ sourceChecked: false }), { state: 'unknown' }, 'tentative'],
     [mk({ sourceChecked: true }), { state: 'dead' }, 'tentative'],
     [mk({ status: 'tbd', sourceChecked: true }), undefined, 'tbd'],

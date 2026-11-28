@@ -1,9 +1,8 @@
 // The rule that decides whether an event may be shown as "confirmed".
 //
-// An event is confirmed only if it has a source link AND at least one of:
-//   - the researcher opened that source page and saw the date (sourceChecked: true), or
-//   - an automatic check of the link succeeded.
-// A link that is reported gone (404/410) always downgrades it. Anything else is "tentative".
+// An event is confirmed only if it has a source link AND the researcher opened that page and saw the
+// date (sourceChecked: true). A link that merely loads proves nothing about the date, so it never
+// confirms on its own. A link reported gone (404/410) downgrades it even then. Anything else is "tentative".
 
 export function applyVerification(events, linkStates, runAt) {
   for (const e of events) {
@@ -14,7 +13,7 @@ export function applyVerification(events, linkStates, runAt) {
     if (link?.finalUrl) e.sourceUrl = link.finalUrl;
     if (link?.state === 'dead') {
       downgrade(e, 'The source link no longer opens, so this date is not shown as confirmed.');
-    } else if (link?.state === 'ok' || checked) {
+    } else if (checked) {
       e.verifiedAt = runAt;
     } else {
       downgrade(e, 'The source page could not be opened to double-check this date.');
