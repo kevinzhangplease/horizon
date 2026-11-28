@@ -786,3 +786,6 @@ html.mobile .chips { flex-wrap: nowrap; overflow: visible; margin: 0 -10px 10px;
 html.mobile .chips > .chip[data-topic=""] { flex: none; }
 html.mobile .chips-scroll { display: flex; align-items: center; gap: 6px; flex: 1; min-width: 0; overflow-x: auto; scrollbar-width: none; padding-right: 10px; scroll-snap-type: x proximity; }
 html.mobile .chips-scroll::-webkit-scrollbar { display: none; }
+
+/* a long-running event whose start date has passed: grey the date, keep the details readable */
+.row.is-ongoing .datebox, .events tr.is-ongoing td:first-child { opacity: .45; filter: grayscale(1); }

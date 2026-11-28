@@ -166,7 +166,9 @@ function dayState(e) {
   if (!e.start) return '';
   const last = lastDayOf(e);
   if (last < today) return 'past';
+  if (e.endsAt && !e.end && e.start === today && Date.now() > Date.parse(e.endsAt)) return 'past'; // it finished earlier today
   if (e.start <= today && last >= today && daysBetween(e.start, last) <= 3) return 'today';
+  if (e.start < today && last >= today) return 'ongoing'; // started on an earlier day and still running: its date has passed
   return '';
 }
 

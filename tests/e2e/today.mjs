@@ -30,6 +30,8 @@ for (const [label, ctxOpts] of [['desktop', { viewport: { width: 1440, height: 9
   check(`${label}: a finished card is greyed out`, (await cls('Test Finished Fair')).includes('is-past'));
   check(`${label}: a future card is plain`, !/is-(today|past)/.test(await cls('Test Tomorrow Fair')));
   check(`${label}: a long-running event is not highlighted as today`, !(await cls('Test Long Market')).includes('is-today'));
+  check(`${label}: a long-running event has its passed start date greyed`, (await cls('Test Long Market')).includes('is-ongoing') && await p.$eval('.row.is-ongoing .datebox', (d) => getComputedStyle(d).filter.includes('grayscale')));
+  check(`${label}: its title stays readable`, await p.$eval('.row.is-ongoing .row-title', (d) => Number(getComputedStyle(d).opacity) === 1));
   const style = await p.$eval('.row.is-past', (r) => ({ o: getComputedStyle(r).opacity, f: getComputedStyle(r).filter }));
   check(`${label}: past styling is applied`, Number(style.o) < 0.7 && style.f.includes('grayscale'));
   const tint = await p.evaluate(() => {
