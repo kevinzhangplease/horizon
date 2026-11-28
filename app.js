@@ -6,11 +6,6 @@ const store = {
   get(k, d) { try { const v = localStorage.getItem(`horizon:${k}`); return v === null ? d : JSON.parse(v); } catch { return d; } },
   set(k, v) { try { localStorage.setItem(`horizon:${k}`, JSON.stringify(v)); } catch { /* private mode */ } },
 };
-const session = {
-  get(k) { try { return sessionStorage.getItem(`horizon:${k}`); } catch { return null; } },
-  set(k, v) { try { if (v === null) sessionStorage.removeItem(`horizon:${k}`); else sessionStorage.setItem(`horizon:${k}`, v); } catch { /* */ } },
-};
-
 const today = todayIn();
 const state = {
   topics: [],
@@ -23,8 +18,6 @@ const state = {
   sort: { key: 'date', dir: 1 },
   calMonth: today.slice(0, 7),
   calDay: null,
-  pin: session.get('pin'),
-  run: null,
 };
 
 const $ = (s, el = document) => el.querySelector(s);
@@ -140,7 +133,7 @@ function renderFooter() {
   const d = new Date(state.generatedAt);
   const when = new Intl.DateTimeFormat('en-CA', { timeZone: TIME_ZONE, weekday: 'short', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' }).format(d);
   const failed = Object.entries(state.meta).filter(([, m]) => m.lastError).map(([id]) => state.topics.find((t) => t.id === id)?.name || id);
-  el.textContent = `Last checked ${when} (Pacific). Updates automatically every Monday and Thursday.${failed.length ? ` Last check failed for: ${failed.join(', ')} — showing previous results.` : ''}`;
+  el.textContent = `Last researched ${when} (Pacific).${failed.length ? ` Last check failed for: ${failed.join(', ')} — showing previous results.` : ''}`;
   $('#subtitle').textContent = `Major events · next 12 months · updated ${new Intl.DateTimeFormat('en-CA', { timeZone: TIME_ZONE, month: 'short', day: 'numeric' }).format(d)}`;
 }
 
@@ -148,7 +141,6 @@ function render() {
   renderTabs();
   renderChips();
   renderFooter();
-  renderAdminBar();
   const list = filtered();
   const view = $('#view');
   if (!state.events.length) { view.innerHTML = emptyState(); return; }
@@ -159,7 +151,7 @@ function render() {
 
 function emptyState(msg) {
   if (msg) return `<div class="empty"><h3>No matches</h3><p>${esc(msg)}</p></div>`;
-  return `<div class="empty"><h3>No events yet</h3><p>The first research run hasn't happened yet. Unlock editing and press <strong>Update all</strong>, or wait for the next automatic check (Mondays and Thursdays).</p></div>`;
+  return `<div class="empty"><h3>No events yet</h3><p>Nothing has been researched yet. In Claude Code, run <strong>/horizon-update</strong> to fill this in.</p></div>`;
 }
 
 // ---------------------------------------------------------------- shared row
@@ -462,179 +454,6 @@ function openSubscribe() {
   <div class="modal-foot"><button class="btn" data-modal-close>Done</button></div>`);
 }
 
-// ---------------------------------------------------------------- admin
-async function api(path, body, method = 'POST') {
-  const res = await fetch(path, {
-    method,
-    headers: { 'Content-Type': 'application/json', 'X-Admin-Pin': state.pin || '' },
-    body: method === 'GET' ? undefined : JSON.stringify(body || {}),
-  });
-  let data = {};
-  try { data = await res.json(); } catch { /* */ }
-  if (res.status === 401) { lock(); throw new Error('Wrong PIN'); }
-  if (!res.ok) throw new Error(data.error || `Request failed (${res.status})`);
-  return data;
-}
-
-function openPin() {
-  openModal(`<form class="modal-inner" id="pinForm" style="max-width:360px;margin:0 auto">
-    <h2>Unlock editing</h2>
-    <p>Enter your PIN to edit topics or run an update.</p>
-    <input class="input pin-input" id="pinInput" type="password" inputmode="numeric" autocomplete="current-password" required aria-label="PIN">
-    <div class="error" id="pinError"></div>
-    <div style="display:flex;gap:8px;justify-content:flex-end"><button type="button" class="btn" data-modal-close>Cancel</button><button class="btn btn-primary" type="submit">Unlock</button></div>
-  </form>`);
-  $('#pinInput').focus();
-}
-
-function lock() {
-  state.pin = null;
-  session.set('pin', null);
-  render();
-}
-
-function renderAdminBar() {
-  const bar = $('#adminBar');
-  const unlocked = Boolean(state.pin);
-  $('#editLabel').textContent = unlocked ? 'Editing' : 'Edit';
-  if (!unlocked) { bar.hidden = true; return; }
-  bar.hidden = false;
-  const r = state.run;
-  let status = 'Editing unlocked.';
-  if (r?.status && r.status !== 'completed') status = '<span class="spinner"></span> Update in progress — this takes a few minutes…';
-  else if (r?.conclusion === 'failure') status = `Last update failed. <a href="${esc(safeUrl(r.url) || '#')}" target="_blank" rel="noopener">See details</a>`;
-  else if (state.waitingForData) status = '<span class="spinner"></span> Update finished — publishing new data…';
-  bar.innerHTML = `<div class="status">${status}</div>
-    <div class="actions">
-      <button class="btn btn-sm" data-admin="topics">Manage topics</button>
-      <button class="btn btn-sm btn-primary" data-admin="update" ${(r?.status && r.status !== 'completed') || state.waitingForData ? 'disabled' : ''}>Update all</button>
-      <button class="btn btn-sm btn-ghost" data-admin="lock">Lock</button>
-    </div>`;
-}
-
-let pollTimer = null;
-async function pollStatus(startedAt) {
-  clearTimeout(pollTimer);
-  let latest = state.run;
-  try {
-    const s = await fetch('/api/status', { cache: 'no-store' }).then((r) => r.json());
-    latest = s.run || null;
-  } catch { /* offline */ }
-  // Right after starting, GitHub may still list the previous run; keep showing "queued" until the new one appears.
-  const stale = startedAt && (!latest || new Date(latest.createdAt) < new Date(startedAt) - 60000);
-  state.run = stale ? { status: 'queued' } : latest;
-  const running = state.run && state.run.status !== 'completed';
-  if (running || stale) {
-    renderAdminBar();
-    pollTimer = setTimeout(() => pollStatus(stale ? startedAt : null), 10000);
-    return;
-  }
-  if (startedAt || state.waitingForData) {
-    if (state.run?.conclusion === 'success') waitForNewData(state.generatedAt, Date.now());
-  }
-  renderAdminBar();
-}
-
-async function waitForNewData(prevGenerated, since) {
-  state.waitingForData = true;
-  renderAdminBar();
-  await loadData();
-  if (state.generatedAt !== prevGenerated || Date.now() - since > 4 * 60000) {
-    state.waitingForData = false;
-    render();
-    toast(state.generatedAt !== prevGenerated ? 'Events updated.' : 'No changes found this time.');
-    return;
-  }
-  pollTimer = setTimeout(() => waitForNewData(prevGenerated, since), 15000);
-}
-
-let starting = false;
-async function startUpdate(topic) {
-  if (starting) return;
-  starting = true;
-  state.run = { status: 'queued' };
-  renderAdminBar();
-  try {
-    const { startedAt } = await api('/api/refresh', topic ? { topic } : {});
-    toast(topic ? 'Refreshing this topic — a few minutes.' : 'Update started — a few minutes.');
-    pollStatus(startedAt);
-  } catch (e) {
-    toast(e.message, 5000);
-    pollStatus();
-  } finally { starting = false; }
-}
-
-// Topic editor
-let draft = [];
-function openTopics() {
-  draft = state.topics.map((t) => ({ ...t }));
-  renderTopicEditor();
-}
-
-const PALETTE = ['#0EA5A4', '#E11D48', '#F59E0B', '#6366F1', '#2563EB', '#8B5CF6', '#16A34A', '#DB2777', '#EA580C', '#0891B2'];
-
-function renderTopicEditor(openId) {
-  const cards = draft.map((t, i) => {
-    const m = state.meta[t.id];
-    const metaText = m?.lastError ? 'Last check failed' : (m?.count !== undefined ? `${m.count} event${m.count === 1 ? '' : 's'}` : 'Not researched yet');
-    return `<details class="topic-card" data-i="${i}" ${openId === t.id || (!t.id && i === draft.length - 1) ? 'open' : ''}>
-      <summary><span class="dot" style="--c:${esc(t.color)}"></span><span class="name">${esc(t.name || 'New topic')}</span><span class="meta">${t.enabled === false ? 'Hidden · ' : ''}${esc(metaText)}</span>${ICON.chev}</summary>
-      <div class="topic-grid">
-        <div class="field"><label>Name</label><input class="input" data-f="name" value="${esc(t.name)}" maxlength="60"></div>
-        <div class="field"><label>Colour</label><input class="input" type="color" data-f="color" value="${esc(t.color || '#64748B')}"></div>
-      </div>
-      <div class="field"><label>What counts as a key event <span class="hint">— plain English; be specific</span></label>
-        <textarea class="input" data-f="rules" maxlength="1500" style="min-height:120px">${esc(t.rules)}</textarea></div>
-      <div class="field"><label>What to ignore</label>
-        <textarea class="input" data-f="ignore" maxlength="1000" style="min-height:64px">${esc(t.ignore)}</textarea></div>
-      <div class="topic-tools">
-        <label class="switch"><input type="checkbox" data-f="enabled" ${t.enabled !== false ? 'checked' : ''}> Show and track this topic</label>
-        <span style="display:flex;gap:6px">
-          <button type="button" class="btn btn-sm btn-ghost btn-danger" data-remove="${i}">Remove</button>
-          ${t.id ? `<button type="button" class="btn btn-sm" data-save-refresh="${esc(t.id)}">Save &amp; refresh this topic</button>` : ''}
-        </span>
-      </div>
-    </details>`;
-  }).join('');
-  openModal(`<div class="modal-inner">
-      <h2>Topics</h2>
-      <p>Describe each topic in plain English. After changing the rules, use "Save &amp; refresh" so the researcher re-checks that topic with the new rules.</p>
-      <div id="topicCards">${cards}</div>
-      <button type="button" class="btn btn-block" data-add-topic>+ Add topic</button>
-      <div class="error" id="topicError" style="margin-top:10px"></div>
-    </div>
-    <div class="modal-foot"><button class="btn" data-modal-close>Cancel</button><button class="btn btn-primary" data-save-topics>Save changes</button></div>`, { wide: true });
-}
-
-function readTopicForm() {
-  document.querySelectorAll('#topicCards .topic-card').forEach((card) => {
-    const t = draft[Number(card.dataset.i)];
-    card.querySelectorAll('[data-f]').forEach((inp) => {
-      t[inp.dataset.f] = inp.type === 'checkbox' ? inp.checked : inp.value;
-    });
-  });
-}
-
-async function saveTopics(refreshId) {
-  readTopicForm();
-  const err = $('#topicError');
-  err.textContent = '';
-  const btns = document.querySelectorAll('[data-save-topics],[data-save-refresh]');
-  btns.forEach((b) => { b.disabled = true; });
-  try {
-    const { topics } = await api('/api/topics', { topics: draft });
-    state.topics = topics;
-    closeModal();
-    render();
-    if (refreshId) await startUpdate(refreshId);
-    else toast('Topics saved. Use "Update all" or a topic\'s refresh to research the changes.', 5000);
-  } catch (e) {
-    err.textContent = e.message;
-  } finally {
-    btns.forEach((b) => { b.disabled = false; });
-  }
-}
-
 // ---------------------------------------------------------------- events
 function setView(v) {
   state.view = v;
@@ -685,46 +504,6 @@ document.addEventListener('click', async (ev) => {
   }
   if (el.dataset.downloadFiltered !== undefined) return downloadICS(filtered().filter(isExportable), 'horizon-events.ics');
   if (el.id === 'subscribeBtn') return openSubscribe();
-  if (el.id === 'editBtn') return state.pin ? openTopics() : openPin();
-  if (el.dataset.admin === 'topics') return openTopics();
-  if (el.dataset.admin === 'update') return startUpdate();
-  if (el.dataset.admin === 'lock') return lock();
-  if (el.dataset.addTopic !== undefined) {
-    readTopicForm();
-    draft.push({ id: '', name: '', color: PALETTE[draft.length % PALETTE.length], enabled: true, rules: '', ignore: '' });
-    renderTopicEditor();
-    $('#topicCards .topic-card:last-child [data-f="name"]')?.focus();
-    return;
-  }
-  if (el.dataset.remove !== undefined) {
-    readTopicForm();
-    const t = draft[Number(el.dataset.remove)];
-    if (!confirm(`Remove "${t.name || 'this topic'}"? Its events will disappear after the next save and update.`)) return;
-    draft.splice(Number(el.dataset.remove), 1);
-    return renderTopicEditor();
-  }
-  if (el.dataset.saveTopics !== undefined) return saveTopics();
-  if (el.dataset.saveRefresh) return saveTopics(el.dataset.saveRefresh);
-});
-
-document.addEventListener('submit', async (ev) => {
-  if (ev.target.id !== 'pinForm') return;
-  ev.preventDefault();
-  const pin = $('#pinInput').value.trim();
-  const btn = ev.target.querySelector('[type=submit]');
-  btn.disabled = true;
-  try {
-    state.pin = pin;
-    await api('/api/auth');
-    session.set('pin', pin);
-    closeModal();
-    render();
-    pollStatus();
-    toast('Editing unlocked.');
-  } catch (e) {
-    state.pin = null;
-    $('#pinError').textContent = e.message === 'Wrong PIN' ? 'That PIN didn\'t match.' : e.message;
-  } finally { btn.disabled = false; }
 });
 
 document.addEventListener('keydown', (ev) => {
@@ -743,5 +522,4 @@ $('#modal').addEventListener('click', (ev) => { if (ev.target.id === 'modal') cl
 (async function boot() {
   await loadData();
   render();
-  if (state.pin) pollStatus();
 })();

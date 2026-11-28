@@ -1,0 +1,39 @@
+# Horizon research rules (read before researching any topic)
+
+Goal: a short list of **major** upcoming events per topic, for the next 12 months from today.
+Every date must be traceable to a source. Never guess a date.
+
+## What to research
+- Use the topic's `rules` (what counts) and `ignore` (what to skip) exactly as written. When in doubt, leave it out; a short list is the goal.
+- Window: from **today** to **today + 12 months**. Include events already under way today. Skip anything outside the window.
+- First look at the events already saved for the topic (`data/events.json`) and re-check them: dates move, events get cancelled.
+
+## How to find and verify
+1. **WebSearch** to find the event and its organiser/governing body. Prefer official sources: the organiser's own site, governing bodies (e.g. BWF, FIA/Formula 1, NFL/NBA, election authorities, space agencies, company newsrooms). News articles and Wikipedia are fine for leads, not for confirmation.
+2. **WebFetch the official page** and read the date on it before calling an event `confirmed`. Only then set `"sourceChecked": true`.
+3. If you could not open the source page, or it does not clearly state the date, the event is **not** confirmed.
+
+## Status (be strict)
+- `confirmed`: an official source states the exact date AND you opened that page and saw it. Needs `sourceUrl` (the specific page, not a homepage) and `sourceChecked: true`.
+- `tentative`: a date exists but is provisional, unofficial, or you could not verify it. Give `start` and say why in `expectedWindow` (for example "Provisional calendar, final date pending").
+- `tbd`: expected within the window but no date announced. `start` = null. Give `expectedMonth` (YYYY-MM, from past editions) and `expectedWindow` (for example "Usually early June; date not announced").
+
+## Event fields (JSON)
+`title` (short, specific, with the edition or year if that is how it is known, e.g. "Monaco Grand Prix", "Super Bowl LXI"), `status`, `start` (YYYY-MM-DD or null), `end` (YYYY-MM-DD or null; last day for multi-day events), `startTimeUtc` ("HH:MM" or null; only for single events with an official start time), `expectedMonth`, `expectedWindow`, `location`, `sourceUrl`, `sourceName` (e.g. "Formula 1"), `sourceChecked` (true only if you opened the page), `notes` (one short sentence or null).
+
+## Findings file
+Write one JSON file outside the repo, `/tmp/horizon-findings.json`:
+```json
+{ "f1": [ { "title": "…", "status": "confirmed", "start": "2027-03-14", "end": null, "sourceUrl": "https://…", "sourceName": "Formula 1", "sourceChecked": true } ],
+  "tech": [ … ] }
+```
+Keys are topic ids from `node scripts/topics.mjs list`. List **every** event you want shown for that topic (the tool merges with what is saved).
+
+## Save it
+`node scripts/ingest.mjs --findings /tmp/horizon-findings.json`
+- Add `--replace` for a topic whose rules were just created or changed (drops its old events first).
+- Read the output. "rejected" lines mean the tool refused an item (past, out of window, bad date); fix or accept them. Lines starting with ⚠ mean an event was downgraded because its source could not be confirmed; try to fix by opening the source, otherwise leave it tentative.
+- Never edit `data/events.json` by hand to make an event look more certain. To correct a single event, change it in the findings (or edit the file) and run `node scripts/ingest.mjs --rebuild`.
+
+## Then report to the user (plain English, short)
+New events, events whose date changed (`previousStart`), events removed, and counts of confirmed / tentative / TBD per topic. Mention anything you could not verify.

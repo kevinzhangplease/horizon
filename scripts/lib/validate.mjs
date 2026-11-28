@@ -100,6 +100,7 @@ export function normalizeEvent(raw, topicId, { today, windowEnd }) {
     sourceUrl,
     sourceName: cleanText(raw.sourceName, 80),
     notes: notes.length ? notes.join(' ') : null,
+    sourceChecked: raw.sourceChecked === true,
   };
   return { event };
 }

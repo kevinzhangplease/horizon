@@ -4,7 +4,7 @@ import { isISODate, addMonths, windowFor } from '../lib/dates.mjs';
 import { normalizeEvent, extractJsonArray, makeId } from '../scripts/lib/validate.mjs';
 import { mergeTopic, applyVerdicts, applyLinkResults, dedupe } from '../scripts/lib/merge.mjs';
 import { buildICS, googleCalendarUrl } from '../lib/ics.mjs';
-import { cleanTopics } from '../api/topics.js';
+import { cleanTopics } from '../lib/topics.mjs';
 
 const today = '2026-11-27';
 const win = { today, windowEnd: windowFor(today).end };
@@ -130,6 +130,6 @@ test('cleanTopics validates and tracks rule changes', () => {
   assert.equal(out[0].updatedAt, 'then');
   assert.equal(out[1].id, 'cricket-world-cup');
   assert.equal(out[1].updatedAt, 'now');
-  assert.equal(out[1].color, '#64748B');
+  assert.match(out[1].color, /^#[0-9A-F]{6}$/i); // invalid colour -> automatic palette colour
   assert.throws(() => cleanTopics([{ name: 'x', rules: '' }]));
 });

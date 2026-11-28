@@ -9,11 +9,7 @@
   },
   "scripts": {
     "test": "node --test tests/*.test.mjs",
-    "update": "node scripts/update.mjs",
-    "update:dry": "node scripts/update.mjs --dry-run --fixture tests/fixtures/gemini-sample.json",
-    "dev": "node scripts/dev-server.mjs"
-  },
-  "dependencies": {
-    "@anthropic-ai/sdk": "^1.14.0"
+    "dev": "node scripts/dev-server.mjs",
+    "preview": "node scripts/dev-server.mjs --sample"
   }
 }

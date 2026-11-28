@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Local preview server. Serves the site and mocks the /api endpoints (PIN "1234").
+// Local preview server. Serves the site and mocks the /api endpoints .
 //   node scripts/dev-server.mjs [--sample]   (--sample shows tests/fixtures/events.sample.json)
 import http from 'node:http';
 import { readFile } from 'node:fs/promises';
@@ -15,16 +15,6 @@ const json = (res, code, body) => { res.writeHead(code, { 'Content-Type': 'appli
 
 http.createServer(async (req, res) => {
   const url = new URL(req.url, 'http://x');
-  if (url.pathname.startsWith('/api/')) {
-    if (url.pathname === '/api/status') return json(res, 200, { configured: true, run: { status: 'completed', conclusion: 'success' } });
-    if (req.headers['x-admin-pin'] !== '1234') return json(res, 401, { error: 'Wrong PIN' });
-    if (url.pathname === '/api/topics') {
-      let body = '';
-      for await (const c of req) body += c;
-      return json(res, 200, { ok: true, topics: JSON.parse(body).topics });
-    }
-    return json(res, 200, { ok: true, startedAt: new Date().toISOString() });
-  }
   let file = url.pathname === '/' ? '/index.html' : url.pathname;
   if (SAMPLE && file === '/data/events.json') file = '/tests/fixtures/events.sample.json';
   const full = path.join(ROOT, path.normalize(file));
