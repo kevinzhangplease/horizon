@@ -165,11 +165,9 @@ const lastDayOf = (e) => e.end || e.start;
 function dayState(e) {
   if (!e.start) return '';
   const last = lastDayOf(e);
-  if (last < today) return 'past';
-  if (e.endsAt && !e.end && e.start === today && Date.now() > Date.parse(e.endsAt)) return 'past'; // it finished earlier today
+  if (last < today) return 'past'; // only once its final day has passed
   if (e.start <= today && last >= today && daysBetween(e.start, last) <= 3) return 'today';
-  if (e.start < today && last >= today) return 'ongoing'; // started on an earlier day and still running: its date has passed
-  return '';
+  return ''; // started earlier but still running today: not a past event
 }
 
 /** Recent edits to the data (new, moved, removed, status), newest first. */
