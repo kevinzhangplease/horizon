@@ -23,6 +23,23 @@ for (const v of ['dashboard', 'agenda', 'calendar', 'year']) {
   await p.waitForTimeout(350);
   check(`${v}: no sideways scrolling`, await noXScroll());
 }
+// rows: date column on the left; title, category line and tags stacked on the right; nothing beside the title
+await p.tap('[data-view="agenda"]');
+await p.waitForTimeout(300);
+const rowInfo = await p.evaluate(() => {
+  const r = document.querySelector('.row');
+  const rb = r.getBoundingClientRect();
+  const d = r.querySelector('.datebox').getBoundingClientRect();
+  const t = r.querySelector('.row-title').getBoundingClientRect();
+  const m = r.querySelector('.row-meta').getBoundingClientRect();
+  const e = r.querySelector('.row-end').getBoundingClientRect();
+  return { dateW: d.width, titleW: t.width, rowW: rb.width, order: t.bottom <= m.top + 2 && m.bottom <= e.top + 6 || e.height === 0, sameLeft: Math.abs(t.left - m.left) < 2 };
+});
+check('date column is narrow', rowInfo.dateW <= 56, `(${Math.round(rowInfo.dateW)}px)`);
+check('title gets the full right-hand width', rowInfo.titleW >= rowInfo.rowW - 80, `(${Math.round(rowInfo.titleW)} of ${Math.round(rowInfo.rowW)})`);
+check('title, category line and tags are stacked in that order', rowInfo.order && rowInfo.sameLeft);
+check('TBD is not repeated in the tags', await p.evaluate(() => ![...document.querySelectorAll('.row')].some((r) => r.querySelector('.datebox .day.small') && /\bTBD\b/.test(r.querySelector('.row-end')?.textContent || ''))));
+
 // month view: tap a day with an event -> bottom sheet
 await p.tap('[data-view="calendar"]');
 await p.waitForTimeout(350);

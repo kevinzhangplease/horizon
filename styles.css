@@ -115,7 +115,7 @@ svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width:
 
 .btn-sm { height: 30px; padding: 0 10px; font-size: 13px; border-radius: 8px; }
 .btn-block { width: 100%; }
-@media (max-width: 560px) { .hide-sm { display: none; } .btn-ghost { padding: 0 10px; } }
+@media (max-width: 560px) { .hide-sm { display: none; } .btn-ghost { padding: 0 10px; } html:not(.mobile) .rel { display: none; } }
 
 .segmented { display: inline-flex; background: var(--surface-2); border: 1px solid var(--border); border-radius: 11px; padding: 3px; }
 .segmented button {
@@ -436,7 +436,7 @@ input[type="color"].input { padding: 3px; height: 38px; }
 .cal-side > * { flex: none; }
 .cal-side .section-head { margin-bottom: 8px; }
 .cal-side .row { grid-template-columns: 48px 1fr auto; gap: 10px; padding: 10px 12px; }
-.cal-side .row .row-end .hide-sm { display: none; }
+.cal-side .row .row-end .hide-sm, .cal-side .row .row-end .rel { display: none; }
 .daycard { background: var(--surface); border: 1px solid var(--border-strong); border-radius: 16px; box-shadow: var(--shadow); overflow: hidden; animation: popin .14s ease-out; }
 .daycard .dp-row { cursor: pointer; }
 .daycard .dp-row:hover { background: var(--surface-2); }
@@ -617,7 +617,7 @@ html.mobile .np-grid { display: flex; overflow-x: auto; scroll-snap-type: x mand
 html.mobile .np-grid::-webkit-scrollbar { display: none; }
 html.mobile .np { flex: 0 0 74%; scroll-snap-align: start; }
 html.mobile .cov-grid { grid-template-columns: 1fr; }
-html.mobile .card-list .row { padding: 12px 14px; min-height: 60px; }
+html.mobile .card-list .row { padding: 10px 10px 10px 4px; }
 html.mobile .chg-row { padding: 12px 14px; }
 html.mobile .events thead { display: none; }
 html.mobile .events, html.mobile .events tbody, html.mobile .events tr, html.mobile .events td { display: block; width: auto; }
@@ -731,3 +731,32 @@ html.mobile .cal-lay { display: none; }
   .ps-key { padding: 0 2mm; border: .2mm solid #999; }
   * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 }
+
+/* phone: rows use the full width. Left: the date. Right: three lines (title, category and place, tags). */
+.mob-only { display: none; }
+html.mobile .mob-only { display: inline; }
+html.mobile .desk-only { display: none; }
+html.mobile .row { grid-template-columns: 50px minmax(0, 1fr); grid-template-rows: auto auto; column-gap: 9px; row-gap: 4px; align-items: start; }
+html.mobile .datebox { grid-row: 1 / span 2; padding-top: 1px; }
+html.mobile .datebox .day { font-size: 21px; }
+html.mobile .datebox .wd { white-space: nowrap; font-size: 10.5px; }
+html.mobile .row-main { grid-column: 2; grid-row: 1; }
+html.mobile .row-title { -webkit-line-clamp: 3; font-size: 15.5px; line-height: 1.25; } /* nothing sits beside the title */
+html.mobile .row-meta { flex-wrap: nowrap; white-space: nowrap; overflow: hidden; font-size: 12.5px; margin-top: 3px; }
+html.mobile .row-meta > * { flex: none; }
+html.mobile .row-meta .loc { flex: 0 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+html.mobile .row-end { grid-column: 2; grid-row: 2; flex-wrap: wrap; gap: 4px 6px; white-space: normal; align-items: center; }
+html.mobile .row-end:not(:has(> :not(.chev))) { display: none; }
+html.mobile .row-end .chev { display: none; }
+html.mobile .row-end .rel { font-size: 12.5px; }
+html.mobile .row-end .cost-meta, html.mobile .row-end .off-meta, html.mobile .row-end .dl-meta { font-size: 12.5px; font-weight: 600; }
+html.mobile .cal-side .row, html.mobile .card-list .row { padding-left: 4px; }
+html.mobile .app { padding-left: 10px; padding-right: 10px; }
+html.mobile .chips { margin-left: -10px; margin-right: -10px; padding-left: 10px; padding-right: 10px; scroll-padding: 0 10px; }
+html.mobile .np-grid { margin-left: -10px; margin-right: -10px; padding-left: 10px; padding-right: 10px; }
+
+/* separators between the parts of a row's second line are drawn here, so hidden parts never leave a stray dot */
+.row-meta > * + *::before { content: "·"; opacity: .5; margin-right: 6px; }
+.row-meta .cat { display: inline-flex; align-items: center; gap: 6px; }
+.row-meta .cat::before { content: none; }
+.row-meta .result-meta + .cat::before { content: "·"; }

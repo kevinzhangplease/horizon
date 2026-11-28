@@ -384,23 +384,34 @@ function row(e, { showRelative = true } = {}) {
   } else {
     box = `<span class="mon">${e.expectedMonth ? fmt(`${e.expectedMonth}-01`, { month: 'short' }) : 'Later'}</span><span class="day small">TBD</span>`;
   }
-  const meta = [`${ticon(t)}${esc(t.name)}`];
-  if (e.location) meta.push(esc(e.location));
-  if (e.status !== 'confirmed' && e.windowLabel) meta.push(esc(e.windowLabel));
-  if (e.cost) meta.push(`<span class="cost-meta">${esc(e.cost)}</span>`);
-  if (e.result && e.start && lastDayOf(e) < today) meta.unshift(`<span class="result-meta">Result: ${esc(e.result.text)}</span>`);
+  // second line: category and place. On a wide screen the extras (cost, reason, school day off, deadline) follow on the same line;
+  // on a phone they move to the tags line so the second line stays short and the title keeps all the room.
   const off = offSchool(e);
-  if (off) meta.push(`<span class="off-meta">${esc(off.kind === 'break' ? 'School break' : off.kind === 'pd' ? 'No school' : off.label)}</span>`);
   const dl = e.kind === 'deadline' ? null : nextDeadline(e);
-  if (dl) meta.push(`<span class="dl-meta">${esc(dl.label)} ${esc(fmt(dl.date, { month: 'short', day: 'numeric' }))}</span>`);
-  const end = [e.kids ? '<span class="badge badge-kids" title="Aimed at kids and families">Kids</span>' : '', changeBadge(e), statusBadge(e)];
+  const extras = [];
+  if (e.status !== 'confirmed' && e.windowLabel) extras.push({ cls: 'wl', html: esc(e.windowLabel), phone: false });
+  if (e.cost) extras.push({ cls: 'cost-meta', html: esc(e.cost), phone: true });
+  if (off) extras.push({ cls: 'off-meta', html: esc(off.kind === 'break' ? 'School break' : off.kind === 'pd' ? 'No school' : off.label), phone: true });
+  if (dl) extras.push({ cls: 'dl-meta', html: `${esc(dl.label)} ${esc(fmt(dl.date, { month: 'short', day: 'numeric' }))}`, phone: true });
+  const meta = [`<span class="cat">${ticon(t)}${esc(t.name)}</span>`];
+  if (e.location) meta.push(`<span class="loc">${esc(e.location)}</span>`);
+  if (e.result && e.start && lastDayOf(e) < today) meta.unshift(`<span class="result-meta">Result: ${esc(e.result.text)}</span>`);
+  for (const x of extras) meta.push(`<span class="${x.cls} desk-only">${x.html}</span>`);
+  // the third line of a row: what matters first (live now, answer, certainty), then tags, then the countdown.
+  // "TBD" is not repeated here because the date box already says it.
+  const end = [];
   const rs = rsvpOf(e);
-  if (rs) end.unshift(`<span class="rsvp-mark rsvp-${rs}" title="${RSVP_MARK[rs][1]}" aria-label="${RSVP_MARK[rs][1]}">${RSVP_MARK[rs][0]}</span>`);
-  if (showRelative && rel && e.status !== 'tbd') end.push(rel.unit === 'now' ? '<span class="badge badge-live">Live</span>' : `<span class="hide-sm num">${esc(rel.label)}</span>`);
+  if (rs) end.push(`<span class="rsvp-mark rsvp-${rs}" title="${RSVP_MARK[rs][1]}" aria-label="${RSVP_MARK[rs][1]}">${RSVP_MARK[rs][0]}</span>`);
+  if (showRelative && rel && rel.unit === 'now' && e.status !== 'tbd') end.push('<span class="badge badge-live">Live</span>');
+  if (e.status !== 'tbd') end.push(statusBadge(e));
+  end.push(changeBadge(e));
+  if (e.kids) end.push('<span class="badge badge-kids" title="Aimed at kids and families">Kids</span>');
+  for (const x of extras.filter((y) => y.phone)) end.push(`<span class="${x.cls} mob-only">${x.html}</span>`);
+  if (showRelative && rel && e.status !== 'tbd' && rel.unit !== 'now') end.push(`<span class="rel num">${esc(rel.label)}</span>`);
   return `<button class="row" data-event="${esc(evId(e))}">
     <span class="datebox">${box}</span>
     <span class="row-main"><span class="row-title">${esc(e.title)}</span>
-      <span class="row-meta">${meta.join('<span class="sep">·</span>')}</span></span>
+      <span class="row-meta">${meta.join('')}</span></span>
     <span class="row-end">${end.join('')}${ICON.chev}</span>
   </button>`;
 }
