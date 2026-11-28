@@ -22,7 +22,7 @@ Each run uses your Claude plan's usage, not a separate bill. A full `/horizon-up
 ## What the site shows (beyond the dates)
 - **What changed recently**: new, moved and removed events from the last three weeks, plus New / Moved badges.
 - **Needs attention**: dates about to matter but still unannounced or unverified, broken source links, and categories that have not been re-checked in 14 days. A **Coverage & freshness** panel shows when each category was last checked.
-- **Registration & deadlines**: early-bird and registration dates attached to events (mainly Planning).
+- **Registration & deadlines**: for categories you attend in person (Planning, NS events, Metro Events), every update looks for registration, early-bird and ticket dates. Dated ones appear on the calendar, agenda and day pane as dashed "Deadline" blocks, on the event row, in calendar feeds, and in Needs attention when 3 weeks away.
 - **Shareable links**: the address bar holds the view, filters, month, pinned day and open event, so any page can be bookmarked or sent to someone.
 - **Starred events**, status filter, optional "past 7 days", per-category calendar feeds (Subscribe), density / text size / contrast options, and offline support (the last copy opens without a connection).
 - **Exact times**: each event's start (and end) time sits next to its date on cards, rows and the details panel, shown in Pacific time or your device's time (Options), with the local time at the event underneath when it differs. Times are only recorded when the official page states them.

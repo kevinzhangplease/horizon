@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-11-28T19:35:03.434Z",
+  "updatedAt": "2026-11-28T20:05:32.899Z",
   "topics": [
     {
       "id": "bwf",
@@ -67,6 +67,7 @@
       "color": "#8C6D1F",
       "icon": "building",
       "enabled": true,
+      "attend": true,
       "rules": "Annual British Columbia municipal and land-use planning milestones—including the PIBC Annual Conference, LGMA Annual Conference, UBCM Convention, and CIP conference. Show only the main conference days (not pre-conference workshops, tours, receptions or board meetings).",
       "ignore": "Individual council meetings, public hearings or bylaw dates, webinars, small workshops, conferences outside this list.",
       "updatedAt": "2026-11-28T16:17:11.400Z"
@@ -87,6 +88,7 @@
       "color": "#00A6A6",
       "icon": "star",
       "enabled": true,
+      "attend": true,
       "rules": "Notable North Shore community events (City and District of North Vancouver, West Vancouver, including Lynn Valley and Deep Cove), especially ones aimed at kids and families or held close to Lynn Valley. Examples: Lynn Valley Days, the Lynn Valley Community Association's Parade of Trees, the Spirit of the Season Festival at the Shipyards, the Deep Cove Bonfire, Dundarave Festival of Lights, Harmony Arts Festival, Canyon Lights (Capilano Suspension Bridge Park), Shipyards Night Market (Lower Lonsdale). Show the whole event with its full official dates.",
       "ignore": "Regular weekly programs and drop-in classes, adults-only nightlife, sports league games, council meetings, small club meetings, and events outside the North Shore (the Metro Events and other categories cover those).",
       "updatedAt": "2026-11-28T19:35:03.434Z"
@@ -107,6 +109,7 @@
       "color": "#666666",
       "icon": "music",
       "enabled": true,
+      "attend": true,
       "rules": "Signature seasonal festivals across Metro Vancouver OUTSIDE the North Shore, ESPECIALLY ONES AIMED AT KIDS AND FAMILIES: cultural celebrations, markets and holiday traditions in Vancouver, Burnaby, Richmond, Surrey, the Tri-Cities and the rest of the Lower Mainland. Examples: Dine Out Vancouver, the Chinatown Lunar New Year Parade, Vancouver Cherry Blossom Festival, the Jazz and Folk Music Festivals, Bard on the Beach, the PNE Fair, VanDusen Festival of Lights, and Vancouver Christmas Market. Show the whole event with its full official dates. Do NOT include anything in North Vancouver, West Vancouver, Lynn Valley or Deep Cove; those belong to NS events.",
       "ignore": "Regular weekly programs and drop-in classes, small neighbourhood events, club meetings, adults-only nightlife, sports league games, and events outside Metro Vancouver (the NS events category covers the North Shore in more detail). Anything on the North Shore (North Vancouver, West Vancouver, Lynn Valley, Deep Cove): the NS events category covers it.",
       "updatedAt": "2026-11-28T19:35:03.404Z"

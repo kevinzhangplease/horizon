@@ -5,6 +5,7 @@
 //   node scripts/topics.mjs upsert --name "Cricket" --rules "…" [--ignore "…"] [--id cricket] [--color #0EA5A4] [--icon shuttlecock] [--enabled true|false]
 //   node scripts/topics.mjs remove --id cricket
 //   node scripts/topics.mjs rename --id nfl-nba --to sports      (internal id only; events follow)
+//   --attend true: you attend these in person, so registration / ticket deadlines are always researched
 //   --manual true: a personal topic that research never touches (events added with scripts/event.mjs)
 //
 // upsert adds a topic, or updates the one with the same --id (only the fields you give are changed).
@@ -37,7 +38,7 @@ async function main() {
 
   if (cmd === 'list') {
     console.log(`Icons available: ${ICON_NAMES.join(', ')}\n`);
-    for (const t of topics) console.log(`${t.id}\t${t.enabled === false ? '(hidden) ' : ''}${t.name}  [icon: ${t.icon || 'calendar'}]\n   counts: ${t.rules}\n   ignore: ${t.ignore || '-'}`);
+    for (const t of topics) console.log(`${t.id}\t${t.enabled === false ? '(hidden) ' : ''}${t.attend ? '(attend: research registration deadlines) ' : ''}${t.name}  [icon: ${t.icon || 'calendar'}]\n   counts: ${t.rules}\n   ignore: ${t.ignore || '-'}`);
     return;
   }
 
@@ -57,6 +58,7 @@ async function main() {
       ...(val('--icon') !== undefined ? { icon: val('--icon') } : {}),
       ...(val('--enabled') !== undefined ? { enabled: val('--enabled') !== 'false' } : {}),
       ...(val('--manual') !== undefined ? { manual: val('--manual') === 'true' } : {}),
+      ...(val('--attend') !== undefined ? { attend: val('--attend') === 'true' } : {}),
     };
     const list = existing ? topics.map((t) => (t.id === id ? merged : t)) : [...topics, merged];
     const cleaned = cleanTopics(list, topics);

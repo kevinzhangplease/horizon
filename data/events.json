@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-28T19:35:22.591Z",
+  "generatedAt": "2026-11-28T20:05:53.313Z",
   "window": {
     "start": "2026-11-28",
     "end": "2027-11-28"
@@ -33,9 +33,10 @@
       "lastFull": null
     },
     "planning": {
-      "lastSuccess": "2026-11-28T16:20:19.417Z",
+      "lastSuccess": "2026-11-28T20:05:47.927Z",
       "lastError": null,
-      "count": 3
+      "count": 3,
+      "lastFull": null
     },
     "sc2": {
       "lastSuccess": "2026-11-28T16:20:19.417Z",
@@ -49,7 +50,7 @@
       "lastFull": null
     },
     "ns-events": {
-      "lastSuccess": "2026-11-28T19:35:22.591Z",
+      "lastSuccess": "2026-11-28T20:05:47.927Z",
       "lastFull": "2026-11-28T19:35:22.591Z",
       "lastError": null,
       "count": 8
@@ -67,7 +68,7 @@
       "count": 10
     },
     "metro-events": {
-      "lastSuccess": "2026-11-28T19:35:22.474Z",
+      "lastSuccess": "2026-11-28T20:05:53.313Z",
       "lastFull": "2026-11-28T19:35:22.474Z",
       "lastError": null,
       "count": 12
@@ -107,8 +108,17 @@
       "sourceUrl": "https://www.capbridge.com/events/canyon-lights/",
       "sourceName": "Capilano Suspension Bridge Park",
       "notes": "Daily 11 a.m.–10 p.m., last entry 9 p.m., closed 25 December.",
+      "related": [
+        {
+          "label": "Tickets",
+          "date": null,
+          "when": "On sale now; buy online before you go",
+          "sourceUrl": "https://www.capbridge.com/events/canyon-lights/",
+          "checked": false
+        }
+      ],
       "firstSeen": "2026-11-28T19:35:22.591Z",
-      "lastSeen": "2026-11-28T19:35:22.591Z",
+      "lastSeen": "2026-11-28T20:05:47.927Z",
       "missedRuns": 0,
       "verifiedAt": null
     },
@@ -126,8 +136,17 @@
       "sourceUrl": "https://vancouver.ca/news-calendar/vandusen-festival-of-lights-returns-nov-2026.aspx",
       "sourceName": "City of Vancouver",
       "notes": "Daily 4–10 p.m. except 25 December; timed-entry tickets. The City page blocked automated reading.",
+      "related": [
+        {
+          "label": "Timed-entry tickets",
+          "date": null,
+          "when": "On sale now; book a timed entry before you go",
+          "sourceUrl": "https://vancouver.ca/news-calendar/vandusen-festival-of-lights-returns-nov-2026.aspx",
+          "checked": false
+        }
+      ],
       "firstSeen": "2026-11-28T19:35:22.474Z",
-      "lastSeen": "2026-11-28T19:35:22.474Z",
+      "lastSeen": "2026-11-28T20:05:47.927Z",
       "missedRuns": 0,
       "verifiedAt": null
     },
@@ -363,8 +382,17 @@
       "sourceName": null,
       "notes": null,
       "expectedBasis": "2026 edition: 21 January–8 February (a third-party listing suggests 19 Jan–12 Feb 2027, unconfirmed)",
+      "related": [
+        {
+          "label": "Reservations open",
+          "date": null,
+          "when": "Expected early Jan 2027 (2026: opened 12 Jan); popular spots book fast",
+          "sourceUrl": null,
+          "checked": false
+        }
+      ],
       "firstSeen": "2026-11-28T19:35:22.474Z",
-      "lastSeen": "2026-11-28T19:35:22.474Z",
+      "lastSeen": "2026-11-28T20:05:53.313Z",
       "missedRuns": 0,
       "verifiedAt": null
     },
@@ -1109,8 +1137,24 @@
       "sourceName": null,
       "notes": null,
       "expectedBasis": "2026 season: 9 June–19 September",
+      "related": [
+        {
+          "label": "Season packs (early-bird price)",
+          "date": null,
+          "when": "On sale now; limited-time early-bird rate, end date not stated",
+          "sourceUrl": "https://bardonthebeach.org/tickets/flex-season-packs/",
+          "checked": true
+        },
+        {
+          "label": "Single tickets on sale",
+          "date": null,
+          "when": "Spring 2027; members get pre-sale in early to mid March, 3–4 weeks before the public",
+          "sourceUrl": "https://bardonthebeach.org/support-us/membership/",
+          "checked": true
+        }
+      ],
       "firstSeen": "2026-11-28T19:35:22.474Z",
-      "lastSeen": "2026-11-28T19:35:22.474Z",
+      "lastSeen": "2026-11-28T20:05:47.927Z",
       "missedRuns": 0,
       "verifiedAt": null
     },
@@ -1631,12 +1675,26 @@
       "sourceUrl": "https://www.ubcm.ca/convention-resolutions/future-conventions",
       "sourceName": "UBCM",
       "notes": "Hotel room blocks open 18 Nov 2026.",
+      "related": [
+        {
+          "label": "Hotel room blocks",
+          "date": null,
+          "when": "Open now (2027 Whistler blocks opened 18 Nov 2026)",
+          "sourceUrl": "https://www.ubcm.ca/tags/convention",
+          "checked": true
+        },
+        {
+          "label": "Registration opens",
+          "date": null,
+          "when": "Expected early July 2027 (2026: opened 2 July, early-bird rate until 31 July)",
+          "sourceUrl": "https://www.ubcm.ca/node/111258",
+          "checked": false
+        }
+      ],
       "firstSeen": "2026-11-28T16:20:19.417Z",
-      "lastSeen": "2026-11-28T16:20:19.417Z",
+      "lastSeen": "2026-11-28T20:05:47.927Z",
       "missedRuns": 0,
-      "verifiedAt": null,
-      "linkCheckedAt": "2026-11-28T19:24:13.934Z",
-      "linkState": "ok"
+      "verifiedAt": null
     },
     {
       "id": "f1--azerbaijan--2027",

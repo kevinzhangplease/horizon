@@ -669,3 +669,10 @@ html.mobile .footer { font-size: 12.5px; }
 html.mobile .btn, html.mobile .chip, html.mobile .row, html.mobile .np { -webkit-tap-highlight-color: transparent; }
 .drawer > .two { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
 html.mobile .drawer > .two .btn { min-height: 44px; justify-content: center; }
+
+/* registration deadlines */
+.badge-deadline { background: color-mix(in srgb, #DC2626 14%, transparent); color: #B91C1C; }
+:root[data-theme="dark"] .badge-deadline { color: #FCA5A5; }
+.dl-meta { color: #B91C1C; font-weight: 600; }
+:root[data-theme="dark"] .dl-meta { color: #FCA5A5; }
+.pill.deadline { background: transparent !important; border: 1.5px dashed var(--c); color: var(--text); }
