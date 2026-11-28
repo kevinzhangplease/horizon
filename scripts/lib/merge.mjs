@@ -7,7 +7,7 @@ const RANK = { confirmed: 3, tentative: 2, tbd: 1 };
 export const MAX_MISSED_RUNS = 2; // drop an event the AI stops reporting after this many runs
 
 // Words that say what KIND of event it is, not WHICH one ("China Open (Super 1000)" vs "Denmark Open (Super 1000)").
-const GENERIC = new Set(['open', 'super', 'finals', 'final', 'cup']);
+const GENERIC = new Set(['open', 'super', 'finals', 'final', 'cup', 'film', 'festival', 'international', 'awards', 'award', 'fair', 'market']);
 
 function distinctive(title) {
   return slugTokens(title).filter((t) => !GENERIC.has(t) && !/^\d+$/.test(t));
