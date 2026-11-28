@@ -8,7 +8,7 @@ REFRESH-INTERVAL;VALUE=DURATION:PT12H
 X-PUBLISHED-TTL:PT12H
 BEGIN:VEVENT
 UID:elections--spain-general-election--2026@horizon
-DTSTAMP:20261128T155230Z
+DTSTAMP:20261128T162021Z
 DTSTART;VALUE=DATE:20261129
 DTEND;VALUE=DATE:20261130
 SUMMARY:Spain general election · Elections
@@ -22,23 +22,25 @@ STATUS:CONFIRMED
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
-UID:tech--aws-re-invent--2026@horizon
-DTSTAMP:20261128T155230Z
-DTSTART;VALUE=DATE:20261130
-DTEND;VALUE=DATE:20261205
-SUMMARY:AWS re:Invent 2026 · Tech
+UID:tech--aws-re-invent-ceo-keynote--2026@horizon
+DTSTAMP:20261128T162021Z
+DTSTART;VALUE=DATE:20261201
+DTEND;VALUE=DATE:20261202
+SUMMARY:AWS re:Invent 2026 — CEO keynote · Tech
 LOCATION:Las Vegas
-DESCRIPTION:Source: https://aws.amazon.com/events/reinvent/
-URL:https://aws.amazon.com/events/reinvent/
+DESCRIPTION:Tuesday 8:30–10:45 AM PT with Matt Garman. The full conferenc
+ e runs 30 Nov–4 Dec.\nSource: https://aws.amazon.com/events/reinvent/ses
+ sions/keynotes/
+URL:https://aws.amazon.com/events/reinvent/sessions/keynotes/
 STATUS:CONFIRMED
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:bwf--world-tour-finals--2026@horizon
-DTSTAMP:20261128T155230Z
+DTSTAMP:20261128T162021Z
 DTSTART;VALUE=DATE:20261212
 DTEND;VALUE=DATE:20261214
-SUMMARY:BWF World Tour Finals 2026 · Badminton (BWF)
+SUMMARY:BWF World Tour Finals 2026 · BWF
 LOCATION:Hangzhou\, China
 DESCRIPTION:Finals weekend (Sat–Sun). Full event runs 9–13 December 202
  6.\nSource: https://bwfworldtourfinals.bwfbadminton.com/info/
@@ -47,21 +49,9 @@ STATUS:CONFIRMED
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
-UID:tech--ces--2027@horizon
-DTSTAMP:20261128T155230Z
-DTSTART;VALUE=DATE:20270106
-DTEND;VALUE=DATE:20270110
-SUMMARY:CES 2027 · Tech
-LOCATION:Las Vegas
-DESCRIPTION:Source: https://www.ces.tech/
-URL:https://www.ces.tech/
-STATUS:CONFIRMED
-TRANSP:TRANSPARENT
-END:VEVENT
-BEGIN:VEVENT
 UID:elections--nigeria-presidential-national-assembly-elections--2027@horiz
  on
-DTSTAMP:20261128T155230Z
+DTSTAMP:20261128T162021Z
 DTSTART;VALUE=DATE:20270116
 DTEND;VALUE=DATE:20270117
 SUMMARY:Nigeria presidential & National Assembly elections · Elections
@@ -74,10 +64,10 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:bwf--malaysia-open-super-1000--2027@horizon
-DTSTAMP:20261128T155230Z
+DTSTAMP:20261128T162021Z
 DTSTART;VALUE=DATE:20270130
 DTEND;VALUE=DATE:20270201
-SUMMARY:Malaysia Open (Super 1000) · Badminton (BWF)
+SUMMARY:Malaysia Open (Super 1000) · BWF
 LOCATION:Kuala Lumpur\, Malaysia
 DESCRIPTION:Finals weekend (Sat–Sun). Full event runs 21–31 January 202
  7.\nSource: https://res.cloudinary.com/badminton/images/v1782784055/wordpr
@@ -91,10 +81,10 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:nfl-nba--super-bowl-lxi--2027@horizon
-DTSTAMP:20261128T155230Z
+DTSTAMP:20261128T162021Z
 DTSTART;VALUE=DATE:20270214
 DTEND;VALUE=DATE:20270215
-SUMMARY:Super Bowl LXI · NFL & NBA
+SUMMARY:Super Bowl LXI · Sports
 LOCATION:SoFi Stadium\, Inglewood\, California
 DESCRIPTION:Source: https://www.nfl.com/news/2026-27-national-football-leag
  ue-important-dates
@@ -104,23 +94,11 @@ STATUS:CONFIRMED
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
-UID:tech--mwc-barcelona--2027@horizon
-DTSTAMP:20261128T155230Z
-DTSTART;VALUE=DATE:20270301
-DTEND;VALUE=DATE:20270305
-SUMMARY:MWC Barcelona 2027 · Tech
-LOCATION:Barcelona
-DESCRIPTION:Source: https://www.mwcbarcelona.com/
-URL:https://www.mwcbarcelona.com/
-STATUS:CONFIRMED
-TRANSP:TRANSPARENT
-END:VEVENT
-BEGIN:VEVENT
 UID:bwf--all-england-open-super-1000--2027@horizon
-DTSTAMP:20261128T155230Z
+DTSTAMP:20261128T162021Z
 DTSTART;VALUE=DATE:20270313
 DTEND;VALUE=DATE:20270315
-SUMMARY:All England Open (Super 1000) · Badminton (BWF)
+SUMMARY:All England Open (Super 1000) · BWF
 LOCATION:Birmingham\, England
 DESCRIPTION:Finals weekend (Sat–Sun). Full event runs 4–14 March 2027.\
  nSource: https://res.cloudinary.com/badminton/images/v1782784055/wordpress
@@ -134,10 +112,10 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:f1--bahrain--2027@horizon
-DTSTAMP:20261128T155230Z
+DTSTAMP:20261128T162021Z
 DTSTART;VALUE=DATE:20270314
 DTEND;VALUE=DATE:20270315
-SUMMARY:Bahrain Grand Prix · Formula 1
+SUMMARY:Bahrain Grand Prix · F1
 LOCATION:Sakhir\, Bahrain
 DESCRIPTION:Source: https://www.formula1.com/en/racing/2027
 URL:https://www.formula1.com/en/racing/2027
@@ -146,22 +124,23 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:tech--nvidia-gtc--2027@horizon
-DTSTAMP:20261128T155230Z
+DTSTAMP:20261128T162021Z
 DTSTART;VALUE=DATE:20270315
 DTEND;VALUE=DATE:20270319
 SUMMARY:NVIDIA GTC 2027 · Tech
 LOCATION:San Jose\, California
-DESCRIPTION:Source: https://www.nvidia.com/gtc/
+DESCRIPTION:Keynote day not yet published\, so the full conference dates ar
+ e shown.\nSource: https://www.nvidia.com/gtc/
 URL:https://www.nvidia.com/gtc/
 STATUS:CONFIRMED
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:f1--saudi-arabian--2027@horizon
-DTSTAMP:20261128T155230Z
+DTSTAMP:20261128T162021Z
 DTSTART;VALUE=DATE:20270321
 DTEND;VALUE=DATE:20270322
-SUMMARY:Saudi Arabian Grand Prix · Formula 1
+SUMMARY:Saudi Arabian Grand Prix · F1
 LOCATION:Jeddah\, Saudi Arabia
 DESCRIPTION:Source: https://www.formula1.com/en/racing/2027
 URL:https://www.formula1.com/en/racing/2027
@@ -170,10 +149,10 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:f1--australian--2027@horizon
-DTSTAMP:20261128T155230Z
+DTSTAMP:20261128T162021Z
 DTSTART;VALUE=DATE:20270404
 DTEND;VALUE=DATE:20270405
-SUMMARY:Australian Grand Prix · Formula 1
+SUMMARY:Australian Grand Prix · F1
 LOCATION:Melbourne\, Australia
 DESCRIPTION:Source: https://www.formula1.com/en/racing/2027
 URL:https://www.formula1.com/en/racing/2027
@@ -182,10 +161,10 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:f1--japanese--2027@horizon
-DTSTAMP:20261128T155230Z
+DTSTAMP:20261128T162021Z
 DTSTART;VALUE=DATE:20270411
 DTEND;VALUE=DATE:20270412
-SUMMARY:Japanese Grand Prix · Formula 1
+SUMMARY:Japanese Grand Prix · F1
 LOCATION:Suzuka\, Japan
 DESCRIPTION:Source: https://www.formula1.com/en/racing/2027
 URL:https://www.formula1.com/en/racing/2027
@@ -194,10 +173,10 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:f1--chinese--2027@horizon
-DTSTAMP:20261128T155230Z
+DTSTAMP:20261128T162021Z
 DTSTART;VALUE=DATE:20270418
 DTEND;VALUE=DATE:20270419
-SUMMARY:Chinese Grand Prix · Formula 1
+SUMMARY:Chinese Grand Prix · F1
 LOCATION:Shanghai\, China
 DESCRIPTION:Source: https://www.formula1.com/en/racing/2027
 URL:https://www.formula1.com/en/racing/2027
@@ -206,7 +185,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:elections--france-presidential-election-first-round--2027@horizon
-DTSTAMP:20261128T155230Z
+DTSTAMP:20261128T162021Z
 DTSTART;VALUE=DATE:20270418
 DTEND;VALUE=DATE:20270419
 SUMMARY:France presidential election — first round · Elections
@@ -219,10 +198,10 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:bwf--sudirman-cup--2027@horizon
-DTSTAMP:20261128T155230Z
+DTSTAMP:20261128T162021Z
 DTSTART;VALUE=DATE:20270501
 DTEND;VALUE=DATE:20270503
-SUMMARY:Sudirman Cup · Badminton (BWF)
+SUMMARY:Sudirman Cup · BWF
 LOCATION:Beijing\, China
 DESCRIPTION:Finals weekend (Sat–Sun). Full event runs 21 April–2 May 20
  27.\nSource: https://bwfbadminton.com/news-single/2026/10/14/beijing-to-ho
@@ -234,7 +213,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:elections--france-presidential-election-runoff--2027@horizon
-DTSTAMP:20261128T155230Z
+DTSTAMP:20261128T162021Z
 DTSTART;VALUE=DATE:20270502
 DTEND;VALUE=DATE:20270503
 SUMMARY:France presidential election — runoff · Elections
@@ -247,10 +226,10 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:f1--miami--2027@horizon
-DTSTAMP:20261128T155230Z
+DTSTAMP:20261128T162021Z
 DTSTART;VALUE=DATE:20270502
 DTEND;VALUE=DATE:20270503
-SUMMARY:Miami Grand Prix · Formula 1
+SUMMARY:Miami Grand Prix · F1
 LOCATION:Miami\, USA
 DESCRIPTION:Source: https://www.formula1.com/en/racing/2027
 URL:https://www.formula1.com/en/racing/2027
@@ -259,10 +238,10 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:f1--canadian--2027@horizon
-DTSTAMP:20261128T155230Z
+DTSTAMP:20261128T162021Z
 DTSTART;VALUE=DATE:20270523
 DTEND;VALUE=DATE:20270524
-SUMMARY:Canadian Grand Prix · Formula 1
+SUMMARY:Canadian Grand Prix · F1
 LOCATION:Montréal\, Canada
 DESCRIPTION:Source: https://www.formula1.com/en/racing/2027
 URL:https://www.formula1.com/en/racing/2027
@@ -271,10 +250,10 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:bwf--indonesia-open-super-1000--2027@horizon
-DTSTAMP:20261128T155230Z
+DTSTAMP:20261128T162021Z
 DTSTART;VALUE=DATE:20270605
 DTEND;VALUE=DATE:20270607
-SUMMARY:Indonesia Open (Super 1000) · Badminton (BWF)
+SUMMARY:Indonesia Open (Super 1000) · BWF
 LOCATION:Jakarta\, Indonesia
 DESCRIPTION:Finals weekend (Sat–Sun). Full event runs 27 May–6 June 202
  7.\nSource: https://res.cloudinary.com/badminton/images/v1782784055/wordpr
@@ -288,10 +267,10 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:f1--monaco--2027@horizon
-DTSTAMP:20261128T155230Z
+DTSTAMP:20261128T162021Z
 DTSTART;VALUE=DATE:20270606
 DTEND;VALUE=DATE:20270607
-SUMMARY:Monaco Grand Prix · Formula 1
+SUMMARY:Monaco Grand Prix · F1
 LOCATION:Monaco
 DESCRIPTION:Source: https://www.formula1.com/en/racing/2027
 URL:https://www.formula1.com/en/racing/2027
@@ -299,11 +278,24 @@ STATUS:CONFIRMED
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
+UID:planning--lgma-conference--2027@horizon
+DTSTAMP:20261128T162021Z
+DTSTART;VALUE=DATE:20270615
+DTEND;VALUE=DATE:20270618
+SUMMARY:LGMA Annual Conference 2027 · Planning
+LOCATION:Vancouver Island Conference Centre\, Nanaimo
+DESCRIPTION:Trade show runs 15–16 June.\nSource: https://www.lgma.ca/lgma
+ -annual-conference
+URL:https://www.lgma.ca/lgma-annual-conference
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
 UID:f1--portuguese--2027@horizon
-DTSTAMP:20261128T155230Z
+DTSTAMP:20261128T162021Z
 DTSTART;VALUE=DATE:20270620
 DTEND;VALUE=DATE:20270621
-SUMMARY:Portuguese Grand Prix · Formula 1
+SUMMARY:Portuguese Grand Prix · F1
 LOCATION:Portimão\, Portugal
 DESCRIPTION:Source: https://www.formula1.com/en/racing/2027
 URL:https://www.formula1.com/en/racing/2027
@@ -311,11 +303,23 @@ STATUS:CONFIRMED
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
+UID:tech--ai-engineer-world-s-fair--2027@horizon
+DTSTAMP:20261128T162021Z
+DTSTART;VALUE=DATE:20270629
+DTEND;VALUE=DATE:20270702
+SUMMARY:AI Engineer World's Fair 2027 · Tech
+LOCATION:Moscone West\, San Francisco
+DESCRIPTION:Source: https://ai.engineer/worldsfair/2027
+URL:https://ai.engineer/worldsfair/2027
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
 UID:f1--british--2027@horizon
-DTSTAMP:20261128T155230Z
+DTSTAMP:20261128T162021Z
 DTSTART;VALUE=DATE:20270704
 DTEND;VALUE=DATE:20270705
-SUMMARY:British Grand Prix · Formula 1
+SUMMARY:British Grand Prix · F1
 LOCATION:Silverstone\, Great Britain
 DESCRIPTION:Source: https://www.formula1.com/en/racing/2027
 URL:https://www.formula1.com/en/racing/2027
@@ -323,11 +327,25 @@ STATUS:CONFIRMED
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
+UID:planning--pibc-cip-national-planning-conference-momentum--2027@horizon
+DTSTAMP:20261128T162021Z
+DTSTART;VALUE=DATE:20270706
+DTEND;VALUE=DATE:20270709
+SUMMARY:PIBC & CIP National Planning Conference (MOMENTUM) · Planning
+LOCATION:Victoria\, BC
+DESCRIPTION:In 2027 the PIBC Annual Conference is held jointly with CIP's n
+ ational conference\; PIBC's own annual conference returns in 2028.\nSource
+ : https://pibc.bc.ca/annual-conference
+URL:https://pibc.bc.ca/annual-conference
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
 UID:f1--austrian--2027@horizon
-DTSTAMP:20261128T155230Z
+DTSTAMP:20261128T162021Z
 DTSTART;VALUE=DATE:20270711
 DTEND;VALUE=DATE:20270712
-SUMMARY:Austrian Grand Prix · Formula 1
+SUMMARY:Austrian Grand Prix · F1
 LOCATION:Spielberg\, Austria
 DESCRIPTION:Source: https://www.formula1.com/en/racing/2027
 URL:https://www.formula1.com/en/racing/2027
@@ -336,10 +354,10 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:f1--belgian--2027@horizon
-DTSTAMP:20261128T155230Z
+DTSTAMP:20261128T162021Z
 DTSTART;VALUE=DATE:20270725
 DTEND;VALUE=DATE:20270726
-SUMMARY:Belgian Grand Prix · Formula 1
+SUMMARY:Belgian Grand Prix · F1
 LOCATION:Spa-Francorchamps\, Belgium
 DESCRIPTION:Source: https://www.formula1.com/en/racing/2027
 URL:https://www.formula1.com/en/racing/2027
@@ -348,10 +366,10 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:f1--hungarian--2027@horizon
-DTSTAMP:20261128T155230Z
+DTSTAMP:20261128T162021Z
 DTSTART;VALUE=DATE:20270801
 DTEND;VALUE=DATE:20270802
-SUMMARY:Hungarian Grand Prix · Formula 1
+SUMMARY:Hungarian Grand Prix · F1
 LOCATION:Budapest\, Hungary
 DESCRIPTION:Source: https://www.formula1.com/en/racing/2027
 URL:https://www.formula1.com/en/racing/2027
@@ -360,7 +378,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:science--total-solar-eclipse--2027@horizon
-DTSTAMP:20261128T155230Z
+DTSTAMP:20261128T162021Z
 DTSTART;VALUE=DATE:20270802
 DTEND;VALUE=DATE:20270803
 SUMMARY:Total solar eclipse · Science & Space
@@ -373,10 +391,10 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:f1--italian--2027@horizon
-DTSTAMP:20261128T155230Z
+DTSTAMP:20261128T162021Z
 DTSTART;VALUE=DATE:20270905
 DTEND;VALUE=DATE:20270906
-SUMMARY:Italian Grand Prix · Formula 1
+SUMMARY:Italian Grand Prix · F1
 LOCATION:Monza\, Italy
 DESCRIPTION:Source: https://www.formula1.com/en/racing/2027
 URL:https://www.formula1.com/en/racing/2027
@@ -385,10 +403,10 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:bwf--china-open-super-1000--2027@horizon
-DTSTAMP:20261128T155230Z
+DTSTAMP:20261128T162021Z
 DTSTART;VALUE=DATE:20270911
 DTEND;VALUE=DATE:20270913
-SUMMARY:China Open (Super 1000) · Badminton (BWF)
+SUMMARY:China Open (Super 1000) · BWF
 LOCATION:Chengdu\, China
 DESCRIPTION:Finals weekend (Sat–Sun). Full event runs 2–12 September 20
  27.\nSource: https://res.cloudinary.com/badminton/images/v1782784055/wordp
@@ -402,10 +420,10 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:f1--spanish--2027@horizon
-DTSTAMP:20261128T155230Z
+DTSTAMP:20261128T162021Z
 DTSTART;VALUE=DATE:20270912
 DTEND;VALUE=DATE:20270913
-SUMMARY:Spanish Grand Prix · Formula 1
+SUMMARY:Spanish Grand Prix · F1
 LOCATION:Madrid\, Spain
 DESCRIPTION:Source: https://www.formula1.com/en/racing/2027
 URL:https://www.formula1.com/en/racing/2027
@@ -413,11 +431,25 @@ STATUS:CONFIRMED
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
+UID:planning--ubcm-convention--2027@horizon
+DTSTAMP:20261128T162021Z
+DTSTART;VALUE=DATE:20270920
+DTEND;VALUE=DATE:20270925
+SUMMARY:(Tentative) UBCM Convention 2027 · Planning
+LOCATION:Whistler Conference Centre\, Whistler
+DESCRIPTION:Tentative: UBCM's pages list 20–24 September\; their date tab
+ le loads dy.\nHotel room blocks open 18 Nov 2026.\nSource: https://www.ubc
+ m.ca/convention-resolutions/future-conventions
+URL:https://www.ubcm.ca/convention-resolutions/future-conventions
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
 UID:f1--azerbaijan--2027@horizon
-DTSTAMP:20261128T155230Z
+DTSTAMP:20261128T162021Z
 DTSTART;VALUE=DATE:20270926
 DTEND;VALUE=DATE:20270927
-SUMMARY:Azerbaijan Grand Prix · Formula 1
+SUMMARY:Azerbaijan Grand Prix · F1
 LOCATION:Baku\, Azerbaijan
 DESCRIPTION:Source: https://www.formula1.com/en/racing/2027
 URL:https://www.formula1.com/en/racing/2027
@@ -426,10 +458,10 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:f1--turkish--2027@horizon
-DTSTAMP:20261128T155230Z
+DTSTAMP:20261128T162021Z
 DTSTART;VALUE=DATE:20271003
 DTEND;VALUE=DATE:20271004
-SUMMARY:Turkish Grand Prix · Formula 1
+SUMMARY:Turkish Grand Prix · F1
 LOCATION:Istanbul\, Türkiye
 DESCRIPTION:Source: https://www.formula1.com/en/racing/2027
 URL:https://www.formula1.com/en/racing/2027
@@ -438,10 +470,10 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:f1--singapore--2027@horizon
-DTSTAMP:20261128T155230Z
+DTSTAMP:20261128T162021Z
 DTSTART;VALUE=DATE:20271010
 DTEND;VALUE=DATE:20271011
-SUMMARY:Singapore Grand Prix · Formula 1
+SUMMARY:Singapore Grand Prix · F1
 LOCATION:Singapore
 DESCRIPTION:Source: https://www.formula1.com/en/racing/2027
 URL:https://www.formula1.com/en/racing/2027
@@ -450,10 +482,10 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:bwf--denmark-open-super-1000--2027@horizon
-DTSTAMP:20261128T155230Z
+DTSTAMP:20261128T162021Z
 DTSTART;VALUE=DATE:20271023
 DTEND;VALUE=DATE:20271025
-SUMMARY:Denmark Open (Super 1000) · Badminton (BWF)
+SUMMARY:Denmark Open (Super 1000) · BWF
 LOCATION:Odense\, Denmark
 DESCRIPTION:Finals weekend (Sat–Sun). Full event runs 14–24 October 202
  7.\nSource: https://res.cloudinary.com/badminton/images/v1782784055/wordpr
@@ -467,7 +499,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:elections--argentina-general-election--2027@horizon
-DTSTAMP:20261128T155230Z
+DTSTAMP:20261128T162021Z
 DTSTART;VALUE=DATE:20271024
 DTEND;VALUE=DATE:20271025
 SUMMARY:(Tentative) Argentina general election · Elections
@@ -480,10 +512,10 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:f1--united-states--2027@horizon
-DTSTAMP:20261128T155230Z
+DTSTAMP:20261128T162021Z
 DTSTART;VALUE=DATE:20271024
 DTEND;VALUE=DATE:20271025
-SUMMARY:United States Grand Prix · Formula 1
+SUMMARY:United States Grand Prix · F1
 LOCATION:Austin\, USA
 DESCRIPTION:Source: https://www.formula1.com/en/racing/2027
 URL:https://www.formula1.com/en/racing/2027
@@ -492,10 +524,10 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:f1--mexico-city--2027@horizon
-DTSTAMP:20261128T155230Z
+DTSTAMP:20261128T162021Z
 DTSTART;VALUE=DATE:20271031
 DTEND;VALUE=DATE:20271101
-SUMMARY:Mexico City Grand Prix · Formula 1
+SUMMARY:Mexico City Grand Prix · F1
 LOCATION:Mexico City\, Mexico
 DESCRIPTION:Source: https://www.formula1.com/en/racing/2027
 URL:https://www.formula1.com/en/racing/2027
@@ -504,10 +536,10 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:f1--sao-paulo--2027@horizon
-DTSTAMP:20261128T155230Z
+DTSTAMP:20261128T162021Z
 DTSTART;VALUE=DATE:20271107
 DTEND;VALUE=DATE:20271108
-SUMMARY:São Paulo Grand Prix · Formula 1
+SUMMARY:São Paulo Grand Prix · F1
 LOCATION:São Paulo\, Brazil
 DESCRIPTION:Source: https://www.formula1.com/en/racing/2027
 URL:https://www.formula1.com/en/racing/2027
@@ -516,10 +548,10 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:f1--las-vegas--2027@horizon
-DTSTAMP:20261128T155230Z
+DTSTAMP:20261128T162021Z
 DTSTART;VALUE=DATE:20271120
 DTEND;VALUE=DATE:20271121
-SUMMARY:Las Vegas Grand Prix · Formula 1
+SUMMARY:Las Vegas Grand Prix · F1
 LOCATION:Las Vegas\, USA
 DESCRIPTION:The official weekend runs Thursday–Saturday\, so the race is 
  on Saturday (local time).\nSource: https://www.formula1.com/en/racing/2027

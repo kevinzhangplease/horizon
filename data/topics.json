@@ -1,9 +1,9 @@
 {
-  "updatedAt": "2026-11-28T15:52:03.414Z",
+  "updatedAt": "2026-11-28T16:18:46.327Z",
   "topics": [
     {
       "id": "bwf",
-      "name": "Badminton (BWF)",
+      "name": "BWF",
       "color": "#0EA5A4",
       "icon": "shuttlecock",
       "enabled": true,
@@ -13,7 +13,7 @@
     },
     {
       "id": "f1",
-      "name": "Formula 1",
+      "name": "F1",
       "color": "#E11D48",
       "icon": "race-car",
       "enabled": true,
@@ -23,13 +23,13 @@
     },
     {
       "id": "nfl-nba",
-      "name": "NFL & NBA",
+      "name": "Sports",
       "color": "#F59E0B",
       "icon": "trophy",
       "enabled": true,
-      "rules": "The Super Bowl and the NBA Finals only. For the NBA Finals show the scheduled window from Game 1 to the latest possible Game 7.",
-      "ignore": "Regular season, playoff rounds before the finals, conference championships, drafts, all-star games, trades.",
-      "updatedAt": "2026-11-28T15:52:03.378Z"
+      "rules": "The championship final of the major North American pro leagues only: the Super Bowl (NFL), the NBA Finals, the Stanley Cup Final (NHL), and the World Series (MLB). Show only each final's start: the game day for the Super Bowl, and Game 1 for the three series, not the whole series window.",
+      "ignore": "Regular season, earlier playoff rounds, conference and league championship series, drafts, all-star games, trades, other leagues.",
+      "updatedAt": "2026-11-28T16:18:46.326Z"
     },
     {
       "id": "tech",
@@ -37,9 +37,9 @@
       "color": "#6366F1",
       "icon": "chip",
       "enabled": true,
-      "rules": "Major flagship keynotes and industry events: CES, Apple WWDC and Apple's September iPhone event, Google I/O, Microsoft Build, Samsung Galaxy Unpacked (flagship phones), NVIDIA GTC keynote, Meta Connect, OpenAI DevDay, AWS re:Invent, Mobile World Congress.",
-      "ignore": "Earnings calls, minor product launches, software updates, smaller conferences, rumours without an expected event.",
-      "updatedAt": "2026-11-28T15:52:03.378Z"
+      "rules": "Major flagship AI keynotes, frontier model launches, and developer conferences—including Google I/O, NVIDIA GTC, AI Engineer World's Fair, GitHub Universe, AWS re:Invent. Show only the headline day(s): the main keynote day where the official schedule names it, otherwise the main conference days (not pre-conference workshops, training or side events). List a frontier model launch only if an official launch event or date has been announced.",
+      "ignore": "Earnings calls, minor product releases, software updates, rumours without an announced event, consumer-electronics and telecom trade shows (such as CES and MWC).",
+      "updatedAt": "2026-11-28T16:17:11.367Z"
     },
     {
       "id": "elections",
@@ -47,9 +47,9 @@
       "color": "#2563EB",
       "icon": "ballot",
       "enabled": true,
-      "rules": "National general/presidential/parliamentary elections in G20 countries and other major democracies, plus nationally significant referendums. Always include Canadian federal and British Columbia provincial elections if any fall in the window.",
+      "rules": "National general/presidential/parliamentary elections in G20 countries and other major democracies, plus nationally significant referendums. Always include Canadian federal and British Columbia provincial elections if any fall in the window. Show only election day (a runoff is its own date), not the campaign period.",
       "ignore": "By-elections, party leadership races, primaries, local and municipal elections (outside BC), small-state elections with little international impact.",
-      "updatedAt": "2026-11-28T15:52:03.378Z"
+      "updatedAt": "2026-11-28T16:17:11.492Z"
     },
     {
       "id": "science",
@@ -57,9 +57,29 @@
       "color": "#8B5CF6",
       "icon": "rocket",
       "enabled": true,
-      "rules": "Major space and science milestones: crewed missions (e.g. Artemis), launches/landings/flybys of major science missions and telescopes, total and annular solar eclipses, total lunar eclipses, the Nobel Prize announcement week, and other once-in-years events.",
+      "rules": "Major space and science milestones: crewed missions (e.g. Artemis), launches/landings/flybys of major science missions and telescopes, total and annular solar eclipses, total lunar eclipses, the Nobel Prize announcements, and other once-in-years events. Show only the headline day: the event day for eclipses, the launch day for missions, and the first announcement day for the Nobel Prizes.",
       "ignore": "Routine satellite launches (Starlink, resupply missions), annual meteor showers, conferences, individual paper publications, minor test flights.",
-      "updatedAt": "2026-11-28T15:52:03.378Z"
+      "updatedAt": "2026-11-28T16:17:11.520Z"
+    },
+    {
+      "id": "planning",
+      "name": "Planning",
+      "color": "#16A34A",
+      "icon": "building",
+      "enabled": true,
+      "rules": "Annual British Columbia municipal and land-use planning milestones—including the PIBC Annual Conference, LGMA Annual Conference, UBCM Convention, and CIP conference. Show only the main conference days (not pre-conference workshops, tours, receptions or board meetings).",
+      "ignore": "Individual council meetings, public hearings or bylaw dates, webinars, small workshops, conferences outside this list.",
+      "updatedAt": "2026-11-28T16:17:11.400Z"
+    },
+    {
+      "id": "sc2",
+      "name": "SC2",
+      "color": "#DB2777",
+      "icon": "gamepad",
+      "enabled": true,
+      "rules": "Premier StarCraft II and StarCraft: Brood War tournaments, offline finals, and official franchise announcements—including GSL, GSTL, RSL, HomeStory Cup, ASL (Brood War), Blizzard Classic Cup, and BlizzCon news. Show only the finals (the offline finals day or finals weekend), not group stages or earlier rounds; for BlizzCon show the event dates.",
+      "ignore": "Qualifiers, group stages and early rounds, minor community cups, patch notes, player transfers and other news.",
+      "updatedAt": "2026-11-28T16:17:11.430Z"
     }
   ]
 }
