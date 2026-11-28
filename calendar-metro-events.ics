@@ -1,0 +1,65 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Horizon//Major Events//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Horizon — Metro Events
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:metro-events--vancouver-christmas-market--2026@horizon
+DTSTAMP:20261128T193315Z
+DTSTART;VALUE=DATE:20261116
+DTEND;VALUE=DATE:20261225
+SUMMARY:Vancouver Christmas Market · Metro Events
+LOCATION:Jack Poole Plaza\, Vancouver
+DESCRIPTION:Source: https://www.vancouverchristmasmarket.com/
+URL:https://www.vancouverchristmasmarket.com/
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:metro-events--canyon-lights--2026@horizon
+DTSTAMP:20261128T193315Z
+DTSTART;VALUE=DATE:20261120
+DTEND;VALUE=DATE:20270111
+SUMMARY:(Tentative) Canyon Lights · Metro Events
+LOCATION:Capilano Suspension Bridge Park\, North Vancouver
+DESCRIPTION:Tentative: End date on Capilano's page\; start date from listin
+ gs.\nDaily 11 a.m.–10 p.m.\, last entry 9 p.m.\, closed 25 December.\nSo
+ urce: https://www.capbridge.com/events/canyon-lights/
+URL:https://www.capbridge.com/events/canyon-lights/
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:metro-events--vandusen-festival-lights--2026@horizon
+DTSTAMP:20261128T193315Z
+DTSTART;VALUE=DATE:20261127
+DTEND;VALUE=DATE:20270104
+SUMMARY:(Tentative) VanDusen Festival of Lights · Metro Events
+LOCATION:VanDusen Botanical Garden\, Vancouver
+DESCRIPTION:Tentative: City of Vancouver release\; official page not opened
+ .\nDaily 4–10 p.m. except 25 December\; timed-entry tickets. The City pa
+ ge blocked automated reading.\nSource: https://vancouver.ca/news-calendar/
+ vandusen-festival-of-lights-returns-nov-2026.aspx
+URL:https://vancouver.ca/news-calendar/vandusen-festival-of-lights-returns-
+ nov-2026.aspx
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:metro-events--chinatown-lunar-new-year-parade--2027@horizon
+DTSTAMP:20261128T193315Z
+DTSTART;VALUE=DATE:20270207
+DTEND;VALUE=DATE:20270208
+SUMMARY:(Tentative) Chinatown Lunar New Year Parade · Metro Events
+LOCATION:Chinatown\, Vancouver
+DESCRIPTION:Tentative: Usually the Sunday after Lunar New Year (6 Feb 2027)
+ \; not an.\nTypically starts about 11 a.m. The organizers have not announc
+ ed 2027.\nSource: https://fanvancouver.com/vancouver/lunar-new-year/
+URL:https://fanvancouver.com/vancouver/lunar-new-year/
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR

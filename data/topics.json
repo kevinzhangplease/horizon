@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-11-28T18:30:40.953Z",
+  "updatedAt": "2026-11-28T19:29:25.890Z",
   "topics": [
     {
       "id": "bwf",
@@ -27,9 +27,9 @@
       "color": "#009E73",
       "icon": "trophy",
       "enabled": true,
-      "rules": "The championship final of the major North American pro leagues only: the Super Bowl (NFL), the NBA Finals, the Stanley Cup Final (NHL), and the World Series (MLB). Show only each final's start: the game day for the Super Bowl, and Game 1 for the three series, not the whole series window.",
-      "ignore": "Regular season, earlier playoff rounds, conference and league championship series, drafts, all-star games, trades, other leagues.",
-      "updatedAt": "2026-11-28T16:18:46.326Z"
+      "rules": "The championship final of the major North American pro leagues only: the Super Bowl (NFL), the NBA Finals, the Stanley Cup Final (NHL), and the World Series (MLB). Show only each final's start: the game day for the Super Bowl, and Game 1 for the three series, not the whole series window. Also international soccer, finals ONLY: major global and continental national-team and club finals beyond MLS, including the FIFA Women's World Cup, Concacaf Gold Cup, Concacaf Nations League Finals, and UEFA Champions League Final; show the final's match day.",
+      "ignore": "Regular season, earlier playoff rounds, conference and league championship series, drafts, all-star games, trades, other leagues, and for soccer anything before the final (group stages, semi-finals) and MLS.",
+      "updatedAt": "2026-11-28T19:29:25.852Z"
     },
     {
       "id": "tech",
@@ -90,6 +90,36 @@
       "rules": "Notable North Shore community events (City and District of North Vancouver, West Vancouver, including Lynn Valley and Deep Cove), especially ones aimed at kids and families or held close to Lynn Valley. Examples: Lynn Valley Days, the Lynn Valley Community Association's Parade of Trees, the Spirit of the Season Festival at the Shipyards, the Deep Cove Bonfire, Dundarave Festival of Lights, Harmony Arts Festival. Show the whole event with its full official dates.",
       "ignore": "Regular weekly programs and drop-in classes, adults-only nightlife, sports league games, council meetings, small club meetings, and events outside the North Shore (the Metro Events and other categories cover those).",
       "updatedAt": "2026-11-28T18:30:40.953Z"
+    },
+    {
+      "id": "architecture-urban-design",
+      "name": "Architecture & Urban Design",
+      "color": "#A0522D",
+      "icon": "building",
+      "enabled": true,
+      "rules": "Global architecture prizes, exhibitions and urbanism showcases: the Pritzker Architecture Prize announcement, the Venice Architecture Biennale, the World Architecture Festival, the Governor General's Medals in Architecture, and the Vancouver Urban Design Awards. Show the whole event with its full official dates; for a prize, show its announcement or ceremony day.",
+      "ignore": "Individual building openings, firm news, student competitions, small local lectures and exhibitions, trade-fair product launches.",
+      "updatedAt": "2026-11-28T19:29:25.791Z"
+    },
+    {
+      "id": "metro-events",
+      "name": "Metro Events",
+      "color": "#666666",
+      "icon": "music",
+      "enabled": true,
+      "rules": "Signature seasonal festivals across the Lower Mainland, ESPECIALLY ONES AIMED AT KIDS AND FAMILIES: cultural celebrations, markets and holiday traditions. Examples: Dine Out Vancouver, the Chinatown Lunar New Year Parade, Vancouver Cherry Blossom Festival, Shipyards Night Market, the Jazz and Folk Music Festivals, Bard on the Beach, the PNE Fair, VanDusen Festival of Lights, Canyon Lights, and local Christmas markets. Show the whole event with its full official dates.",
+      "ignore": "Regular weekly programs and drop-in classes, small neighbourhood events, club meetings, adults-only nightlife, sports league games, and events outside Metro Vancouver (the NS events category covers the North Shore in more detail).",
+      "updatedAt": "2026-11-28T19:29:25.822Z"
+    },
+    {
+      "id": "film",
+      "name": "Film",
+      "color": "#B30000",
+      "icon": "film",
+      "enabled": true,
+      "rules": "Major international film festivals, local screenings and awards-season milestones: Sundance, Cannes, Venice, the Toronto International Film Festival (TIFF), the Vancouver International Film Festival (VIFF), the Golden Globes, the BAFTA Film Awards and the Academy Awards, alongside major theatrical release windows. Show the whole festival with its full official dates; for an awards show, the ceremony day; for a release, the release date.",
+      "ignore": "Minor festivals, trailers and casting news, small premieres, streaming-only releases, film-school screenings, box-office results.",
+      "updatedAt": "2026-11-28T19:29:25.890Z"
     }
   ]
 }

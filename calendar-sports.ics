@@ -8,7 +8,7 @@ REFRESH-INTERVAL;VALUE=DURATION:PT12H
 X-PUBLISHED-TTL:PT12H
 BEGIN:VEVENT
 UID:sports--super-bowl-lxi--2027@horizon
-DTSTAMP:20261128T192518Z
+DTSTAMP:20261128T193315Z
 DTSTART;VALUE=DATE:20270214
 DTEND;VALUE=DATE:20270215
 SUMMARY:Super Bowl LXI · Sports
@@ -17,6 +17,68 @@ DESCRIPTION:Source: https://www.nfl.com/news/2026-27-national-football-leag
  ue-important-dates
 URL:https://www.nfl.com/news/2026-27-national-football-league-important-dat
  es
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:sports--concacaf-nations-league-finals-final--2027@horizon
+DTSTAMP:20261128T193315Z
+DTSTART;VALUE=DATE:20270328
+DTEND;VALUE=DATE:20270329
+SUMMARY:Concacaf Nations League Finals: final · Sports
+LOCATION:SoFi Stadium\, Los Angeles
+DESCRIPTION:Final on Sunday 28 March 2027 (USA v Mexico and Canada v Panama
+  semi-finals are on 25 March).\nSource: https://www.concacaf.com/competiti
+ ons/nations-league/news/2027-concacaf-nations-league-semifinal-matchups-an
+ d-schedule-confirmed
+URL:https://www.concacaf.com/competitions/nations-league/news/2027-concacaf
+ -nations-league-semifinal-matchups-and-schedule-confirmed
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:sports--uefa-champions-league-final--2027@horizon
+DTSTAMP:20261128T193315Z
+DTSTART;VALUE=DATE:20270605
+DTEND;VALUE=DATE:20270606
+SUMMARY:(Tentative) UEFA Champions League final · Sports
+LOCATION:Estadio Metropolitano\, Madrid
+DESCRIPTION:Tentative: Date reported by UEFA coverage\; kick-off time not a
+ nnounced.\nSaturday 5 June 2027. UEFA's own page could not be opened from 
+ here\, so this is not shown as confirmed.\nSource: https://www.si.com/socc
+ er/uefa-confirm-2027-champions-league-final-venues
+URL:https://www.si.com/soccer/uefa-confirm-2027-champions-league-final-venu
+ es
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:sports--concacaf-gold-cup-final--2027@horizon
+DTSTAMP:20261128T193315Z
+DTSTART;VALUE=DATE:20270711
+DTEND;VALUE=DATE:20270712
+SUMMARY:Concacaf Gold Cup final · Sports
+LOCATION:United States (venue not announced)
+DESCRIPTION:Final on Sunday 11 July 2027\; the tournament runs 17 June to 1
+ 1 July.\nSource: https://www.concacaf.com/competitions/gold-cup/news/conca
+ caf-sets-stage-for-2027-gold-cup-with-exciting-new-format-and-dates
+URL:https://www.concacaf.com/competitions/gold-cup/news/concacaf-sets-stage
+ -for-2027-gold-cup-with-exciting-new-format-and-dates
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:sports--fifa-women-s-world-cup-final--2027@horizon
+DTSTAMP:20261128T193315Z
+DTSTART;VALUE=DATE:20270725
+DTEND;VALUE=DATE:20270726
+SUMMARY:FIFA Women's World Cup final · Sports
+LOCATION:Maracanã\, Rio de Janeiro\, Brazil
+DESCRIPTION:Final on Sunday 25 July 2027\; the tournament runs 24 June to 2
+ 5 July.\nSource: https://inside.fifa.com/organisation/media-releases/women
+ s-world-cup-2027-brazil-maracana-match-schedule-unveiled
+URL:https://inside.fifa.com/organisation/media-releases/womens-world-cup-20
+ 27-brazil-maracana-match-schedule-unveiled
 STATUS:CONFIRMED
 TRANSP:TRANSPARENT
 END:VEVENT

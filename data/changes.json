@@ -1,6 +1,67 @@
 {
-  "updatedAt": "2026-11-28T19:25:18.408Z",
+  "updatedAt": "2026-11-28T19:33:14.894Z",
   "changes": [
+    {
+      "at": "2026-11-28T19:33:14.894Z",
+      "topicId": "film",
+      "eventId": "film--vancouver-international-film-festival--2027",
+      "title": "Vancouver International Film Festival 2027",
+      "type": "new",
+      "to": "TBD (2027-09)"
+    },
+    {
+      "at": "2026-11-28T19:33:04.482Z",
+      "topicId": "architecture-urban-design",
+      "type": "new-topic",
+      "title": "2 events added",
+      "count": 2
+    },
+    {
+      "at": "2026-11-28T19:33:04.482Z",
+      "topicId": "film",
+      "type": "new-topic",
+      "title": "9 events added",
+      "count": 9
+    },
+    {
+      "at": "2026-11-28T19:33:04.482Z",
+      "topicId": "metro-events",
+      "type": "new-topic",
+      "title": "11 events added",
+      "count": 11
+    },
+    {
+      "at": "2026-11-28T19:33:03.464Z",
+      "topicId": "sports",
+      "eventId": "sports--uefa-champions-league-final--2027",
+      "title": "UEFA Champions League final",
+      "type": "new",
+      "to": "2027-06-05"
+    },
+    {
+      "at": "2026-11-28T19:33:03.464Z",
+      "topicId": "sports",
+      "eventId": "sports--fifa-women-s-world-cup-final--2027",
+      "title": "FIFA Women's World Cup final",
+      "type": "new",
+      "to": "2027-07-25"
+    },
+    {
+      "at": "2026-11-28T19:33:03.464Z",
+      "topicId": "sports",
+      "eventId": "sports--concacaf-gold-cup-final--2027",
+      "title": "Concacaf Gold Cup final",
+      "type": "new",
+      "to": "2027-07-11"
+    },
+    {
+      "at": "2026-11-28T19:33:03.464Z",
+      "topicId": "sports",
+      "eventId": "sports--concacaf-nations-league-finals-final--2027",
+      "title": "Concacaf Nations League Finals: final",
+      "type": "new",
+      "to": "2027-03-28"
+    },
     {
       "at": "2026-11-28T19:25:18.408Z",
       "topicId": "tech",
