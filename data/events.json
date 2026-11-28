@@ -15,11 +15,6 @@
       "lastError": null,
       "count": 22
     },
-    "nfl-nba": {
-      "lastSuccess": "2026-11-28T16:20:19.417Z",
-      "lastError": null,
-      "count": 4
-    },
     "tech": {
       "lastSuccess": "2026-11-28T16:20:19.417Z",
       "lastError": null,
@@ -44,6 +39,11 @@
       "lastSuccess": "2026-11-28T16:20:19.417Z",
       "lastError": null,
       "count": 2
+    },
+    "sports": {
+      "lastSuccess": "2026-11-28T16:20:19.417Z",
+      "lastError": null,
+      "count": 4
     }
   },
   "events": [
@@ -102,7 +102,8 @@
       "verifiedAt": "2026-11-28T15:52:29.609Z",
       "firstSeen": "2026-11-28T15:52:29.609Z",
       "lastSeen": "2026-11-28T15:52:29.609Z",
-      "missedRuns": 0
+      "missedRuns": 0,
+      "derived": true
     },
     {
       "id": "elections--nigeria-presidential-national-assembly-elections--2027",
@@ -140,7 +141,8 @@
       "verifiedAt": "2026-11-28T15:52:29.609Z",
       "firstSeen": "2026-11-28T15:52:29.609Z",
       "lastSeen": "2026-11-28T15:52:29.609Z",
-      "missedRuns": 0
+      "missedRuns": 0,
+      "derived": true
     },
     {
       "id": "science--esa-plato-exoplanet-telescope-launch--2027",
@@ -162,8 +164,8 @@
       "verifiedAt": null
     },
     {
-      "id": "nfl-nba--super-bowl-lxi--2027",
-      "topicId": "nfl-nba",
+      "id": "sports--super-bowl-lxi--2027",
+      "topicId": "sports",
       "title": "Super Bowl LXI",
       "status": "confirmed",
       "start": "2027-02-14",
@@ -197,7 +199,8 @@
       "verifiedAt": "2026-11-28T15:52:29.609Z",
       "firstSeen": "2026-11-28T15:52:29.609Z",
       "lastSeen": "2026-11-28T15:52:29.609Z",
-      "missedRuns": 0
+      "missedRuns": 0,
+      "derived": true
     },
     {
       "id": "f1--bahrain--2027",
@@ -349,7 +352,8 @@
       "verifiedAt": "2026-11-28T15:52:29.609Z",
       "firstSeen": "2026-11-28T15:52:29.609Z",
       "lastSeen": "2026-11-28T15:52:29.609Z",
-      "missedRuns": 0
+      "missedRuns": 0,
+      "derived": true
     },
     {
       "id": "elections--france-presidential-election-runoff--2027",
@@ -444,7 +448,8 @@
       "firstSeen": "2026-11-28T16:20:19.417Z",
       "lastSeen": "2026-11-28T16:20:19.417Z",
       "missedRuns": 0,
-      "verifiedAt": null
+      "verifiedAt": null,
+      "expectedBasis": "2025 edition: 20–21 May"
     },
     {
       "id": "sc2--gsl-code-s-season-finals--2027",
@@ -482,7 +487,8 @@
       "firstSeen": "2026-11-28T16:20:19.417Z",
       "lastSeen": "2026-11-28T16:20:19.417Z",
       "missedRuns": 0,
-      "verifiedAt": null
+      "verifiedAt": null,
+      "expectedBasis": "2025 edition: 19–22 May"
     },
     {
       "id": "bwf--indonesia-open-super-1000--2027",
@@ -501,7 +507,8 @@
       "verifiedAt": "2026-11-28T15:52:29.609Z",
       "firstSeen": "2026-11-28T15:52:29.609Z",
       "lastSeen": "2026-11-28T15:52:29.609Z",
-      "missedRuns": 0
+      "missedRuns": 0,
+      "derived": true
     },
     {
       "id": "f1--monaco--2027",
@@ -539,7 +546,16 @@
       "verifiedAt": "2026-11-28T16:20:19.417Z",
       "firstSeen": "2026-11-28T16:20:19.417Z",
       "lastSeen": "2026-11-28T16:20:19.417Z",
-      "missedRuns": 0
+      "missedRuns": 0,
+      "related": [
+        {
+          "label": "Registration opens",
+          "date": null,
+          "when": "Spring 2027 (exact date not announced)",
+          "sourceUrl": "https://www.lgma.ca/lgma-annual-conference",
+          "checked": true
+        }
+      ]
     },
     {
       "id": "f1--portuguese--2027",
@@ -596,11 +612,12 @@
       "firstSeen": "2026-11-28T16:20:19.417Z",
       "lastSeen": "2026-11-28T16:20:19.417Z",
       "missedRuns": 0,
-      "verifiedAt": null
+      "verifiedAt": null,
+      "expectedBasis": "2025 edition: 9–13 June"
     },
     {
-      "id": "nfl-nba--nba-finals-game--2027",
-      "topicId": "nfl-nba",
+      "id": "sports--nba-finals-game--2027",
+      "topicId": "sports",
       "title": "NBA Finals — Game 1",
       "status": "tbd",
       "start": null,
@@ -615,11 +632,12 @@
       "firstSeen": "2026-11-28T16:20:19.417Z",
       "lastSeen": "2026-11-28T16:20:19.417Z",
       "missedRuns": 0,
-      "verifiedAt": null
+      "verifiedAt": null,
+      "expectedBasis": "Finals start in early June most years"
     },
     {
-      "id": "nfl-nba--stanley-cup-final-game--2027",
-      "topicId": "nfl-nba",
+      "id": "sports--stanley-cup-final-game--2027",
+      "topicId": "sports",
       "title": "Stanley Cup Final — Game 1",
       "status": "tbd",
       "start": null,
@@ -634,7 +652,8 @@
       "firstSeen": "2026-11-28T16:20:19.417Z",
       "lastSeen": "2026-11-28T16:20:19.417Z",
       "missedRuns": 0,
-      "verifiedAt": null
+      "verifiedAt": null,
+      "expectedBasis": "Final starts late May to early June most years"
     },
     {
       "id": "f1--british--2027",
@@ -672,7 +691,16 @@
       "verifiedAt": "2026-11-28T16:20:19.417Z",
       "firstSeen": "2026-11-28T16:20:19.417Z",
       "lastSeen": "2026-11-28T16:20:19.417Z",
-      "missedRuns": 0
+      "missedRuns": 0,
+      "related": [
+        {
+          "label": "Extra-early registration",
+          "date": null,
+          "when": "Not announced yet (\"stay tuned\")",
+          "sourceUrl": "https://pibc.bc.ca/annual-conference",
+          "checked": true
+        }
+      ]
     },
     {
       "id": "f1--austrian--2027",
@@ -824,7 +852,8 @@
       "verifiedAt": "2026-11-28T15:52:29.609Z",
       "firstSeen": "2026-11-28T15:52:29.609Z",
       "lastSeen": "2026-11-28T15:52:29.609Z",
-      "missedRuns": 0
+      "missedRuns": 0,
+      "derived": true
     },
     {
       "id": "f1--spanish--2027",
@@ -938,7 +967,8 @@
       "verifiedAt": "2026-11-28T15:52:29.609Z",
       "firstSeen": "2026-11-28T15:52:29.609Z",
       "lastSeen": "2026-11-28T15:52:29.609Z",
-      "missedRuns": 0
+      "missedRuns": 0,
+      "derived": true
     },
     {
       "id": "elections--argentina-general-election--2027",
@@ -1014,7 +1044,8 @@
       "firstSeen": "2026-11-28T16:20:19.417Z",
       "lastSeen": "2026-11-28T16:20:19.417Z",
       "missedRuns": 0,
-      "verifiedAt": null
+      "verifiedAt": null,
+      "expectedBasis": "2025 edition: 28–29 October"
     },
     {
       "id": "science--nobel-prize-announcements--2027",
@@ -1033,7 +1064,8 @@
       "firstSeen": "2026-11-28T15:42:07.434Z",
       "lastSeen": "2026-11-28T15:42:07.434Z",
       "missedRuns": 0,
-      "verifiedAt": null
+      "verifiedAt": null,
+      "expectedBasis": "2025 announcements began 6 October (Medicine)"
     },
     {
       "id": "tech--openai-devday--2027",
@@ -1052,11 +1084,12 @@
       "firstSeen": "2026-11-28T16:20:19.417Z",
       "lastSeen": "2026-11-28T16:20:19.417Z",
       "missedRuns": 0,
-      "verifiedAt": null
+      "verifiedAt": null,
+      "expectedBasis": "2025 edition: 6 October"
     },
     {
-      "id": "nfl-nba--world-series-game--2027",
-      "topicId": "nfl-nba",
+      "id": "sports--world-series-game--2027",
+      "topicId": "sports",
       "title": "World Series — Game 1",
       "status": "tbd",
       "start": null,
@@ -1071,7 +1104,8 @@
       "firstSeen": "2026-11-28T16:20:19.417Z",
       "lastSeen": "2026-11-28T16:20:19.417Z",
       "missedRuns": 0,
-      "verifiedAt": null
+      "verifiedAt": null,
+      "expectedBasis": "World Series starts in late October most years"
     },
     {
       "id": "f1--sao-paulo--2027",
@@ -1109,7 +1143,8 @@
       "verifiedAt": "2026-11-28T15:52:29.609Z",
       "firstSeen": "2026-11-28T15:52:29.609Z",
       "lastSeen": "2026-11-28T15:52:29.609Z",
-      "missedRuns": 0
+      "missedRuns": 0,
+      "derived": true
     }
   ]
 }

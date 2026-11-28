@@ -1,0 +1,77 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Horizon//Major Events//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Horizon — Elections
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:elections--spain-general-election--2026@horizon
+DTSTAMP:20261128T170551Z
+DTSTART;VALUE=DATE:20261129
+DTEND;VALUE=DATE:20261130
+SUMMARY:Spain general election · Elections
+LOCATION:Spain
+DESCRIPTION:Snap election called on 5 Oct 2026.\nSource: https://www.lamonc
+ loa.gob.es/lang/en/presidente/news/Paginas/2026/20261005-institutional-sta
+ tement.aspx
+URL:https://www.lamoncloa.gob.es/lang/en/presidente/news/Paginas/2026/20261
+ 005-institutional-statement.aspx
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:elections--nigeria-presidential-national-assembly-elections--2027@horiz
+ on
+DTSTAMP:20261128T170551Z
+DTSTART;VALUE=DATE:20270116
+DTEND;VALUE=DATE:20270117
+SUMMARY:Nigeria presidential & National Assembly elections · Elections
+LOCATION:Nigeria
+DESCRIPTION:Some sites still show the earlier February date\; INEC's own si
+ te shows 16 Jan.\nSource: https://inecnigeria.org/
+URL:https://inecnigeria.org/
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:elections--france-presidential-election-first-round--2027@horizon
+DTSTAMP:20261128T170551Z
+DTSTART;VALUE=DATE:20270418
+DTEND;VALUE=DATE:20270419
+SUMMARY:France presidential election — first round · Elections
+LOCATION:France
+DESCRIPTION:Source: https://www.service-public.gouv.fr/particuliers/vosdroi
+ ts/F1939?lang=en
+URL:https://www.service-public.gouv.fr/particuliers/vosdroits/F1939?lang=en
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:elections--france-presidential-election-runoff--2027@horizon
+DTSTAMP:20261128T170551Z
+DTSTART;VALUE=DATE:20270502
+DTEND;VALUE=DATE:20270503
+SUMMARY:France presidential election — runoff · Elections
+LOCATION:France
+DESCRIPTION:Source: https://www.service-public.gouv.fr/particuliers/vosdroi
+ ts/F1939?lang=en
+URL:https://www.service-public.gouv.fr/particuliers/vosdroits/F1939?lang=en
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:elections--argentina-general-election--2027@horizon
+DTSTAMP:20261128T170551Z
+DTSTART;VALUE=DATE:20271024
+DTEND;VALUE=DATE:20271025
+SUMMARY:(Tentative) Argentina general election · Elections
+LOCATION:Argentina
+DESCRIPTION:Tentative: Fixed by Argentina's Electoral Code\; no official ca
+ ll yet.\nDate from the Electoral Code as reported by election calendars\; 
+ not yet formally called.
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR

@@ -102,7 +102,28 @@ export function normalizeEvent(raw, topicId, { today, windowEnd }) {
     notes: notes.length ? notes.join(' ') : null,
     sourceChecked: raw.sourceChecked === true,
   };
+  if (raw.derived === true) event.derived = true; // headline day worked out from the official dates, not stated by the source
+  const basis = cleanText(raw.expectedBasis, 160);
+  if (basis && !start) event.expectedBasis = basis; // why we expect this month (e.g. "2026 edition: 28-29 Oct")
+  const related = cleanRelated(raw.related, today, windowEnd);
+  if (related.length) event.related = related;
   return { event };
+}
+
+/** Registration / early-bird / call-for-papers dates attached to an event. */
+export function cleanRelated(list, today, windowEnd) {
+  if (!Array.isArray(list)) return [];
+  const out = [];
+  for (const r of list.slice(0, 6)) {
+    const label = cleanText(r?.label, 80);
+    const date = isISODate(r?.date) ? r.date : null;
+    const when = date ? null : cleanText(r?.when, 100); // "Spring 2027, date not announced"
+    if (!label || (!date && !when)) continue;
+    if (date && (date < today || date > windowEnd)) continue;
+    const url = isHttpUrl(r.sourceUrl) ? String(r.sourceUrl).trim() : null;
+    out.push({ label, date, ...(when ? { when } : {}), sourceUrl: url, checked: r.sourceChecked === true && Boolean(url) });
+  }
+  return out.sort((a, b) => (a.date || '9999').localeCompare(b.date || '9999'));
 }
 
 /** Pull a JSON array out of model text (tolerates ```json fences and chatter). */

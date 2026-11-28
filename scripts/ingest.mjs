@@ -1,12 +1,13 @@
 #!/usr/bin/env node
 // Saves research results into the site's data, after strict checking.
 //
-//   node scripts/ingest.mjs --findings path/to/findings.json [--replace] [--no-links] [--dry-run]
+//   node scripts/ingest.mjs --findings path/to/findings.json [--replace] [--partial] [--no-links] [--dry-run]
 //   node scripts/ingest.mjs --rebuild        # re-check saved data and regenerate calendar.ics
 //
 // findings.json looks like:
 //   { "f1": [ { "title": "...", "status": "confirmed|tentative|tbd", "start": "YYYY-MM-DD" | null, ... } ], "tech": [ ... ] }
 // Topics listed in the file are updated; topics not listed are left untouched.
+// --partial: the run only re-checked some events (a quick "soon" update); events it did not mention are left alone.
 // --replace: throw away a listed topic's old events first (use after its rules changed).
 
 import './lib/proxy.mjs';
@@ -14,16 +15,16 @@ import { readFile, writeFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
 import { todayIn, windowFor } from '../lib/dates.mjs';
-import { buildICS } from '../lib/ics.mjs';
+import { writeFeeds } from './lib/outputs.mjs';
 import { normalizeEvent } from './lib/validate.mjs';
-import { mergeTopic, sortEvents, isPast } from './lib/merge.mjs';
+import { mergeTopic, sortEvents, isPast, diffTopic } from './lib/merge.mjs';
 import { applyVerification } from './lib/verify.mjs';
 import { checkUrl } from './lib/links.mjs';
 
 const ROOT = process.env.HORIZON_ROOT || path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const TOPICS_FILE = path.join(ROOT, 'data/topics.json');
 const EVENTS_FILE = path.join(ROOT, 'data/events.json');
-const ICS_FILE = path.join(ROOT, 'calendar.ics');
+const CHANGES_FILE = path.join(ROOT, 'data/changes.json');
 
 const args = process.argv.slice(2);
 const flag = (n) => args.includes(n);
@@ -43,6 +44,8 @@ async function main() {
   const before = (saved.events || []).length;
   let generatedAt = saved.generatedAt || null;
   let problems = 0;
+  const partial = flag('--partial'); // a quick check of some events: do not treat the rest as missing
+  const changes = [];
 
   if (flag('--rebuild')) {
     log('Rebuilding from saved data…');
@@ -75,12 +78,15 @@ async function main() {
       }
       applyVerification(fresh, states, runAt);
 
-      const old = flag('--replace') ? [] : all.filter((e) => e.topicId === id);
-      const { events, stats } = mergeTopic(old, fresh, { today, runAt });
+      const before = all.filter((e) => e.topicId === id);
+      const old = flag('--replace') ? [] : before;
+      const { events, stats } = mergeTopic(old, fresh, { today, runAt, partial });
       for (const e of events) if (e.status === 'confirmed' && e.lastSeen === runAt) e.verifiedAt = runAt;
 
       all = all.filter((e) => e.topicId !== id).concat(events);
-      meta[id] = { lastSuccess: runAt, lastError: null, count: events.length };
+      if (before.length) changes.push(...diffTopic(before, events, runAt));
+      else if (events.length) changes.push({ at: runAt, topicId: id, type: 'new-topic', title: `${events.length} events added`, count: events.length });
+      meta[id] = { ...(meta[id] || {}), lastSuccess: runAt, lastFull: partial ? (meta[id]?.lastFull || null) : runAt, lastError: null, count: events.length };
       generatedAt = runAt;
 
       const counts = events.reduce((m, e) => ({ ...m, [e.status]: (m[e.status] || 0) + 1 }), {});
@@ -97,8 +103,16 @@ async function main() {
   const doc = { generatedAt, window, topics: meta, events: sorted };
   if (flag('--dry-run')) { log('\n(dry run — nothing written)'); return problems; }
   await writeFile(EVENTS_FILE, JSON.stringify(doc, null, 2) + '\n');
-  await writeFile(ICS_FILE, buildICS(sorted, Object.fromEntries(topics.map((t) => [t.id, t]))));
-  log(`\nEvents on the site: ${before} before → ${sorted.length} after. Wrote data/events.json and calendar.ics.`);
+  await writeFeeds(ROOT, sorted, topics);
+  if (changes.length) {
+    const prev = await readJson(CHANGES_FILE, { changes: [] });
+    const cutoff = Date.parse(runAt) - 120 * 864e5;
+    const merged = [...changes, ...(prev.changes || [])].filter((c) => Date.parse(c.at) >= cutoff).slice(0, 300);
+    await writeFile(CHANGES_FILE, JSON.stringify({ updatedAt: runAt, changes: merged }, null, 2) + '\n');
+    const n = (t) => changes.filter((c) => c.type === t).length;
+    log(`Changes recorded: ${n('new')} new · ${n('moved')} moved · ${n('status')} status · ${n('removed')} removed.`);
+  }
+  log(`\nEvents on the site: ${before} before → ${sorted.length} after. Wrote data/events.json and the calendar feeds.`);
   return problems;
 }
 

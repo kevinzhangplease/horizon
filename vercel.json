@@ -2,7 +2,7 @@
   "cleanUrls": false,
   "headers": [
     {
-      "source": "/calendar.ics",
+      "source": "/(calendar.*)\\.ics",
       "headers": [
         { "key": "Content-Type", "value": "text/calendar; charset=utf-8" },
         { "key": "Cache-Control", "value": "public, max-age=0, s-maxage=600" }

@@ -1,0 +1,122 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Horizon//Major Events//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Horizon — BWF
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:bwf--world-tour-finals--2026@horizon
+DTSTAMP:20261128T170551Z
+DTSTART;VALUE=DATE:20261212
+DTEND;VALUE=DATE:20261214
+SUMMARY:BWF World Tour Finals 2026 · BWF
+LOCATION:Hangzhou\, China
+DESCRIPTION:Finals weekend (Sat–Sun). Full event runs 9–13 December 202
+ 6.\nSource: https://bwfworldtourfinals.bwfbadminton.com/info/
+URL:https://bwfworldtourfinals.bwfbadminton.com/info/
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:bwf--malaysia-open-super-1000--2027@horizon
+DTSTAMP:20261128T170551Z
+DTSTART;VALUE=DATE:20270130
+DTEND;VALUE=DATE:20270201
+SUMMARY:Malaysia Open (Super 1000) · BWF
+LOCATION:Kuala Lumpur\, Malaysia
+DESCRIPTION:Finals weekend (Sat–Sun). Full event runs 21–31 January 202
+ 7.\nSource: https://res.cloudinary.com/badminton/images/v1782784055/wordpr
+ ess_assets_test/BWF-World-Tour-Calendar-2027-2028/BWF-World-Tour-Calendar-
+ 2027-2028.pdf
+URL:https://res.cloudinary.com/badminton/images/v1782784055/wordpress_asset
+ s_test/BWF-World-Tour-Calendar-2027-2028/BWF-World-Tour-Calendar-2027-2028
+ .pdf
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:bwf--all-england-open-super-1000--2027@horizon
+DTSTAMP:20261128T170551Z
+DTSTART;VALUE=DATE:20270313
+DTEND;VALUE=DATE:20270315
+SUMMARY:All England Open (Super 1000) · BWF
+LOCATION:Birmingham\, England
+DESCRIPTION:Finals weekend (Sat–Sun). Full event runs 4–14 March 2027.\
+ nSource: https://res.cloudinary.com/badminton/images/v1782784055/wordpress
+ _assets_test/BWF-World-Tour-Calendar-2027-2028/BWF-World-Tour-Calendar-202
+ 7-2028.pdf
+URL:https://res.cloudinary.com/badminton/images/v1782784055/wordpress_asset
+ s_test/BWF-World-Tour-Calendar-2027-2028/BWF-World-Tour-Calendar-2027-2028
+ .pdf
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:bwf--sudirman-cup--2027@horizon
+DTSTAMP:20261128T170551Z
+DTSTART;VALUE=DATE:20270501
+DTEND;VALUE=DATE:20270503
+SUMMARY:Sudirman Cup · BWF
+LOCATION:Beijing\, China
+DESCRIPTION:Finals weekend (Sat–Sun). Full event runs 21 April–2 May 20
+ 27.\nSource: https://bwfbadminton.com/news-single/2026/10/14/beijing-to-ho
+ st-bwf-sudirman-cup-finals-2027/
+URL:https://bwfbadminton.com/news-single/2026/10/14/beijing-to-host-bwf-sud
+ irman-cup-finals-2027/
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:bwf--indonesia-open-super-1000--2027@horizon
+DTSTAMP:20261128T170551Z
+DTSTART;VALUE=DATE:20270605
+DTEND;VALUE=DATE:20270607
+SUMMARY:Indonesia Open (Super 1000) · BWF
+LOCATION:Jakarta\, Indonesia
+DESCRIPTION:Finals weekend (Sat–Sun). Full event runs 27 May–6 June 202
+ 7.\nSource: https://res.cloudinary.com/badminton/images/v1782784055/wordpr
+ ess_assets_test/BWF-World-Tour-Calendar-2027-2028/BWF-World-Tour-Calendar-
+ 2027-2028.pdf
+URL:https://res.cloudinary.com/badminton/images/v1782784055/wordpress_asset
+ s_test/BWF-World-Tour-Calendar-2027-2028/BWF-World-Tour-Calendar-2027-2028
+ .pdf
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:bwf--china-open-super-1000--2027@horizon
+DTSTAMP:20261128T170551Z
+DTSTART;VALUE=DATE:20270911
+DTEND;VALUE=DATE:20270913
+SUMMARY:China Open (Super 1000) · BWF
+LOCATION:Chengdu\, China
+DESCRIPTION:Finals weekend (Sat–Sun). Full event runs 2–12 September 20
+ 27.\nSource: https://res.cloudinary.com/badminton/images/v1782784055/wordp
+ ress_assets_test/BWF-World-Tour-Calendar-2027-2028/BWF-World-Tour-Calendar
+ -2027-2028.pdf
+URL:https://res.cloudinary.com/badminton/images/v1782784055/wordpress_asset
+ s_test/BWF-World-Tour-Calendar-2027-2028/BWF-World-Tour-Calendar-2027-2028
+ .pdf
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:bwf--denmark-open-super-1000--2027@horizon
+DTSTAMP:20261128T170551Z
+DTSTART;VALUE=DATE:20271023
+DTEND;VALUE=DATE:20271025
+SUMMARY:Denmark Open (Super 1000) · BWF
+LOCATION:Odense\, Denmark
+DESCRIPTION:Finals weekend (Sat–Sun). Full event runs 14–24 October 202
+ 7.\nSource: https://res.cloudinary.com/badminton/images/v1782784055/wordpr
+ ess_assets_test/BWF-World-Tour-Calendar-2027-2028/BWF-World-Tour-Calendar-
+ 2027-2028.pdf
+URL:https://res.cloudinary.com/badminton/images/v1782784055/wordpress_asset
+ s_test/BWF-World-Tour-Calendar-2027-2028/BWF-World-Tour-Calendar-2027-2028
+ .pdf
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR

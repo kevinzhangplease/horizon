@@ -1,0 +1,22 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Horizon//Major Events//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Horizon — Science & Space
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:science--total-solar-eclipse--2027@horizon
+DTSTAMP:20261128T170551Z
+DTSTART;VALUE=DATE:20270802
+DTEND;VALUE=DATE:20270803
+SUMMARY:Total solar eclipse · Science & Space
+LOCATION:Spain\, North Africa\, Middle East
+DESCRIPTION:Up to about 6 min 23 s of totality\; not visible from North Ame
+ rica.\nSource: https://eclipse.gsfc.nasa.gov/OH/OH2027.html
+URL:https://eclipse.gsfc.nasa.gov/OH/OH2027.html
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR

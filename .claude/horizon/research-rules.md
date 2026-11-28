@@ -30,6 +30,11 @@ Derive the headline day from the official dates (for example a tournament that e
 ## Event fields (JSON)
 `title` (short, specific, with the edition or year if that is how it is known, e.g. "Monaco Grand Prix", "Super Bowl LXI"), `status`, `start` (YYYY-MM-DD or null), `end` (YYYY-MM-DD or null; last day for multi-day events), `startTimeUtc` ("HH:MM" or null; only for single events with an official start time), `expectedMonth`, `expectedWindow`, `location`, `sourceUrl`, `sourceName` (e.g. "Formula 1"), `sourceChecked` (true only if you opened the page), `notes` (one short sentence or null).
 
+## Extra fields (optional, fill when they apply)
+- `derived: true` when the headline day (for example the finals weekend, or a Saturday race) was worked out from the official dates rather than stated on the page. The site shows a small "derived" tag.
+- `expectedBasis` for `tbd` events: the evidence for the expected month, in a few words ("2025 edition: 20–21 May"). Only facts you checked; never a hunch.
+- `related`: registration and deadline dates for the event, as a list of `{ "label": "Early-bird registration closes", "date": "YYYY-MM-DD", "sourceUrl": "…", "sourceChecked": true }`. Only include a deadline whose date you read on an official page. If the page says registration opens "in spring" with no date, use `{ "label": "Registration opens", "when": "Spring 2027 (date not announced)", "sourceUrl": "…", "sourceChecked": true }` and no `date`. Track these especially for the Planning topic (PIBC, LGMA, UBCM, CIP) and other conferences: registration opening, early-bird deadline, call for speakers or abstracts.
+
 ## Findings file
 Write one JSON file outside the repo, `/tmp/horizon-findings.json`:
 ```json
@@ -40,6 +45,7 @@ Keys are topic ids from `node scripts/topics.mjs list`. List **every** event you
 
 ## Save it
 `node scripts/ingest.mjs --findings /tmp/horizon-findings.json`
+- Add `--partial` when you only re-checked some events (a quick "soon" update).
 - Add `--replace` for a topic whose rules were just created or changed (drops its old events first).
 - Read the output. "rejected" lines mean the tool refused an item (past, out of window, bad date); fix or accept them. Lines starting with ⚠ mean an event was downgraded because its source could not be confirmed; try to fix by opening the source, otherwise leave it tentative.
 - Never edit `data/events.json` by hand to make an event look more certain. To correct a single event, change it in the findings (or edit the file) and run `node scripts/ingest.mjs --rebuild`.

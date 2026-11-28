@@ -64,7 +64,7 @@ export function dedupe(events) {
  * Merge one topic's fresh results with what was saved before.
  * Returns { events, changed: [...events whose confirmed date is new or moved], stats }.
  */
-export function mergeTopic(oldEvents, freshEvents, { today, runAt }) {
+export function mergeTopic(oldEvents, freshEvents, { today, runAt, partial = false }) {
   const fresh = dedupe(freshEvents);
   const unmatchedOld = [...oldEvents];
   const merged = [];
@@ -97,6 +97,8 @@ export function mergeTopic(oldEvents, freshEvents, { today, runAt }) {
   let kept = 0;
   let dropped = 0;
   for (const o of unmatchedOld) {
+    if (o.personal) { if (!isPast(o, today)) merged.push(o); continue; }
+    if (partial) { if (!isPast(o, today)) merged.push(o); continue; } // a partial run says nothing about events it did not look at
     const missed = (o.missedRuns || 0) + 1;
     if (isPast(o, today) || missed >= MAX_MISSED_RUNS) { dropped++; continue; }
     merged.push({ ...o, missedRuns: missed });
@@ -146,4 +148,20 @@ export function applyLinkResults(events, linkResults) {
 export function sortEvents(events) {
   const key = (e) => e.start || (e.expectedMonth ? `${e.expectedMonth}-32` : '9999-99-99');
   return [...events].sort((a, b) => key(a).localeCompare(key(b)) || a.title.localeCompare(b.title));
+}
+
+/** What changed between the old and new list of one topic? Used for the "what changed" feed. */
+export function diffTopic(oldEvents, newEvents, at) {
+  const out = [];
+  const left = [...oldEvents];
+  const span = (e) => (e.start ? (e.end ? `${e.start} to ${e.end}` : e.start) : (e.expectedMonth ? `TBD (${e.expectedMonth})` : 'TBD'));
+  for (const n of newEvents) {
+    const i = left.findIndex((o) => o.id === n.id || sameEvent(o, n));
+    if (i === -1) { out.push({ at, topicId: n.topicId, eventId: n.id, title: n.title, type: 'new', to: span(n) }); continue; }
+    const o = left.splice(i, 1)[0];
+    if (span(o) !== span(n)) out.push({ at, topicId: n.topicId, eventId: n.id, title: n.title, type: 'moved', from: span(o), to: span(n) });
+    else if (o.status !== n.status) out.push({ at, topicId: n.topicId, eventId: n.id, title: n.title, type: 'status', from: o.status, to: n.status });
+  }
+  for (const o of left) if (!isPast(o, at.slice(0, 10))) out.push({ at, topicId: o.topicId, eventId: o.id, title: o.title, type: 'removed', from: span(o) });
+  return out;
 }
