@@ -571,6 +571,8 @@ button.chg-row:hover { background: var(--surface-2); }
 .guide-meta { color: var(--muted); font-size: 12.5px !important; }
 .guide code, .fine code { font-size: .92em; background: var(--surface-2); padding: 1px 5px; border-radius: 5px; }
 .modal.wide .guide { max-height: 72vh; overflow-y: auto; }
+.opt-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.opt-pair .btn { justify-content: center; }
 
 /* ================= Phone layout =================
    Switched on automatically below 720px wide (or from Options > Layout) by the class "mobile" on <html>. */

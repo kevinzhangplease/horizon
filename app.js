@@ -872,7 +872,7 @@ function openSubscribe() {
 }
 
 // ---------------------------------------------------------------- categories & skills guide
-function openGuide() {
+function openCategories() {
   const topics = state.topics.map((t) => {
     const f = freshness(t);
     const n = state.events.filter((e) => e.topicId === t.id && (!e.start || lastDayOf(e) >= today)).length;
@@ -884,6 +884,15 @@ function openGuide() {
       ${t.ignore ? `<p><strong>Ignored:</strong> ${esc(t.ignore)}</p>` : ''}
     </article>`;
   }).join('');
+  openModal(`<div class="modal-inner guide">
+    <h2>Categories · ${state.topics.length}</h2>
+    <p class="fine">These are the exact definitions Claude uses when it searches. To change one, run <code>/horizon-topic edit &lt;name&gt;: …</code> in Claude Code.</p>
+    ${topics}
+  </div>
+  <div class="modal-foot"><button class="btn" data-modal-close>Done</button></div>`, { wide: true });
+}
+
+function openSkills() {
   const skills = SKILLS.map((k) => `<article class="guide-card">
       <h3><code>${esc(k.command)}</code></h3>
       <p>${esc(k.summary)}</p>
@@ -892,10 +901,7 @@ function openGuide() {
       <p><strong>What it does:</strong> ${esc(k.does)}</p>
     </article>`).join('');
   openModal(`<div class="modal-inner guide">
-    <h2>Categories &amp; skills</h2>
-    <p class="fine">These are the exact definitions Claude uses when it searches. To change one, run <code>/horizon-topic edit &lt;name&gt;: …</code> in Claude Code.</p>
-    <h2 class="eyebrow dr-h">Categories · ${state.topics.length}</h2>${topics}
-    <h2 class="eyebrow dr-h">Skills · what to run, and when</h2>
+    <h2>Skills · what to run, and when</h2>
     <p class="fine">Every skill that changes data ends by publishing, so the site updates by itself a minute later. Type the command in Claude Code.</p>${skills}
     <h2 class="eyebrow dr-h">Scheduled Claude tasks</h2>
     ${state.schedules.length ? state.schedules.map((k) => `<article class="guide-card"><h3>${esc(k.name)} <span class="badge ${k.enabled ? 'badge-new' : 'badge-tbd'}">${k.enabled ? 'On' : 'Off'}</span></h3>
@@ -963,7 +969,7 @@ document.addEventListener('click', async (ev) => {
   if (el.dataset.pref) return setPref(el.dataset.pref, el.dataset.val);
   if (el.dataset.prefReset !== undefined) { prefs = { ...PREF_DEFAULTS }; savePrefs(); renderOptions(); return render(); }
 
-  if (el.dataset.openGuide !== undefined) { closeOptions(); return openGuide(); }
+  if (el.dataset.openGuide !== undefined) { closeOptions(); return el.dataset.openGuide === 'skills' ? openSkills() : openCategories(); }
   if (el.dataset.view) return setView(el.dataset.view);
   if (el.dataset.topic && el.classList.contains('chg-row')) { state.selected = new Set([el.dataset.topic]); store.set('topics', [...state.selected]); state.view = 'dashboard'; return render(); }
   if (el.dataset.status) { state.status = el.dataset.status; return render(); }
@@ -1129,7 +1135,7 @@ function renderOptions() {
       <div class="switch-row"><span>Show events with no date yet (TBD)</span><input type="checkbox" class="toggle" data-pref-toggle="showTbd" aria-label="Show events with no date yet" ${prefs.showTbd ? 'checked' : ''}></div>
       <div class="switch-row"><span>Reduce animations</span><input type="checkbox" class="toggle" data-pref-toggle="reduceMotion" aria-label="Reduce animations" ${prefs.reduceMotion ? 'checked' : ''}></div>
     </div>
-    <div class="opt"><button type="button" class="btn btn-block" data-open-guide>Categories &amp; skills guide</button></div>
+    <div class="opt opt-pair"><button type="button" class="btn" data-open-guide="categories">Categories</button><button type="button" class="btn" data-open-guide="skills">Skills</button></div>
     <div class="opt"><button type="button" class="btn btn-sm reset" data-pref-reset>Reset to defaults</button></div>`;
 }
 
