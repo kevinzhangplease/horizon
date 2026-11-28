@@ -148,7 +148,7 @@ function render() {
   const view = $('#view');
   if (!state.events.length) { view.innerHTML = emptyState(); return; }
   if (state.view === 'agenda') view.innerHTML = renderAgenda(list);
-  else if (state.view === 'calendar') view.innerHTML = renderCalendar(list);
+  else if (state.view === 'calendar') { view.innerHTML = renderCalendar(list); initCalendar(); }
   else if (state.view === 'year') view.innerHTML = renderYear(list);
   else view.innerHTML = renderDashboard(list);
 }
@@ -292,34 +292,40 @@ function eventsOnDay(list, d) {
   return list.filter((e) => e.start && e.start <= d && (e.end || e.start) >= d);
 }
 
-function renderCalendar(list) {
-  const ym = state.calMonth;
+// Months shown in the month view: this month through 12 months ahead, stacked and scrolled vertically.
+const calMonths = () => Array.from({ length: 13 }, (_, i) => monthShift(today.slice(0, 7), i));
+const MAX_BLOCKS = 4; // events that get their own block in a day cell before "+N more"
+
+function monthPage(list, ym) {
   const first = `${ym}-01`;
   const startDow = parse(first).getUTCDay();
-  const gridStart = addDays(first, -startDow);
-  const lastOfMonth = addDays(`${monthShift(ym, 1)}-01`, -1);
-  const weeks = Math.ceil((startDow + Number(lastOfMonth.slice(8))) / 7);
-  const minMonth = today.slice(0, 7);
-  const maxMonth = monthShift(minMonth, 12);
-
+  const daysIn = Number(addDays(`${monthShift(ym, 1)}-01`, -1).slice(8));
+  const weeks = Math.ceil((startDow + daysIn) / 7);
   const dows = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].map((d) => `<div class="cal-dow">${d}</div>`).join('');
   let cells = '';
   for (let i = 0; i < weeks * 7; i++) {
-    const d = addDays(gridStart, i);
+    const d = addDays(addDays(first, -startDow), i);
+    if (d.slice(0, 7) !== ym) { cells += '<div class="cal-cell out" aria-hidden="true"></div>'; continue; }
     const evs = eventsOnDay(list, d).sort(byDate);
-    const cls = ['cal-cell', d.slice(0, 7) !== ym ? 'out' : '', d === today ? 'today' : '', d === state.calDay ? 'selected' : ''].join(' ');
-    const pills = evs.slice(0, 3).map((e) => `<span class="pill ${e.status}" role="button" data-event="${esc(e.id)}" style="--c:${esc(topicOf(e).color)}" title="${esc(e.title)}">${ticon(topicOf(e))}<span>${esc(e.title)}</span></span>`).join('');
-    const more = evs.length > 3 ? `<span class="more">+${evs.length - 3} more</span>` : '';
+    const cls = ['cal-cell', d === today ? 'today' : '', d < today ? 'past' : '', d === state.calDay ? 'selected' : ''].join(' ');
+    const shown = evs.length > MAX_BLOCKS ? evs.slice(0, MAX_BLOCKS - 1) : evs;
+    const blocks = shown.map((e) => `<span class="pill ${e.status}" role="button" data-event="${esc(e.id)}" style="--c:${esc(topicOf(e).color)}" title="${esc(e.title)}">${ticon(topicOf(e))}<span class="pt">${esc(e.title)}</span></span>`).join('');
+    const more = evs.length > MAX_BLOCKS ? `<span class="more">+${evs.length - shown.length} more</span>` : '';
     const dots = evs.length ? `<span class="cal-dots">${evs.slice(0, 4).map((e) => ticon(topicOf(e))).join('')}</span>` : '';
-    cells += `<div class="${cls}" data-day="${d}" role="button" tabindex="0" aria-label="${esc(fmt(d, { weekday: 'long', month: 'long', day: 'numeric' }))}${evs.length ? `, ${evs.length} event${evs.length > 1 ? 's' : ''}` : ''}"><span class="cal-num">${Number(d.slice(8))}</span>${pills}${more}${dots}</div>`;
+    cells += `<div class="${cls}" data-day="${d}" role="button" tabindex="0" aria-label="${esc(fmt(d, { weekday: 'long', month: 'long', day: 'numeric' }))}${evs.length ? `, ${evs.length} event${evs.length > 1 ? 's' : ''}` : ''}">
+      <span class="cal-num">${Number(d.slice(8))}</span><span class="cal-evs" data-n="${shown.length}">${blocks}${more}</span>${dots}</div>`;
   }
+  return `<section class="cal-page" data-ym="${ym}" aria-label="${esc(monthName(ym))}">
+    <div class="cal-dows">${dows}</div><div class="cal-grid" style="--rows:${weeks}">${cells}</div></section>`;
+}
 
+function calBelow(list) {
+  const ym = state.calMonth;
   const tbd = list.filter((e) => !e.start && e.expectedMonth === ym).sort(byDate);
   const tray = `<section>
       <div class="section-head"><h2 class="eyebrow">Expected in ${esc(monthName(ym, false))} · date TBD</h2></div>
       <div class="card-list">${tbd.map((e) => row(e, { showRelative: false })).join('') || '<div class="tray-empty">Nothing waiting on an announcement this month.</div>'}</div>
     </section>`;
-
   let dayPanel;
   if (state.calDay && state.calDay.slice(0, 7) === ym) {
     const evs = eventsOnDay(list, state.calDay).sort(byDate);
@@ -334,17 +340,75 @@ function renderCalendar(list) {
       <div class="card-list">${monthEvs.map((e) => row(e)).join('') || '<div class="tray-empty">No dated events this month.</div>'}</div>
     </section>`;
   }
+  return dayPanel + tray;
+}
 
+function renderCalendar(list) {
+  const months = calMonths();
+  if (!months.includes(state.calMonth)) state.calMonth = months[0];
+  const i = months.indexOf(state.calMonth);
   return `<div class="cal-head">
-      <h3>${esc(monthName(ym))}</h3>
+      <h3 id="calTitle">${esc(monthName(state.calMonth))}</h3>
       <div class="cal-nav">
-        <button class="btn icon-btn" data-cal="-1" aria-label="Previous month" ${ym <= minMonth ? 'disabled' : ''}>${ICON.left}</button>
+        <button class="btn icon-btn" data-cal="-1" aria-label="Previous month" ${i === 0 ? 'disabled' : ''}>${ICON.left}</button>
         <button class="btn btn-sm" data-cal="0" style="height:36px">Today</button>
-        <button class="btn icon-btn" data-cal="1" aria-label="Next month" ${ym >= maxMonth ? 'disabled' : ''}>${ICON.right}</button>
+        <button class="btn icon-btn" data-cal="1" aria-label="Next month" ${i === months.length - 1 ? 'disabled' : ''}>${ICON.right}</button>
       </div>
     </div>
-    <div class="cal"><div class="cal-grid">${dows}${cells}</div></div>
-    <div class="cal-below">${dayPanel}${tray}</div>`;
+    <div class="cal-scroller" id="calScroller" tabindex="0" aria-label="Months, scroll to move between them">${months.map((ym) => monthPage(list, ym)).join('')}</div>
+    <p class="fine cal-hint">Scroll to move between months.</p>
+    <div class="cal-below" id="calBelow">${calBelow(list)}</div>`;
+}
+
+const reduceMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/** Called after the month view is drawn: jump to the current month and follow the scroll. */
+function initCalendar() {
+  const sc = $('#calScroller');
+  if (!sc) return;
+  const months = calMonths();
+  sc.scrollTop = months.indexOf(state.calMonth) * sc.clientHeight;
+  let raf = 0;
+  sc.addEventListener('scroll', () => {
+    hidePop();
+    cancelAnimationFrame(raf);
+    raf = requestAnimationFrame(() => {
+      const idx = Math.max(0, Math.min(months.length - 1, Math.round(sc.scrollTop / sc.clientHeight)));
+      if (months[idx] === state.calMonth) return;
+      state.calMonth = months[idx];
+      if (state.calDay && state.calDay.slice(0, 7) !== state.calMonth) state.calDay = null;
+      syncCalendar();
+    });
+  }, { passive: true });
+}
+
+/** Update the title, arrows, selected day and the panels under the calendar without redrawing the months. */
+function syncCalendar() {
+  const months = calMonths();
+  const i = months.indexOf(state.calMonth);
+  const title = $('#calTitle');
+  if (title) {
+    title.textContent = monthName(state.calMonth);
+    title.classList.remove('swap');
+    void title.offsetWidth; // restart the little slide-in
+    title.classList.add('swap');
+  }
+  const prev = $('[data-cal="-1"]');
+  const next = $('[data-cal="1"]');
+  if (prev) prev.disabled = i === 0;
+  if (next) next.disabled = i === months.length - 1;
+  document.querySelectorAll('.cal-cell.selected').forEach((c) => c.classList.remove('selected'));
+  if (state.calDay) $(`.cal-cell[data-day="${state.calDay}"]`)?.classList.add('selected');
+  const below = $('#calBelow');
+  if (below) below.innerHTML = calBelow(filtered());
+}
+
+function scrollToMonth(ym, smooth = true) {
+  const sc = $('#calScroller');
+  if (!sc) return;
+  const idx = calMonths().indexOf(ym);
+  if (idx < 0) return;
+  sc.scrollTo({ top: idx * sc.clientHeight, behavior: smooth && !reduceMotion() ? 'smooth' : 'auto' });
 }
 
 // ---------------------------------------------------------------- year
@@ -611,9 +675,10 @@ document.addEventListener('click', async (ev) => {
   }
   if (el.dataset.cal !== undefined) {
     const n = Number(el.dataset.cal);
-    state.calMonth = n === 0 ? today.slice(0, 7) : monthShift(state.calMonth, n);
-    state.calDay = n === 0 ? today : null;
-    return render();
+    const months = calMonths();
+    const target = n === 0 ? months[0] : months[Math.max(0, Math.min(months.length - 1, months.indexOf(state.calMonth) + n))];
+    if (n === 0) { state.calDay = today; syncCalendar(); }
+    return scrollToMonth(target);
   }
   if (el.dataset.event) { ev.stopPropagation(); return openEvent(el.dataset.event); }
   if (el.dataset.yday) {
@@ -634,8 +699,7 @@ document.addEventListener('click', async (ev) => {
   }
   if (el.dataset.day) {
     state.calDay = state.calDay === el.dataset.day ? null : el.dataset.day;
-    if (el.dataset.day.slice(0, 7) !== state.calMonth) state.calMonth = el.dataset.day.slice(0, 7);
-    return render();
+    return syncCalendar();
   }
   if (el.dataset.close !== undefined) return closeDrawer();
   if (el.dataset.ics) {
