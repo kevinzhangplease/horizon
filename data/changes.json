@@ -1,6 +1,62 @@
 {
-  "updatedAt": "2026-11-28T19:33:14.894Z",
+  "updatedAt": "2026-11-28T19:35:22.591Z",
   "changes": [
+    {
+      "at": "2026-11-28T19:35:22.591Z",
+      "topicId": "ns-events",
+      "eventId": "ns-events--canyon-lights--2026",
+      "title": "Canyon Lights",
+      "type": "new",
+      "to": "2026-11-20 to 2027-01-10"
+    },
+    {
+      "at": "2026-11-28T19:35:22.591Z",
+      "topicId": "ns-events",
+      "eventId": "ns-events--shipyards-night-market--2027",
+      "title": "Shipyards Night Market",
+      "type": "new",
+      "to": "TBD (2027-05)"
+    },
+    {
+      "at": "2026-11-28T19:35:22.474Z",
+      "topicId": "metro-events",
+      "eventId": "metro-events--richmond-maritime-festival--2027",
+      "title": "Richmond Maritime Festival",
+      "type": "new",
+      "to": "TBD (2027-08)"
+    },
+    {
+      "at": "2026-11-28T19:35:22.474Z",
+      "topicId": "metro-events",
+      "eventId": "metro-events--steveston-salmon-festival--2027",
+      "title": "Steveston Salmon Festival",
+      "type": "new",
+      "to": "TBD (2027-07)"
+    },
+    {
+      "at": "2026-11-28T19:35:22.474Z",
+      "topicId": "metro-events",
+      "eventId": "metro-events--surrey-fusion-festival--2027",
+      "title": "Surrey Fusion Festival",
+      "type": "new",
+      "to": "TBD (2027-07)"
+    },
+    {
+      "at": "2026-11-28T19:35:22.474Z",
+      "topicId": "metro-events",
+      "eventId": "metro-events--canyon-lights--2026",
+      "title": "Canyon Lights",
+      "type": "removed",
+      "from": "2026-11-20 to 2027-01-10"
+    },
+    {
+      "at": "2026-11-28T19:35:22.474Z",
+      "topicId": "metro-events",
+      "eventId": "metro-events--shipyards-night-market--2027",
+      "title": "Shipyards Night Market",
+      "type": "removed",
+      "from": "TBD (2027-05)"
+    },
     {
       "at": "2026-11-28T19:33:14.894Z",
       "topicId": "film",

@@ -8,7 +8,7 @@ REFRESH-INTERVAL;VALUE=DURATION:PT12H
 X-PUBLISHED-TTL:PT12H
 BEGIN:VEVENT
 UID:metro-events--vancouver-christmas-market--2026@horizon
-DTSTAMP:20261128T193315Z
+DTSTAMP:20261128T193522Z
 DTSTART;VALUE=DATE:20261116
 DTEND;VALUE=DATE:20261225
 SUMMARY:Vancouver Christmas Market · Metro Events
@@ -19,22 +19,8 @@ STATUS:CONFIRMED
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
-UID:metro-events--canyon-lights--2026@horizon
-DTSTAMP:20261128T193315Z
-DTSTART;VALUE=DATE:20261120
-DTEND;VALUE=DATE:20270111
-SUMMARY:(Tentative) Canyon Lights · Metro Events
-LOCATION:Capilano Suspension Bridge Park\, North Vancouver
-DESCRIPTION:Tentative: End date on Capilano's page\; start date from listin
- gs.\nDaily 11 a.m.–10 p.m.\, last entry 9 p.m.\, closed 25 December.\nSo
- urce: https://www.capbridge.com/events/canyon-lights/
-URL:https://www.capbridge.com/events/canyon-lights/
-STATUS:TENTATIVE
-TRANSP:TRANSPARENT
-END:VEVENT
-BEGIN:VEVENT
 UID:metro-events--vandusen-festival-lights--2026@horizon
-DTSTAMP:20261128T193315Z
+DTSTAMP:20261128T193522Z
 DTSTART;VALUE=DATE:20261127
 DTEND;VALUE=DATE:20270104
 SUMMARY:(Tentative) VanDusen Festival of Lights · Metro Events
@@ -50,7 +36,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:metro-events--chinatown-lunar-new-year-parade--2027@horizon
-DTSTAMP:20261128T193315Z
+DTSTAMP:20261128T193522Z
 DTSTART;VALUE=DATE:20270207
 DTEND;VALUE=DATE:20270208
 SUMMARY:(Tentative) Chinatown Lunar New Year Parade · Metro Events

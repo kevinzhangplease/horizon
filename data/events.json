@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-28T19:33:14.894Z",
+  "generatedAt": "2026-11-28T19:35:22.591Z",
   "window": {
     "start": "2026-11-28",
     "end": "2027-11-28"
@@ -49,10 +49,10 @@
       "lastFull": null
     },
     "ns-events": {
-      "lastSuccess": "2026-11-28T19:22:22.441Z",
-      "lastFull": "2026-11-28T18:30:41.028Z",
+      "lastSuccess": "2026-11-28T19:35:22.591Z",
+      "lastFull": "2026-11-28T19:35:22.591Z",
       "lastError": null,
-      "count": 6
+      "count": 8
     },
     "architecture-urban-design": {
       "lastSuccess": "2026-11-28T19:33:04.482Z",
@@ -67,10 +67,10 @@
       "count": 10
     },
     "metro-events": {
-      "lastSuccess": "2026-11-28T19:33:04.482Z",
-      "lastFull": "2026-11-28T19:33:04.482Z",
+      "lastSuccess": "2026-11-28T19:35:22.474Z",
+      "lastFull": "2026-11-28T19:35:22.474Z",
       "lastError": null,
-      "count": 11
+      "count": 12
     }
   },
   "events": [
@@ -88,14 +88,14 @@
       "sourceUrl": "https://www.vancouverchristmasmarket.com/",
       "sourceName": "Vancouver Christmas Market",
       "notes": null,
-      "verifiedAt": "2026-11-28T19:33:04.482Z",
-      "firstSeen": "2026-11-28T19:33:04.482Z",
-      "lastSeen": "2026-11-28T19:33:04.482Z",
+      "verifiedAt": "2026-11-28T19:35:22.474Z",
+      "firstSeen": "2026-11-28T19:35:22.474Z",
+      "lastSeen": "2026-11-28T19:35:22.474Z",
       "missedRuns": 0
     },
     {
-      "id": "metro-events--canyon-lights--2026",
-      "topicId": "metro-events",
+      "id": "ns-events--canyon-lights--2026",
+      "topicId": "ns-events",
       "title": "Canyon Lights",
       "status": "tentative",
       "start": "2026-11-20",
@@ -107,8 +107,8 @@
       "sourceUrl": "https://www.capbridge.com/events/canyon-lights/",
       "sourceName": "Capilano Suspension Bridge Park",
       "notes": "Daily 11 a.m.–10 p.m., last entry 9 p.m., closed 25 December.",
-      "firstSeen": "2026-11-28T19:33:04.482Z",
-      "lastSeen": "2026-11-28T19:33:04.482Z",
+      "firstSeen": "2026-11-28T19:35:22.591Z",
+      "lastSeen": "2026-11-28T19:35:22.591Z",
       "missedRuns": 0,
       "verifiedAt": null
     },
@@ -126,8 +126,8 @@
       "sourceUrl": "https://vancouver.ca/news-calendar/vandusen-festival-of-lights-returns-nov-2026.aspx",
       "sourceName": "City of Vancouver",
       "notes": "Daily 4–10 p.m. except 25 December; timed-entry tickets. The City page blocked automated reading.",
-      "firstSeen": "2026-11-28T19:33:04.482Z",
-      "lastSeen": "2026-11-28T19:33:04.482Z",
+      "firstSeen": "2026-11-28T19:35:22.474Z",
+      "lastSeen": "2026-11-28T19:35:22.474Z",
       "missedRuns": 0,
       "verifiedAt": null
     },
@@ -150,12 +150,10 @@
       "sourceUrl": "https://www.cnv.org/Parks-Recreation/Annual-Events/Spirit-of-the-Season",
       "sourceName": "City of North Vancouver",
       "notes": "4–9 p.m. Free family festival: tree lighting, Santa and Mrs. Claus arrive 5 p.m. by fire truck, outdoor skating, live music.",
-      "verifiedAt": "2026-11-28T19:22:22.441Z",
-      "firstSeen": "2026-11-28T18:30:41.028Z",
-      "lastSeen": "2026-11-28T19:22:22.441Z",
-      "missedRuns": 0,
-      "linkCheckedAt": "2026-11-28T19:24:13.934Z",
-      "linkState": "ok"
+      "verifiedAt": "2026-11-28T19:35:22.591Z",
+      "firstSeen": "2026-11-28T19:35:22.591Z",
+      "lastSeen": "2026-11-28T19:35:22.591Z",
+      "missedRuns": 0
     },
     {
       "id": "ns-events--lynn-valley-parade-trees-tree-lighting--2026",
@@ -174,12 +172,10 @@
       "sourceUrl": "https://lynnvalleylife.com/news-events/parade-of-trees-2026",
       "sourceName": "LynnValleyLife (Lynn Valley Community Association)",
       "notes": "Lighting ceremony 5 p.m. with face painting and children's crafts; the decorated trees stay up through the holiday season (end date not stated).",
-      "verifiedAt": "2026-11-28T19:22:22.441Z",
-      "firstSeen": "2026-11-28T18:30:41.028Z",
-      "lastSeen": "2026-11-28T19:22:22.441Z",
-      "missedRuns": 0,
-      "linkCheckedAt": "2026-11-28T19:24:13.934Z",
-      "linkState": "ok"
+      "verifiedAt": "2026-11-28T19:35:22.591Z",
+      "firstSeen": "2026-11-28T19:35:22.591Z",
+      "lastSeen": "2026-11-28T19:35:22.591Z",
+      "missedRuns": 0
     },
     {
       "id": "elections--spain-general-election--2026",
@@ -217,8 +213,8 @@
       "sourceName": null,
       "notes": "Free waterfront display of decorated Christmas trees with Saturday family events.",
       "expectedBasis": "2025 edition: lights 29 Nov–6 Jan, Saturday events through December (event listing, not opened)",
-      "firstSeen": "2026-11-28T18:30:41.028Z",
-      "lastSeen": "2026-11-28T18:30:41.028Z",
+      "firstSeen": "2026-11-28T19:35:22.591Z",
+      "lastSeen": "2026-11-28T19:35:22.591Z",
       "missedRuns": 0,
       "verifiedAt": null
     },
@@ -285,8 +281,8 @@
       "sourceName": null,
       "notes": "Community bonfire, lanterns and live music while the carol ships pass by.",
       "expectedBasis": "2025 edition: Sat 6 Dec at Panorama Park (event listing, not opened)",
-      "firstSeen": "2026-11-28T18:30:41.028Z",
-      "lastSeen": "2026-11-28T18:30:41.028Z",
+      "firstSeen": "2026-11-28T19:35:22.591Z",
+      "lastSeen": "2026-11-28T19:35:22.591Z",
       "missedRuns": 0,
       "verifiedAt": null
     },
@@ -367,8 +363,8 @@
       "sourceName": null,
       "notes": null,
       "expectedBasis": "2026 edition: 21 January–8 February (a third-party listing suggests 19 Jan–12 Feb 2027, unconfirmed)",
-      "firstSeen": "2026-11-28T19:33:04.482Z",
-      "lastSeen": "2026-11-28T19:33:04.482Z",
+      "firstSeen": "2026-11-28T19:35:22.474Z",
+      "lastSeen": "2026-11-28T19:35:22.474Z",
       "missedRuns": 0,
       "verifiedAt": null
     },
@@ -427,8 +423,8 @@
       "sourceUrl": "https://fanvancouver.com/vancouver/lunar-new-year/",
       "sourceName": "FanVancouver",
       "notes": "Typically starts about 11 a.m. The organizers have not announced 2027.",
-      "firstSeen": "2026-11-28T19:33:04.482Z",
-      "lastSeen": "2026-11-28T19:33:04.482Z",
+      "firstSeen": "2026-11-28T19:35:22.474Z",
+      "lastSeen": "2026-11-28T19:35:22.474Z",
       "missedRuns": 0,
       "verifiedAt": null
     },
@@ -650,8 +646,8 @@
       "sourceName": null,
       "notes": null,
       "expectedBasis": "2026 edition: 27 March–17 April",
-      "firstSeen": "2026-11-28T19:33:04.482Z",
-      "lastSeen": "2026-11-28T19:33:04.482Z",
+      "firstSeen": "2026-11-28T19:35:22.474Z",
+      "lastSeen": "2026-11-28T19:35:22.474Z",
       "missedRuns": 0,
       "verifiedAt": null
     },
@@ -925,8 +921,8 @@
       "linkState": "ok"
     },
     {
-      "id": "metro-events--shipyards-night-market--2027",
-      "topicId": "metro-events",
+      "id": "ns-events--shipyards-night-market--2027",
+      "topicId": "ns-events",
       "title": "Shipyards Night Market",
       "status": "tbd",
       "start": null,
@@ -939,8 +935,8 @@
       "sourceName": null,
       "notes": null,
       "expectedBasis": "2026 season: Fridays 15 May–11 September, 3–10 p.m.",
-      "firstSeen": "2026-11-28T19:33:04.482Z",
-      "lastSeen": "2026-11-28T19:33:04.482Z",
+      "firstSeen": "2026-11-28T19:35:22.591Z",
+      "lastSeen": "2026-11-28T19:35:22.591Z",
       "missedRuns": 0,
       "verifiedAt": null
     },
@@ -1113,8 +1109,8 @@
       "sourceName": null,
       "notes": null,
       "expectedBasis": "2026 season: 9 June–19 September",
-      "firstSeen": "2026-11-28T19:33:04.482Z",
-      "lastSeen": "2026-11-28T19:33:04.482Z",
+      "firstSeen": "2026-11-28T19:35:22.474Z",
+      "lastSeen": "2026-11-28T19:35:22.474Z",
       "missedRuns": 0,
       "verifiedAt": null
     },
@@ -1133,12 +1129,10 @@
       "sourceName": "LynnValleyLife",
       "notes": "Parade, free family festival, food and entertainment. The Lions Club says it is coming back in 2027.",
       "expectedBasis": "Traditionally a Saturday in June (2025: 21 June); 2026 edition postponed to 2027 (Lynn Valley Lions Club)",
-      "firstSeen": "2026-11-28T18:30:41.028Z",
-      "lastSeen": "2026-11-28T18:30:41.028Z",
+      "firstSeen": "2026-11-28T19:35:22.591Z",
+      "lastSeen": "2026-11-28T19:35:22.591Z",
       "missedRuns": 0,
-      "verifiedAt": null,
-      "linkCheckedAt": "2026-11-28T19:24:13.934Z",
-      "linkState": "ok"
+      "verifiedAt": null
     },
     {
       "id": "tech--microsoft-build--2027",
@@ -1217,8 +1211,8 @@
       "sourceName": null,
       "notes": null,
       "expectedBasis": "2026 edition: 19 June–5 July",
-      "firstSeen": "2026-11-28T19:33:04.482Z",
-      "lastSeen": "2026-11-28T19:33:04.482Z",
+      "firstSeen": "2026-11-28T19:35:22.474Z",
+      "lastSeen": "2026-11-28T19:35:22.474Z",
       "missedRuns": 0,
       "verifiedAt": null
     },
@@ -1388,12 +1382,50 @@
       "sourceName": "District of West Vancouver",
       "notes": "10-day free arts festival with an art market, live music and kids' activities.",
       "expectedBasis": "2026 edition: 31 Jul–9 Aug (District of West Vancouver)",
-      "firstSeen": "2026-11-28T18:30:41.028Z",
-      "lastSeen": "2026-11-28T18:30:41.028Z",
+      "firstSeen": "2026-11-28T19:35:22.591Z",
+      "lastSeen": "2026-11-28T19:35:22.591Z",
       "missedRuns": 0,
-      "verifiedAt": null,
-      "linkCheckedAt": "2026-11-28T19:24:13.934Z",
-      "linkState": "ok"
+      "verifiedAt": null
+    },
+    {
+      "id": "metro-events--steveston-salmon-festival--2027",
+      "topicId": "metro-events",
+      "title": "Steveston Salmon Festival",
+      "status": "tbd",
+      "start": null,
+      "end": null,
+      "timeUtc": null,
+      "expectedMonth": "2027-07",
+      "windowLabel": "Canada Day (1 July); not announced",
+      "location": "Steveston, Richmond",
+      "sourceUrl": null,
+      "sourceName": null,
+      "notes": "Canada Day parade and salmon barbecue. One Richmond page listed a different 2026 date, so check the festival site.",
+      "expectedBasis": "2026 edition: 1 July (79th festival, per Global News and Destination Vancouver)",
+      "firstSeen": "2026-11-28T19:35:22.474Z",
+      "lastSeen": "2026-11-28T19:35:22.474Z",
+      "missedRuns": 0,
+      "verifiedAt": null
+    },
+    {
+      "id": "metro-events--surrey-fusion-festival--2027",
+      "topicId": "metro-events",
+      "title": "Surrey Fusion Festival",
+      "status": "tbd",
+      "start": null,
+      "end": null,
+      "timeUtc": null,
+      "expectedMonth": "2027-07",
+      "windowLabel": "Mid July; dates not announced",
+      "location": "Holland Park, Surrey",
+      "sourceUrl": null,
+      "sourceName": null,
+      "notes": "B.C.'s largest free multicultural festival.",
+      "expectedBasis": "2026 edition: 18–19 July, free, with a Kids World (Daily Hive, City of Surrey)",
+      "firstSeen": "2026-11-28T19:35:22.474Z",
+      "lastSeen": "2026-11-28T19:35:22.474Z",
+      "missedRuns": 0,
+      "verifiedAt": null
     },
     {
       "id": "metro-events--vancouver-folk-music-festival--2027",
@@ -1410,8 +1442,8 @@
       "sourceName": null,
       "notes": null,
       "expectedBasis": "2026 edition: 17–19 July",
-      "firstSeen": "2026-11-28T19:33:04.482Z",
-      "lastSeen": "2026-11-28T19:33:04.482Z",
+      "firstSeen": "2026-11-28T19:35:22.474Z",
+      "lastSeen": "2026-11-28T19:35:22.474Z",
       "missedRuns": 0,
       "verifiedAt": null
     },
@@ -1496,8 +1528,28 @@
       "sourceName": null,
       "notes": null,
       "expectedBasis": "2026 fair: 22 August–7 September",
-      "firstSeen": "2026-11-28T19:33:04.482Z",
-      "lastSeen": "2026-11-28T19:33:04.482Z",
+      "firstSeen": "2026-11-28T19:35:22.474Z",
+      "lastSeen": "2026-11-28T19:35:22.474Z",
+      "missedRuns": 0,
+      "verifiedAt": null
+    },
+    {
+      "id": "metro-events--richmond-maritime-festival--2027",
+      "topicId": "metro-events",
+      "title": "Richmond Maritime Festival",
+      "status": "tbd",
+      "start": null,
+      "end": null,
+      "timeUtc": null,
+      "expectedMonth": "2027-08",
+      "windowLabel": "Late August; date not announced",
+      "location": "Britannia Shipyards, Richmond",
+      "sourceUrl": null,
+      "sourceName": null,
+      "notes": "Free family festival of tall ships and boats.",
+      "expectedBasis": "2026 edition: 22–23 August (Richmond Sentinel, WoodenBoat listing)",
+      "firstSeen": "2026-11-28T19:35:22.474Z",
+      "lastSeen": "2026-11-28T19:35:22.474Z",
       "missedRuns": 0,
       "verifiedAt": null
     },
