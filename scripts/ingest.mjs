@@ -9,6 +9,7 @@
 // Topics listed in the file are updated; topics not listed are left untouched.
 // --replace: throw away a listed topic's old events first (use after its rules changed).
 
+import './lib/proxy.mjs';
 import { readFile, writeFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';

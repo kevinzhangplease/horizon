@@ -6,13 +6,26 @@ import { daysBetween } from '../../lib/dates.mjs';
 const RANK = { confirmed: 3, tentative: 2, tbd: 1 };
 export const MAX_MISSED_RUNS = 2; // drop an event the AI stops reporting after this many runs
 
+// Words that say what KIND of event it is, not WHICH one ("China Open (Super 1000)" vs "Denmark Open (Super 1000)").
+const GENERIC = new Set(['open', 'super', 'finals', 'final', 'cup']);
+
+function distinctive(title) {
+  return slugTokens(title).filter((t) => !GENERIC.has(t) && !/^\d+$/.test(t));
+}
+
+function overlap(A, B) {
+  if (!A.length || !B.length) return 0;
+  const bs = new Set(B);
+  const inter = new Set(A.filter((t) => bs.has(t))).size;
+  return inter / (new Set([...A, ...B]).size);
+}
+
+/** Title similarity 0..1, judged on the distinctive words (falls back to all words if one title has none). */
 function jaccard(a, b) {
-  const A = new Set(slugTokens(a));
-  const B = new Set(slugTokens(b));
-  if (!A.size || !B.size) return 0;
-  let inter = 0;
-  for (const t of A) if (B.has(t)) inter++;
-  return inter / (A.size + B.size - inter);
+  const da = distinctive(a);
+  const db = distinctive(b);
+  if (da.length && db.length) return overlap(da, db);
+  return overlap(slugTokens(a), slugTokens(b));
 }
 
 function datesCompatible(a, b) {

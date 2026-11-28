@@ -133,3 +133,20 @@ test('cleanTopics validates and tracks rule changes', () => {
   assert.match(out[1].color, /^#[0-9A-F]{6}$/i); // invalid colour -> automatic palette colour
   assert.throws(() => cleanTopics([{ name: 'x', rules: '' }]));
 });
+
+test('different events that share generic words are never merged', () => {
+  const mk = (title, start) => normalizeEvent({ title, status: 'confirmed', start, sourceUrl: 'https://a.com/x' }, 'bwf', win).event;
+  const list = dedupe([
+    mk('China Open (Super 1000)', '2027-09-02'),
+    mk('Denmark Open (Super 1000)', '2027-10-14'),
+    mk('Indonesia Open (Super 1000)', '2027-05-27'),
+    mk('Sudirman Cup Finals', '2027-04-21'),
+  ]);
+  assert.equal(list.length, 4);
+});
+
+test('the same event under a drifting title is still merged', () => {
+  const mk = (title) => normalizeEvent({ title, status: 'confirmed', start: '2027-06-04', sourceUrl: 'https://a.com/x' }, 'f1', win).event;
+  assert.equal(dedupe([mk('Monaco Grand Prix'), mk('Formula 1 Monaco GP 2027')]).length, 1);
+  assert.equal(dedupe([mk('All England Open'), mk('All England Open (Super 1000)')]).length, 1);
+});

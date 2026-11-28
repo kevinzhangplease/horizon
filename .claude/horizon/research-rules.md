@@ -10,8 +10,9 @@ Every date must be traceable to a source. Never guess a date.
 
 ## How to find and verify
 1. **WebSearch** to find the event and its organiser/governing body. Prefer official sources: the organiser's own site, governing bodies (e.g. BWF, FIA/Formula 1, NFL/NBA, election authorities, space agencies, company newsrooms). News articles and Wikipedia are fine for leads, not for confirmation.
-2. **WebFetch the official page** and read the date on it before calling an event `confirmed`. Only then set `"sourceChecked": true`.
-3. If you could not open the source page, or it does not clearly state the date, the event is **not** confirmed.
+2. **Open the official page and read the date on it** before calling an event `confirmed`; only then set `"sourceChecked": true`. Use the WebFetch tool if you have it. If it is missing or blocked for that site, use `node scripts/readpage.mjs <url> "<regex>"` (prints the page's text, works for PDFs too; official calendars are often a linked PDF). Many sites show dates only in a graphic or a downloadable calendar: look for the PDF/calendar link on the page.
+3. If you could not open the source page, or it does not clearly state the date, the event is **not** confirmed. If many official sites cannot be opened at all (the session says the host is not allowed), tell the user their Claude Code environment needs Network access set to allow the web (environment settings), and do not mark anything confirmed meanwhile.
+4. Beware of dates that differ between sites (for example a rescheduled election): the official source wins, and say so in `notes`.
 
 ## Status (be strict)
 - `confirmed`: an official source states the exact date AND you opened that page and saw it. Needs `sourceUrl` (the specific page, not a homepage) and `sourceChecked: true`.
