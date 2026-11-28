@@ -101,3 +101,10 @@ test('finished events stay for 7 days, then go', () => {
   assert.equal(run(root, 'scripts/ingest.mjs', ['--rebuild']).status, 0);
   assert.deepEqual(read(root, 'data/events.json').events.map((e) => e.title), ['Recent GP']);
 });
+
+test('the in-app skills guide describes every skill', async () => {
+  const { SKILLS } = await import('../lib/skills.mjs');
+  const { readdirSync } = await import('node:fs');
+  const folders = readdirSync('.claude/skills').filter((d) => existsSync(`.claude/skills/${d}/SKILL.md`)).sort();
+  assert.deepEqual(SKILLS.map((s) => s.id).sort(), folders);
+});

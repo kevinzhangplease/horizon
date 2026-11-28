@@ -1,6 +1,7 @@
 import { todayIn, addDays, daysBetween, TIME_ZONE } from '/lib/dates.mjs';
 import { iconSvg } from '/lib/icons.mjs';
 import { buildICS, googleCalendarUrl, isExportable } from '/lib/ics.mjs';
+import { SKILLS } from '/lib/skills.mjs';
 import { esc, safeUrl, parse, fmt, monthName, ICON } from '/lib/format.mjs';
 
 // ---------------------------------------------------------------- state
@@ -849,6 +850,37 @@ function openSubscribe() {
   <div class="modal-foot"><button class="btn" data-modal-close>Done</button></div>`);
 }
 
+// ---------------------------------------------------------------- categories & skills guide
+function openGuide() {
+  const topics = state.topics.map((t) => {
+    const f = freshness(t);
+    const n = state.events.filter((e) => e.topicId === t.id && (!e.start || lastDayOf(e) >= today)).length;
+    const status = [t.enabled === false ? 'Hidden' : null, t.manual ? 'Personal (never researched)' : null].filter(Boolean).join(' · ');
+    return `<article class="guide-card" style="--c:${esc(t.color)}">
+      <h3>${ticon(t)}${esc(t.name)}${status ? ` <span class="badge badge-tbd">${esc(status)}</span>` : ''}</h3>
+      <p class="guide-meta">${n} event${n === 1 ? '' : 's'} · ${f.at ? `last checked ${esc(ago(f.at))}` : 'not checked yet'} · id <code>${esc(t.id)}</code></p>
+      <p><strong>Counts as a key event:</strong> ${esc(t.rules)}</p>
+      ${t.ignore ? `<p><strong>Ignored:</strong> ${esc(t.ignore)}</p>` : ''}
+    </article>`;
+  }).join('');
+  const skills = SKILLS.map((k) => `<article class="guide-card">
+      <h3><code>${esc(k.command)}</code></h3>
+      <p>${esc(k.summary)}</p>
+      <p><strong>When to use it:</strong> ${esc(k.when)}</p>
+      <p><strong>Examples:</strong></p><ul>${k.how.map((h) => `<li>${esc(h)}</li>`).join('')}</ul>
+      <p><strong>What it does:</strong> ${esc(k.does)}</p>
+    </article>`).join('');
+  openModal(`<div class="modal-inner guide">
+    <h2>Categories &amp; skills</h2>
+    <p class="fine">These are the exact definitions Claude uses when it searches. To change one, run <code>/horizon-topic edit &lt;name&gt;: …</code> in Claude Code.</p>
+    <h2 class="eyebrow dr-h">Categories · ${state.topics.length}</h2>${topics}
+    <h2 class="eyebrow dr-h">Skills · what to run, and when</h2>
+    <p class="fine">Every skill that changes data ends by publishing, so the site updates by itself a minute later. Type the command in Claude Code.</p>${skills}
+    <p class="fine">Rules every skill follows: only major events, headline days only, a date is Confirmed only after the official page was opened and read, unannounced dates stay TBD.</p>
+  </div>
+  <div class="modal-foot"><button class="btn" data-modal-close>Done</button></div>`, { wide: true });
+}
+
 // ---------------------------------------------------------------- day details
 function dayCardHtml(d, mode = 'pop', pinned = false) {
   const evs = eventsOnDay(filtered(), d).sort(byDate);
@@ -906,6 +938,7 @@ document.addEventListener('click', async (ev) => {
   if (el.dataset.pref) return setPref(el.dataset.pref, el.dataset.val);
   if (el.dataset.prefReset !== undefined) { prefs = { ...PREF_DEFAULTS }; savePrefs(); renderOptions(); return render(); }
 
+  if (el.dataset.openGuide !== undefined) { closeOptions(); return openGuide(); }
   if (el.dataset.view) return setView(el.dataset.view);
   if (el.dataset.topic && el.classList.contains('chg-row')) { state.selected = new Set([el.dataset.topic]); store.set('topics', [...state.selected]); state.view = 'dashboard'; return render(); }
   if (el.dataset.status) { state.status = el.dataset.status; return render(); }
@@ -1069,6 +1102,7 @@ function renderOptions() {
       <div class="switch-row"><span>Show events with no date yet (TBD)</span><input type="checkbox" class="toggle" data-pref-toggle="showTbd" aria-label="Show events with no date yet" ${prefs.showTbd ? 'checked' : ''}></div>
       <div class="switch-row"><span>Reduce animations</span><input type="checkbox" class="toggle" data-pref-toggle="reduceMotion" aria-label="Reduce animations" ${prefs.reduceMotion ? 'checked' : ''}></div>
     </div>
+    <div class="opt"><button type="button" class="btn btn-block" data-open-guide>Categories &amp; skills guide</button></div>
     <div class="opt"><button type="button" class="btn btn-sm reset" data-pref-reset>Reset to defaults</button></div>`;
 }
 
