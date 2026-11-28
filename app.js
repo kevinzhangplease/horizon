@@ -148,6 +148,7 @@ function render() {
   if (!state.events.length) { view.innerHTML = emptyState(); return; }
   if (state.view === 'agenda') view.innerHTML = renderAgenda(list);
   else if (state.view === 'calendar') view.innerHTML = renderCalendar(list);
+  else if (state.view === 'year') view.innerHTML = renderYear(list);
   else view.innerHTML = renderDashboard(list);
 }
 
@@ -345,6 +346,46 @@ function renderCalendar(list) {
     <div class="cal-below">${dayPanel}${tray}</div>`;
 }
 
+// ---------------------------------------------------------------- year
+// Twelve small month grids for the next 12 months. A day with events is highlighted in the topic's
+// colour; clicking a day (or a month title) opens that month in the month view.
+function renderYear(list) {
+  const start = today.slice(0, 7);
+  const months = Array.from({ length: 12 }, (_, i) => monthShift(start, i));
+  const dows = ['S', 'M', 'T', 'W', 'T', 'F', 'S'].map((d, i) => `<span class="y-dow" aria-hidden="true">${d}</span>`).join('');
+  const cards = months.map((ym) => {
+    const first = `${ym}-01`;
+    const lead = parse(first).getUTCDay();
+    const days = Number(addDays(`${monthShift(ym, 1)}-01`, -1).slice(8));
+    let cells = '<span></span>'.repeat(lead);
+    let dated = 0;
+    for (let n = 1; n <= days; n++) {
+      const d = `${ym}-${String(n).padStart(2, '0')}`;
+      const evs = eventsOnDay(list, d);
+      const past = d < today;
+      const cls = ['y-day', d === today ? 'today' : '', past ? 'past' : ''].join(' ');
+      if (!evs.length) { cells += `<span class="${cls}">${n}</span>`; continue; }
+      const colors = [...new Set(evs.map((e) => topicOf(e).color))].slice(0, 3);
+      const titles = evs.map((e) => e.title).join(', ');
+      const bg = colors.length === 1
+        ? `background:color-mix(in srgb, ${esc(colors[0])} 24%, transparent);`
+        : `background:linear-gradient(135deg, ${colors.map((c, i) => `color-mix(in srgb, ${esc(c)} 34%, transparent) ${Math.round((i / colors.length) * 100)}% ${Math.round(((i + 1) / colors.length) * 100)}%`).join(', ')});`;
+      cells += `<button type="button" class="${cls} has" data-yday="${d}" style="${bg}--c:${esc(colors[0])}" title="${esc(titles)}" aria-label="${esc(fmt(d, { month: 'long', day: 'numeric' }))}: ${evs.length} event${evs.length > 1 ? 's' : ''}">${n}</button>`;
+    }
+    const inMonth = list.filter((e) => e.start && e.start.slice(0, 7) <= ym && (e.end || e.start).slice(0, 7) >= ym);
+    dated = inMonth.length;
+    const tbd = list.filter((e) => !e.start && e.expectedMonth === ym).length;
+    const label = ym.slice(0, 4) === today.slice(0, 4) ? monthName(ym, false) : monthName(ym);
+    return `<section class="y-month">
+      <button type="button" class="y-head" data-ymonth="${ym}"><strong>${esc(label)}</strong>
+        <span class="muted">${dated ? `${dated}` : ''}${tbd ? `${dated ? ' · ' : ''}${tbd} TBD` : ''}</span></button>
+      <div class="y-grid">${dows}${cells}</div>
+    </section>`;
+  }).join('');
+  return `<div class="y-wrap">${cards}</div>
+    <p class="fine" style="margin-top:14px">Coloured days have events (several topics share the colour). Click a day or a month to see its events. TBD = expected that month, date not announced.</p>`;
+}
+
 // ---------------------------------------------------------------- drawer
 let lastFocus = null;
 function openEvent(id) {
@@ -488,6 +529,22 @@ document.addEventListener('click', async (ev) => {
     return render();
   }
   if (el.dataset.event) { ev.stopPropagation(); return openEvent(el.dataset.event); }
+  if (el.dataset.yday) {
+    state.calDay = el.dataset.yday;
+    state.calMonth = el.dataset.yday.slice(0, 7);
+    state.view = 'calendar';
+    store.set('view', 'calendar');
+    render();
+    return window.scrollTo({ top: 0 });
+  }
+  if (el.dataset.ymonth) {
+    state.calMonth = el.dataset.ymonth;
+    state.calDay = null;
+    state.view = 'calendar';
+    store.set('view', 'calendar');
+    render();
+    return window.scrollTo({ top: 0 });
+  }
   if (el.dataset.day) {
     state.calDay = state.calDay === el.dataset.day ? null : el.dataset.day;
     if (el.dataset.day.slice(0, 7) !== state.calMonth) state.calMonth = el.dataset.day.slice(0, 7);

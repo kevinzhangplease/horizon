@@ -347,3 +347,23 @@ input[type="color"].input { padding: 3px; height: 38px; }
 }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .row-title { white-space: normal; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+
+/* ---------- Year view ---------- */
+.y-wrap { display: grid; gap: 14px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@media (min-width: 640px) { .y-wrap { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (min-width: 1000px) { .y-wrap { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.y-month { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow); padding: 10px 10px 12px; }
+.y-head { all: unset; box-sizing: border-box; display: flex; justify-content: space-between; align-items: baseline; gap: 6px; width: 100%; cursor: pointer; padding: 2px 4px 8px; font-size: 14px; }
+.y-head:hover strong { text-decoration: underline; }
+.y-head:focus-visible { outline: 2px solid var(--accent); border-radius: 6px; }
+.y-head .muted { font-size: 12px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.y-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 2px; text-align: center; }
+.y-dow { font-size: 10px; color: var(--muted); padding-bottom: 2px; }
+.y-day { all: unset; box-sizing: border-box; display: grid; place-items: center; aspect-ratio: 1; font-size: 11.5px; line-height: 1; border-radius: 6px; font-variant-numeric: tabular-nums; color: var(--text-2); }
+.y-day.past { color: var(--muted); opacity: .6; }
+.y-day.today { box-shadow: inset 0 0 0 1.5px var(--accent); color: var(--text); font-weight: 700; }
+.y-day.has { cursor: pointer; color: var(--text); font-weight: 700; opacity: 1; }
+.y-day.has:hover { box-shadow: inset 0 0 0 1.5px var(--c); }
+.y-day.has:focus-visible { outline: 2px solid var(--accent); }
+.segmented .long { display: inline; }
+@media (max-width: 560px) { .segmented .long { display: none; } .segmented button { text-transform: capitalize; } }

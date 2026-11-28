@@ -23,17 +23,22 @@ const message = process.argv.slice(2).join(' ').trim() || 'Update events';
 const t = sh('npm', ['test', '--silent']);
 if (t.status !== 0) { console.error(t.stdout, t.stderr); fail('Tests failed — nothing was published.'); }
 
-// 2. Commit data changes only.
-git('add', 'data', 'calendar.ics');
-if (git('diff', '--cached', '--quiet').status === 0) { console.log('NOTHING_TO_PUBLISH'); process.exit(0); }
-const c = git('commit', '-m', message);
-if (c.status !== 0) fail(`commit failed: ${c.stderr || c.stdout}`);
-
-// 3. Work out the production branch (the repo's default branch; Vercel deploys it).
+// 2. Work out the production branch (the repo's default branch; Vercel deploys it).
 const head = out(git('rev-parse', '--abbrev-ref', 'HEAD'));
 const sym = out(git('ls-remote', '--symref', 'origin', 'HEAD'));
 const base = (sym.match(/ref: refs\/heads\/(\S+)\s+HEAD/) || [])[1];
 if (!base) fail('Could not find the repository default branch (is the network available?).');
+
+// 3. Commit data changes. If there are none, still publish any earlier commits the production branch lacks.
+git('add', 'data', 'calendar.ics');
+if (git('diff', '--cached', '--quiet').status === 0) {
+  git('fetch', 'origin', base);
+  const ahead = Number(out(git('rev-list', '--count', `origin/${base}..HEAD`)) || 0);
+  if (ahead === 0) { console.log('NOTHING_TO_PUBLISH'); process.exit(0); }
+} else {
+  const c = git('commit', '-m', message);
+  if (c.status !== 0) fail(`commit failed: ${c.stderr || c.stdout}`);
+}
 
 function pushWithRetry(args) {
   for (let i = 0; i < 4; i++) {
