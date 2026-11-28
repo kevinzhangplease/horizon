@@ -108,3 +108,9 @@ test('the in-app skills guide describes every skill', async () => {
   const folders = readdirSync('.claude/skills').filter((d) => existsSync(`.claude/skills/${d}/SKILL.md`)).sort();
   assert.deepEqual(SKILLS.map((s) => s.id).sort(), folders);
 });
+
+test('schedules file is valid and holds only Horizon tasks', () => {
+  const doc = JSON.parse(readFileSync('data/schedules.json', 'utf8'));
+  assert.ok(Array.isArray(doc.tasks));
+  for (const t of doc.tasks) { assert.ok(t.name && t.schedule && typeof t.enabled === 'boolean'); assert.ok(!/session_|trig_|cse_/.test(JSON.stringify(t)), 'no private ids'); }
+});

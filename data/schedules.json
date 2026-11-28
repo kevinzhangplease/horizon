@@ -1,0 +1,4 @@
+{
+  "note": "Scheduled Claude tasks that belong to Horizon (shown in Options > Categories & skills guide). Public site: list only Horizon tasks here, nothing private. Each item: { name, schedule, command, enabled, what }.",
+  "tasks": []
+}

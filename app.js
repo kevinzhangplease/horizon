@@ -31,6 +31,7 @@ const state = {
   hoverDay: null,
   yearMonth: today.slice(0, 7),
   changes: [],
+  schedules: [],
   status: 'all', // all | confirmed | tentative | tbd
   starred: new Set(store.get('starred', [])),
   onlyStarred: false,
@@ -84,7 +85,8 @@ function statusBadge(e) {
 // ---------------------------------------------------------------- data
 async function loadData() {
   const get = (u) => fetch(u, { cache: 'no-store' }).then((r) => (r.ok ? r.json() : null)).catch(() => null);
-  const [t, e, c] = await Promise.all([get('/data/topics.json'), get('/data/events.json'), get('/data/changes.json')]);
+  const [t, e, c, sch] = await Promise.all([get('/data/topics.json'), get('/data/events.json'), get('/data/changes.json'), get('/data/schedules.json')]);
+  state.schedules = sch?.tasks || [];
   state.topics = t?.topics || [];
   const keepFrom = addDays(today, -7); // the last week stays loaded so "Show the past 7 days" works
   state.events = (e?.events || []).filter((ev) => (ev.start
@@ -876,6 +878,10 @@ function openGuide() {
     <h2 class="eyebrow dr-h">Categories · ${state.topics.length}</h2>${topics}
     <h2 class="eyebrow dr-h">Skills · what to run, and when</h2>
     <p class="fine">Every skill that changes data ends by publishing, so the site updates by itself a minute later. Type the command in Claude Code.</p>${skills}
+    <h2 class="eyebrow dr-h">Scheduled Claude tasks</h2>
+    ${state.schedules.length ? state.schedules.map((k) => `<article class="guide-card"><h3>${esc(k.name)} <span class="badge ${k.enabled ? 'badge-new' : 'badge-tbd'}">${k.enabled ? 'On' : 'Off'}</span></h3>
+      <p><strong>Runs:</strong> ${esc(k.schedule)}</p>${k.command ? `<p><strong>Does:</strong> <code>${esc(k.command)}</code></p>` : ''}<p>${esc(k.what || '')}</p></article>`).join('')
+      : '<p class="fine">None. Horizon only updates when you run a skill yourself; nothing runs on a timer. A weekly <code>/horizon-update soon</code> could be scheduled once you have seen how much of your plan one run uses.</p>'}
     <p class="fine">Rules every skill follows: only major events, headline days only, a date is Confirmed only after the official page was opened and read, unannounced dates stay TBD.</p>
   </div>
   <div class="modal-foot"><button class="btn" data-modal-close>Done</button></div>`, { wide: true });
