@@ -22,15 +22,6 @@
           <p class="brand-sub" id="subtitle">Major events · next 12 months</p>
         </div>
       </div>
-      <div class="topbar-actions">
-        <button class="btn btn-ghost" id="subscribeBtn" type="button">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>
-          <span class="hide-sm">Subscribe</span>
-        </button>
-      </div>
-    </header>
-
-    <div class="controls">
       <div class="segmented" role="tablist" aria-label="View">
         <button role="tab" data-view="dashboard" aria-selected="true">Dashboard</button>
         <button role="tab" data-view="agenda" aria-selected="false">Agenda</button>
@@ -41,7 +32,13 @@
         <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/></svg>
         <input id="search" type="search" placeholder="Search events" autocomplete="off">
       </label>
-    </div>
+      <div class="topbar-actions">
+        <button class="btn btn-ghost" id="subscribeBtn" type="button">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>
+          <span class="hide-sm">Subscribe</span>
+        </button>
+      </div>
+    </header>
     <div class="chips" id="chips" role="group" aria-label="Filter by topic"></div>
 
     <main id="view" tabindex="-1"></main>

@@ -137,12 +137,12 @@ function renderFooter() {
   const when = new Intl.DateTimeFormat('en-CA', { timeZone: TIME_ZONE, weekday: 'short', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' }).format(d);
   const failed = Object.entries(state.meta).filter(([, m]) => m.lastError).map(([id]) => state.topics.find((t) => t.id === id)?.name || id);
   el.textContent = `Last researched ${when} (Pacific).${failed.length ? ` Last check failed for: ${failed.join(', ')} — showing previous results.` : ''}`;
-  $('#subtitle').textContent = `Major events · next 12 months · updated ${new Intl.DateTimeFormat('en-CA', { timeZone: TIME_ZONE, month: 'short', day: 'numeric' }).format(d)}`;
 }
 
 function render() {
   hidePop();
   state.hoverDay = null;
+  document.body.classList.toggle('fit', state.view === 'calendar'); // month view fits the screen
   renderTabs();
   renderChips();
   renderFooter();
@@ -335,7 +335,8 @@ function calSide(list) {
       <div class="section-head"><h2 class="eyebrow">Agenda · ${esc(monthName(ym, false))} · ${monthEvs.length}</h2></div>
       <div class="card-list">${monthEvs.map((e) => row(e)).join('') || '<div class="tray-empty">No dated events this month.</div>'}</div>
     </section>`;
-  return detail + agenda + tray;
+  const foot = `<div class="side-foot">${($('.footer')?.innerHTML || '').replace(' id="updatedLine"', '')}<p class="muted">Scroll the calendar to move between months. Hover a day to preview it; click to keep it open.</p></div>`;
+  return detail + agenda + tray + foot;
 }
 
 function renderCalendar(list) {
@@ -351,8 +352,47 @@ function renderCalendar(list) {
       </div>
     </div>
     <div class="cal-scroller" id="calScroller" tabindex="0" aria-label="Months, scroll to move between them">${months.map((ym) => monthPage(list, ym)).join('')}</div>
-    <p class="fine cal-hint">Scroll to move between months. Hover a day to preview it; click to keep it open.</p></div>
+    </div>
     <aside class="cal-side" id="calSide" aria-label="Agenda and day details">${calSide(list)}</aside></div>`;
+}
+
+/** Give each event block as many title lines as fit, so long titles end with an ellipsis instead of being cut mid-line. */
+function fitPills() {
+  const MIN = 20; // smallest comfortable block height (one line of text)
+  const GAP = 3;
+  const MORE = 16;
+  document.querySelectorAll('.cal-evs').forEach((box) => {
+    // undo a previous fit (resize)
+    box.querySelectorAll('.pill').forEach((p) => { p.style.display = ''; });
+    box.querySelectorAll('.more.gen').forEach((m) => m.remove());
+    const pills = [...box.querySelectorAll('.pill')];
+    if (!pills.length) return;
+    const existing = box.querySelector('.more');
+    const extra = existing ? Number((existing.textContent.match(/\d+/) || [0])[0]) : 0;
+    const H = box.clientHeight;
+    const fitsAll = pills.length * MIN + (pills.length - 1) * GAP + (existing ? MORE + GAP : 0) <= H;
+    if (!fitsAll) {
+      const keep = Math.max(1, Math.floor((H - MORE) / (MIN + GAP)));
+      const hidden = pills.length - keep;
+      if (hidden > 0) {
+        pills.slice(keep).forEach((p) => { p.style.display = 'none'; });
+        if (existing) existing.remove();
+        const m = document.createElement('span');
+        m.className = 'more gen';
+        m.textContent = `+${hidden + extra} more`;
+        box.appendChild(m);
+      }
+    }
+  });
+  const pills = [...document.querySelectorAll('.cal-evs .pill')].filter((p) => p.style.display !== 'none');
+  const heights = pills.map((p) => p.clientHeight); // read everything first, then write (one layout pass)
+  pills.forEach((p, i) => {
+    const t = p.querySelector('.pt');
+    if (!t) return;
+    const tiny = heights[i] < 28; // crowded cell: tighten the padding so one line still fits
+    p.style.padding = tiny ? '2px 6px' : '';
+    t.style.webkitLineClamp = String(Math.max(1, Math.floor((heights[i] - (tiny ? 4 : 10)) / 15)));
+  });
 }
 
 const reduceMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -363,6 +403,7 @@ function initCalendar() {
   if (!sc) return;
   const months = calMonths();
   sc.scrollTop = months.indexOf(state.calMonth) * sc.clientHeight;
+  fitPills();
   const cellOf = (el) => el?.closest?.('.cal-cell[data-day]');
   sc.addEventListener('mouseover', (ev) => { const c = cellOf(ev.target); if (c) setHoverDay(c.dataset.day); });
   sc.addEventListener('mouseleave', clearHoverSoon);
@@ -761,6 +802,12 @@ document.addEventListener('keydown', (ev) => {
 $('#scrim').addEventListener('click', closeDrawer);
 $('#search').addEventListener('input', (ev) => { state.query = ev.target.value; render(); });
 $('#modal').addEventListener('click', (ev) => { if (ev.target.id === 'modal') closeModal(); });
+
+let resizeTimer = null;
+window.addEventListener('resize', () => {
+  clearTimeout(resizeTimer);
+  resizeTimer = setTimeout(() => { if (state.view === 'calendar') { fitPills(); scrollToMonth(state.calMonth, false); } }, 120);
+});
 
 // ---------------------------------------------------------------- boot
 (async function boot() {

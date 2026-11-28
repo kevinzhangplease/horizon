@@ -64,11 +64,13 @@ svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width:
 [hidden] { display: none !important; }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 6px; }
 
-.app { max-width: 1120px; margin: 0 auto; padding: 20px 16px 48px; }
+.app { max-width: 1280px; margin: 0 auto; padding: 14px 16px 40px; }
 @media (min-width: 720px) { .app { padding: 32px 28px 64px; } }
 
 /* ---------- Top bar ---------- */
-.topbar { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 22px; }
+.topbar { display: flex; align-items: center; gap: 14px; margin-bottom: 12px; flex-wrap: wrap; }
+.topbar .search { flex: 1 1 200px; max-width: 380px; }
+.topbar-actions { margin-left: auto; }
 .brand { display: flex; align-items: center; gap: 12px; }
 .brand-mark {
   width: 36px; height: 36px; border-radius: 10px; background: var(--ink); position: relative; flex: none;
@@ -112,7 +114,7 @@ svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width:
 .search input { border: 0; outline: 0; background: transparent; width: 100%; color: var(--text); }
 @media (max-width: 560px) { .segmented { width: 100%; } .segmented button { flex: 1; padding: 6px 8px; } .search { max-width: none; } }
 
-.chips { display: flex; gap: 6px; margin: 14px 0 26px; overflow-x: auto; scrollbar-width: none; padding-bottom: 2px; }
+.chips { display: flex; gap: 6px; margin: 0 0 14px; overflow-x: auto; scrollbar-width: none; padding-bottom: 2px; }
 .chips::-webkit-scrollbar { display: none; }
 .chip {
   display: inline-flex; align-items: center; gap: 7px; height: 32px; padding: 0 12px; border-radius: 999px;
@@ -431,7 +433,8 @@ input[type="color"].input { padding: 3px; height: 38px; }
 /* ---------- Month view: calendar (2/3) + side pane (1/3) ---------- */
 .cal-layout { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 20px; align-items: start; }
 .cal-main { min-width: 0; }
-.cal-side { position: sticky; top: 12px; max-height: calc(100vh - 24px); overflow-y: auto; display: grid; gap: 20px; align-content: start; scrollbar-width: thin; padding: 2px; margin: -2px; }
+.cal-side { position: sticky; top: 12px; max-height: calc(100vh - 24px); overflow-y: auto; display: flex; flex-direction: column; gap: 20px; scrollbar-width: thin; padding: 2px; margin: -2px; }
+.cal-side > * { flex: none; }
 .cal-side .section-head { margin-bottom: 8px; }
 .cal-side .row { grid-template-columns: 48px 1fr auto; gap: 10px; padding: 10px 12px; }
 .cal-side .row .row-end .hide-sm { display: none; }
@@ -446,3 +449,27 @@ input[type="color"].input { padding: 3px; height: 38px; }
   .cal-layout { grid-template-columns: minmax(0, 1fr); }
   .cal-side { position: static; max-height: none; overflow: visible; margin-top: 16px; }
 }
+
+/* ---------- One top row; narrower screens wrap it ---------- */
+@media (max-width: 959px) {
+  .topbar .brand { flex: 1; }
+  .topbar-actions { order: 2; margin-left: 0; }
+  .topbar .segmented { order: 3; }
+  .topbar .search { order: 4; flex: 1 1 100%; max-width: none; }
+}
+
+/* ---------- Month view fits the screen: only the right pane scrolls ---------- */
+@media (min-width: 960px) and (min-height: 640px) {
+  body.fit { overflow: hidden; }
+  body.fit .app { height: 100dvh; display: flex; flex-direction: column; padding-bottom: 16px; }
+  body.fit .topbar, body.fit .chips { flex: none; }
+  body.fit #view { flex: 1; min-height: 0; }
+  body.fit .footer { display: none; }
+  body.fit .cal-layout { height: 100%; align-items: stretch; }
+  body.fit .cal-main { height: 100%; display: flex; flex-direction: column; min-height: 0; }
+  body.fit .cal-head { flex: none; margin-bottom: 10px; }
+  body.fit .cal-scroller { flex: 1; min-height: 0; height: auto; }
+  body.fit .cal-side { height: 100%; max-height: none; position: static; }
+}
+.side-foot { margin-top: 4px; padding-top: 14px; border-top: 1px solid var(--border); font-size: 12.5px; color: var(--text-2); display: grid; gap: 4px; }
+.side-foot p { margin: 0; }
