@@ -1,7 +1,7 @@
 // Deterministic checks applied to every event the AI proposes.
 // The AI suggests; these rules decide what is allowed onto the page.
 
-import { isISODate, isISOMonth, daysBetween } from '../../lib/dates.mjs';
+import { isISODate, isISOMonth, daysBetween, isValidZone, zonedToUtcMs } from '../../lib/dates.mjs';
 
 export const STATUSES = ['confirmed', 'tentative', 'tbd'];
 const MAX_EVENT_DAYS = 60; // e.g. Olympics ~17 days; anything longer is suspicious
@@ -59,8 +59,14 @@ export function normalizeEvent(raw, topicId, { today, windowEnd }) {
   let start = isISODate(raw.start) ? raw.start : null;
   let end = isISODate(raw.end) ? raw.end : null;
   let expectedMonth = isISOMonth(raw.expectedMonth) ? raw.expectedMonth : null;
-  const timeUtc = typeof raw.startTimeUtc === 'string' && /^([01]\d|2[0-3]):[0-5]\d$/.test(raw.startTimeUtc)
-    ? raw.startTimeUtc : null;
+  const HHMM = /^([01]\d|2[0-3]):[0-5]\d$/;
+  let timeUtc = typeof raw.startTimeUtc === 'string' && HHMM.test(raw.startTimeUtc) ? raw.startTimeUtc : null;
+  // Preferred way to give a time: the clock time printed by the official source plus its time zone.
+  const zone = isValidZone(raw.timeZone) ? raw.timeZone : null;
+  const startTime = typeof raw.startTime === 'string' && HHMM.test(raw.startTime) && zone ? raw.startTime : null;
+  const endTime = startTime && typeof raw.endTime === 'string' && HHMM.test(raw.endTime) ? raw.endTime : null;
+  let startsAt = null;
+  let endsAt = null;
 
   if (start) {
     if (end && (end < start || daysBetween(start, end) > MAX_EVENT_DAYS)) end = null;
@@ -70,6 +76,16 @@ export function normalizeEvent(raw, topicId, { today, windowEnd }) {
     if (start > windowEnd) return { event: null, reason: 'beyond 12-month window' };
     if (status === 'tbd') status = 'tentative';
     expectedMonth = start.slice(0, 7);
+    if (startTime) {
+      const ms = zonedToUtcMs(start, startTime, zone);
+      startsAt = new Date(ms).toISOString().replace('.000Z', 'Z');
+      timeUtc = startsAt.slice(11, 16);
+      if (endTime && !end) {
+        let em = zonedToUtcMs(start, endTime, zone);
+        if (em <= ms) em += 86400000; // ends after midnight
+        if (em - ms <= 16 * 3600 * 1000) endsAt = new Date(em).toISOString().replace('.000Z', 'Z');
+      }
+    } else if (timeUtc) startsAt = `${start}T${timeUtc}:00Z`;
   } else {
     status = 'tbd';
     end = null;
@@ -93,7 +109,10 @@ export function normalizeEvent(raw, topicId, { today, windowEnd }) {
     status,
     start,
     end,
-    timeUtc: start ? timeUtc : null,
+    timeUtc: start && startsAt ? timeUtc : null,
+    ...(start && startsAt ? { startsAt } : {}),
+    ...(endsAt ? { endsAt } : {}),
+    ...(start && startTime ? { startTime, timeZone: zone, ...(endTime ? { endTime } : {}) } : {}),
     expectedMonth,
     windowLabel: status === 'confirmed' ? null : cleanText(raw.expectedWindow, 60),
     location: cleanText(raw.location, 100),

@@ -8,13 +8,15 @@ REFRESH-INTERVAL;VALUE=DURATION:PT12H
 X-PUBLISHED-TTL:PT12H
 BEGIN:VEVENT
 UID:science--total-solar-eclipse--2027@horizon
-DTSTAMP:20261128T183042Z
-DTSTART;VALUE=DATE:20270802
-DTEND;VALUE=DATE:20270803
+DTSTAMP:20261128T192224Z
+DTSTART:20270802T100700Z
+DTEND:20270802T120700Z
 SUMMARY:Total solar eclipse · Science & Space
 LOCATION:Spain\, North Africa\, Middle East
 DESCRIPTION:Up to about 6 min 23 s of totality\; not visible from North Ame
- rica.\nSource: https://eclipse.gsfc.nasa.gov/OH/OH2027.html
+ rica. Time shown is the moment of greatest eclipse (NASA)\; the local time
+  varies by location along the path.\nSource: https://eclipse.gsfc.nasa.gov
+ /OH/OH2027.html
 URL:https://eclipse.gsfc.nasa.gov/OH/OH2027.html
 STATUS:CONFIRMED
 TRANSP:TRANSPARENT

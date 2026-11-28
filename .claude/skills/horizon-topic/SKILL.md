@@ -14,7 +14,7 @@ First run `node scripts/topics.mjs list` to see the existing topics and ids.
 2. If the events in this category last several days (tournaments, race weekends, conferences, festivals) and the user did not say which days to show, ask one short question: "Show the whole event, or just the key day(s) (e.g. finals weekend, race day)?" Put the answer in the `rules` text (e.g. "Show only the finals weekend, Saturday and Sunday").
 3. Turn the user's words into a clear `rules` text (what counts, with concrete examples) and an `ignore` text (what to skip), keeping their intent. Do not widen it.
 4. Pick the icon that best matches the topic from the list `node scripts/topics.mjs list` prints (for example shuttlecock, race-car, football, basketball, trophy, chip, ballot, rocket, soccer, tennis, music, film, globe, flag, atom, chart, star; use `star` or `globe` if nothing fits), then run `node scripts/topics.mjs upsert --name "<title>" --rules "<rules>" --ignore "<ignore>" --icon <icon>`
-5. Research the new topic following `.claude/horizon/research-rules.md`, write `/tmp/horizon-findings.json`, and save with `node scripts/ingest.mjs --findings /tmp/horizon-findings.json --replace`.
+5. Research the new topic, including each event's exact start time (see "Times" in the rules file), following `.claude/horizon/research-rules.md`, write `/tmp/horizon-findings.json`, and save with `node scripts/ingest.mjs --findings /tmp/horizon-findings.json --replace`.
 
 **Edit** (change a definition, name, colour, icon, or hide/show):
 1. `node scripts/topics.mjs upsert --id <id> [--name …] [--rules …] [--ignore …] [--color #RRGGBB] [--icon <icon>] [--enabled true|false]` (only the fields that change).

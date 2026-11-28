@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-28T18:30:41.028Z",
+  "generatedAt": "2026-11-28T19:22:22.441Z",
   "window": {
     "start": "2026-11-28",
     "end": "2027-11-28"
@@ -16,9 +16,10 @@
       "count": 22
     },
     "tech": {
-      "lastSuccess": "2026-11-28T16:20:19.417Z",
+      "lastSuccess": "2026-11-28T19:22:22.441Z",
       "lastError": null,
-      "count": 8
+      "count": 8,
+      "lastFull": null
     },
     "elections": {
       "lastSuccess": "2026-11-28T15:42:07.434Z",
@@ -26,9 +27,10 @@
       "count": 5
     },
     "science": {
-      "lastSuccess": "2026-11-28T15:42:07.434Z",
+      "lastSuccess": "2026-11-28T19:22:22.441Z",
       "lastError": null,
-      "count": 4
+      "count": 4,
+      "lastFull": null
     },
     "planning": {
       "lastSuccess": "2026-11-28T16:20:19.417Z",
@@ -46,7 +48,7 @@
       "count": 4
     },
     "ns-events": {
-      "lastSuccess": "2026-11-28T18:30:41.028Z",
+      "lastSuccess": "2026-11-28T19:22:22.441Z",
       "lastFull": "2026-11-28T18:30:41.028Z",
       "lastError": null,
       "count": 6
@@ -60,16 +62,21 @@
       "status": "confirmed",
       "start": "2026-11-28",
       "end": null,
-      "timeUtc": null,
+      "timeUtc": "23:00",
+      "startsAt": "2026-11-28T23:00:00Z",
+      "endsAt": "2026-11-29T04:00:00Z",
+      "startTime": "16:00",
+      "timeZone": "America/Vancouver",
+      "endTime": "21:00",
       "expectedMonth": "2026-11",
       "windowLabel": null,
       "location": "The Shipyards, foot of Lonsdale Ave, North Vancouver",
       "sourceUrl": "https://www.cnv.org/Parks-Recreation/Annual-Events/Spirit-of-the-Season",
       "sourceName": "City of North Vancouver",
       "notes": "4–9 p.m. Free family festival: tree lighting, Santa and Mrs. Claus arrive 5 p.m. by fire truck, outdoor skating, live music.",
-      "verifiedAt": "2026-11-28T18:30:41.028Z",
+      "verifiedAt": "2026-11-28T19:22:22.441Z",
       "firstSeen": "2026-11-28T18:30:41.028Z",
-      "lastSeen": "2026-11-28T18:30:41.028Z",
+      "lastSeen": "2026-11-28T19:22:22.441Z",
       "missedRuns": 0
     },
     {
@@ -79,16 +86,19 @@
       "status": "confirmed",
       "start": "2026-11-29",
       "end": null,
-      "timeUtc": null,
+      "timeUtc": "00:00",
+      "startsAt": "2026-11-30T00:00:00Z",
+      "startTime": "17:00",
+      "timeZone": "America/Vancouver",
       "expectedMonth": "2026-11",
       "windowLabel": null,
       "location": "Lynn Valley Village, North Vancouver",
       "sourceUrl": "https://lynnvalleylife.com/news-events/parade-of-trees-2026",
       "sourceName": "LynnValleyLife (Lynn Valley Community Association)",
       "notes": "Lighting ceremony 5 p.m. with face painting and children's crafts; the decorated trees stay up through the holiday season (end date not stated).",
-      "verifiedAt": "2026-11-28T18:30:41.028Z",
+      "verifiedAt": "2026-11-28T19:22:22.441Z",
       "firstSeen": "2026-11-28T18:30:41.028Z",
-      "lastSeen": "2026-11-28T18:30:41.028Z",
+      "lastSeen": "2026-11-28T19:22:22.441Z",
       "missedRuns": 0
     },
     {
@@ -137,16 +147,21 @@
       "status": "confirmed",
       "start": "2026-12-01",
       "end": null,
-      "timeUtc": null,
+      "timeUtc": "16:30",
+      "startsAt": "2026-12-01T16:30:00Z",
+      "endsAt": "2026-12-01T18:45:00Z",
+      "startTime": "08:30",
+      "timeZone": "America/Los_Angeles",
+      "endTime": "10:45",
       "expectedMonth": "2026-12",
       "windowLabel": null,
       "location": "Las Vegas",
       "sourceUrl": "https://aws.amazon.com/events/reinvent/sessions/keynotes/",
       "sourceName": "AWS",
       "notes": "Tuesday 8:30–10:45 AM PT with Matt Garman. The full conference runs 30 Nov–4 Dec.",
-      "verifiedAt": "2026-11-28T16:20:19.417Z",
+      "verifiedAt": "2026-11-28T19:22:22.441Z",
       "firstSeen": "2026-11-28T16:20:19.417Z",
-      "lastSeen": "2026-11-28T16:20:19.417Z",
+      "lastSeen": "2026-11-28T19:22:22.441Z",
       "missedRuns": 0
     },
     {
@@ -909,16 +924,19 @@
       "status": "confirmed",
       "start": "2027-08-02",
       "end": null,
-      "timeUtc": null,
+      "timeUtc": "10:07",
+      "startsAt": "2027-08-02T10:07:00Z",
+      "startTime": "10:07",
+      "timeZone": "UTC",
       "expectedMonth": "2027-08",
       "windowLabel": null,
       "location": "Spain, North Africa, Middle East",
       "sourceUrl": "https://eclipse.gsfc.nasa.gov/OH/OH2027.html",
       "sourceName": "NASA",
-      "notes": "Up to about 6 min 23 s of totality; not visible from North America.",
-      "verifiedAt": "2026-11-28T15:42:07.434Z",
+      "notes": "Up to about 6 min 23 s of totality; not visible from North America. Time shown is the moment of greatest eclipse (NASA); the local time varies by location along the path.",
+      "verifiedAt": "2026-11-28T19:22:22.441Z",
       "firstSeen": "2026-11-28T15:42:07.434Z",
-      "lastSeen": "2026-11-28T15:42:07.434Z",
+      "lastSeen": "2026-11-28T19:22:22.441Z",
       "missedRuns": 0
     },
     {

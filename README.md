@@ -25,6 +25,7 @@ Each run uses your Claude plan's usage, not a separate bill. A full `/horizon-up
 - **Registration & deadlines**: early-bird and registration dates attached to events (mainly Planning).
 - **Shareable links**: the address bar holds the view, filters, month, pinned day and open event, so any page can be bookmarked or sent to someone.
 - **Starred events**, status filter, optional "past 7 days", per-category calendar feeds (Subscribe), density / text size / contrast options, and offline support (the last copy opens without a connection).
+- **Exact times**: each event's start (and end) time sits next to its date on cards, rows and the details panel, shown in Pacific time or your device's time (Options), with the local time at the event underneath when it differs. Times are only recorded when the official page states them.
 - Small tags: **derived** (the headline day was worked out from the official dates), and for TBD events the **basis** of the expected month.
 
 - **Phone layout**: switches on by itself on small screens (bottom tab bar, one-row filters, tap a day for a bottom sheet, swipe sideways to change month). Options > Layout can force Phone or Desktop.

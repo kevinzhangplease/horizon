@@ -28,7 +28,15 @@ Derive the headline day from the official dates (for example a tournament that e
 - `tbd`: expected within the window but no date announced. `start` = null. Give `expectedMonth` (YYYY-MM, from past editions) and `expectedWindow` (for example "Usually early June; date not announced").
 
 ## Event fields (JSON)
-`title` (short, specific, with the edition or year if that is how it is known, e.g. "Monaco Grand Prix", "Super Bowl LXI"), `status`, `start` (YYYY-MM-DD or null), `end` (YYYY-MM-DD or null; last day for multi-day events), `startTimeUtc` ("HH:MM" or null; only for single events with an official start time), `expectedMonth`, `expectedWindow`, `location`, `sourceUrl`, `sourceName` (e.g. "Formula 1"), `sourceChecked` (true only if you opened the page), `notes` (one short sentence or null).
+`title` (short, specific, with the edition or year if that is how it is known, e.g. "Monaco Grand Prix", "Super Bowl LXI"), `status`, `start` (YYYY-MM-DD or null), `end` (YYYY-MM-DD or null; last day for multi-day events), `startTime`, `endTime`, `timeZone` (see Times above), `expectedMonth`, `expectedWindow`, `location`, `sourceUrl`, `sourceName` (e.g. "Formula 1"), `sourceChecked` (true only if you opened the page), `notes` (one short sentence or null).
+
+## Times (find the exact time whenever you can)
+The site shows each event's time next to its date, so look for the start time (and end time) on the official page every time you open it, for every event that has one.
+- Give `startTime` (24-hour "HH:MM", the clock time as printed on the official page, in that place's own time), `endTime` if the page gives one, and `timeZone` (an IANA name such as `America/Vancouver`, `America/Los_Angeles`, `Europe/Madrid`, `Asia/Tokyo`, or `UTC`). A time without a time zone is ignored. The site converts it to the viewer's time zone and also shows the local time at the event.
+- Use the time of the **headline day** you are listing (kickoff, race start, keynote start, ceremony). For a multi-day event give the opening time of the first day.
+- Only record a time the page actually states for that date. If the page lists no time yet, leave the time out; do not estimate. A race's start time normally appears once the official session timetable is published.
+- When you re-check an event, send all of its fields again (times, `derived`, `related`, `expectedBasis`), because what you send replaces what was saved.
+- Old style `startTimeUtc` still works but prefer `startTime` + `timeZone`.
 
 ## Extra fields (optional, fill when they apply)
 - `derived: true` when the headline day (for example the finals weekend, or a Saturday race) was worked out from the official dates rather than stated on the page. The site shows a small "derived" tag.

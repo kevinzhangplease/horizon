@@ -571,6 +571,13 @@ button.chg-row:hover { background: var(--surface-2); }
 .guide-meta { color: var(--muted); font-size: 12.5px !important; }
 .guide code, .fine code { font-size: .92em; background: var(--surface-2); padding: 1px 5px; border-radius: 5px; }
 .modal.wide .guide { max-height: 72vh; overflow-y: auto; }
+.when { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; margin: 4px 0 2px; font-size: 16px; font-weight: 600; }
+.when svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; vertical-align: -3px; margin-right: 6px; color: var(--muted); }
+.when-time { color: var(--accent); }
+.when-time svg { color: var(--accent); }
+.when-sub { color: var(--muted); font-size: 13.5px; margin: 0 0 12px; min-height: 0; }
+.when-sub:empty { display: none; }
+.datebox .tm { display: block; font-size: 10.5px; font-weight: 600; color: var(--accent); margin-top: 2px; white-space: nowrap; }
 .opt-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
 .opt-pair .btn { justify-content: center; }
 

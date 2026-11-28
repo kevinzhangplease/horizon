@@ -56,12 +56,19 @@ function dateRange(e, { long = false } = {}) {
   return `${fmt(e.start, { ...wd, month: 'short', day: 'numeric' })} – ${fmt(e.end, { ...wd, month: 'short', day: 'numeric', ...(yr || long ? { year: 'numeric' } : {}) })}`;
 }
 
+/** The event's start (and end) time in the viewer's chosen time zone, plus the clock time at the event itself when that differs. */
 function localTime(e) {
-  if (!e.timeUtc || !e.start) return null;
-  const d = new Date(`${e.start}T${e.timeUtc}:00Z`);
-  const t = new Intl.DateTimeFormat('en-US', { ...tzOpt(), hour: 'numeric', minute: '2-digit', timeZoneName: 'short' }).format(d);
+  const at = e.startsAt || (e.timeUtc && e.start ? `${e.start}T${e.timeUtc}:00Z` : null);
+  if (!at || !e.start) return null;
+  const d = new Date(at);
+  const f = (date, zone, name) => new Intl.DateTimeFormat('en-US', { ...(zone ? { timeZone: zone } : tzOpt()), hour: 'numeric', minute: '2-digit', ...(name ? { timeZoneName: 'short' } : {}) }).format(date);
+  const short = f(d);
+  const end = e.endsAt ? new Date(e.endsAt) : null;
+  const time = end ? `${short.replace(/ ?[AP]M$/, (m) => (f(end).endsWith(m.trim()) ? '' : m))} – ${f(end, null, true)}` : f(d, null, true);
   const day = new Intl.DateTimeFormat('en-CA', { ...tzOpt(), weekday: 'short', month: 'short', day: 'numeric' }).format(d);
-  return { time: t, day };
+  let atEvent = null;
+  if (e.timeZone && f(d, e.timeZone) !== short) atEvent = `${f(d, e.timeZone, true)} at the event`;
+  return { time, short, day, atEvent, sameDay: day === new Intl.DateTimeFormat('en-CA', { timeZone: 'UTC', weekday: 'short', month: 'short', day: 'numeric' }).format(parse(e.start)) };
 }
 
 function relative(e) {
@@ -154,6 +161,7 @@ function attentionItems() {
     if (e.status === 'tbd' && e.expectedMonth && monthIndex(e.expectedMonth) - nowM <= 1) items.push({ e, text: `Expected ${monthName(e.expectedMonth)} but no date announced yet`, rank: 2 });
     else if (e.status === 'tentative' && e.start && daysBetween(today, e.start) <= 90 && daysBetween(today, e.start) >= 0) items.push({ e, text: `Still unverified, ${daysBetween(today, e.start)} days away`, rank: 1 });
     if (e.linkState === 'dead') items.push({ e, text: 'Source link no longer opens', rank: 0 });
+    if (e.status === 'confirmed' && e.start && !e.startsAt && !e.timeUtc && e.start >= today && daysBetween(today, e.start) <= 14) items.push({ e, text: `Starts in ${daysBetween(today, e.start)} days, start time not listed`, rank: 4 });
   }
   for (const t of enabledTopics()) {
     const f = freshness(t);
@@ -266,12 +274,13 @@ function emptyState(msg) {
 function row(e, { showRelative = true } = {}) {
   const t = topicOf(e);
   const rel = relative(e);
+  const rowTime = e.start ? localTime(e) : null;
   let box;
   if (e.start) {
     const multi = e.end && e.end !== e.start;
     box = `<span class="mon">${fmt(e.start, { month: 'short' })}</span>
       <span class="day">${fmt(e.start, { day: 'numeric' })}</span>
-      <span class="wd">${multi ? `to ${fmt(e.end, e.end.slice(0, 7) === e.start.slice(0, 7) ? { day: 'numeric' } : { month: 'short', day: 'numeric' })}` : fmt(e.start, { weekday: 'short' })}</span>`;
+      <span class="wd">${multi ? `to ${fmt(e.end, e.end.slice(0, 7) === e.start.slice(0, 7) ? { day: 'numeric' } : { month: 'short', day: 'numeric' })}` : fmt(e.start, { weekday: 'short' })}</span>${rowTime ? `<span class="tm">${esc(rowTime.short)}</span>` : ''}`;
   } else {
     box = `<span class="mon">${e.expectedMonth ? fmt(`${e.expectedMonth}-01`, { month: 'short' }) : 'Later'}</span><span class="day small">TBD</span>`;
   }
@@ -313,7 +322,7 @@ function renderDashboard(list) {
           </div>
           <div class="hero-foot">
             <div class="countdown">${big}</div>
-            <div class="hero-date num">${esc(dateRange(hero, { long: true }))}${lt ? `<br><span class="muted">Starts ${esc(lt.time)}</span>` : ''}</div>
+            <div class="hero-date num">${esc(dateRange(hero, { long: true }))}${lt ? ` · <strong>${esc(lt.time)}</strong>` : ''}</div>
           </div>
         </button>
         <div class="next-list">${rest.slice(0, 4).map((e) => row(e)).join('') || '<div class="tray-empty">Nothing else dated yet.</div>'}</div>
@@ -346,7 +355,7 @@ function renderDashboard(list) {
     const lt = localTime(e);
     const sub = [e.location, e.status !== 'confirmed' ? e.windowLabel : null].filter(Boolean).join(' · ');
     return `${divider}<tr data-event="${esc(e.id)}" tabindex="0">
-      <td class="c-date">${esc(dateRange(e))}${lt && !e.end ? `<span class="muted"> · ${esc(lt.time.replace(/ (PST|PDT)$/, ''))}</span>` : ''}</td>
+      <td class="c-date">${esc(dateRange(e))}${lt ? `<span class="muted"> · ${esc(lt.time.replace(/ (PST|PDT)$/, ''))}</span>` : ''}</td>
       <td class="c-title">${esc(e.title)}${sub ? `<span class="sub">${esc(sub)}</span>` : ''}</td>
       <td class="c-topic"><span class="inline">${ticon(t)}${esc(t.name)}</span></td>
       <td class="c-status">${changeBadge(e)}${statusBadge(e)}</td>
@@ -401,7 +410,7 @@ function renderNextPerTopic(list) {
     return `<button class="np" data-event="${esc(next.id)}" style="--c:${esc(t.color)}">
       <span class="np-top">${ticon(t)}<span>${esc(t.name)}</span></span>
       <span class="np-title">${esc(next.title)}</span>
-      <span class="np-meta num">${esc(dateRange(next))}${rel ? ` · ${esc(rel.label)}` : ''}</span></button>`;
+      <span class="np-meta num">${esc(dateRange(next))}${localTime(next) ? ` · ${esc(localTime(next).short)}` : ''}${rel ? ` · ${esc(rel.label)}` : ''}</span></button>`;
   }).join('');
   if (!cards) return '';
   return `<section class="section" aria-labelledby="npHead"><div class="section-head"><h2 class="eyebrow" id="npHead">Next up in each category</h2></div><div class="np-grid">${cards}</div></section>`;
@@ -757,10 +766,7 @@ function openEvent(id, { fromUrl = false } = {}) {
   if (e.status === 'tbd') callout = `<div class="callout tbd"><strong>Date not announced yet</strong>${esc(e.windowLabel || (e.expectedMonth ? `Expected around ${monthName(e.expectedMonth)}.` : 'Expected within the next 12 months.'))}${e.expectedBasis ? `<br><span class="muted">Basis: ${esc(e.expectedBasis)}. Not an official announcement.</span>` : '<br><span class="muted">Estimate from past editions, not an official announcement.</span>'}</div>`;
   if (e.linkState === 'dead') callout += '<div class="callout tentative"><strong>Source link is broken</strong>The page this date came from no longer opens.</div>';
 
-  const facts = [
-    `<div class="fact">${ICON.cal}<div><div>${esc(dateRange(e, { long: true }))}</div>${rel ? `<div class="label">${esc(rel.label)}</div>` : ''}</div></div>`,
-  ];
-  if (lt) facts.push(`<div class="fact">${ICON.clock}<div><div>Starts ${esc(lt.time)}</div><div class="label">${esc(lt.day)} · ${esc(tzLabel())}</div></div></div>`);
+  const facts = [];
   if (e.location) facts.push(`<div class="fact">${ICON.pin}<div>${esc(e.location)}</div></div>`);
   if (src) facts.push(`<div class="fact">${ICON.link}<div><a href="${esc(src)}" target="_blank" rel="noopener noreferrer">${esc(e.sourceName || host)}</a><div class="label">${esc(host)}</div></div></div>`);
   if (e.previousStart) facts.push(`<div class="fact">${ICON.info}<div>Date changed — previously ${esc(fmt(e.previousStart, { month: 'short', day: 'numeric', year: 'numeric' }))}</div></div>`);
@@ -781,6 +787,8 @@ function openEvent(id, { fromUrl = false } = {}) {
       <button class="btn btn-ghost icon-btn" data-close aria-label="Close">${ICON.close}</button>
     </div>
     <h2 id="drawerTitle">${esc(e.title)}</h2>
+    <div class="when"><span class="when-date">${ICON.cal}${esc(dateRange(e, { long: true }))}</span>${lt ? `<span class="when-time">${ICON.clock}${esc(lt.time)}</span>` : ''}</div>
+    <div class="when-sub">${[lt?.atEvent, rel?.label, e.start && !lt ? 'Start time not listed' : null].filter(Boolean).map(esc).join(' · ')}</div>
     ${callout}
     <div class="facts">${facts.join('')}</div>
     <div class="drawer-actions">
@@ -923,8 +931,8 @@ function dayCardHtml(d, mode = 'pop', pinned = false) {
     const t = topicOf(e);
     const days = e.end && e.end !== e.start ? daysBetween(e.start, e.end) + 1 : 1;
     const dayOf = days > 1 ? `Day ${daysBetween(e.start, d) + 1} of ${days}` : null;
-    const lt = days === 1 ? localTime(e) : null;
-    const meta = [t.name, e.location, dayOf, lt ? `Starts ${lt.time}` : null].filter(Boolean).map(esc).join(' · ');
+    const lt = e.start === d ? localTime(e) : null; // a time applies to the first day
+    const meta = [t.name, lt ? lt.time : null, e.location, dayOf].filter(Boolean).map(esc).join(' · ');
     const note = e.status !== 'confirmed' && e.windowLabel ? `<span class="dp-note">${esc(e.windowLabel)}</span>` : '';
     const attrs = pane ? ` data-event="${esc(e.id)}" role="button" tabindex="0"` : '';
     return `<div class="dp-row"${attrs} style="--c:${esc(t.color)}">

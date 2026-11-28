@@ -9,7 +9,7 @@
 import { readFile, writeFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
-import { isISODate } from '../lib/dates.mjs';
+import { isISODate, isValidZone, zonedToUtcMs } from '../lib/dates.mjs';
 import { makeId, isHttpUrl } from './lib/validate.mjs';
 import { sortEvents } from './lib/merge.mjs';
 import { writeFeeds } from './lib/outputs.mjs';
@@ -39,11 +39,23 @@ async function main() {
     if (!title || !isISODate(start)) throw new Error('Need --title and --start YYYY-MM-DD.');
     if (end && (!isISODate(end) || end < start)) throw new Error('--end must be a date on or after --start.');
     const url = val('--url');
+    const tm = val('--time');
+    const etm = val('--end-time');
+    const zone = val('--tz') || 'America/Vancouver';
+    if (tm && (!/^([01]\d|2[0-3]):[0-5]\d$/.test(tm) || !isValidZone(zone))) throw new Error('--time must be HH:MM (24-hour) and --tz a real time zone name.');
+    const iso = (ms) => new Date(ms).toISOString().replace('.000Z', 'Z');
+    let startsAt = null, endsAt = null;
+    if (tm) {
+      const ms = zonedToUtcMs(start, tm, zone);
+      startsAt = iso(ms);
+      if (etm && /^([01]\d|2[0-3]):[0-5]\d$/.test(etm) && !end) { let em = zonedToUtcMs(start, etm, zone); if (em <= ms) em += 86400000; endsAt = iso(em); }
+    }
     const now = new Date().toISOString();
     const event = {
       id: makeId(topicId, title, start.slice(0, 4)), topicId, title: title.slice(0, 140), status: 'confirmed', personal: true,
       start, end: end && end !== start ? end : null, timeUtc: null, expectedMonth: start.slice(0, 7), windowLabel: null,
       location: val('--location') || null, sourceUrl: isHttpUrl(url) ? url : null, sourceName: isHttpUrl(url) ? 'Your link' : 'Added by you',
+      ...(startsAt ? { startsAt, timeUtc: startsAt.slice(11, 16), startTime: tm, timeZone: zone, ...(endsAt ? { endsAt, endTime: etm } : {}) } : {}),
       notes: val('--notes') || null, verifiedAt: now, firstSeen: now, lastSeen: now, missedRuns: 0,
     };
     if (doc.events.some((e) => e.id === event.id)) throw new Error(`An event with id ${event.id} already exists.`);

@@ -114,3 +114,41 @@ test('schedules file is valid and holds only Horizon tasks', () => {
   assert.ok(Array.isArray(doc.tasks));
   for (const t of doc.tasks) { assert.ok(t.name && t.schedule && typeof t.enabled === 'boolean'); assert.ok(!/session_|trig_|cse_/.test(JSON.stringify(t)), 'no private ids'); }
 });
+
+test('exact times: clock time + zone become an exact moment; calendar export uses it', async () => {
+  const { normalizeEvent } = await import('../scripts/lib/validate.mjs');
+  const { zonedToUtcMs } = await import('../lib/dates.mjs');
+  const { buildICS } = await import('../lib/ics.mjs');
+  const win = { today: '2026-11-28', windowEnd: '2027-11-28' };
+  const base = { title: 'Madrid Final', status: 'confirmed', start: '2027-06-05', sourceUrl: 'https://x.es', sourceChecked: true };
+  // Europe/Madrid is UTC+2 in June, Los Angeles is UTC-7
+  assert.equal(new Date(zonedToUtcMs('2027-06-05', '21:00', 'Europe/Madrid')).toISOString(), '2027-06-05T19:00:00.000Z');
+  assert.equal(new Date(zonedToUtcMs('2027-06-05', '21:00', 'America/Los_Angeles')).toISOString(), '2027-06-06T04:00:00.000Z');
+  let e = normalizeEvent({ ...base, startTime: '21:00', endTime: '23:30', timeZone: 'Europe/Madrid' }, 'sports', win).event;
+  assert.equal(e.startsAt, '2027-06-05T19:00:00Z');
+  assert.equal(e.endsAt, '2027-06-05T21:30:00Z');
+  assert.match(buildICS([e], {}), /DTSTART:20270605T190000Z[\s\S]*DTEND:20270605T213000Z/);
+  // a time without a zone is ignored, not guessed
+  e = normalizeEvent({ ...base, startTime: '21:00' }, 'sports', win).event;
+  assert.ok(!e.startsAt && !e.startTime);
+  // a bad zone is ignored too
+  e = normalizeEvent({ ...base, startTime: '21:00', timeZone: 'Mars/Olympus' }, 'sports', win).event;
+  assert.ok(!e.startsAt);
+  // legacy UTC times still work
+  e = normalizeEvent({ ...base, startTimeUtc: '13:00' }, 'sports', win).event;
+  assert.equal(e.startsAt, '2027-06-05T13:00:00Z');
+  // personal event with a time
+  const root = scratch();
+  const r = run(root, 'scripts/event.mjs', ['add', '--topic', 'f1', '--title', 'Dinner', '--start', '2027-02-01', '--time', '18:30', '--tz', 'Europe/Madrid']);
+  assert.match(r.stdout, /Added/, r.stderr);
+  assert.equal(read(root, 'data/events.json').events[0].startsAt, '2027-02-01T17:30:00Z');
+});
+
+test('data safety: a saved exact time always has a valid zone and matching UTC time', () => {
+  const { events } = JSON.parse(readFileSync('data/events.json', 'utf8'));
+  for (const e of events.filter((x) => x.startsAt)) {
+    assert.ok(e.start && e.startsAt.startsWith('20'), `${e.id}: bad startsAt`);
+    assert.equal(e.startsAt.slice(11, 16), e.timeUtc, `${e.id}: timeUtc mismatch`);
+    if (e.startTime) assert.ok(e.timeZone, `${e.id}: time without zone`);
+  }
+});
