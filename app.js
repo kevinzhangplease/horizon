@@ -140,6 +140,7 @@ function renderFooter() {
 }
 
 function render() {
+  hidePop();
   renderTabs();
   renderChips();
   renderFooter();
@@ -496,6 +497,92 @@ function openSubscribe() {
   </div>
   <div class="modal-foot"><button class="btn" data-modal-close>Done</button></div>`);
 }
+
+// ---------------------------------------------------------------- hover card
+// A card that appears when the pointer rests on a calendar day (month or year view) that has events.
+const canHover = window.matchMedia('(hover: hover)').matches;
+const pop = document.createElement('div');
+pop.className = 'daypop';
+pop.setAttribute('role', 'tooltip');
+pop.hidden = true;
+document.body.appendChild(pop);
+let popTimer = null;
+let popFor = null;
+
+function dayCardHtml(d) {
+  const evs = eventsOnDay(filtered(), d).sort(byDate);
+  if (!evs.length) return null;
+  const colors = [...new Set(evs.map((e) => topicOf(e).color))];
+  const rows = evs.slice(0, 6).map((e) => {
+    const t = topicOf(e);
+    const days = e.end && e.end !== e.start ? daysBetween(e.start, e.end) + 1 : 1;
+    const dayOf = days > 1 ? `Day ${daysBetween(e.start, d) + 1} of ${days}` : null;
+    const lt = days === 1 ? localTime(e) : null;
+    const meta = [t.name, e.location, dayOf, lt ? `Starts ${lt.time}` : null].filter(Boolean).map(esc).join(' · ');
+    const note = e.status !== 'confirmed' && e.windowLabel ? `<span class="dp-note">${esc(e.windowLabel)}</span>` : '';
+    return `<div class="dp-row" style="--c:${esc(t.color)}">
+      <span class="dp-ic">${iconSvg(t.icon)}</span>
+      <span class="dp-main"><span class="dp-title">${esc(e.title)}</span><span class="dp-meta">${meta}</span>${note}</span>
+      ${statusBadge(e)}
+    </div>`;
+  }).join('');
+  const more = evs.length > 6 ? `<div class="dp-more">+${evs.length - 6} more</div>` : '';
+  return `<div class="dp-bar" style="background:${colors.length === 1 ? esc(colors[0]) : `linear-gradient(90deg, ${colors.map(esc).join(', ')})`}"></div>
+    <div class="dp-head"><strong>${esc(fmt(d, { weekday: 'long', month: 'long', day: 'numeric' }))}</strong>
+      <span>${evs.length} event${evs.length > 1 ? 's' : ''}</span></div>
+    <div class="dp-list">${rows}${more}</div>
+    <div class="dp-foot">Click for details</div>`;
+}
+
+function showPop(cell) {
+  const d = cell.dataset.day || cell.dataset.yday;
+  const html = d && dayCardHtml(d);
+  if (!html) return hidePop();
+  popFor = cell;
+  pop.innerHTML = html;
+  pop.style.visibility = 'hidden';
+  pop.hidden = false;
+  const r = cell.getBoundingClientRect();
+  const w = pop.offsetWidth;
+  const h = pop.offsetHeight;
+  const gap = 10;
+  let x = r.right + gap;
+  let y = r.top + r.height / 2 - h / 2;
+  if (x + w > window.innerWidth - 8) x = r.left - w - gap; // flip to the left
+  if (x < 8) { // narrow window: centre under (or over) the day instead
+    x = r.left + r.width / 2 - w / 2;
+    y = r.bottom + gap;
+    if (y + h > window.innerHeight - 8) y = r.top - h - gap;
+  }
+  x = Math.max(8, Math.min(window.innerWidth - w - 8, x));
+  y = Math.max(8, Math.min(window.innerHeight - h - 8, y));
+  pop.style.left = `${x}px`;
+  pop.style.top = `${y}px`;
+  pop.style.visibility = '';
+}
+
+function hidePop() {
+  clearTimeout(popTimer);
+  pop.hidden = true;
+  popFor = null;
+}
+
+const dayCell = (el) => el?.closest?.('[data-day], [data-yday]');
+if (canHover) {
+  document.addEventListener('mouseover', (ev) => {
+    const cell = dayCell(ev.target);
+    if (!cell || cell === popFor) return;
+    clearTimeout(popTimer);
+    popTimer = setTimeout(() => showPop(cell), 110);
+  });
+  document.addEventListener('mouseout', (ev) => {
+    const cell = dayCell(ev.target);
+    if (cell && !cell.contains(ev.relatedTarget)) hidePop();
+  });
+}
+document.addEventListener('focusin', (ev) => { const c = dayCell(ev.target); if (c) showPop(c); });
+document.addEventListener('focusout', (ev) => { if (dayCell(ev.target)) hidePop(); });
+window.addEventListener('scroll', hidePop, { passive: true });
 
 // ---------------------------------------------------------------- events
 function setView(v) {
