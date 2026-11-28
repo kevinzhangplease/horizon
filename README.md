@@ -7,7 +7,7 @@ A personal page that lists the major events coming up in the next 12 months, for
 | Part | What it does | Cost |
 |---|---|---|
 | **GitHub repo** (the filing cabinet) | Stores your topics (`data/topics.json`) and the researched events (`data/events.json`). Every change is saved in the history. | Free |
-| **GitHub Action** (the researcher) | Every Monday and Thursday, or when you press **Update all**, it asks Google Gemini, which can search the web, for each topic's events. Fixed rules then check the answers (see below) and save the results. | Free |
+| **GitHub Action** (the researcher) | Every Monday and Thursday, or when you press **Update all**, it asks Claude (with web search), for each topic's events. Fixed rules then check the answers (see below) and save the results. | Free |
 | **Vercel** (the notice board) | Hosts the website. It republishes automatically whenever the data changes. | Free |
 
 **Checks run on every AI answer (fixed rules, no AI):**
@@ -23,21 +23,25 @@ A personal page that lists the major events coming up in the next 12 months, for
 
 ## One-time setup (about 15 minutes)
 
-You'll create three accounts or keys. None of them needs a credit card.
+You'll create three accounts or keys. Only the Anthropic one involves money, and only what you pre-load.
 
-### Step 1: Get a free Gemini API key
-1. Go to **https://aistudio.google.com** and sign in with any Google account. A separate account just for this is fine.
-2. Click **Get API key**, then **Create API key**.
-3. Copy the key (it starts with `AIza…`) and keep it somewhere safe for the next step.
-4. ⚠️ Don't add billing or upgrade. Without billing, Google can't charge you.
+### Step 1: Get an Anthropic (Claude) API key — this pays for the research
+The researcher uses Claude Sonnet 5.5 with its built-in web search. **This is the one part that costs money**, and only what you load onto the account.
+1. Go to **https://platform.claude.com** and sign up or log in. This is separate from a Claude chat subscription.
+2. **Billing**: buy a small amount of prepaid credit (for example US$10). Leave **auto-reload off**. When the credit runs out, updates simply stop; nothing is billed beyond what you loaded.
+3. **API keys** → **Create key**. Name it `horizon` and copy it (starts with `sk-ant-…`).
+4. Optional safety net: under Settings → Limits, set a monthly spend limit.
+
+**Expected cost:** web search is $10 per 1,000 searches, plus Sonnet 5.5 at $2 / $10 per million tokens in/out. Each update run prints its estimated cost in the log, and stops itself at about $3 per run (change with the `MAX_SPEND_USD` variable). Your real monthly figure will be known after the first runs.
 
 ### Step 2: Put the key into GitHub (as a secret)
 1. Open your repo on GitHub: `github.com/<your-username>/horizon`.
-2. Click **Settings** (top bar), then **Secrets and variables** → **Actions** (left menu).
-3. Click **New repository secret**.
-   - Name: `GEMINI_API_KEY`
+2. **Settings** → **Secrets and variables** → **Actions** → **New repository secret**.
+   - Name: `ANTHROPIC_API_KEY`
    - Secret: paste the key
-4. Click **Add secret**.
+3. **Add secret**.
+
+*(Gemini still works as a fallback if no Anthropic key is set, but Google's free tier no longer includes web search for new keys.)*
 
 ### Step 3: Create a GitHub token so the website can save edits
 This lets the website's Edit and Update buttons talk to GitHub. It works only for this one repo.
@@ -84,7 +88,8 @@ This lets the website's Edit and Update buttons talk to GitHub. It works only fo
 ## Troubleshooting
 - **"Site not fully set up"** → one of the Step 4 variables is missing in Vercel (Project → Settings → Environment Variables). Redeploy after adding it.
 - **Update failed** → the edit bar has a "See details" link to the GitHub log. Each topic's line shows what was accepted and rejected.
-- **AI model problems** → the researcher asks Google which models your key can use and picks the newest free "flash" model automatically, so retired models fix themselves. To force a specific one: GitHub → Settings → Secrets and variables → Actions → **Variables** → add `GEMINI_MODEL`.
+- **"no credit left" / "key rejected"** → check the Anthropic Console billing page, or replace the `ANTHROPIC_API_KEY` secret.
+- **AI model problems (Gemini fallback only)** → the researcher asks Google which models your key can use and picks the newest free "flash" model automatically, so retired models fix themselves. To force a specific one: GitHub → Settings → Secrets and variables → Actions → **Variables** → add `GEMINI_MODEL`.
 - **Token expired** → create a new one (Step 3) and replace `GITHUB_TOKEN` in Vercel.
 
 ## For developers

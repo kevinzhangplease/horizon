@@ -29,11 +29,15 @@ jobs:
         with:
           node-version: 22
 
+      - name: Install
+        run: npm ci
+
       - name: Run tests
         run: npm test
 
       - name: Research and verify events
         env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GEMINI_MODEL: ${{ vars.GEMINI_MODEL }}
           TOPIC: ${{ github.event.inputs.topic }}

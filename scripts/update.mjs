@@ -17,6 +17,7 @@ import { buildICS } from '../lib/ics.mjs';
 import { normalizeEvent, extractJsonArray } from './lib/validate.mjs';
 import { mergeTopic, applyVerdicts, applyLinkResults, sortEvents, isPast } from './lib/merge.mjs';
 import { rankModels, classifyError, errorSummary, quotaDetails } from './lib/gemini.mjs';
+import { askClaude, emptyUsage, costOf, CLAUDE_MODEL } from './lib/claude.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const TOPICS_FILE = path.join(ROOT, 'data/topics.json');
@@ -25,7 +26,10 @@ const ICS_FILE = path.join(ROOT, 'calendar.ics');
 
 // Only used if Google's model list can't be read. The real choice is made by asking the API.
 const FALLBACK_MODELS = ['gemini-flash-latest'];
-const PAUSE_MS = Number(process.env.GEMINI_PAUSE_MS || 7000); // stay under free-tier per-minute limits
+const PROVIDER = process.env.LLM_PROVIDER || (process.env.ANTHROPIC_API_KEY ? 'claude' : 'gemini');
+const PAUSE_MS = Number(process.env.GEMINI_PAUSE_MS || (PROVIDER === 'claude' ? 3000 : 7000)); // gentle on rate limits
+const MAX_SPEND_USD = Number(process.env.MAX_SPEND_USD || 3); // Claude only: stop starting new topics past this estimate
+const spend = emptyUsage();
 const VERIFY_BATCH = 12;
 const TIME_BUDGET_MS = Number(process.env.TIME_BUDGET_MIN || 22) * 60000; // stop starting new topics after this
 
@@ -43,6 +47,12 @@ const log = (...a) => console.log(...a);
 // ---------- Gemini ----------
 let fixture = null;
 let workingModel = null;
+
+// One entry point for the researcher: Claude (if a key is set) or Gemini.
+async function askModel(prompt, fixtureKey, kind = 'research') {
+  if (fixture || PROVIDER !== 'claude') return askGemini(prompt, fixtureKey);
+  return askClaude(prompt, { maxSearches: kind === 'verify' ? 4 : 8, usage: spend });
+}
 
 async function askGemini(prompt, fixtureKey) {
   if (fixture) {
@@ -235,7 +245,7 @@ async function main() {
   // Start from saved events, minus deleted topics and anything already over.
   let all = (saved.events || []).filter((e) => topicIds.has(e.topicId) && !isPast(e, today));
   const before = all.length;
-  log(`Horizon update · today ${today} · window to ${window.end} · ${targets.length} topic(s)`);
+  log(`Horizon update · today ${today} · window to ${window.end} · ${targets.length} topic(s) · AI: ${fixture ? 'sample data' : PROVIDER === 'claude' ? CLAUDE_MODEL : 'Gemini'}`);
 
   const topicsById = Object.fromEntries(topics.map((t) => [t.id, t]));
   const eventsOut = OUT ? path.resolve(OUT) : EVENTS_FILE;
@@ -260,12 +270,17 @@ async function main() {
       log(`\n⏱ Time budget reached — skipping ${skipped} topic(s) this run (their previous events are kept).`);
       break;
     }
+    if (PROVIDER === 'claude' && !fixture && costOf(spend) > MAX_SPEND_USD) {
+      skipped = targets.length - idx;
+      log(`\n💲 Spending cap reached (~$${costOf(spend).toFixed(2)} of $${MAX_SPEND_USD}) — skipping ${skipped} topic(s); their previous events are kept.`);
+      break;
+    }
     if (idx > 0) await sleep(fixture ? 0 : PAUSE_MS);
     log(`\n▶ ${topic.name}`);
     const prevMeta = meta[topic.id] || {};
     meta[topic.id] = { ...prevMeta, lastAttempt: runAt };
     try {
-      const { text, groundedHosts } = await askGemini(researchPrompt(topic, today, window.end), topic.id);
+      const { text, groundedHosts } = await askModel(researchPrompt(topic, today, window.end), topic.id, 'research');
       const rawItems = extractJsonArray(text);
       if (!rawItems) throw new Error('Could not read a JSON list from the AI answer');
 
@@ -295,7 +310,7 @@ async function main() {
         await sleep(fixture ? 0 : PAUSE_MS);
         try {
           const items = batch.map((e) => ({ id: e.id, title: e.title, start: e.start, end: e.end }));
-          const { text: vText } = await askGemini(verifyPrompt(items, today), 'verify');
+          const { text: vText } = await askModel(verifyPrompt(items, today), 'verify', 'verify');
           applyVerdicts(batch, extractJsonArray(vText) || [], runAt);
         } catch (e) {
           log(`   ! second check failed: ${e.message}`);
@@ -309,6 +324,7 @@ async function main() {
       log(`   AI items: ${rawItems.length} · accepted: ${fresh.length} · rejected: ${JSON.stringify(rejected)}`);
       log(`   kept from before: ${stats.keptFromBefore} · dropped (no longer reported): ${stats.droppedMissing}`);
       log(`   double-checked: ${changed.length} · result: ${JSON.stringify(counts)}`);
+      if (PROVIDER === 'claude' && !fixture) log(`   spend so far: ~$${costOf(spend).toFixed(2)} (${spend.searches} searches, ${spend.input + spend.cacheRead} tokens in, ${spend.output} out)`);
       successes++;
       await save();
     } catch (e) {
@@ -320,6 +336,7 @@ async function main() {
   }
 
   const sorted = await save();
+  if (PROVIDER === 'claude' && !fixture) log(`\nEstimated cost of this run: ~$${costOf(spend).toFixed(2)} (${spend.searches} web searches, ${spend.calls} requests).`);
   log(`\nTotal events: ${before} before → ${sorted.length} after · ${successes} topic(s) updated, ${failures} failed, ${skipped} skipped.`);
   if (DRY_RUN && !OUT) log('(dry run — nothing written)');
   else log(`Wrote ${path.relative(ROOT, eventsOut)}${DRY_RUN ? '' : ' and calendar.ics'}`);
