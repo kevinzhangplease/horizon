@@ -2,7 +2,7 @@
 // Manage topics (categories) in data/topics.json.
 //
 //   node scripts/topics.mjs list
-//   node scripts/topics.mjs upsert --name "Cricket" --rules "…" [--ignore "…"] [--id cricket] [--color #0EA5A4] [--enabled true|false]
+//   node scripts/topics.mjs upsert --name "Cricket" --rules "…" [--ignore "…"] [--id cricket] [--color #0EA5A4] [--icon shuttlecock] [--enabled true|false]
 //   node scripts/topics.mjs remove --id cricket
 //
 // upsert adds a topic, or updates the one with the same --id (only the fields you give are changed).
@@ -11,6 +11,7 @@ import { readFile, writeFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
 import { cleanTopics, slugify } from '../lib/topics.mjs';
+import { ICON_NAMES } from '../lib/icons.mjs';
 import { buildICS } from '../lib/ics.mjs';
 import { sortEvents } from './lib/merge.mjs';
 
@@ -33,7 +34,8 @@ async function main() {
   const topics = doc.topics || [];
 
   if (cmd === 'list') {
-    for (const t of topics) console.log(`${t.id}\t${t.enabled === false ? '(hidden) ' : ''}${t.name}\n   counts: ${t.rules}\n   ignore: ${t.ignore || '-'}`);
+    console.log(`Icons available: ${ICON_NAMES.join(', ')}\n`);
+    for (const t of topics) console.log(`${t.id}\t${t.enabled === false ? '(hidden) ' : ''}${t.name}  [icon: ${t.icon || 'calendar'}]\n   counts: ${t.rules}\n   ignore: ${t.ignore || '-'}`);
     return;
   }
 
@@ -42,6 +44,7 @@ async function main() {
     const id = val('--id') || (name ? slugify(name) : undefined);
     const existing = topics.find((t) => t.id === id);
     if (!existing && !name) throw new Error('A new topic needs --name (and --rules).');
+    if (val('--icon') !== undefined && !ICON_NAMES.includes(val('--icon'))) throw new Error(`Unknown icon "${val('--icon')}". Choose one of: ${ICON_NAMES.join(', ')}`);
     const merged = {
       ...(existing || {}),
       id,
@@ -49,6 +52,7 @@ async function main() {
       ...(val('--rules') !== undefined ? { rules: val('--rules') } : {}),
       ...(val('--ignore') !== undefined ? { ignore: val('--ignore') } : {}),
       ...(val('--color') !== undefined ? { color: val('--color') } : {}),
+      ...(val('--icon') !== undefined ? { icon: val('--icon') } : {}),
       ...(val('--enabled') !== undefined ? { enabled: val('--enabled') !== 'false' } : {}),
     };
     const list = existing ? topics.map((t) => (t.id === id ? merged : t)) : [...topics, merged];

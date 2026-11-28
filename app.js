@@ -1,4 +1,5 @@
 import { todayIn, addDays, daysBetween, TIME_ZONE } from '/lib/dates.mjs';
+import { iconSvg } from '/lib/icons.mjs';
 import { buildICS, googleCalendarUrl, isExportable } from '/lib/ics.mjs';
 
 // ---------------------------------------------------------------- state
@@ -23,6 +24,7 @@ const state = {
 const $ = (s, el = document) => el.querySelector(s);
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const safeUrl = (u) => { try { const x = new URL(u); return /^https?:$/.test(x.protocol) ? x.href : null; } catch { return null; } };
+const ticon = (t) => `<span class="ticon" style="--c:${esc(t.color)}">${iconSvg(t.icon)}</span>`;
 const topicOf = (e) => state.topics.find((t) => t.id === e.topicId) || { name: e.topicId, color: '#94A3B8' };
 
 // ---------------------------------------------------------------- formatting
@@ -119,7 +121,7 @@ function renderChips() {
   $('#chips').innerHTML = [
     `<button class="chip" data-topic="" aria-pressed="${all}">All <span class="count">${base.length}</span></button>`,
     ...enabledTopics().map((t) => `<button class="chip" data-topic="${esc(t.id)}" aria-pressed="${state.selected.has(t.id)}">
-      <span class="dot" style="--c:${esc(t.color)}"></span>${esc(t.name)} <span class="count">${count(t.id)}</span></button>`),
+      ${ticon(t)}${esc(t.name)} <span class="count">${count(t.id)}</span></button>`),
   ].join('');
 }
 
@@ -167,7 +169,7 @@ function row(e, { showRelative = true } = {}) {
   } else {
     box = `<span class="mon">${e.expectedMonth ? fmt(`${e.expectedMonth}-01`, { month: 'short' }) : 'Later'}</span><span class="day small">TBD</span>`;
   }
-  const meta = [`<span class="dot" style="--c:${esc(t.color)}"></span>${esc(t.name)}`];
+  const meta = [`${ticon(t)}${esc(t.name)}`];
   if (e.location) meta.push(esc(e.location));
   if (e.status !== 'confirmed' && e.windowLabel) meta.push(esc(e.windowLabel));
   const end = [statusBadge(e)];
@@ -198,7 +200,7 @@ function renderDashboard(list) {
       <div class="spotlight">
         <button class="hero" data-event="${esc(hero.id)}" style="--c:${esc(t.color)}">
           <div>
-            <div class="hero-topic"><span class="dot" style="--c:${esc(t.color)}"></span>${esc(t.name)} ${statusBadge(hero)}</div>
+            <div class="hero-topic">${ticon(t)}${esc(t.name)} ${statusBadge(hero)}</div>
             <h2>${esc(hero.title)}</h2>
             <div class="hero-meta">${esc(hero.location || '')}</div>
           </div>
@@ -234,7 +236,7 @@ function renderDashboard(list) {
     return `${divider}<tr data-event="${esc(e.id)}" tabindex="0">
       <td class="c-date">${esc(dateRange(e))}${lt && !e.end ? `<span class="muted"> · ${esc(lt.time.replace(/ (PST|PDT)$/, ''))}</span>` : ''}</td>
       <td class="c-title">${esc(e.title)}${sub ? `<span class="sub">${esc(sub)}</span>` : ''}</td>
-      <td class="c-topic"><span class="inline"><span class="dot" style="--c:${esc(t.color)}"></span>${esc(t.name)}</span></td>
+      <td class="c-topic"><span class="inline">${ticon(t)}${esc(t.name)}</span></td>
       <td class="c-status">${statusBadge(e)}</td>
     </tr>`;
   }).join('');
@@ -304,9 +306,9 @@ function renderCalendar(list) {
     const d = addDays(gridStart, i);
     const evs = eventsOnDay(list, d).sort(byDate);
     const cls = ['cal-cell', d.slice(0, 7) !== ym ? 'out' : '', d === today ? 'today' : '', d === state.calDay ? 'selected' : ''].join(' ');
-    const pills = evs.slice(0, 3).map((e) => `<span class="pill ${e.status}" role="button" data-event="${esc(e.id)}" style="--c:${esc(topicOf(e).color)}" title="${esc(e.title)}"><span class="dot"></span><span>${esc(e.title)}</span></span>`).join('');
+    const pills = evs.slice(0, 3).map((e) => `<span class="pill ${e.status}" role="button" data-event="${esc(e.id)}" style="--c:${esc(topicOf(e).color)}" title="${esc(e.title)}">${ticon(topicOf(e))}<span>${esc(e.title)}</span></span>`).join('');
     const more = evs.length > 3 ? `<span class="more">+${evs.length - 3} more</span>` : '';
-    const dots = evs.length ? `<span class="cal-dots">${evs.slice(0, 4).map((e) => `<span class="dot" style="--c:${esc(topicOf(e).color)}"></span>`).join('')}</span>` : '';
+    const dots = evs.length ? `<span class="cal-dots">${evs.slice(0, 4).map((e) => ticon(topicOf(e))).join('')}</span>` : '';
     cells += `<div class="${cls}" data-day="${d}" role="button" tabindex="0" aria-label="${esc(fmt(d, { weekday: 'long', month: 'long', day: 'numeric' }))}${evs.length ? `, ${evs.length} event${evs.length > 1 ? 's' : ''}` : ''}"><span class="cal-num">${Number(d.slice(8))}</span>${pills}${more}${dots}</div>`;
   }
 
@@ -374,7 +376,7 @@ function openEvent(id) {
   const drawer = $('#drawer');
   drawer.innerHTML = `
     <div class="drawer-top">
-      <span class="hero-topic"><span class="dot" style="--c:${esc(t.color)}"></span>${esc(t.name)}</span>
+      <span class="hero-topic">${ticon(t)}${esc(t.name)}</span>
       <button class="btn btn-ghost icon-btn" data-close aria-label="Close">${ICON.close}</button>
     </div>
     <h2 id="drawerTitle">${esc(e.title)}</h2>

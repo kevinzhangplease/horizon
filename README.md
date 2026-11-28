@@ -12,7 +12,7 @@ Open this repository in **Claude Code** (on the web at claude.ai/code, or on you
 |---|---|
 | `/horizon-update` | Re-researches every topic (or just ones you name, e.g. `/horizon-update formula 1`), verifies dates against official pages, saves, and deploys. |
 | `/horizon-topic add Cricket: the ICC World Cup final only` | Adds a category with your definition of a "key event", researches it, and deploys. |
-| `/horizon-topic edit Tech: also include Nvidia GTC` | Changes a definition (re-researches that topic) or a name/colour/visibility, and deploys. |
+| `/horizon-topic edit Tech: also include Nvidia GTC` | Changes a definition (re-researches that topic) or a name/colour/icon/visibility, and deploys. |
 | `/horizon-topic remove Elections` | Deletes a category and its events (asks you first), and deploys. |
 
 To fix a single wrong event, just ask Claude in the same session ("move the Monaco GP to June 7th"); it follows the rules in `CLAUDE.md` and deploys.
@@ -25,7 +25,7 @@ An event is shown as confirmed only if it has a source link and Claude opened th
 
 ## What's where
 
-- `data/topics.json` your topics and their "key event" definitions
+- `data/topics.json` your topics, their colour and icon, and their "key event" definitions
 - `data/events.json` and `calendar.ics` the researched events and the calendar feed
 - `index.html`, `app.js`, `styles.css` the website
 - `.claude/skills/` the two skills · `.claude/horizon/` their rules

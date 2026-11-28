@@ -5,6 +5,8 @@ import { normalizeEvent, extractJsonArray, makeId } from '../scripts/lib/validat
 import { mergeTopic, applyVerdicts, applyLinkResults, dedupe } from '../scripts/lib/merge.mjs';
 import { buildICS, googleCalendarUrl } from '../lib/ics.mjs';
 import { cleanTopics } from '../lib/topics.mjs';
+import { ICON_NAMES, ICONS, iconSvg } from '../lib/icons.mjs';
+import { readFileSync } from 'node:fs';
 
 const today = '2026-11-27';
 const win = { today, windowEnd: windowFor(today).end };
@@ -149,4 +151,13 @@ test('the same event under a drifting title is still merged', () => {
   const mk = (title) => normalizeEvent({ title, status: 'confirmed', start: '2027-06-04', sourceUrl: 'https://a.com/x' }, 'f1', win).event;
   assert.equal(dedupe([mk('Monaco Grand Prix'), mk('Formula 1 Monaco GP 2027')]).length, 1);
   assert.equal(dedupe([mk('All England Open'), mk('All England Open (Super 1000)')]).length, 1);
+});
+
+test('every saved topic has a valid icon, and icons are validated', () => {
+  const topics = JSON.parse(readFileSync('data/topics.json', 'utf8')).topics;
+  for (const t of topics) assert.ok(ICON_NAMES.includes(t.icon), `${t.id} has icon "${t.icon}"`);
+  const out = cleanTopics([{ name: 'A', rules: 'x', icon: 'shuttlecock' }, { name: 'B', rules: 'x', icon: 'nonsense' }, { name: 'C', rules: 'x' }], [], 'now');
+  assert.deepEqual(out.map((t) => t.icon), ['shuttlecock', 'calendar', 'calendar']);
+  assert.match(iconSvg('does-not-exist'), /<svg/); // a typo never breaks the page
+  assert.ok(Object.keys(ICONS).length >= 12);
 });
