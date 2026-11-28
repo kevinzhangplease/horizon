@@ -25,6 +25,12 @@ Each run uses your Claude plan's usage, not a separate bill. A full `/horizon-up
 - **Registration & deadlines**: for categories you attend in person (Planning, NS events, Metro Events), every update looks for registration, early-bird and ticket dates. Dated ones appear on the calendar, agenda and day pane as dashed "Deadline" blocks, on the event row, in calendar feeds, and in Needs attention when 3 weeks away.
 - **Shareable links**: the address bar holds the view, filters, month, pinned day and open event, so any page can be bookmarked or sent to someone.
 - **Starred events**, status filter, optional "past 7 days", per-category calendar feeds (Subscribe), density / text size / contrast options, and offline support (the last copy opens without a connection).
+- **Going / Maybe / Not going** on every event (saved in your browser). The "Mine" filter shows your Going and Maybe events, Not-going events are hidden, deadlines for events you are going to jump to the top of Needs attention, and clashes between your events are flagged. Your answers can be downloaded as a calendar file from Subscribe.
+- **School days off and holidays**: North Vancouver School District days off (Pro-D days, winter and spring break) and BC statutory holidays shade the month and year views, explain themselves in the day pane, and tag kids' events that fall on a day off (data/calendar-layer.json, updated yearly).
+- **Family details**: Kids badge, cost, ages, indoor/outdoor, and a "This weekend" filter for kids' events from Friday to Sunday.
+- **Where to watch** and **results** (for events that finished in the last week) appear in the details panel when found.
+- **Printable month**: the Print button on the month view makes a one-page fridge calendar.
+- **Auto-roll**: when an annual event ends, a "date not announced" placeholder for next year is created automatically, with this year's dates as the evidence.
 - **Exact times**: each event's start (and end) time sits next to its date on cards, rows and the details panel, shown in Pacific time or your device's time (Options), with the local time at the event underneath when it differs. Times are only recorded when the official page states them.
 - Small tags: **derived** (the headline day was worked out from the official dates), and for TBD events the **basis** of the expected month.
 

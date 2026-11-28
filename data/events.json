@@ -1,74 +1,78 @@
 {
-  "generatedAt": "2026-11-28T20:05:53.313Z",
+  "generatedAt": "2026-11-28T20:20:58.283Z",
   "window": {
     "start": "2026-11-28",
     "end": "2027-11-28"
   },
   "topics": {
     "bwf": {
-      "lastSuccess": "2026-11-28T15:52:29.609Z",
+      "lastSuccess": "2026-11-28T20:20:58.283Z",
       "lastError": null,
-      "count": 8
+      "count": 8,
+      "lastFull": null
     },
     "f1": {
-      "lastSuccess": "2026-11-28T15:52:29.609Z",
+      "lastSuccess": "2026-11-28T20:20:58.283Z",
       "lastError": null,
-      "count": 22
+      "count": 22,
+      "lastFull": null
     },
     "tech": {
-      "lastSuccess": "2026-11-28T19:25:18.408Z",
+      "lastSuccess": "2026-11-28T20:20:58.283Z",
       "lastError": null,
       "count": 8,
       "lastFull": null
     },
     "elections": {
-      "lastSuccess": "2026-11-28T15:42:07.434Z",
+      "lastSuccess": "2026-11-28T20:20:58.283Z",
       "lastError": null,
-      "count": 5
+      "count": 5,
+      "lastFull": null
     },
     "science": {
-      "lastSuccess": "2026-11-28T19:25:18.408Z",
+      "lastSuccess": "2026-11-28T20:20:58.283Z",
       "lastError": null,
       "count": 4,
       "lastFull": null
     },
     "planning": {
-      "lastSuccess": "2026-11-28T20:05:47.927Z",
+      "lastSuccess": "2026-11-28T20:20:58.283Z",
       "lastError": null,
       "count": 3,
       "lastFull": null
     },
     "sc2": {
-      "lastSuccess": "2026-11-28T16:20:19.417Z",
+      "lastSuccess": "2026-11-28T20:20:58.283Z",
       "lastError": null,
-      "count": 2
+      "count": 2,
+      "lastFull": null
     },
     "sports": {
-      "lastSuccess": "2026-11-28T19:33:03.464Z",
+      "lastSuccess": "2026-11-28T20:20:58.283Z",
       "lastError": null,
       "count": 8,
       "lastFull": null
     },
     "ns-events": {
-      "lastSuccess": "2026-11-28T20:05:47.927Z",
+      "lastSuccess": "2026-11-28T20:20:58.283Z",
       "lastFull": "2026-11-28T19:35:22.591Z",
       "lastError": null,
       "count": 8
     },
     "architecture-urban-design": {
-      "lastSuccess": "2026-11-28T19:33:04.482Z",
+      "lastSuccess": "2026-11-28T20:20:58.283Z",
       "lastFull": "2026-11-28T19:33:04.482Z",
       "lastError": null,
       "count": 2
     },
     "film": {
-      "lastSuccess": "2026-11-28T19:33:14.894Z",
+      "lastSuccess": "2026-11-28T20:20:58.283Z",
       "lastFull": "2026-11-28T19:33:14.894Z",
       "lastError": null,
       "count": 10
     },
     "metro-events": {
-      "lastSuccess": "2026-11-28T20:05:53.313Z",
+      "lastSuccess": "2026-11-28T20:20:58.283Z",
       "lastFull": "2026-11-28T19:35:22.474Z",
       "lastError": null,
       "count": 12
@@ -89,9 +93,13 @@
       "sourceUrl": "https://www.vancouverchristmasmarket.com/",
       "sourceName": "Vancouver Christmas Market",
       "notes": null,
-      "verifiedAt": "2026-11-28T19:35:22.474Z",
+      "kids": true,
+      "annual": true,
+      "cost": "From $7.99",
+      "setting": "outdoor",
+      "verifiedAt": "2026-11-28T20:20:58.283Z",
       "firstSeen": "2026-11-28T19:35:22.474Z",
-      "lastSeen": "2026-11-28T19:35:22.474Z",
+      "lastSeen": "2026-11-28T20:20:58.283Z",
       "missedRuns": 0
     },
     {
@@ -108,6 +116,10 @@
       "sourceUrl": "https://www.capbridge.com/events/canyon-lights/",
       "sourceName": "Capilano Suspension Bridge Park",
       "notes": "Daily 11 a.m.–10 p.m., last entry 9 p.m., closed 25 December.",
+      "kids": true,
+      "annual": true,
+      "cost": "From $29",
+      "setting": "outdoor",
       "related": [
         {
           "label": "Tickets",
@@ -118,7 +130,7 @@
         }
       ],
       "firstSeen": "2026-11-28T19:35:22.591Z",
-      "lastSeen": "2026-11-28T20:05:47.927Z",
+      "lastSeen": "2026-11-28T20:20:58.283Z",
       "missedRuns": 0,
       "verifiedAt": null
     },
@@ -136,6 +148,9 @@
       "sourceUrl": "https://vancouver.ca/news-calendar/vandusen-festival-of-lights-returns-nov-2026.aspx",
       "sourceName": "City of Vancouver",
       "notes": "Daily 4–10 p.m. except 25 December; timed-entry tickets. The City page blocked automated reading.",
+      "kids": true,
+      "annual": true,
+      "setting": "outdoor",
       "related": [
         {
           "label": "Timed-entry tickets",
@@ -146,7 +161,7 @@
         }
       ],
       "firstSeen": "2026-11-28T19:35:22.474Z",
-      "lastSeen": "2026-11-28T20:05:47.927Z",
+      "lastSeen": "2026-11-28T20:20:58.283Z",
       "missedRuns": 0,
       "verifiedAt": null
     },
@@ -169,9 +184,14 @@
       "sourceUrl": "https://www.cnv.org/Parks-Recreation/Annual-Events/Spirit-of-the-Season",
       "sourceName": "City of North Vancouver",
       "notes": "4–9 p.m. Free family festival: tree lighting, Santa and Mrs. Claus arrive 5 p.m. by fire truck, outdoor skating, live music.",
-      "verifiedAt": "2026-11-28T19:35:22.591Z",
+      "kids": true,
+      "annual": true,
+      "cost": "Free",
+      "ages": "All ages",
+      "setting": "outdoor",
+      "verifiedAt": "2026-11-28T20:20:58.283Z",
       "firstSeen": "2026-11-28T19:35:22.591Z",
-      "lastSeen": "2026-11-28T19:35:22.591Z",
+      "lastSeen": "2026-11-28T20:20:58.283Z",
       "missedRuns": 0
     },
     {
@@ -191,9 +211,12 @@
       "sourceUrl": "https://lynnvalleylife.com/news-events/parade-of-trees-2026",
       "sourceName": "LynnValleyLife (Lynn Valley Community Association)",
       "notes": "Lighting ceremony 5 p.m. with face painting and children's crafts; the decorated trees stay up through the holiday season (end date not stated).",
-      "verifiedAt": "2026-11-28T19:35:22.591Z",
+      "kids": true,
+      "annual": true,
+      "setting": "outdoor",
+      "verifiedAt": "2026-11-28T20:20:58.283Z",
       "firstSeen": "2026-11-28T19:35:22.591Z",
-      "lastSeen": "2026-11-28T19:35:22.591Z",
+      "lastSeen": "2026-11-28T20:20:58.283Z",
       "missedRuns": 0
     },
     {
@@ -210,12 +233,10 @@
       "sourceUrl": "https://www.lamoncloa.gob.es/lang/en/presidente/news/Paginas/2026/20261005-institutional-statement.aspx",
       "sourceName": "Spanish Government (La Moncloa)",
       "notes": "Snap election called on 5 Oct 2026.",
-      "verifiedAt": "2026-11-28T15:42:07.434Z",
+      "verifiedAt": "2026-11-28T20:20:58.283Z",
       "firstSeen": "2026-11-28T15:42:07.434Z",
-      "lastSeen": "2026-11-28T15:42:07.434Z",
-      "missedRuns": 0,
-      "linkCheckedAt": "2026-11-28T19:24:13.934Z",
-      "linkState": "ok"
+      "lastSeen": "2026-11-28T20:20:58.283Z",
+      "missedRuns": 0
     },
     {
       "id": "ns-events--dundarave-festival-lights--2026",
@@ -231,9 +252,13 @@
       "sourceUrl": null,
       "sourceName": null,
       "notes": "Free waterfront display of decorated Christmas trees with Saturday family events.",
+      "kids": true,
+      "annual": true,
+      "cost": "Free",
+      "setting": "outdoor",
       "expectedBasis": "2025 edition: lights 29 Nov–6 Jan, Saturday events through December (event listing, not opened)",
       "firstSeen": "2026-11-28T19:35:22.591Z",
-      "lastSeen": "2026-11-28T19:35:22.591Z",
+      "lastSeen": "2026-11-28T20:20:58.283Z",
       "missedRuns": 0,
       "verifiedAt": null
     },
@@ -256,12 +281,10 @@
       "sourceUrl": "https://aws.amazon.com/events/reinvent/sessions/keynotes/",
       "sourceName": "AWS",
       "notes": "Tuesday 8:30–10:45 AM PT with Matt Garman. The full conference runs 30 Nov–4 Dec.",
-      "verifiedAt": "2026-11-28T19:22:22.441Z",
+      "verifiedAt": "2026-11-28T20:20:58.283Z",
       "firstSeen": "2026-11-28T16:20:19.417Z",
-      "lastSeen": "2026-11-28T19:22:22.441Z",
-      "missedRuns": 0,
-      "linkCheckedAt": "2026-11-28T19:24:13.934Z",
-      "linkState": "ok"
+      "lastSeen": "2026-11-28T20:20:58.283Z",
+      "missedRuns": 0
     },
     {
       "id": "bwf--world-tour-finals--2026",
@@ -277,13 +300,12 @@
       "sourceUrl": "https://bwfworldtourfinals.bwfbadminton.com/info/",
       "sourceName": "BWF World Tour Finals",
       "notes": "Finals weekend (Sat–Sun). Full event runs 9–13 December 2026.",
-      "verifiedAt": "2026-11-28T15:52:29.609Z",
-      "firstSeen": "2026-11-28T15:52:29.609Z",
-      "lastSeen": "2026-11-28T15:52:29.609Z",
-      "missedRuns": 0,
+      "annual": true,
       "derived": true,
-      "linkCheckedAt": "2026-11-28T19:24:13.934Z",
-      "linkState": "ok"
+      "verifiedAt": "2026-11-28T20:20:58.283Z",
+      "firstSeen": "2026-11-28T15:52:29.609Z",
+      "lastSeen": "2026-11-28T20:20:58.283Z",
+      "missedRuns": 0
     },
     {
       "id": "ns-events--deep-cove-bonfire-carol-ships--2026",
@@ -299,9 +321,13 @@
       "sourceUrl": null,
       "sourceName": null,
       "notes": "Community bonfire, lanterns and live music while the carol ships pass by.",
+      "kids": true,
+      "annual": true,
+      "cost": "Free",
+      "setting": "outdoor",
       "expectedBasis": "2025 edition: Sat 6 Dec at Panorama Park (event listing, not opened)",
       "firstSeen": "2026-11-28T19:35:22.591Z",
-      "lastSeen": "2026-11-28T19:35:22.591Z",
+      "lastSeen": "2026-11-28T20:20:58.283Z",
       "missedRuns": 0,
       "verifiedAt": null
     },
@@ -319,12 +345,10 @@
       "sourceUrl": "https://inecnigeria.org/",
       "sourceName": "INEC (Nigeria)",
       "notes": "Some sites still show the earlier February date; INEC's own site shows 16 Jan.",
-      "verifiedAt": "2026-11-28T15:42:07.434Z",
+      "verifiedAt": "2026-11-28T20:20:58.283Z",
       "firstSeen": "2026-11-28T15:42:07.434Z",
-      "lastSeen": "2026-11-28T15:42:07.434Z",
-      "missedRuns": 0,
-      "linkCheckedAt": "2026-11-28T19:24:13.934Z",
-      "linkState": "ok"
+      "lastSeen": "2026-11-28T20:20:58.283Z",
+      "missedRuns": 0
     },
     {
       "id": "film--sundance-film-festival--2027",
@@ -340,9 +364,10 @@
       "sourceUrl": "https://www.sundance.org/blogs/2027-sundance-film-festival-to-take-place-january-21-31-in-boulder-colorado/",
       "sourceName": "Sundance Institute",
       "notes": "First edition in Boulder after decades in Park City.",
-      "verifiedAt": "2026-11-28T19:33:14.894Z",
+      "annual": true,
+      "verifiedAt": "2026-11-28T20:20:58.283Z",
       "firstSeen": "2026-11-28T19:33:14.894Z",
-      "lastSeen": "2026-11-28T19:33:14.894Z",
+      "lastSeen": "2026-11-28T20:20:58.283Z",
       "missedRuns": 0
     },
     {
@@ -359,13 +384,12 @@
       "sourceUrl": "https://res.cloudinary.com/badminton/images/v1782784055/wordpress_assets_test/BWF-World-Tour-Calendar-2027-2028/BWF-World-Tour-Calendar-2027-2028.pdf",
       "sourceName": "BWF World Tour Calendar 2027–28",
       "notes": "Finals weekend (Sat–Sun). Full event runs 21–31 January 2027.",
-      "verifiedAt": "2026-11-28T15:52:29.609Z",
-      "firstSeen": "2026-11-28T15:52:29.609Z",
-      "lastSeen": "2026-11-28T15:52:29.609Z",
-      "missedRuns": 0,
+      "annual": true,
       "derived": true,
-      "linkCheckedAt": "2026-11-28T19:24:13.934Z",
-      "linkState": "ok"
+      "verifiedAt": "2026-11-28T20:20:58.283Z",
+      "firstSeen": "2026-11-28T15:52:29.609Z",
+      "lastSeen": "2026-11-28T20:20:58.283Z",
+      "missedRuns": 0
     },
     {
       "id": "metro-events--dine-out-vancouver--2027",
@@ -381,6 +405,7 @@
       "sourceUrl": null,
       "sourceName": null,
       "notes": null,
+      "annual": true,
       "expectedBasis": "2026 edition: 21 January–8 February (a third-party listing suggests 19 Jan–12 Feb 2027, unconfirmed)",
       "related": [
         {
@@ -392,7 +417,7 @@
         }
       ],
       "firstSeen": "2026-11-28T19:35:22.474Z",
-      "lastSeen": "2026-11-28T20:05:53.313Z",
+      "lastSeen": "2026-11-28T20:20:58.283Z",
       "missedRuns": 0,
       "verifiedAt": null
     },
@@ -405,17 +430,15 @@
       "end": null,
       "timeUtc": null,
       "expectedMonth": "2027-01",
-      "windowLabel": "ESA earlier said end of 2026; latest ESA material points to ",
+      "windowLabel": "ESA earlier said end of 2026; latest ESA material points to",
       "location": "French Guiana (Ariane 6)",
       "sourceUrl": "https://www.esa.int/Science_Exploration/Space_Science/Plato/Planet_hunter_Plato_to_fly_on_Ariane_6",
       "sourceName": "ESA",
       "notes": null,
       "firstSeen": "2026-11-28T15:42:07.434Z",
-      "lastSeen": "2026-11-28T15:42:07.434Z",
+      "lastSeen": "2026-11-28T20:20:58.283Z",
       "missedRuns": 0,
-      "verifiedAt": null,
-      "linkCheckedAt": "2026-11-28T19:24:13.934Z",
-      "linkState": "ok"
+      "verifiedAt": null
     },
     {
       "id": "film--golden-globe-awards--2027",
@@ -431,9 +454,10 @@
       "sourceUrl": null,
       "sourceName": null,
       "notes": null,
+      "annual": true,
       "expectedBasis": "Awards calendars list it for January 2027, date to be determined",
       "firstSeen": "2026-11-28T19:33:14.894Z",
-      "lastSeen": "2026-11-28T19:33:14.894Z",
+      "lastSeen": "2026-11-28T20:20:58.283Z",
       "missedRuns": 0,
       "verifiedAt": null
     },
@@ -451,8 +475,9 @@
       "sourceUrl": "https://fanvancouver.com/vancouver/lunar-new-year/",
       "sourceName": "FanVancouver",
       "notes": "Typically starts about 11 a.m. The organizers have not announced 2027.",
+      "annual": true,
       "firstSeen": "2026-11-28T19:35:22.474Z",
-      "lastSeen": "2026-11-28T19:35:22.474Z",
+      "lastSeen": "2026-11-28T20:20:58.283Z",
       "missedRuns": 0,
       "verifiedAt": null
     },
@@ -470,12 +495,10 @@
       "sourceUrl": "https://www.nfl.com/news/2026-27-national-football-league-important-dates",
       "sourceName": "NFL",
       "notes": null,
-      "verifiedAt": "2026-11-28T16:20:19.417Z",
+      "verifiedAt": "2026-11-28T20:20:58.283Z",
       "firstSeen": "2026-11-28T16:20:19.417Z",
-      "lastSeen": "2026-11-28T16:20:19.417Z",
-      "missedRuns": 0,
-      "linkCheckedAt": "2026-11-28T19:24:13.934Z",
-      "linkState": "ok"
+      "lastSeen": "2026-11-28T20:20:58.283Z",
+      "missedRuns": 0
     },
     {
       "id": "film--bafta-film-awards--2027",
@@ -491,9 +514,10 @@
       "sourceUrl": null,
       "sourceName": null,
       "notes": null,
+      "annual": true,
       "expectedBasis": "BAFTA final voting opens 26 January 2027; ceremony date not found",
       "firstSeen": "2026-11-28T19:33:14.894Z",
-      "lastSeen": "2026-11-28T19:33:14.894Z",
+      "lastSeen": "2026-11-28T20:20:58.283Z",
       "missedRuns": 0,
       "verifiedAt": null
     },
@@ -511,13 +535,12 @@
       "sourceUrl": "https://res.cloudinary.com/badminton/images/v1782784055/wordpress_assets_test/BWF-World-Tour-Calendar-2027-2028/BWF-World-Tour-Calendar-2027-2028.pdf",
       "sourceName": "BWF World Tour Calendar 2027–28",
       "notes": "Finals weekend (Sat–Sun). Full event runs 4–14 March 2027.",
-      "verifiedAt": "2026-11-28T15:52:29.609Z",
-      "firstSeen": "2026-11-28T15:52:29.609Z",
-      "lastSeen": "2026-11-28T15:52:29.609Z",
-      "missedRuns": 0,
+      "annual": true,
       "derived": true,
-      "linkCheckedAt": "2026-11-28T19:24:13.934Z",
-      "linkState": "ok"
+      "verifiedAt": "2026-11-28T20:20:58.283Z",
+      "firstSeen": "2026-11-28T15:52:29.609Z",
+      "lastSeen": "2026-11-28T20:20:58.283Z",
+      "missedRuns": 0
     },
     {
       "id": "film--academy-awards-99th-oscars--2027",
@@ -534,7 +557,7 @@
       "sourceName": "Variety (Academy announcement)",
       "notes": "Sunday 14 March 2027. The Academy's own site could not be opened from here.",
       "firstSeen": "2026-11-28T19:33:14.894Z",
-      "lastSeen": "2026-11-28T19:33:14.894Z",
+      "lastSeen": "2026-11-28T20:20:58.283Z",
       "missedRuns": 0,
       "verifiedAt": null
     },
@@ -552,12 +575,11 @@
       "sourceUrl": "https://www.formula1.com/en/racing/2027",
       "sourceName": "Formula 1",
       "notes": null,
-      "verifiedAt": "2026-11-28T15:52:29.609Z",
+      "annual": true,
+      "verifiedAt": "2026-11-28T20:20:58.283Z",
       "firstSeen": "2026-11-28T15:52:29.609Z",
-      "lastSeen": "2026-11-28T15:52:29.609Z",
-      "missedRuns": 0,
-      "linkCheckedAt": "2026-11-28T19:24:13.934Z",
-      "linkState": "ok"
+      "lastSeen": "2026-11-28T20:20:58.283Z",
+      "missedRuns": 0
     },
     {
       "id": "tech--nvidia-gtc--2027",
@@ -573,12 +595,11 @@
       "sourceUrl": "https://www.nvidia.com/gtc/",
       "sourceName": "NVIDIA",
       "notes": "Keynote day not yet published, so the full conference dates are shown.",
-      "verifiedAt": "2026-11-28T16:20:19.417Z",
+      "annual": true,
+      "verifiedAt": "2026-11-28T20:20:58.283Z",
       "firstSeen": "2026-11-28T16:20:19.417Z",
-      "lastSeen": "2026-11-28T16:20:19.417Z",
-      "missedRuns": 0,
-      "linkCheckedAt": "2026-11-28T19:24:13.934Z",
-      "linkState": "ok"
+      "lastSeen": "2026-11-28T20:20:58.283Z",
+      "missedRuns": 0
     },
     {
       "id": "f1--saudi-arabian--2027",
@@ -594,12 +615,11 @@
       "sourceUrl": "https://www.formula1.com/en/racing/2027",
       "sourceName": "Formula 1",
       "notes": null,
-      "verifiedAt": "2026-11-28T15:52:29.609Z",
+      "annual": true,
+      "verifiedAt": "2026-11-28T20:20:58.283Z",
       "firstSeen": "2026-11-28T15:52:29.609Z",
-      "lastSeen": "2026-11-28T15:52:29.609Z",
-      "missedRuns": 0,
-      "linkCheckedAt": "2026-11-28T19:24:13.934Z",
-      "linkState": "ok"
+      "lastSeen": "2026-11-28T20:20:58.283Z",
+      "missedRuns": 0
     },
     {
       "id": "film--godzilla-x-kong-supernova-theatrical-release--2027",
@@ -616,7 +636,7 @@
       "sourceName": "The Numbers",
       "notes": null,
       "firstSeen": "2026-11-28T19:33:14.894Z",
-      "lastSeen": "2026-11-28T19:33:14.894Z",
+      "lastSeen": "2026-11-28T20:20:58.283Z",
       "missedRuns": 0,
       "verifiedAt": null
     },
@@ -634,9 +654,10 @@
       "sourceUrl": "https://www.concacaf.com/competitions/nations-league/news/2027-concacaf-nations-league-semifinal-matchups-and-schedule-confirmed",
       "sourceName": "Concacaf",
       "notes": "Final on Sunday 28 March 2027 (USA v Mexico and Canada v Panama semi-finals are on 25 March).",
-      "verifiedAt": "2026-11-28T19:33:03.464Z",
+      "annual": true,
+      "verifiedAt": "2026-11-28T20:20:58.283Z",
       "firstSeen": "2026-11-28T19:33:03.464Z",
-      "lastSeen": "2026-11-28T19:33:03.464Z",
+      "lastSeen": "2026-11-28T20:20:58.283Z",
       "missedRuns": 0
     },
     {
@@ -653,9 +674,10 @@
       "sourceUrl": null,
       "sourceName": null,
       "notes": null,
+      "annual": true,
       "expectedBasis": "2026 laureate announced 12 March 2026 (delayed from the usual early-March date)",
       "firstSeen": "2026-11-28T19:33:04.482Z",
-      "lastSeen": "2026-11-28T19:33:04.482Z",
+      "lastSeen": "2026-11-28T20:20:58.283Z",
       "missedRuns": 0,
       "verifiedAt": null
     },
@@ -673,9 +695,10 @@
       "sourceUrl": null,
       "sourceName": null,
       "notes": null,
+      "annual": true,
       "expectedBasis": "2026 edition: 27 March–17 April",
       "firstSeen": "2026-11-28T19:35:22.474Z",
-      "lastSeen": "2026-11-28T19:35:22.474Z",
+      "lastSeen": "2026-11-28T20:20:58.283Z",
       "missedRuns": 0,
       "verifiedAt": null
     },
@@ -693,12 +716,11 @@
       "sourceUrl": "https://www.formula1.com/en/racing/2027",
       "sourceName": "Formula 1",
       "notes": null,
-      "verifiedAt": "2026-11-28T15:52:29.609Z",
+      "annual": true,
+      "verifiedAt": "2026-11-28T20:20:58.283Z",
       "firstSeen": "2026-11-28T15:52:29.609Z",
-      "lastSeen": "2026-11-28T15:52:29.609Z",
-      "missedRuns": 0,
-      "linkCheckedAt": "2026-11-28T19:24:13.934Z",
-      "linkState": "ok"
+      "lastSeen": "2026-11-28T20:20:58.283Z",
+      "missedRuns": 0
     },
     {
       "id": "f1--japanese--2027",
@@ -714,12 +736,11 @@
       "sourceUrl": "https://www.formula1.com/en/racing/2027",
       "sourceName": "Formula 1",
       "notes": null,
-      "verifiedAt": "2026-11-28T15:52:29.609Z",
+      "annual": true,
+      "verifiedAt": "2026-11-28T20:20:58.283Z",
       "firstSeen": "2026-11-28T15:52:29.609Z",
-      "lastSeen": "2026-11-28T15:52:29.609Z",
-      "missedRuns": 0,
-      "linkCheckedAt": "2026-11-28T19:24:13.934Z",
-      "linkState": "ok"
+      "lastSeen": "2026-11-28T20:20:58.283Z",
+      "missedRuns": 0
     },
     {
       "id": "f1--chinese--2027",
@@ -735,12 +756,11 @@
       "sourceUrl": "https://www.formula1.com/en/racing/2027",
       "sourceName": "Formula 1",
       "notes": null,
-      "verifiedAt": "2026-11-28T15:52:29.609Z",
+      "annual": true,
+      "verifiedAt": "2026-11-28T20:20:58.283Z",
       "firstSeen": "2026-11-28T15:52:29.609Z",
-      "lastSeen": "2026-11-28T15:52:29.609Z",
-      "missedRuns": 0,
-      "linkCheckedAt": "2026-11-28T19:24:13.934Z",
-      "linkState": "ok"
+      "lastSeen": "2026-11-28T20:20:58.283Z",
+      "missedRuns": 0
     },
     {
       "id": "elections--france-presidential-election-first-round--2027",
@@ -756,12 +776,10 @@
       "sourceUrl": "https://www.service-public.gouv.fr/particuliers/vosdroits/F1939?lang=en",
       "sourceName": "service-public.gouv.fr",
       "notes": null,
-      "verifiedAt": "2026-11-28T15:42:07.434Z",
+      "verifiedAt": "2026-11-28T20:20:58.283Z",
       "firstSeen": "2026-11-28T15:42:07.434Z",
-      "lastSeen": "2026-11-28T15:42:07.434Z",
-      "missedRuns": 0,
-      "linkCheckedAt": "2026-11-28T19:24:13.934Z",
-      "linkState": "ok"
+      "lastSeen": "2026-11-28T20:20:58.283Z",
+      "missedRuns": 0
     },
     {
       "id": "bwf--sudirman-cup--2027",
@@ -777,13 +795,11 @@
       "sourceUrl": "https://bwfbadminton.com/news-single/2026/10/14/beijing-to-host-bwf-sudirman-cup-finals-2027/",
       "sourceName": "BWF",
       "notes": "Finals weekend (Sat–Sun). Full event runs 21 April–2 May 2027.",
-      "verifiedAt": "2026-11-28T15:52:29.609Z",
-      "firstSeen": "2026-11-28T15:52:29.609Z",
-      "lastSeen": "2026-11-28T15:52:29.609Z",
-      "missedRuns": 0,
       "derived": true,
-      "linkCheckedAt": "2026-11-28T19:24:13.934Z",
-      "linkState": "ok"
+      "verifiedAt": "2026-11-28T20:20:58.283Z",
+      "firstSeen": "2026-11-28T15:52:29.609Z",
+      "lastSeen": "2026-11-28T20:20:58.283Z",
+      "missedRuns": 0
     },
     {
       "id": "elections--france-presidential-election-runoff--2027",
@@ -799,12 +815,10 @@
       "sourceUrl": "https://www.service-public.gouv.fr/particuliers/vosdroits/F1939?lang=en",
       "sourceName": "service-public.gouv.fr",
       "notes": null,
-      "verifiedAt": "2026-11-28T15:42:07.434Z",
+      "verifiedAt": "2026-11-28T20:20:58.283Z",
       "firstSeen": "2026-11-28T15:42:07.434Z",
-      "lastSeen": "2026-11-28T15:42:07.434Z",
-      "missedRuns": 0,
-      "linkCheckedAt": "2026-11-28T19:24:13.934Z",
-      "linkState": "ok"
+      "lastSeen": "2026-11-28T20:20:58.283Z",
+      "missedRuns": 0
     },
     {
       "id": "f1--miami--2027",
@@ -820,12 +834,11 @@
       "sourceUrl": "https://www.formula1.com/en/racing/2027",
       "sourceName": "Formula 1",
       "notes": null,
-      "verifiedAt": "2026-11-28T15:52:29.609Z",
+      "annual": true,
+      "verifiedAt": "2026-11-28T20:20:58.283Z",
       "firstSeen": "2026-11-28T15:52:29.609Z",
-      "lastSeen": "2026-11-28T15:52:29.609Z",
-      "missedRuns": 0,
-      "linkCheckedAt": "2026-11-28T19:24:13.934Z",
-      "linkState": "ok"
+      "lastSeen": "2026-11-28T20:20:58.283Z",
+      "missedRuns": 0
     },
     {
       "id": "film--cannes-film-festival--2027",
@@ -841,9 +854,10 @@
       "sourceUrl": "https://www.festival-cannes.com/en/2026/submission-for-films-for-the-2027-official-selection-is-now-open/",
       "sourceName": "Festival de Cannes",
       "notes": "80th edition.",
-      "verifiedAt": "2026-11-28T19:33:14.894Z",
+      "annual": true,
+      "verifiedAt": "2026-11-28T20:20:58.283Z",
       "firstSeen": "2026-11-28T19:33:14.894Z",
-      "lastSeen": "2026-11-28T19:33:14.894Z",
+      "lastSeen": "2026-11-28T20:20:58.283Z",
       "missedRuns": 0
     },
     {
@@ -860,12 +874,11 @@
       "sourceUrl": "https://www.formula1.com/en/racing/2027",
       "sourceName": "Formula 1",
       "notes": null,
-      "verifiedAt": "2026-11-28T15:52:29.609Z",
+      "annual": true,
+      "verifiedAt": "2026-11-28T20:20:58.283Z",
       "firstSeen": "2026-11-28T15:52:29.609Z",
-      "lastSeen": "2026-11-28T15:52:29.609Z",
-      "missedRuns": 0,
-      "linkCheckedAt": "2026-11-28T19:24:13.934Z",
-      "linkState": "ok"
+      "lastSeen": "2026-11-28T20:20:58.283Z",
+      "missedRuns": 0
     },
     {
       "id": "film--star-wars-starfighter-theatrical-release--2027",
@@ -882,7 +895,7 @@
       "sourceName": "The Numbers",
       "notes": null,
       "firstSeen": "2026-11-28T19:33:14.894Z",
-      "lastSeen": "2026-11-28T19:33:14.894Z",
+      "lastSeen": "2026-11-28T20:20:58.283Z",
       "missedRuns": 0,
       "verifiedAt": null
     },
@@ -900,12 +913,11 @@
       "sourceUrl": "https://labs.invenglobal.com/articles/22075/who-is-the-winner-of-asl-season-21-park-sang-hyun-vs-lee-young-ho-finals-on-the-24th",
       "sourceName": "Inven Global",
       "notes": "ASL runs two seasons a year; Season 22's finals were on 17 Oct 2026.",
+      "annual": true,
       "firstSeen": "2026-11-28T16:20:19.417Z",
-      "lastSeen": "2026-11-28T16:20:19.417Z",
+      "lastSeen": "2026-11-28T20:20:58.283Z",
       "missedRuns": 0,
-      "verifiedAt": null,
-      "linkCheckedAt": "2026-11-28T19:24:13.934Z",
-      "linkState": "ok"
+      "verifiedAt": null
     },
     {
       "id": "tech--google-i-o--2027",
@@ -921,9 +933,10 @@
       "sourceUrl": null,
       "sourceName": null,
       "notes": null,
+      "annual": true,
       "expectedBasis": "2026 edition: 19–20 May, Mountain View (Google; dates were announced in February)",
       "firstSeen": "2026-11-28T16:20:19.417Z",
-      "lastSeen": "2026-11-28T19:25:18.408Z",
+      "lastSeen": "2026-11-28T20:20:58.283Z",
       "missedRuns": 0,
       "verifiedAt": null
     },
@@ -941,12 +954,11 @@
       "sourceUrl": "https://www.strafe.com/event/global-starcraft-ii-league-season-1-2026-23fa8b/",
       "sourceName": "Strafe",
       "notes": null,
+      "annual": true,
       "firstSeen": "2026-11-28T16:20:19.417Z",
-      "lastSeen": "2026-11-28T16:20:19.417Z",
+      "lastSeen": "2026-11-28T20:20:58.283Z",
       "missedRuns": 0,
-      "verifiedAt": null,
-      "linkCheckedAt": "2026-11-28T19:24:13.934Z",
-      "linkState": "ok"
+      "verifiedAt": null
     },
     {
       "id": "ns-events--shipyards-night-market--2027",
@@ -962,9 +974,10 @@
       "sourceUrl": null,
       "sourceName": null,
       "notes": null,
+      "annual": true,
       "expectedBasis": "2026 season: Fridays 15 May–11 September, 3–10 p.m.",
       "firstSeen": "2026-11-28T19:35:22.591Z",
-      "lastSeen": "2026-11-28T19:35:22.591Z",
+      "lastSeen": "2026-11-28T20:20:58.283Z",
       "missedRuns": 0,
       "verifiedAt": null
     },
@@ -982,13 +995,12 @@
       "sourceUrl": "https://res.cloudinary.com/badminton/images/v1782784055/wordpress_assets_test/BWF-World-Tour-Calendar-2027-2028/BWF-World-Tour-Calendar-2027-2028.pdf",
       "sourceName": "BWF World Tour Calendar 2027–28",
       "notes": "Finals weekend (Sat–Sun). Full event runs 27 May–6 June 2027.",
-      "verifiedAt": "2026-11-28T15:52:29.609Z",
-      "firstSeen": "2026-11-28T15:52:29.609Z",
-      "lastSeen": "2026-11-28T15:52:29.609Z",
-      "missedRuns": 0,
+      "annual": true,
       "derived": true,
-      "linkCheckedAt": "2026-11-28T19:24:13.934Z",
-      "linkState": "ok"
+      "verifiedAt": "2026-11-28T20:20:58.283Z",
+      "firstSeen": "2026-11-28T15:52:29.609Z",
+      "lastSeen": "2026-11-28T20:20:58.283Z",
+      "missedRuns": 0
     },
     {
       "id": "sports--uefa-champions-league-final--2027",
@@ -1004,8 +1016,9 @@
       "sourceUrl": "https://www.si.com/soccer/uefa-confirm-2027-champions-league-final-venues",
       "sourceName": "Sports Illustrated (UEFA announcement)",
       "notes": "Saturday 5 June 2027. UEFA's own page could not be opened from here, so this is not shown as confirmed.",
+      "annual": true,
       "firstSeen": "2026-11-28T19:33:03.464Z",
-      "lastSeen": "2026-11-28T19:33:03.464Z",
+      "lastSeen": "2026-11-28T20:20:58.283Z",
       "missedRuns": 0,
       "verifiedAt": null
     },
@@ -1023,12 +1036,11 @@
       "sourceUrl": "https://www.formula1.com/en/racing/2027",
       "sourceName": "Formula 1",
       "notes": null,
-      "verifiedAt": "2026-11-28T15:52:29.609Z",
+      "annual": true,
+      "verifiedAt": "2026-11-28T20:20:58.283Z",
       "firstSeen": "2026-11-28T15:52:29.609Z",
-      "lastSeen": "2026-11-28T15:52:29.609Z",
-      "missedRuns": 0,
-      "linkCheckedAt": "2026-11-28T19:24:13.934Z",
-      "linkState": "ok"
+      "lastSeen": "2026-11-28T20:20:58.283Z",
+      "missedRuns": 0
     },
     {
       "id": "planning--lgma-conference--2027",
@@ -1044,10 +1056,7 @@
       "sourceUrl": "https://www.lgma.ca/lgma-annual-conference",
       "sourceName": "LGMA",
       "notes": "Trade show runs 15–16 June.",
-      "verifiedAt": "2026-11-28T16:20:19.417Z",
-      "firstSeen": "2026-11-28T16:20:19.417Z",
-      "lastSeen": "2026-11-28T16:20:19.417Z",
-      "missedRuns": 0,
+      "annual": true,
       "related": [
         {
           "label": "Registration opens",
@@ -1057,8 +1066,10 @@
           "checked": true
         }
       ],
-      "linkCheckedAt": "2026-11-28T19:24:13.934Z",
-      "linkState": "ok"
+      "verifiedAt": "2026-11-28T20:20:58.283Z",
+      "firstSeen": "2026-11-28T16:20:19.417Z",
+      "lastSeen": "2026-11-28T20:20:58.283Z",
+      "missedRuns": 0
     },
     {
       "id": "f1--portuguese--2027",
@@ -1074,12 +1085,11 @@
       "sourceUrl": "https://www.formula1.com/en/racing/2027",
       "sourceName": "Formula 1",
       "notes": null,
-      "verifiedAt": "2026-11-28T15:52:29.609Z",
+      "annual": true,
+      "verifiedAt": "2026-11-28T20:20:58.283Z",
       "firstSeen": "2026-11-28T15:52:29.609Z",
-      "lastSeen": "2026-11-28T15:52:29.609Z",
-      "missedRuns": 0,
-      "linkCheckedAt": "2026-11-28T19:24:13.934Z",
-      "linkState": "ok"
+      "lastSeen": "2026-11-28T20:20:58.283Z",
+      "missedRuns": 0
     },
     {
       "id": "tech--ai-engineer-world-s-fair--2027",
@@ -1095,12 +1105,11 @@
       "sourceUrl": "https://ai.engineer/worldsfair/2027",
       "sourceName": "AI Engineer",
       "notes": null,
-      "verifiedAt": "2026-11-28T16:20:19.417Z",
+      "annual": true,
+      "verifiedAt": "2026-11-28T20:20:58.283Z",
       "firstSeen": "2026-11-28T16:20:19.417Z",
-      "lastSeen": "2026-11-28T16:20:19.417Z",
-      "missedRuns": 0,
-      "linkCheckedAt": "2026-11-28T19:24:13.934Z",
-      "linkState": "ok"
+      "lastSeen": "2026-11-28T20:20:58.283Z",
+      "missedRuns": 0
     },
     {
       "id": "tech--apple-wwdc--2027",
@@ -1116,9 +1125,10 @@
       "sourceUrl": null,
       "sourceName": null,
       "notes": null,
+      "annual": true,
       "expectedBasis": "2026 edition: 8–12 June, keynote 10 a.m. PT (Apple announced it on 23 March 2026)",
       "firstSeen": "2026-11-28T16:20:19.417Z",
-      "lastSeen": "2026-11-28T19:25:18.408Z",
+      "lastSeen": "2026-11-28T20:20:58.283Z",
       "missedRuns": 0,
       "verifiedAt": null
     },
@@ -1136,6 +1146,7 @@
       "sourceUrl": null,
       "sourceName": null,
       "notes": null,
+      "annual": true,
       "expectedBasis": "2026 season: 9 June–19 September",
       "related": [
         {
@@ -1154,7 +1165,7 @@
         }
       ],
       "firstSeen": "2026-11-28T19:35:22.474Z",
-      "lastSeen": "2026-11-28T20:05:47.927Z",
+      "lastSeen": "2026-11-28T20:20:58.283Z",
       "missedRuns": 0,
       "verifiedAt": null
     },
@@ -1172,9 +1183,13 @@
       "sourceUrl": "https://lynnvalleylife.com/news-events/lynn-valley-days-cancelled-due-to-world-cup-security-demands",
       "sourceName": "LynnValleyLife",
       "notes": "Parade, free family festival, food and entertainment. The Lions Club says it is coming back in 2027.",
+      "kids": true,
+      "annual": true,
+      "cost": "Free",
+      "setting": "outdoor",
       "expectedBasis": "Traditionally a Saturday in June (2025: 21 June); 2026 edition postponed to 2027 (Lynn Valley Lions Club)",
       "firstSeen": "2026-11-28T19:35:22.591Z",
-      "lastSeen": "2026-11-28T19:35:22.591Z",
+      "lastSeen": "2026-11-28T20:20:58.283Z",
       "missedRuns": 0,
       "verifiedAt": null
     },
@@ -1192,9 +1207,10 @@
       "sourceUrl": null,
       "sourceName": null,
       "notes": null,
+      "annual": true,
       "expectedBasis": "2026 edition: 2–3 June, San Francisco (2025: 19–22 May)",
       "firstSeen": "2026-11-28T16:20:19.417Z",
-      "lastSeen": "2026-11-28T19:25:18.408Z",
+      "lastSeen": "2026-11-28T20:20:58.283Z",
       "missedRuns": 0,
       "verifiedAt": null
     },
@@ -1212,9 +1228,10 @@
       "sourceUrl": "https://www.nba.com/news/key-dates",
       "sourceName": "NBA",
       "notes": null,
+      "annual": true,
       "expectedBasis": "Regular season ends 11 Apr 2027; the Finals usually start in early June (an unofficial projection says 3 June)",
       "firstSeen": "2026-11-28T16:20:19.417Z",
-      "lastSeen": "2026-11-28T19:25:18.408Z",
+      "lastSeen": "2026-11-28T20:20:58.283Z",
       "missedRuns": 0,
       "verifiedAt": null
     },
@@ -1232,13 +1249,12 @@
       "sourceUrl": "https://www.nhl.com/news/nhl-announces-2026-27-regular-season-schedule",
       "sourceName": "NHL",
       "notes": "The 2026–27 regular season ends 10 April 2027; the NHL sets Final dates once the playoffs are underway.",
-      "firstSeen": "2026-11-28T16:20:19.417Z",
-      "lastSeen": "2026-11-28T16:20:19.417Z",
-      "missedRuns": 0,
-      "verifiedAt": null,
+      "annual": true,
       "expectedBasis": "Final starts late May to early June most years",
-      "linkCheckedAt": "2026-11-28T19:24:13.934Z",
-      "linkState": "ok"
+      "firstSeen": "2026-11-28T16:20:19.417Z",
+      "lastSeen": "2026-11-28T20:20:58.283Z",
+      "missedRuns": 0,
+      "verifiedAt": null
     },
     {
       "id": "metro-events--vancouver-international-jazz-festival--2027",
@@ -1254,9 +1270,10 @@
       "sourceUrl": null,
       "sourceName": null,
       "notes": null,
+      "annual": true,
       "expectedBasis": "2026 edition: 19 June–5 July",
       "firstSeen": "2026-11-28T19:35:22.474Z",
-      "lastSeen": "2026-11-28T19:35:22.474Z",
+      "lastSeen": "2026-11-28T20:20:58.283Z",
       "missedRuns": 0,
       "verifiedAt": null
     },
@@ -1274,12 +1291,11 @@
       "sourceUrl": "https://www.formula1.com/en/racing/2027",
       "sourceName": "Formula 1",
       "notes": null,
-      "verifiedAt": "2026-11-28T15:52:29.609Z",
+      "annual": true,
+      "verifiedAt": "2026-11-28T20:20:58.283Z",
       "firstSeen": "2026-11-28T15:52:29.609Z",
-      "lastSeen": "2026-11-28T15:52:29.609Z",
-      "missedRuns": 0,
-      "linkCheckedAt": "2026-11-28T19:24:13.934Z",
-      "linkState": "ok"
+      "lastSeen": "2026-11-28T20:20:58.283Z",
+      "missedRuns": 0
     },
     {
       "id": "planning--pibc-cip-national-planning-conference-momentum--2027",
@@ -1295,10 +1311,7 @@
       "sourceUrl": "https://pibc.bc.ca/annual-conference",
       "sourceName": "PIBC",
       "notes": "In 2027 the PIBC Annual Conference is held jointly with CIP's national conference; PIBC's own annual conference returns in 2028.",
-      "verifiedAt": "2026-11-28T16:20:19.417Z",
-      "firstSeen": "2026-11-28T16:20:19.417Z",
-      "lastSeen": "2026-11-28T16:20:19.417Z",
-      "missedRuns": 0,
+      "annual": true,
       "related": [
         {
           "label": "Extra-early registration",
@@ -1308,8 +1321,10 @@
           "checked": true
         }
       ],
-      "linkCheckedAt": "2026-11-28T19:24:13.934Z",
-      "linkState": "ok"
+      "verifiedAt": "2026-11-28T20:20:58.283Z",
+      "firstSeen": "2026-11-28T16:20:19.417Z",
+      "lastSeen": "2026-11-28T20:20:58.283Z",
+      "missedRuns": 0
     },
     {
       "id": "f1--austrian--2027",
@@ -1325,12 +1340,11 @@
       "sourceUrl": "https://www.formula1.com/en/racing/2027",
       "sourceName": "Formula 1",
       "notes": null,
-      "verifiedAt": "2026-11-28T15:52:29.609Z",
+      "annual": true,
+      "verifiedAt": "2026-11-28T20:20:58.283Z",
       "firstSeen": "2026-11-28T15:52:29.609Z",
-      "lastSeen": "2026-11-28T15:52:29.609Z",
-      "missedRuns": 0,
-      "linkCheckedAt": "2026-11-28T19:24:13.934Z",
-      "linkState": "ok"
+      "lastSeen": "2026-11-28T20:20:58.283Z",
+      "missedRuns": 0
     },
     {
       "id": "sports--concacaf-gold-cup-final--2027",
@@ -1346,9 +1360,10 @@
       "sourceUrl": "https://www.concacaf.com/competitions/gold-cup/news/concacaf-sets-stage-for-2027-gold-cup-with-exciting-new-format-and-dates",
       "sourceName": "Concacaf",
       "notes": "Final on Sunday 11 July 2027; the tournament runs 17 June to 11 July.",
-      "verifiedAt": "2026-11-28T19:33:03.464Z",
+      "annual": true,
+      "verifiedAt": "2026-11-28T20:20:58.283Z",
       "firstSeen": "2026-11-28T19:33:03.464Z",
-      "lastSeen": "2026-11-28T19:33:03.464Z",
+      "lastSeen": "2026-11-28T20:20:58.283Z",
       "missedRuns": 0
     },
     {
@@ -1365,12 +1380,11 @@
       "sourceUrl": "https://www.formula1.com/en/racing/2027",
       "sourceName": "Formula 1",
       "notes": null,
-      "verifiedAt": "2026-11-28T15:52:29.609Z",
+      "annual": true,
+      "verifiedAt": "2026-11-28T20:20:58.283Z",
       "firstSeen": "2026-11-28T15:52:29.609Z",
-      "lastSeen": "2026-11-28T15:52:29.609Z",
-      "missedRuns": 0,
-      "linkCheckedAt": "2026-11-28T19:24:13.934Z",
-      "linkState": "ok"
+      "lastSeen": "2026-11-28T20:20:58.283Z",
+      "missedRuns": 0
     },
     {
       "id": "sports--fifa-women-s-world-cup-final--2027",
@@ -1386,9 +1400,10 @@
       "sourceUrl": "https://inside.fifa.com/organisation/media-releases/womens-world-cup-2027-brazil-maracana-match-schedule-unveiled",
       "sourceName": "FIFA",
       "notes": "Final on Sunday 25 July 2027; the tournament runs 24 June to 25 July.",
-      "verifiedAt": "2026-11-28T19:33:03.464Z",
+      "annual": true,
+      "verifiedAt": "2026-11-28T20:20:58.283Z",
       "firstSeen": "2026-11-28T19:33:03.464Z",
-      "lastSeen": "2026-11-28T19:33:03.464Z",
+      "lastSeen": "2026-11-28T20:20:58.283Z",
       "missedRuns": 0
     },
     {
@@ -1407,7 +1422,7 @@
       "notes": "Low-Earth-orbit crewed test mission, not a landing. Reports disagree on summer versus late 2027; NASA has not set a date.",
       "expectedBasis": "NASA briefing: summer 2027; some reports say late 2027",
       "firstSeen": "2026-11-28T15:42:07.434Z",
-      "lastSeen": "2026-11-28T19:25:18.408Z",
+      "lastSeen": "2026-11-28T20:20:58.283Z",
       "missedRuns": 0,
       "verifiedAt": null
     },
@@ -1425,9 +1440,13 @@
       "sourceUrl": "https://westvancouver.ca/harmonyarts/info/highlights/festival-returns-july-31-august-9-2026",
       "sourceName": "District of West Vancouver",
       "notes": "10-day free arts festival with an art market, live music and kids' activities.",
+      "kids": true,
+      "annual": true,
+      "cost": "Free",
+      "setting": "outdoor",
       "expectedBasis": "2026 edition: 31 Jul–9 Aug (District of West Vancouver)",
       "firstSeen": "2026-11-28T19:35:22.591Z",
-      "lastSeen": "2026-11-28T19:35:22.591Z",
+      "lastSeen": "2026-11-28T20:20:58.283Z",
       "missedRuns": 0,
       "verifiedAt": null
     },
@@ -1445,9 +1464,10 @@
       "sourceUrl": null,
       "sourceName": null,
       "notes": "Canada Day parade and salmon barbecue. One Richmond page listed a different 2026 date, so check the festival site.",
+      "annual": true,
       "expectedBasis": "2026 edition: 1 July (79th festival, per Global News and Destination Vancouver)",
       "firstSeen": "2026-11-28T19:35:22.474Z",
-      "lastSeen": "2026-11-28T19:35:22.474Z",
+      "lastSeen": "2026-11-28T20:20:58.283Z",
       "missedRuns": 0,
       "verifiedAt": null
     },
@@ -1465,9 +1485,13 @@
       "sourceUrl": null,
       "sourceName": null,
       "notes": "B.C.'s largest free multicultural festival.",
+      "kids": true,
+      "annual": true,
+      "cost": "Free",
+      "setting": "outdoor",
       "expectedBasis": "2026 edition: 18–19 July, free, with a Kids World (Daily Hive, City of Surrey)",
       "firstSeen": "2026-11-28T19:35:22.474Z",
-      "lastSeen": "2026-11-28T19:35:22.474Z",
+      "lastSeen": "2026-11-28T20:20:58.283Z",
       "missedRuns": 0,
       "verifiedAt": null
     },
@@ -1485,9 +1509,10 @@
       "sourceUrl": null,
       "sourceName": null,
       "notes": null,
+      "annual": true,
       "expectedBasis": "2026 edition: 17–19 July",
       "firstSeen": "2026-11-28T19:35:22.474Z",
-      "lastSeen": "2026-11-28T19:35:22.474Z",
+      "lastSeen": "2026-11-28T20:20:58.283Z",
       "missedRuns": 0,
       "verifiedAt": null
     },
@@ -1505,12 +1530,11 @@
       "sourceUrl": "https://www.formula1.com/en/racing/2027",
       "sourceName": "Formula 1",
       "notes": null,
-      "verifiedAt": "2026-11-28T15:52:29.609Z",
+      "annual": true,
+      "verifiedAt": "2026-11-28T20:20:58.283Z",
       "firstSeen": "2026-11-28T15:52:29.609Z",
-      "lastSeen": "2026-11-28T15:52:29.609Z",
-      "missedRuns": 0,
-      "linkCheckedAt": "2026-11-28T19:24:13.934Z",
-      "linkState": "ok"
+      "lastSeen": "2026-11-28T20:20:58.283Z",
+      "missedRuns": 0
     },
     {
       "id": "science--total-solar-eclipse--2027",
@@ -1529,12 +1553,10 @@
       "sourceUrl": "https://eclipse.gsfc.nasa.gov/OH/OH2027.html",
       "sourceName": "NASA",
       "notes": "Up to about 6 min 23 s of totality; not visible from North America. Time shown is the moment of greatest eclipse (NASA); the local time varies by location along the path.",
-      "verifiedAt": "2026-11-28T19:22:22.441Z",
+      "verifiedAt": "2026-11-28T20:20:58.283Z",
       "firstSeen": "2026-11-28T15:42:07.434Z",
-      "lastSeen": "2026-11-28T19:22:22.441Z",
-      "missedRuns": 0,
-      "linkCheckedAt": "2026-11-28T19:24:13.934Z",
-      "linkState": "ok"
+      "lastSeen": "2026-11-28T20:20:58.283Z",
+      "missedRuns": 0
     },
     {
       "id": "bwf--world-championships--2027",
@@ -1550,12 +1572,11 @@
       "sourceUrl": "https://bwfworldtourfinals.bwfbadminton.com/news-single/2026/06/30/bwf-world-tour-calendar-2027-2028-announced/",
       "sourceName": "BWF",
       "notes": "BWF says dates and host will be confirmed separately; month is an estimate.",
+      "annual": true,
       "firstSeen": "2026-11-28T15:52:29.609Z",
-      "lastSeen": "2026-11-28T15:52:29.609Z",
+      "lastSeen": "2026-11-28T20:20:58.283Z",
       "missedRuns": 0,
-      "verifiedAt": null,
-      "linkCheckedAt": "2026-11-28T19:24:13.934Z",
-      "linkState": "ok"
+      "verifiedAt": null
     },
     {
       "id": "metro-events--pne-fair--2027",
@@ -1571,9 +1592,10 @@
       "sourceUrl": null,
       "sourceName": null,
       "notes": null,
+      "annual": true,
       "expectedBasis": "2026 fair: 22 August–7 September",
       "firstSeen": "2026-11-28T19:35:22.474Z",
-      "lastSeen": "2026-11-28T19:35:22.474Z",
+      "lastSeen": "2026-11-28T20:20:58.283Z",
       "missedRuns": 0,
       "verifiedAt": null
     },
@@ -1591,9 +1613,12 @@
       "sourceUrl": null,
       "sourceName": null,
       "notes": "Free family festival of tall ships and boats.",
+      "annual": true,
+      "cost": "Free",
+      "setting": "outdoor",
       "expectedBasis": "2026 edition: 22–23 August (Richmond Sentinel, WoodenBoat listing)",
       "firstSeen": "2026-11-28T19:35:22.474Z",
-      "lastSeen": "2026-11-28T19:35:22.474Z",
+      "lastSeen": "2026-11-28T20:20:58.283Z",
       "missedRuns": 0,
       "verifiedAt": null
     },
@@ -1611,12 +1636,11 @@
       "sourceUrl": "https://www.formula1.com/en/racing/2027",
       "sourceName": "Formula 1",
       "notes": null,
-      "verifiedAt": "2026-11-28T15:52:29.609Z",
+      "annual": true,
+      "verifiedAt": "2026-11-28T20:20:58.283Z",
       "firstSeen": "2026-11-28T15:52:29.609Z",
-      "lastSeen": "2026-11-28T15:52:29.609Z",
-      "missedRuns": 0,
-      "linkCheckedAt": "2026-11-28T19:24:13.934Z",
-      "linkState": "ok"
+      "lastSeen": "2026-11-28T20:20:58.283Z",
+      "missedRuns": 0
     },
     {
       "id": "bwf--china-open-super-1000--2027",
@@ -1632,13 +1656,12 @@
       "sourceUrl": "https://res.cloudinary.com/badminton/images/v1782784055/wordpress_assets_test/BWF-World-Tour-Calendar-2027-2028/BWF-World-Tour-Calendar-2027-2028.pdf",
       "sourceName": "BWF World Tour Calendar 2027–28",
       "notes": "Finals weekend (Sat–Sun). Full event runs 2–12 September 2027.",
-      "verifiedAt": "2026-11-28T15:52:29.609Z",
-      "firstSeen": "2026-11-28T15:52:29.609Z",
-      "lastSeen": "2026-11-28T15:52:29.609Z",
-      "missedRuns": 0,
+      "annual": true,
       "derived": true,
-      "linkCheckedAt": "2026-11-28T19:24:13.934Z",
-      "linkState": "ok"
+      "verifiedAt": "2026-11-28T20:20:58.283Z",
+      "firstSeen": "2026-11-28T15:52:29.609Z",
+      "lastSeen": "2026-11-28T20:20:58.283Z",
+      "missedRuns": 0
     },
     {
       "id": "f1--spanish--2027",
@@ -1654,12 +1677,11 @@
       "sourceUrl": "https://www.formula1.com/en/racing/2027",
       "sourceName": "Formula 1",
       "notes": null,
-      "verifiedAt": "2026-11-28T15:52:29.609Z",
+      "annual": true,
+      "verifiedAt": "2026-11-28T20:20:58.283Z",
       "firstSeen": "2026-11-28T15:52:29.609Z",
-      "lastSeen": "2026-11-28T15:52:29.609Z",
-      "missedRuns": 0,
-      "linkCheckedAt": "2026-11-28T19:24:13.934Z",
-      "linkState": "ok"
+      "lastSeen": "2026-11-28T20:20:58.283Z",
+      "missedRuns": 0
     },
     {
       "id": "planning--ubcm-convention--2027",
@@ -1675,6 +1697,7 @@
       "sourceUrl": "https://www.ubcm.ca/convention-resolutions/future-conventions",
       "sourceName": "UBCM",
       "notes": "Hotel room blocks open 18 Nov 2026.",
+      "annual": true,
       "related": [
         {
           "label": "Hotel room blocks",
@@ -1692,7 +1715,7 @@
         }
       ],
       "firstSeen": "2026-11-28T16:20:19.417Z",
-      "lastSeen": "2026-11-28T20:05:47.927Z",
+      "lastSeen": "2026-11-28T20:20:58.283Z",
       "missedRuns": 0,
       "verifiedAt": null
     },
@@ -1710,12 +1733,11 @@
       "sourceUrl": "https://www.formula1.com/en/racing/2027",
       "sourceName": "Formula 1",
       "notes": null,
-      "verifiedAt": "2026-11-28T15:52:29.609Z",
+      "annual": true,
+      "verifiedAt": "2026-11-28T20:20:58.283Z",
       "firstSeen": "2026-11-28T15:52:29.609Z",
-      "lastSeen": "2026-11-28T15:52:29.609Z",
-      "missedRuns": 0,
-      "linkCheckedAt": "2026-11-28T19:24:13.934Z",
-      "linkState": "ok"
+      "lastSeen": "2026-11-28T20:20:58.283Z",
+      "missedRuns": 0
     },
     {
       "id": "tech--openai-devday--2027",
@@ -1731,9 +1753,10 @@
       "sourceUrl": null,
       "sourceName": null,
       "notes": null,
+      "annual": true,
       "expectedBasis": "2026 edition: 29 September, San Francisco (OpenAI)",
       "firstSeen": "2026-11-28T16:20:19.417Z",
-      "lastSeen": "2026-11-28T19:25:18.408Z",
+      "lastSeen": "2026-11-28T20:20:58.283Z",
       "missedRuns": 0,
       "verifiedAt": null
     },
@@ -1751,9 +1774,10 @@
       "sourceUrl": null,
       "sourceName": null,
       "notes": null,
+      "annual": true,
       "expectedBasis": "2026 edition: 10–20 September",
       "firstSeen": "2026-11-28T19:33:14.894Z",
-      "lastSeen": "2026-11-28T19:33:14.894Z",
+      "lastSeen": "2026-11-28T20:20:58.283Z",
       "missedRuns": 0,
       "verifiedAt": null
     },
@@ -1771,8 +1795,9 @@
       "sourceUrl": null,
       "sourceName": null,
       "notes": "Estimate from past editions; I could not find the 2027 or 2026 dates.",
+      "annual": true,
       "firstSeen": "2026-11-28T19:33:14.894Z",
-      "lastSeen": "2026-11-28T19:33:14.894Z",
+      "lastSeen": "2026-11-28T20:20:58.283Z",
       "missedRuns": 0,
       "verifiedAt": null
     },
@@ -1790,9 +1815,10 @@
       "sourceUrl": null,
       "sourceName": null,
       "notes": null,
+      "annual": true,
       "expectedBasis": "2026 edition: 2–12 September (La Biennale)",
       "firstSeen": "2026-11-28T19:33:14.894Z",
-      "lastSeen": "2026-11-28T19:33:14.894Z",
+      "lastSeen": "2026-11-28T20:20:58.283Z",
       "missedRuns": 0,
       "verifiedAt": null
     },
@@ -1810,12 +1836,11 @@
       "sourceUrl": "https://www.formula1.com/en/racing/2027",
       "sourceName": "Formula 1",
       "notes": null,
-      "verifiedAt": "2026-11-28T15:52:29.609Z",
+      "annual": true,
+      "verifiedAt": "2026-11-28T20:20:58.283Z",
       "firstSeen": "2026-11-28T15:52:29.609Z",
-      "lastSeen": "2026-11-28T15:52:29.609Z",
-      "missedRuns": 0,
-      "linkCheckedAt": "2026-11-28T19:24:13.934Z",
-      "linkState": "ok"
+      "lastSeen": "2026-11-28T20:20:58.283Z",
+      "missedRuns": 0
     },
     {
       "id": "f1--singapore--2027",
@@ -1831,12 +1856,11 @@
       "sourceUrl": "https://www.formula1.com/en/racing/2027",
       "sourceName": "Formula 1",
       "notes": null,
-      "verifiedAt": "2026-11-28T15:52:29.609Z",
+      "annual": true,
+      "verifiedAt": "2026-11-28T20:20:58.283Z",
       "firstSeen": "2026-11-28T15:52:29.609Z",
-      "lastSeen": "2026-11-28T15:52:29.609Z",
-      "missedRuns": 0,
-      "linkCheckedAt": "2026-11-28T19:24:13.934Z",
-      "linkState": "ok"
+      "lastSeen": "2026-11-28T20:20:58.283Z",
+      "missedRuns": 0
     },
     {
       "id": "bwf--denmark-open-super-1000--2027",
@@ -1852,13 +1876,12 @@
       "sourceUrl": "https://res.cloudinary.com/badminton/images/v1782784055/wordpress_assets_test/BWF-World-Tour-Calendar-2027-2028/BWF-World-Tour-Calendar-2027-2028.pdf",
       "sourceName": "BWF World Tour Calendar 2027–28",
       "notes": "Finals weekend (Sat–Sun). Full event runs 14–24 October 2027.",
-      "verifiedAt": "2026-11-28T15:52:29.609Z",
-      "firstSeen": "2026-11-28T15:52:29.609Z",
-      "lastSeen": "2026-11-28T15:52:29.609Z",
-      "missedRuns": 0,
+      "annual": true,
       "derived": true,
-      "linkCheckedAt": "2026-11-28T19:24:13.934Z",
-      "linkState": "ok"
+      "verifiedAt": "2026-11-28T20:20:58.283Z",
+      "firstSeen": "2026-11-28T15:52:29.609Z",
+      "lastSeen": "2026-11-28T20:20:58.283Z",
+      "missedRuns": 0
     },
     {
       "id": "elections--argentina-general-election--2027",
@@ -1875,7 +1898,7 @@
       "sourceName": null,
       "notes": "Date from the Electoral Code as reported by election calendars; not yet formally called.",
       "firstSeen": "2026-11-28T15:42:07.434Z",
-      "lastSeen": "2026-11-28T15:42:07.434Z",
+      "lastSeen": "2026-11-28T20:20:58.283Z",
       "missedRuns": 0,
       "verifiedAt": null
     },
@@ -1893,12 +1916,11 @@
       "sourceUrl": "https://www.formula1.com/en/racing/2027",
       "sourceName": "Formula 1",
       "notes": null,
-      "verifiedAt": "2026-11-28T15:52:29.609Z",
+      "annual": true,
+      "verifiedAt": "2026-11-28T20:20:58.283Z",
       "firstSeen": "2026-11-28T15:52:29.609Z",
-      "lastSeen": "2026-11-28T15:52:29.609Z",
-      "missedRuns": 0,
-      "linkCheckedAt": "2026-11-28T19:24:13.934Z",
-      "linkState": "ok"
+      "lastSeen": "2026-11-28T20:20:58.283Z",
+      "missedRuns": 0
     },
     {
       "id": "f1--mexico-city--2027",
@@ -1914,12 +1936,11 @@
       "sourceUrl": "https://www.formula1.com/en/racing/2027",
       "sourceName": "Formula 1",
       "notes": null,
-      "verifiedAt": "2026-11-28T15:52:29.609Z",
+      "annual": true,
+      "verifiedAt": "2026-11-28T20:20:58.283Z",
       "firstSeen": "2026-11-28T15:52:29.609Z",
-      "lastSeen": "2026-11-28T15:52:29.609Z",
-      "missedRuns": 0,
-      "linkCheckedAt": "2026-11-28T19:24:13.934Z",
-      "linkState": "ok"
+      "lastSeen": "2026-11-28T20:20:58.283Z",
+      "missedRuns": 0
     },
     {
       "id": "tech--github-universe--2027",
@@ -1935,9 +1956,10 @@
       "sourceUrl": null,
       "sourceName": null,
       "notes": null,
+      "annual": true,
       "expectedBasis": "2026 edition: 28–29 October, Fort Mason, San Francisco",
       "firstSeen": "2026-11-28T16:20:19.417Z",
-      "lastSeen": "2026-11-28T19:25:18.408Z",
+      "lastSeen": "2026-11-28T20:20:58.283Z",
       "missedRuns": 0,
       "verifiedAt": null
     },
@@ -1955,13 +1977,12 @@
       "sourceUrl": "https://www.nobelprize.org/prizes/",
       "sourceName": "Nobel Prize",
       "notes": null,
-      "firstSeen": "2026-11-28T15:42:07.434Z",
-      "lastSeen": "2026-11-28T15:42:07.434Z",
-      "missedRuns": 0,
-      "verifiedAt": null,
+      "annual": true,
       "expectedBasis": "2025 announcements began 6 October (Medicine)",
-      "linkCheckedAt": "2026-11-28T19:24:13.934Z",
-      "linkState": "ok"
+      "firstSeen": "2026-11-28T15:42:07.434Z",
+      "lastSeen": "2026-11-28T20:20:58.283Z",
+      "missedRuns": 0,
+      "verifiedAt": null
     },
     {
       "id": "sports--world-series-game--2027",
@@ -1977,13 +1998,12 @@
       "sourceUrl": "https://www.mlb.com/news/mlb-2027-schedule-released",
       "sourceName": "MLB",
       "notes": "The 2027 regular season ends 26 September 2027.",
-      "firstSeen": "2026-11-28T16:20:19.417Z",
-      "lastSeen": "2026-11-28T16:20:19.417Z",
-      "missedRuns": 0,
-      "verifiedAt": null,
+      "annual": true,
       "expectedBasis": "World Series starts in late October most years",
-      "linkCheckedAt": "2026-11-28T19:24:13.934Z",
-      "linkState": "ok"
+      "firstSeen": "2026-11-28T16:20:19.417Z",
+      "lastSeen": "2026-11-28T20:20:58.283Z",
+      "missedRuns": 0,
+      "verifiedAt": null
     },
     {
       "id": "f1--sao-paulo--2027",
@@ -1999,12 +2019,11 @@
       "sourceUrl": "https://www.formula1.com/en/racing/2027",
       "sourceName": "Formula 1",
       "notes": null,
-      "verifiedAt": "2026-11-28T15:52:29.609Z",
+      "annual": true,
+      "verifiedAt": "2026-11-28T20:20:58.283Z",
       "firstSeen": "2026-11-28T15:52:29.609Z",
-      "lastSeen": "2026-11-28T15:52:29.609Z",
-      "missedRuns": 0,
-      "linkCheckedAt": "2026-11-28T19:24:13.934Z",
-      "linkState": "ok"
+      "lastSeen": "2026-11-28T20:20:58.283Z",
+      "missedRuns": 0
     },
     {
       "id": "f1--las-vegas--2027",
@@ -2020,13 +2039,12 @@
       "sourceUrl": "https://www.formula1.com/en/racing/2027",
       "sourceName": "Formula 1",
       "notes": "The official weekend runs Thursday–Saturday, so the race is on Saturday (local time).",
-      "verifiedAt": "2026-11-28T15:52:29.609Z",
-      "firstSeen": "2026-11-28T15:52:29.609Z",
-      "lastSeen": "2026-11-28T15:52:29.609Z",
-      "missedRuns": 0,
+      "annual": true,
       "derived": true,
-      "linkCheckedAt": "2026-11-28T19:24:13.934Z",
-      "linkState": "ok"
+      "verifiedAt": "2026-11-28T20:20:58.283Z",
+      "firstSeen": "2026-11-28T15:52:29.609Z",
+      "lastSeen": "2026-11-28T20:20:58.283Z",
+      "missedRuns": 0
     },
     {
       "id": "architecture-urban-design--world-architecture-festival--2027",
@@ -2042,9 +2060,10 @@
       "sourceUrl": null,
       "sourceName": null,
       "notes": null,
+      "annual": true,
       "expectedBasis": "2026 edition: 18–20 November, Fort Lauderdale (2025: 12–14 November, Miami Beach)",
       "firstSeen": "2026-11-28T19:33:04.482Z",
-      "lastSeen": "2026-11-28T19:33:04.482Z",
+      "lastSeen": "2026-11-28T20:20:58.283Z",
       "missedRuns": 0,
       "verifiedAt": null
     }

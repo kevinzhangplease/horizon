@@ -121,6 +121,17 @@ export function normalizeEvent(raw, topicId, { today, windowEnd }) {
     notes: notes.length ? notes.join(' ') : null,
     sourceChecked: raw.sourceChecked === true,
   };
+  if (raw.kids === true) event.kids = true; // aimed at children and families
+  if (raw.annual === true) event.annual = true; // happens every year: a next-year placeholder is created when it ends
+  const cost = cleanText(raw.cost, 40);
+  if (cost) event.cost = cost; // "Free", "From $29"
+  const ages = cleanText(raw.ages, 30);
+  if (ages) event.ages = ages; // "All ages", "Ages 3 to 10"
+  if (['indoor', 'outdoor', 'both'].includes(raw.setting)) event.setting = raw.setting;
+  const watch = raw.watch && typeof raw.watch === 'object' ? { text: cleanText(raw.watch.text, 90), url: isHttpUrl(raw.watch.url) ? String(raw.watch.url).trim() : null } : null;
+  if (watch?.text) event.watch = watch; // where to watch: broadcaster or stream
+  const result = raw.result && typeof raw.result === 'object' ? { text: cleanText(raw.result.text, 140), url: isHttpUrl(raw.result.url) ? String(raw.result.url).trim() : null } : null;
+  if (result?.text) event.result = result; // outcome, recorded for events that finished in the last week
   if (raw.derived === true) event.derived = true; // headline day worked out from the official dates, not stated by the source
   const basis = cleanText(raw.expectedBasis, 160);
   if (basis && !start) event.expectedBasis = basis; // why we expect this month (e.g. "2026 edition: 28-29 Oct")

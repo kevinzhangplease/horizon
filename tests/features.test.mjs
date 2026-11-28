@@ -160,3 +160,67 @@ test('different festivals that share generic words are not merged', async () => 
   assert.equal(out.length, 3);
   assert.equal(dedupe([mk('Monaco Grand Prix'), mk('Monaco GP 2027')]).length, 1); // real duplicates still collapse
 });
+
+test('family details, watch and result fields are kept and cleaned', async () => {
+  const { normalizeEvent } = await import('../scripts/lib/validate.mjs');
+  const win = { today: '2026-11-28', windowEnd: '2027-11-28' };
+  const e = normalizeEvent({ title: 'Lights', status: 'confirmed', start: '2026-12-05', sourceUrl: 'https://x.ca', sourceChecked: true,
+    kids: true, annual: true, cost: 'Free', ages: 'All ages', setting: 'outdoor', watch: { text: 'Sportsnet (Canada)', url: 'https://sportsnet.ca' }, result: { text: 'Won 3-1', url: 'javascript:alert(1)' } }, 'ns-events', win).event;
+  assert.equal(e.kids, true);
+  assert.equal(e.annual, true);
+  assert.equal(e.cost, 'Free');
+  assert.equal(e.setting, 'outdoor');
+  assert.equal(e.watch.url, 'https://sportsnet.ca');
+  assert.equal(e.result.url, null, 'unsafe links are dropped');
+  const bad = normalizeEvent({ title: 'X', status: 'tbd', expectedMonth: '2027-03', setting: 'underwater', kids: 'yes' }, 'ns-events', win).event;
+  assert.ok(!bad.setting && !bad.kids);
+});
+
+test('annual events get a next-year placeholder when they end; one-off events do not', async () => {
+  const { rollForward } = await import('../scripts/lib/merge.mjs');
+  const opts = { today: '2026-12-20', windowEnd: '2027-12-20', runAt: 'now' };
+  const ended = [
+    { id: 'ns-events--spirit--2026', topicId: 'ns-events', title: 'Spirit of the Season Festival', status: 'confirmed', start: '2026-11-28', end: null, annual: true, kids: true, setting: 'outdoor' },
+    { id: 'f1--abu-dhabi--2026', topicId: 'f1', title: 'Abu Dhabi Grand Prix 2026', status: 'confirmed', start: '2026-12-06', end: null, annual: true },
+    { id: 'elections--spain--2026', topicId: 'elections', title: 'Spain general election', status: 'confirmed', start: '2026-11-29', end: null },
+  ];
+  const out = rollForward(ended, [], opts);
+  assert.equal(out.length, 2);
+  const spirit = out.find((x) => x.title.startsWith('Spirit'));
+  assert.equal(spirit.expectedMonth, '2027-11');
+  assert.equal(spirit.status, 'tbd');
+  assert.equal(spirit.expectedBasis, '2026 edition: 2026-11-28');
+  assert.equal(spirit.kids, true);
+  assert.equal(out.find((x) => x.topicId === 'f1').title, 'Abu Dhabi Grand Prix 2027', 'the year in the title moves on');
+  // no duplicate if next year's event is already known
+  const have = [{ topicId: 'ns-events', id: 'x', title: 'Spirit of the Season Festival', status: 'tbd', expectedMonth: '2027-11', start: null }];
+  assert.equal(rollForward(ended.slice(0, 1), have, opts).length, 0);
+  // beyond the 12-month window: left for a later update
+  assert.equal(rollForward([{ ...ended[0], start: '2026-12-28' }], [], { ...opts, today: '2027-01-05', windowEnd: '2028-01-05' }).length, 1);
+  assert.equal(rollForward([{ ...ended[0], start: '2026-12-28' }], [], { ...opts, today: '2027-01-05', windowEnd: '2027-06-05' }).length, 0);
+});
+
+test('ingest rolls annual events forward end to end', () => {
+  const root = scratch();
+  writeFileSync(path.join(root, 'data/events.json'), JSON.stringify({ generatedAt: null, window: null, topics: {}, events: [
+    { id: 'f1--old--2026', topicId: 'f1', title: 'Old Grand Prix', status: 'confirmed', start: '2026-11-10', end: null, annual: true, expectedMonth: '2026-11', sourceUrl: 'https://x.com', verifiedAt: 'now', missedRuns: 0 },
+  ] }));
+  const r = run(root, 'scripts/ingest.mjs', ['--rebuild']);
+  assert.equal(r.status, 0, r.stderr);
+  assert.match(r.stdout, /Next year's placeholder: Old Grand Prix \(2027-11\)/);
+  const ev = read(root, 'data/events.json').events;
+  assert.equal(ev.length, 1);
+  assert.equal(ev[0].autoRolled, true);
+  assert.ok(read(root, 'data/changes.json').changes.some((c) => /rolled over/.test(c.to)));
+});
+
+test('school and holiday layer is valid', () => {
+  const doc = JSON.parse(readFileSync('data/calendar-layer.json', 'utf8'));
+  let prev = '';
+  for (const d of doc.days) {
+    assert.ok(isISODate(d.start) && (!d.end || (isISODate(d.end) && d.end > d.start)), `bad dates for ${d.label}`);
+    assert.ok(['holiday', 'break', 'pd', 'note'].includes(d.kind), `bad kind for ${d.label}`);
+    assert.ok(d.label && doc.sources[d.source], `${d.label}: missing label or source`);
+    assert.ok(d.start >= prev, 'days must be in date order'); prev = d.start;
+  }
+});

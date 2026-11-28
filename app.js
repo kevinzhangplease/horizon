@@ -9,13 +9,19 @@ const store = {
   get(k, d) { try { const v = localStorage.getItem(`horizon:${k}`); return v === null ? d : JSON.parse(v); } catch { return d; } },
   set(k, v) { try { localStorage.setItem(`horizon:${k}`, JSON.stringify(v)); } catch { /* private mode */ } },
 };
-const PREF_DEFAULTS = { theme: 'system', weekStart: 0, tz: 'pacific', startView: 'last', showTbd: true, reduceMotion: false, showPast: false, showDeadlines: true, layout: 'auto', density: 'comfortable', textSize: 'normal', contrast: 'normal' };
+const PREF_DEFAULTS = { theme: 'system', weekStart: 0, tz: 'pacific', startView: 'last', showTbd: true, reduceMotion: false, showPast: false, showDeadlines: true, showSchool: true, showNo: false, layout: 'auto', density: 'comfortable', textSize: 'normal', contrast: 'normal' };
 let prefs = { ...PREF_DEFAULTS, ...store.get('prefs', {}) };
 const tzOpt = () => (prefs.tz === 'local' ? {} : { timeZone: TIME_ZONE });
 const tzLabel = () => (prefs.tz === 'local' ? 'your time zone' : 'Pacific time');
 const wk = () => Number(prefs.weekStart) || 0;
 const rotateDow = (arr) => arr.slice(wk()).concat(arr.slice(0, wk()));
 
+/** Your answers: id -> 'going' | 'maybe' | 'no'. Older "starred" events become 'maybe'. */
+function loadRsvp() {
+  const m = { ...store.get('rsvp', {}) };
+  for (const id of store.get('starred', [])) if (!m[id]) m[id] = 'maybe';
+  return m;
+}
 const today = todayIn();
 const state = {
   topics: [],
@@ -32,9 +38,11 @@ const state = {
   yearMonth: today.slice(0, 7),
   changes: [],
   schedules: [],
+  layer: [],
   status: 'all', // all | confirmed | tentative | tbd
-  starred: new Set(store.get('starred', [])),
-  onlyStarred: false,
+  rsvp: loadRsvp(),
+  onlyMine: false,
+  familyWeekend: false,
   loadedAt: Date.now(),
 };
 const STALE_DAYS = 14; // a category not re-checked for this long is flagged
@@ -93,8 +101,9 @@ function statusBadge(e) {
 // ---------------------------------------------------------------- data
 async function loadData() {
   const get = (u) => fetch(u, { cache: 'no-store' }).then((r) => (r.ok ? r.json() : null)).catch(() => null);
-  const [t, e, c, sch] = await Promise.all([get('/data/topics.json'), get('/data/events.json'), get('/data/changes.json'), get('/data/schedules.json')]);
+  const [t, e, c, sch, lay] = await Promise.all([get('/data/topics.json'), get('/data/events.json'), get('/data/changes.json'), get('/data/schedules.json'), get('/data/calendar-layer.json')]);
   state.schedules = sch?.tasks || [];
+  state.layer = lay?.days || [];
   state.topics = t?.topics || [];
   const keepFrom = addDays(today, -7); // the last week stays loaded so "Show the past 7 days" works
   state.events = (e?.events || []).filter((ev) => (ev.start
@@ -117,7 +126,9 @@ function filtered({ ignoreTopicFilter = false } = {}) {
     if (!prefs.showTbd && !e.start) return false;
     if (!prefs.showPast && e.start && (e.end || e.start) < today) return false;
     if (state.status !== 'all' && e.status !== state.status) return false;
-    if (state.onlyStarred && !state.starred.has(e.id)) return false;
+    if (state.onlyMine && !isMine(e.id)) return false;
+    if (state.familyWeekend && !(e.kids && e.start && overlapsWeekend(e))) return false;
+    if (!prefs.showNo && state.rsvp[e.id] === 'no' && !state.onlyMine) return false;
     if (!ignoreTopicFilter && state.selected.size && !state.selected.has(e.topicId)) return false;
     if (!q) return true;
     return [e.title, e.location, topicOf(e).name, e.notes, e.windowLabel, e.sourceName, e.expectedBasis, ...(e.related || []).map((r) => r.label)].some((v) => v && v.toLowerCase().includes(q));
@@ -163,10 +174,33 @@ function attentionItems() {
     else if (e.status === 'tentative' && e.start && daysBetween(today, e.start) <= 90 && daysBetween(today, e.start) >= 0) items.push({ e, text: `Still unverified, ${daysBetween(today, e.start)} days away`, rank: 1 });
     if (e.linkState === 'dead') items.push({ e, text: 'Source link no longer opens', rank: 0 });
     for (const r of e.related || []) {
-      if (r.date && r.date >= today && daysBetween(today, r.date) <= 21) items.push({ e, text: `${r.label} ${daysBetween(today, r.date) === 0 ? 'today' : `in ${daysBetween(today, r.date)} days`} (${fmt(r.date, { month: 'short', day: 'numeric' })})`, rank: -1 });
+      if (state.rsvp[e.id] === 'no') break;
+      if (r.date && r.date >= today && daysBetween(today, r.date) <= 21) {
+        const going = state.rsvp[e.id] === 'going';
+        items.push({ e, text: `${going ? "You're going: " : ''}${r.label} ${daysBetween(today, r.date) === 0 ? 'today' : `in ${daysBetween(today, r.date)} days`} (${fmt(r.date, { month: 'short', day: 'numeric' })})`, rank: going ? -2 : -1 });
+      }
     }
     if (attendTopic(e.topicId) && !(e.related || []).length && e.status !== 'tbd' && e.start && daysBetween(today, e.start) >= 0 && daysBetween(today, e.start) <= 120) items.push({ e, text: 'You may need to register: no registration or ticket info found yet', rank: 3.5 });
     if (e.status === 'confirmed' && e.start && !e.startsAt && !e.timeUtc && e.start >= today && daysBetween(today, e.start) <= 14) items.push({ e, text: `Starts in ${daysBetween(today, e.start)} days, start time not listed`, rank: 4 });
+  }
+  // clashes: things you marked Going or Maybe that overlap, or a deadline that lands while you are at another event
+  const mine = state.events.filter((x) => isMine(x.id) && x.start && lastDayOf(x) >= today && daysBetween(x.start, lastDayOf(x)) <= 7);
+  for (let i = 0; i < mine.length; i++) {
+    for (let j = i + 1; j < mine.length; j++) {
+      const a = mine[i], b = mine[j];
+      if (a.start <= lastDayOf(b) && b.start <= lastDayOf(a)) {
+        const day = a.start > b.start ? a.start : b.start;
+        items.push({ e: a, text: `Clashes with ${b.title} on ${fmt(day, { month: 'short', day: 'numeric' })}`, rank: -1.5 });
+      }
+    }
+  }
+  for (const x of state.events) {
+    if (state.rsvp[x.id] === 'no') continue;
+    for (const r of x.related || []) {
+      if (!r.date || r.date < today || daysBetween(today, r.date) > 60) continue;
+      const busy = mine.find((m) => m.id !== x.id && m.start <= r.date && lastDayOf(m) >= r.date && state.rsvp[m.id] === 'going');
+      if (busy) items.push({ e: x, text: `${r.label} (${fmt(r.date, { month: 'short', day: 'numeric' })}) falls on a day you are at ${busy.title}`, rank: -1 });
+    }
   }
   for (const t of enabledTopics()) {
     const f = freshness(t);
@@ -182,6 +216,27 @@ function upcomingDeadlines(list) {
   return out.sort((a, b) => a.r.date.localeCompare(b.r.date));
 }
 
+/** School days off and statutory holidays that cover a date (empty when the layer is switched off). */
+function layerOn(d) {
+  if (!prefs.showSchool) return [];
+  return state.layer.filter((x) => x.start <= d && (x.end || x.start) >= d);
+}
+const KIND_TEXT = { holiday: 'Holiday', break: 'School break', pd: 'No school (Pro-D)', note: 'School calendar' };
+/** "No school" when a kids' event falls on a day off. */
+const offSchool = (e) => e.start && e.kids && layerOn(e.start).find((x) => x.kind !== 'note');
+
+/** The coming (or current) Friday-to-Sunday. */
+function weekendRange() {
+  const dow = parse(today).getUTCDay(); // 0 Sun .. 6 Sat
+  const toFri = dow === 0 ? -2 : dow === 6 ? -1 : (5 - dow + 7) % 7;
+  const start = addDays(today, toFri);
+  return { start, end: addDays(start, 2) };
+}
+const overlapsWeekend = (e) => { const w = weekendRange(); return e.start <= w.end && lastDayOf(e) >= w.start; };
+const isMine = (id) => state.rsvp[id] === 'going' || state.rsvp[id] === 'maybe';
+const RSVP_MARK = { going: ['✓', 'Going'], maybe: ['?', 'Maybe'], no: ['✕', 'Not going'] };
+const rsvpOf = (e) => state.rsvp[e.parentId || e.id] || null;
+const mineCount = () => Object.values(state.rsvp).filter((v) => v === 'going' || v === 'maybe').length;
 const evId = (e) => e.parentId || e.id; // a deadline item opens its event
 const attendTopic = (id) => state.topics.find((t) => t.id === id)?.attend === true;
 
@@ -210,7 +265,8 @@ function urlFromState() {
   if (state.selected.size) p.set('t', [...state.selected].join(','));
   if (state.query.trim()) p.set('q', state.query.trim());
   if (state.status !== 'all') p.set('s', state.status);
-  if (state.onlyStarred) p.set('star', '1');
+  if (state.onlyMine) p.set('mine', '1');
+  if (state.familyWeekend) p.set('fw', '1');
   if (state.view === 'calendar' && state.calMonth !== today.slice(0, 7)) p.set('m', state.calMonth);
   if ((state.view === 'calendar' || state.view === 'year') && state.calDay) p.set('d', state.calDay);
   const open = !$('#drawer').hidden && $('#drawer').dataset.eventId;
@@ -232,7 +288,8 @@ function stateFromUrl() {
   if (!location.hash) state.selected = new Set(store.get('topics', []).filter((id) => state.topics.some((t) => t.id === id)));
   state.query = p.get('q') || '';
   state.status = ['confirmed', 'tentative', 'tbd'].includes(p.get('s')) ? p.get('s') : 'all';
-  state.onlyStarred = p.get('star') === '1';
+  state.onlyMine = p.get('mine') === '1' || p.get('star') === '1';
+  state.familyWeekend = p.get('fw') === '1';
   state.calMonth = calMonths().includes(p.get('m')) ? p.get('m') : today.slice(0, 7);
   state.calDay = /^\d{4}-\d{2}-\d{2}$/.test(p.get('d') || '') ? p.get('d') : null;
   if (state.calDay) { state.calMonth = state.calDay.slice(0, 7); state.yearMonth = state.calMonth; }
@@ -255,7 +312,8 @@ function renderChips() {
       ${ticon(t)}${esc(t.name)} <span class="count">${count(t.id)}</span></button>`;
     }),
     `<span class="chip-sep" aria-hidden="true"></span>`,
-    `<button class="chip" data-starred-toggle aria-pressed="${state.onlyStarred}" title="Show only events you starred">★ Starred <span class="count">${state.starred.size}</span></button>`,
+    `<button class="chip" data-weekend-toggle aria-pressed="${state.familyWeekend}" title="Kids' and family events happening this Friday to Sunday">👨‍👩‍👧 This weekend</button>`,
+    `<button class="chip" data-mine-toggle aria-pressed="${state.onlyMine}" title="Show only events you marked Going or Maybe">✓ Mine <span class="count">${mineCount()}</span></button>`,
     `<span class="segmented mini" role="group" aria-label="Filter by status">${[['all', 'Any status'], ['confirmed', 'Confirmed'], ['tentative', 'Tentative'], ['tbd', 'TBD']].map(([v, l]) =>
       `<button type="button" data-status="${v}" aria-pressed="${state.status === v}">${l}</button>`).join('')}</span>`,
   ].join('');
@@ -312,10 +370,15 @@ function row(e, { showRelative = true } = {}) {
   const meta = [`${ticon(t)}${esc(t.name)}`];
   if (e.location) meta.push(esc(e.location));
   if (e.status !== 'confirmed' && e.windowLabel) meta.push(esc(e.windowLabel));
+  if (e.cost) meta.push(`<span class="cost-meta">${esc(e.cost)}</span>`);
+  if (e.result && e.start && lastDayOf(e) < today) meta.unshift(`<span class="result-meta">Result: ${esc(e.result.text)}</span>`);
+  const off = offSchool(e);
+  if (off) meta.push(`<span class="off-meta">${esc(off.kind === 'break' ? 'School break' : off.kind === 'pd' ? 'No school' : off.label)}</span>`);
   const dl = e.kind === 'deadline' ? null : nextDeadline(e);
   if (dl) meta.push(`<span class="dl-meta">${esc(dl.label)} ${esc(fmt(dl.date, { month: 'short', day: 'numeric' }))}</span>`);
-  const end = [changeBadge(e), statusBadge(e)];
-  if (state.starred.has(e.id)) end.unshift('<span class="star-on" title="Starred" aria-label="Starred">★</span>');
+  const end = [e.kids ? '<span class="badge badge-kids" title="Aimed at kids and families">Kids</span>' : '', changeBadge(e), statusBadge(e)];
+  const rs = rsvpOf(e);
+  if (rs) end.unshift(`<span class="rsvp-mark rsvp-${rs}" title="${RSVP_MARK[rs][1]}" aria-label="${RSVP_MARK[rs][1]}">${RSVP_MARK[rs][0]}</span>`);
   if (showRelative && rel && e.status !== 'tbd') end.push(rel.unit === 'now' ? '<span class="badge badge-live">Live</span>' : `<span class="hide-sm num">${esc(rel.label)}</span>`);
   return `<button class="row" data-event="${esc(evId(e))}">
     <span class="datebox">${box}</span>
@@ -380,7 +443,7 @@ function renderDashboard(list) {
     }
     const t = topicOf(e);
     const lt = localTime(e);
-    const sub = [e.location, e.status !== 'confirmed' ? e.windowLabel : null].filter(Boolean).join(' · ');
+    const sub = [e.result && e.start && lastDayOf(e) < today ? `Result: ${e.result.text}` : null, e.cost, e.location, e.status !== 'confirmed' ? e.windowLabel : null].filter(Boolean).join(' · ');
     return `${divider}<tr data-event="${esc(evId(e))}" tabindex="0">
       <td class="c-date">${esc(dateRange(e))}${lt ? `<span class="muted"> · ${esc(lt.time.replace(/ (PST|PDT)$/, ''))}</span>` : ''}</td>
       <td class="c-title">${esc(e.title)}${sub ? `<span class="sub">${esc(sub)}</span>` : ''}</td>
@@ -522,13 +585,15 @@ function monthPage(list, ym) {
     const d = addDays(addDays(first, -startDow), i);
     if (d.slice(0, 7) !== ym) { cells += '<div class="cal-cell out" aria-hidden="true"></div>'; continue; }
     const evs = eventsOnDay(list, d).sort(byDate);
-    const cls = ['cal-cell', d === today ? 'today' : '', d < today ? 'past' : '', d === state.calDay ? 'selected' : ''].join(' ');
+    const lay = layerOn(d);
+    const lk = lay.find((x) => x.kind !== 'note')?.kind;
+    const cls = ['cal-cell', d === today ? 'today' : '', d < today ? 'past' : '', d === state.calDay ? 'selected' : '', lk ? `lay-${lk}` : ''].join(' ');
     const shown = evs.length > MAX_BLOCKS ? evs.slice(0, MAX_BLOCKS - 1) : evs;
     const blocks = shown.map((e) => `<span class="pill ${e.status}" role="button" data-event="${esc(evId(e))}" style="--c:${esc(topicOf(e).color)}" title="${esc(e.title)}">${ticon(topicOf(e))}<span class="pt">${esc(e.title)}</span></span>`).join('');
     const more = evs.length > MAX_BLOCKS ? `<span class="more">+${evs.length - shown.length} more</span>` : '';
     const dots = evs.length ? `<span class="cal-dots">${evs.slice(0, 4).map((e) => ticon(topicOf(e))).join('')}</span>` : '';
     cells += `<div class="${cls}" data-day="${d}" role="button" tabindex="0" aria-label="${esc(fmt(d, { weekday: 'long', month: 'long', day: 'numeric' }))}${evs.length ? `, ${evs.length} event${evs.length > 1 ? 's' : ''}` : ''}">
-      <span class="cal-num">${Number(d.slice(8))}</span><span class="cal-evs" data-n="${shown.length}">${blocks}${more}</span>${dots}</div>`;
+      <span class="cal-num">${Number(d.slice(8))}${lay.length ? `<span class="cal-lay" title="${esc(lay.map((x) => x.label).join(' · '))}">${esc(lay[0].label.replace(/: no school| \(Pro-D\)/, '').slice(0, 18))}</span>` : ''}</span><span class="cal-evs" data-n="${shown.length}">${blocks}${more}</span>${dots}</div>`;
   }
   return `<section class="cal-page" data-ym="${ym}" aria-label="${esc(monthName(ym))}">
     <div class="cal-dows">${dows}</div><div class="cal-grid" style="--rows:${weeks}">${cells}</div></section>`;
@@ -547,7 +612,7 @@ function sidePane(list, ym) {
       <div class="section-head"><h2 class="eyebrow">Agenda · ${esc(monthName(ym, false))} · ${monthEvs.length}</h2></div>
       <div class="card-list">${monthEvs.map((e) => row(e)).join('') || '<div class="tray-empty">No dated events this month.</div>'}</div>
     </section>`;
-  const foot = `<div class="side-foot">${($('.footer')?.innerHTML || '').replace(' id="updatedLine"', '')}<p class="muted">Scroll the calendar to move between months. Hover a day to preview it; click to keep it open.</p></div>`;
+  const foot = `<div class="side-foot">${($('.footer')?.innerHTML || '').replace(' id="updatedLine"', '')}<p class="legend-lay"><span class="lay-chip lay-holiday">Holiday</span> <span class="lay-chip lay-break">School break</span> <span class="lay-chip lay-pd">No school</span></p><p class="muted">Scroll the calendar to move between months. Hover a day to preview it; click to keep it open.</p></div>`;
   return detail + agenda + tray + foot;
 }
 
@@ -563,6 +628,7 @@ function renderCalendar(list) {
       <div class="cal-nav">
         <button class="btn icon-btn" data-cal="-1" aria-label="Previous month" ${i === 0 ? 'disabled' : ''}>${ICON.left}</button>
         <button class="btn btn-sm" data-cal="0" style="height:36px">Today</button>
+        <button class="btn btn-sm" data-print style="height:36px" title="Print this month on one page">Print</button>
         <button class="btn icon-btn" data-cal="1" aria-label="Next month" ${i === months.length - 1 ? 'disabled' : ''}>${ICON.right}</button>
       </div>
     </div>
@@ -723,8 +789,10 @@ function renderYear(list) {
     for (let n = 1; n <= days; n++) {
       const d = `${ym}-${String(n).padStart(2, '0')}`;
       const evs = eventsOnDay(list, d);
-      const cls = ['y-day', d === today ? 'today' : '', d < today ? 'past' : '', d === state.calDay ? 'selected' : ''].join(' ');
-      if (!evs.length) { cells += `<span class="${cls}">${n}</span>`; continue; }
+      const ylay = layerOn(d);
+      const ylk = ylay.find((x) => x.kind !== 'note')?.kind;
+      const cls = ['y-day', d === today ? 'today' : '', d < today ? 'past' : '', d === state.calDay ? 'selected' : '', ylk ? `lay-${ylk}` : ''].join(' ');
+      if (!evs.length) { cells += `<span class="${cls}"${ylay.length ? ` title="${esc(ylay.map((x) => x.label).join(' · '))}"` : ''}>${n}</span>`; continue; }
       const colors = [...new Set(evs.map((e) => topicOf(e).color))].slice(0, 3);
       const bg = colors.length === 1
         ? `background:color-mix(in srgb, ${esc(colors[0])} 24%, transparent);`
@@ -794,6 +862,12 @@ function openEvent(id, { fromUrl = false } = {}) {
   if (e.linkState === 'dead') callout += '<div class="callout tentative"><strong>Source link is broken</strong>The page this date came from no longer opens.</div>';
 
   const facts = [];
+  const fam = [e.cost, e.ages, e.setting === 'both' ? 'Indoor and outdoor' : e.setting === 'outdoor' ? 'Outdoors' : e.setting === 'indoor' ? 'Indoors' : null].filter(Boolean);
+  if (e.kids || fam.length) facts.push(`<div class="fact">${ICON.info}<div>${e.kids ? '<span class="badge badge-kids">Kids &amp; family</span> ' : ''}${esc(fam.join(' · '))}</div></div>`);
+  if (e.watch) facts.push(`<div class="fact">${ICON.clock}<div>Watch: ${safeUrl(e.watch.url) ? `<a href="${esc(safeUrl(e.watch.url))}" target="_blank" rel="noopener noreferrer">${esc(e.watch.text)}</a>` : esc(e.watch.text)}</div></div>`);
+  if (e.result) facts.push(`<div class="fact">${ICON.check}<div><strong>Result:</strong> ${safeUrl(e.result.url) ? `<a href="${esc(safeUrl(e.result.url))}" target="_blank" rel="noopener noreferrer">${esc(e.result.text)}</a>` : esc(e.result.text)}</div></div>`);
+  const offDay = offSchool(e);
+  if (offDay) facts.push(`<div class="fact">${ICON.info}<div><span class="lay-chip lay-${esc(offDay.kind)}">${esc(KIND_TEXT[offDay.kind])}</span> ${esc(offDay.label)}: no school that day.</div></div>`);
   if (e.location) facts.push(`<div class="fact">${ICON.pin}<div>${esc(e.location)}</div></div>`);
   if (src) facts.push(`<div class="fact">${ICON.link}<div><a href="${esc(src)}" target="_blank" rel="noopener noreferrer">${esc(e.sourceName || host)}</a><div class="label">${esc(host)}</div></div></div>`);
   if (e.previousStart) facts.push(`<div class="fact">${ICON.info}<div>Date changed — previously ${esc(fmt(e.previousStart, { month: 'short', day: 'numeric', year: 'numeric' }))}</div></div>`);
@@ -826,9 +900,9 @@ function openEvent(id, { fromUrl = false } = {}) {
       </div>` : '<p class="fine" style="margin:0">Calendar export becomes available once a date is announced.</p>'}
     </div>
     <div class="two" style="margin-top:10px">
-      <button class="btn btn-sm" data-star="${esc(e.id)}" aria-pressed="${state.starred.has(e.id)}">${state.starred.has(e.id) ? '★ Starred' : '☆ Star this event'}</button>
       <button class="btn btn-sm" data-copy-link="${esc(e.id)}">${ICON.link} Copy link</button>
     </div>
+    <div class="rsvp" role="group" aria-label="Are you going?">${['going', 'maybe', 'no'].map((k) => `<button type="button" class="rsvp-btn rsvp-${k}" data-rsvp="${k}" data-rsvp-id="${esc(e.id)}" aria-pressed="${state.rsvp[e.id] === k}">${RSVP_MARK[k][0]} ${RSVP_MARK[k][1]}</button>`).join('')}</div>
     ${deadlines ? `<h3 class="eyebrow dr-h">Registration &amp; deadlines</h3><ul class="dr-list">${deadlines}</ul>`
       : (attendTopic(e.topicId) ? '<h3 class="eyebrow dr-h">Registration &amp; deadlines</h3><p class="fine" style="margin:0">Nothing found yet. The next update looks for registration, early-bird and ticket dates.</p>' : '')}
     ${e.notes ? `<p class="fine">${esc(e.notes)}</p>` : ''}
@@ -902,9 +976,41 @@ function openSubscribe() {
     <details class="feeds"><summary>Just some categories</summary>
       ${enabledTopics().filter((t) => !t.manual).map((t) => { const u = `${location.origin}/calendar-${t.id}.ics`; return `<div class="feed-row">${ticon(t)}<span>${esc(t.name)}</span><a class="btn btn-sm" href="${esc(`https://calendar.google.com/calendar/r?cid=${encodeURIComponent(u.replace(/^https?:/, 'webcal:'))}`)}" target="_blank" rel="noopener noreferrer">Google</a><a class="btn btn-sm" href="${esc(u.replace(/^https?:/, 'webcal:'))}">Apple / Outlook</a><button class="btn btn-sm" data-copy-text="${esc(u)}">Copy</button></div>`; }).join('')}
     </details>
-    <p class="fine" style="margin-top:4px">${state.starred.size ? `<button class="btn btn-sm" data-download-starred>${ICON.down} My ${state.starred.size} starred event${state.starred.size === 1 ? '' : 's'} (.ics)</button> ` : ''}One-off download: <button class="btn btn-sm" data-download-filtered>${ICON.down} ${list.length} event${list.length === 1 ? '' : 's'} currently shown (.ics)</button></p>
+    <p class="fine" style="margin-top:4px">${mineCount() ? `<button class="btn btn-sm" data-download-mine>${ICON.down} My ${mineCount()} event${mineCount() === 1 ? '' : 's'} (.ics)</button> ` : ''}One-off download: <button class="btn btn-sm" data-download-filtered>${ICON.down} ${list.length} event${list.length === 1 ? '' : 's'} currently shown (.ics)</button></p>
   </div>
   <div class="modal-foot"><button class="btn" data-modal-close>Done</button></div>`);
+}
+
+// ---------------------------------------------------------------- print
+/** One-page printable month (a fridge calendar): events, deadlines, school days off, what you marked Going. */
+function printMonth(ym) {
+  const list = withDeadlines(filtered());
+  const first = `${ym}-01`;
+  const startDow = dowIndex(first);
+  const daysIn = Number(addDays(`${monthShift(ym, 1)}-01`, -1).slice(8));
+  const weeks = Math.ceil((startDow + daysIn) / 7);
+  const dows = rotateDow(['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday']).map((d) => `<div class="ps-dow">${d}</div>`).join('');
+  let cells = '';
+  for (let i = 0; i < weeks * 7; i++) {
+    const d = addDays(addDays(first, -startDow), i);
+    if (d.slice(0, 7) !== ym) { cells += '<div class="ps-cell ps-out"></div>'; continue; }
+    const lay = layerOn(d);
+    const lk = lay.find((x) => x.kind !== 'note')?.kind;
+    const evs = eventsOnDay(list, d).sort(byDate);
+    const items = evs.slice(0, 5).map((e) => {
+      const t = e.start === d ? localTime(e) : null;
+      const mark = rsvpOf(e) === 'going' ? '✓ ' : rsvpOf(e) === 'maybe' ? '? ' : '';
+      return `<div class="ps-ev${e.kind === 'deadline' ? ' ps-dl' : ''}">${mark}${t ? `<b>${esc(t.short)}</b> ` : ''}${esc(e.title)}</div>`;
+    }).join('');
+    cells += `<div class="ps-cell${lk ? ` ps-${lk}` : ''}"><div class="ps-num">${Number(d.slice(8))}</div>${lay.map((x) => `<div class="ps-lay">${esc(x.label)}</div>`).join('')}${items}${evs.length > 5 ? `<div class="ps-more">+${evs.length - 5} more</div>` : ''}</div>`;
+  }
+  let sheet = document.getElementById('printSheet');
+  if (!sheet) { sheet = document.createElement('div'); sheet.id = 'printSheet'; document.body.appendChild(sheet); }
+  sheet.innerHTML = `<div class="ps-head"><h1>${esc(monthName(ym))}</h1><span>Horizon · printed ${esc(fmt(today, { month: 'short', day: 'numeric', year: 'numeric' }))}</span></div>
+    <div class="ps-grid">${dows}${cells}</div>
+    <div class="ps-foot"><span class="ps-key ps-holiday">Holiday</span> <span class="ps-key ps-break">School break</span> <span class="ps-key ps-pd">No school</span> · ✓ going · ? maybe · dashed = registration deadline</div>`;
+  sheet.style.setProperty('--ps-rows', String(weeks));
+  window.print();
 }
 
 // ---------------------------------------------------------------- categories & skills guide
@@ -966,10 +1072,14 @@ function dayCardHtml(d, mode = 'pop', pinned = false) {
     return `<div class="dp-row"${attrs} style="--c:${esc(t.color)}">
       <span class="dp-ic">${iconSvg(t.icon)}</span>
       <span class="dp-main"><span class="dp-title">${esc(e.title)}</span><span class="dp-meta">${meta}</span>${note}</span>
-      ${statusBadge(e)}
+      ${rsvpOf(e) ? `<span class="rsvp-mark rsvp-${rsvpOf(e)}" aria-label="${RSVP_MARK[rsvpOf(e)][1]}">${RSVP_MARK[rsvpOf(e)][0]}</span>` : ''}${statusBadge(e)}
     </div>`;
   }).join('');
   const more = evs.length > max ? `<div class="dp-more">+${evs.length - max} more</div>` : '';
+  const mineToday = evs.filter((x) => isMine(evId(x)) && x.kind !== 'deadline');
+  const clashHtml = mineToday.length > 1 ? `<div class="dp-lay dp-clash">⚠ Clash: you marked ${mineToday.map((x) => esc(x.title)).join(' and ')}</div>` : '';
+  const dayLay = layerOn(d);
+  const layHtml = dayLay.length ? `<div class="dp-lay">${dayLay.map((x) => `<span class="lay-chip lay-${esc(x.kind)}">${esc(KIND_TEXT[x.kind] || '')}</span> ${esc(x.label)}`).join('<br>')}</div>` : '';
   const bar = colors.length ? (colors.length === 1 ? esc(colors[0]) : `linear-gradient(90deg, ${colors.map(esc).join(', ')})`) : 'var(--border-strong)';
   const foot = !pane ? '<div class="dp-foot">Click for details</div>'
     : pinned ? `<div class="dp-foot dp-pinned"><span>${isMobile() ? 'Pinned. Tap the day again to release.' : 'Pinned. Click the day again, or press Esc, to release.'}</span><button type="button" class="btn btn-sm" data-unpin>Unpin</button></div>`
@@ -977,6 +1087,7 @@ function dayCardHtml(d, mode = 'pop', pinned = false) {
   return `<div class="dp-bar" style="background:${bar}"></div>
     <div class="dp-head"><strong>${esc(fmt(d, { weekday: 'long', month: 'long', day: 'numeric' }))}</strong>
       <span>${evs.length ? `${evs.length} event${evs.length > 1 ? 's' : ''}` : 'No events'}</span></div>
+    ${layHtml}${clashHtml}
     ${evs.length ? `<div class="dp-list">${rows}${more}</div>` : '<div class="dp-empty">Nothing scheduled this day.</div>'}
     ${foot}`;
 }
@@ -1009,13 +1120,14 @@ document.addEventListener('click', async (ev) => {
   if (el.dataset.view) return setView(el.dataset.view);
   if (el.dataset.topic && el.classList.contains('chg-row')) { state.selected = new Set([el.dataset.topic]); store.set('topics', [...state.selected]); state.view = 'dashboard'; return render(); }
   if (el.dataset.status) { state.status = el.dataset.status; return render(); }
-  if (el.dataset.starredToggle !== undefined) { state.onlyStarred = !state.onlyStarred; return render(); }
-  if (el.dataset.star) {
-    const id = el.dataset.star;
-    if (state.starred.has(id)) state.starred.delete(id); else state.starred.add(id);
-    store.set('starred', [...state.starred]);
-    el.setAttribute('aria-pressed', String(state.starred.has(id)));
-    el.textContent = state.starred.has(id) ? '★ Starred' : '☆ Star this event';
+  if (el.dataset.weekendToggle !== undefined) { state.familyWeekend = !state.familyWeekend; return render(); }
+  if (el.dataset.print !== undefined) return printMonth(state.calMonth);
+  if (el.dataset.mineToggle !== undefined) { state.onlyMine = !state.onlyMine; return render(); }
+  if (el.dataset.rsvp) {
+    const id = el.dataset.rsvpId;
+    if (state.rsvp[id] === el.dataset.rsvp) delete state.rsvp[id]; else state.rsvp[id] = el.dataset.rsvp; // tap again to clear
+    store.set('rsvp', state.rsvp);
+    el.parentElement.querySelectorAll('.rsvp-btn').forEach((b) => b.setAttribute('aria-pressed', String(state.rsvp[id] === b.dataset.rsvp)));
     return render();
   }
   if (el.dataset.copyLink) {
@@ -1024,7 +1136,7 @@ document.addEventListener('click', async (ev) => {
     return;
   }
   if (el.dataset.copyText) { try { await navigator.clipboard.writeText(el.dataset.copyText); toast('Feed address copied.'); } catch { toast(el.dataset.copyText, 6000); } return; }
-  if (el.dataset.downloadStarred !== undefined) return downloadICS(state.events.filter((e) => state.starred.has(e.id) && isExportable(e)), 'horizon-starred.ics');
+  if (el.dataset.downloadMine !== undefined) return downloadICS(state.events.filter((e) => isMine(e.id) && isExportable(e)), 'horizon-my-events.ics');
   if (el.dataset.topic !== undefined && el.classList.contains('chip')) {
     const id = el.dataset.topic;
     if (!id) state.selected.clear();
@@ -1149,7 +1261,7 @@ function setPref(key, val) {
   prefs[key] = key === 'weekStart' ? Number(val) : val;
   savePrefs();
   renderOptions();
-  if (['weekStart', 'tz', 'showTbd', 'showPast', 'showDeadlines', 'density', 'layout'].includes(key)) render(); // these change what the views show
+  if (['weekStart', 'tz', 'showTbd', 'showPast', 'showDeadlines', 'showSchool', 'showNo', 'density', 'layout'].includes(key)) render(); // these change what the views show
 }
 
 function renderOptions() {
@@ -1168,6 +1280,8 @@ function renderOptions() {
     <div class="opt"><span class="opt-label">Contrast</span>${seg('contrast', [['normal', 'Standard'], ['high', 'High']])}</div>
     <div class="opt">
       <div class="switch-row"><span>Also show the past 7 days</span><input type="checkbox" class="toggle" data-pref-toggle="showPast" aria-label="Also show the past 7 days" ${prefs.showPast ? 'checked' : ''}></div>
+      <div class="switch-row"><span>Show events I marked Not going</span><input type="checkbox" class="toggle" data-pref-toggle="showNo" aria-label="Show events I marked Not going" ${prefs.showNo ? 'checked' : ''}></div>
+      <div class="switch-row"><span>Shade school days off and holidays</span><input type="checkbox" class="toggle" data-pref-toggle="showSchool" aria-label="Shade school days off and holidays" ${prefs.showSchool ? 'checked' : ''}></div>
       <div class="switch-row"><span>Show registration deadlines on the calendar</span><input type="checkbox" class="toggle" data-pref-toggle="showDeadlines" aria-label="Show registration deadlines on the calendar" ${prefs.showDeadlines ? 'checked' : ''}></div>
       <div class="switch-row"><span>Show events with no date yet (TBD)</span><input type="checkbox" class="toggle" data-pref-toggle="showTbd" aria-label="Show events with no date yet" ${prefs.showTbd ? 'checked' : ''}></div>
       <div class="switch-row"><span>Reduce animations</span><input type="checkbox" class="toggle" data-pref-toggle="reduceMotion" aria-label="Reduce animations" ${prefs.reduceMotion ? 'checked' : ''}></div>

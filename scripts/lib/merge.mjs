@@ -1,6 +1,6 @@
 // Deterministic merge of a fresh research run with the previously saved events.
 
-import { slugTokens } from './validate.mjs';
+import { slugTokens, makeId } from './validate.mjs';
 import { daysBetween } from '../../lib/dates.mjs';
 
 const RANK = { confirmed: 3, tentative: 2, tbd: 1 };
@@ -165,3 +165,36 @@ export function diffTopic(oldEvents, newEvents, at) {
   for (const o of left) if (!isPast(o, at.slice(0, 10))) out.push({ at, topicId: o.topicId, eventId: o.id, title: o.title, type: 'removed', from: span(o) });
   return out;
 }
+
+/**
+ * Next year's placeholder for annual events that have just ended.
+ * ended: events being dropped as past. existing: all current events (to avoid duplicates).
+ * Returns new "date not announced" events whose expected month falls inside the window.
+ */
+export function rollForward(ended, existing, { today, windowEnd, runAt }) {
+  const out = [];
+  const nowM = today.slice(0, 7);
+  const endM = windowEnd.slice(0, 7);
+  const span = (e) => (e.start ? (e.end ? `${e.start} to ${e.end}` : e.start) : e.expectedMonth);
+  for (const e of ended) {
+    if (!e.annual || e.personal || !(e.start || e.expectedMonth)) continue;
+    const base = e.start ? e.start.slice(0, 7) : e.expectedMonth;
+    // aim for the same month next year; if that is already past (an older event), keep adding years
+    let year = Number(base.slice(0, 4)) + 1;
+    let month = `${year}-${base.slice(5, 7)}`;
+    while (month < nowM) { year++; month = `${year}-${base.slice(5, 7)}`; }
+    if (month > endM) continue; // outside the 12-month window: a later update picks it up
+    const title = /\b(19|20)\d{2}\b/.test(e.title) ? e.title.replace(/\b(19|20)\d{2}\b/g, (y) => String(Number(y) + (year - Number(base.slice(0, 4))))) : e.title;
+    const next = {
+      id: makeId(e.topicId, title, String(year)), topicId: e.topicId, title, status: 'tbd', start: null, end: null, timeUtc: null,
+      expectedMonth: month, windowLabel: 'Date not announced', location: e.location || null, sourceUrl: null, sourceName: null,
+      notes: null, expectedBasis: `${base.slice(0, 4)} edition: ${span(e)}`, annual: true, autoRolled: true,
+      ...(e.kids ? { kids: true } : {}), ...(e.setting ? { setting: e.setting } : {}),
+      firstSeen: runAt, lastSeen: runAt, missedRuns: 0, verifiedAt: null,
+    };
+    const dup = [...existing, ...out].some((x) => x.topicId === next.topicId && (x.id === next.id || (sameEvent(x, next) && Math.abs(monthIdx(x.start ? x.start.slice(0, 7) : x.expectedMonth) - monthIdx(month)) <= 2)));
+    if (!dup) out.push(next);
+  }
+  return out;
+}
+const monthIdx = (ym) => Number(ym.slice(0, 4)) * 12 + Number(ym.slice(5, 7));

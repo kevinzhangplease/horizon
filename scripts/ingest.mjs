@@ -1,12 +1,13 @@
 #!/usr/bin/env node
 // Saves research results into the site's data, after strict checking.
 //
-//   node scripts/ingest.mjs --findings path/to/findings.json [--replace] [--partial] [--no-links] [--dry-run]
+//   node scripts/ingest.mjs --findings path/to/findings.json [--replace] [--partial] [--keep-verified] [--no-links] [--dry-run]
 //   node scripts/ingest.mjs --rebuild        # re-check saved data and regenerate calendar.ics
 //
 // findings.json looks like:
 //   { "f1": [ { "title": "...", "status": "confirmed|tentative|tbd", "start": "YYYY-MM-DD" | null, ... } ], "tech": [ ... ] }
 // Topics listed in the file are updated; topics not listed are left untouched.
+// --keep-verified: a metadata-only re-save (tags, family info): do not stamp events as freshly verified.
 // --partial: the run only re-checked some events (a quick "soon" update); events it did not mention are left alone.
 // --replace: throw away a listed topic's old events first (use after its rules changed).
 
@@ -17,7 +18,7 @@ import path from 'node:path';
 import { todayIn, windowFor, addDays } from '../lib/dates.mjs';
 import { writeFeeds } from './lib/outputs.mjs';
 import { normalizeEvent } from './lib/validate.mjs';
-import { mergeTopic, sortEvents, isPast, diffTopic } from './lib/merge.mjs';
+import { mergeTopic, sortEvents, isPast, diffTopic, rollForward } from './lib/merge.mjs';
 import { applyVerification } from './lib/verify.mjs';
 import { checkUrl } from './lib/links.mjs';
 
@@ -43,6 +44,7 @@ async function main() {
   const meta = { ...(saved.topics || {}) };
   let all = (saved.events || []).filter((e) => topicIds.has(e.topicId) && !isPast(e, keepFrom));
   const before = (saved.events || []).length;
+  const ended = (saved.events || []).filter((e) => topicIds.has(e.topicId) && isPast(e, keepFrom)); // about to be dropped: annual ones get a next-year placeholder
   let generatedAt = saved.generatedAt || null;
   let problems = 0;
   const partial = flag('--partial'); // a quick check of some events: do not treat the rest as missing
@@ -82,7 +84,7 @@ async function main() {
       const before = all.filter((e) => e.topicId === id);
       const old = flag('--replace') ? [] : before;
       const { events, stats } = mergeTopic(old, fresh, { today: keepFrom, runAt, partial });
-      for (const e of events) if (e.status === 'confirmed' && e.lastSeen === runAt) e.verifiedAt = runAt;
+      if (!flag('--keep-verified')) for (const e of events) if (e.status === 'confirmed' && e.lastSeen === runAt) e.verifiedAt = runAt;
 
       all = all.filter((e) => e.topicId !== id).concat(events);
       if (before.length) changes.push(...diffTopic(before, events, runAt));
@@ -99,6 +101,12 @@ async function main() {
     }
   }
 
+  const rolled = rollForward(ended, all, { today, windowEnd: window.end, runAt });
+  for (const r of rolled) {
+    all.push(r);
+    changes.push({ at: runAt, topicId: r.topicId, eventId: r.id, title: r.title, type: 'new', to: `TBD (${r.expectedMonth}), rolled over from last year` });
+    log(`↻ Next year's placeholder: ${r.title} (${r.expectedMonth})`);
+  }
   for (const id of Object.keys(meta)) if (!topicIds.has(id)) delete meta[id];
   const sorted = sortEvents(all);
   const doc = { generatedAt, window, topics: meta, events: sorted };

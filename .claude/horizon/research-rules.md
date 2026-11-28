@@ -37,6 +37,12 @@ Categories marked **attend** in `node scripts/topics.mjs list` are ones the user
 - hotel-block or room-booking deadlines for conferences out of town.
 Only record a date you read on an official page. If the page only says "spring" or "on sale now", use `when` instead of `date` (see below). If you looked and found nothing, leave `related` empty; the site then shows "nothing found yet" and flags it as the event approaches. For other categories, record a registration deadline only when the user would plausibly need one (most sports finals, elections and launches have none).
 
+## Family details, where to watch, results (optional fields)
+- For events in the attend categories (and anything clearly aimed at children), set `kids: true` when it is aimed at kids and families, `cost` ("Free", "From $29" — only what the page states), `ages` ("All ages", "Ages 3 to 10") and `setting` (`indoor`, `outdoor` or `both`). The site uses `kids` for the "This weekend" filter and the Kids badge.
+- For sports, F1, badminton and awards shows, record `watch: { "text": "Sportsnet (Canada)", "url": "…" }` when an official or broadcaster page says where to watch in Canada.
+- When an update runs, for each event that **finished in the last 7 days**, record `result: { "text": "Winner: …", "url": "…" }` with the headline outcome from an official source. Leave it out if you cannot find one.
+- Mark `annual: true` on events that repeat every year. When such an event ends, the tools automatically create next year's "date not announced" placeholder with this year's dates as the evidence.
+
 ## Times (find the exact time whenever you can)
 The site shows each event's time next to its date, so look for the start time (and end time) on the official page every time you open it, for every event that has one.
 - Give `startTime` (24-hour "HH:MM", the clock time as printed on the official page, in that place's own time), `endTime` if the page gives one, and `timeZone` (an IANA name such as `America/Vancouver`, `America/Los_Angeles`, `Europe/Madrid`, `Asia/Tokyo`, or `UTC`). A time without a time zone is ignored. The site converts it to the viewer's time zone and also shows the local time at the event.

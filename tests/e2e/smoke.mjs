@@ -35,13 +35,13 @@ await p.click('[data-status="all"]');
 await p.click('.np >> nth=0');
 check('drawer opens', await p.isVisible('#drawer'));
 check('drawer address has the event', (await p.evaluate(() => location.hash)).includes('e='));
-await p.click('[data-star]');
-check('star counts', (await p.$eval('[data-starred-toggle] .count', (e) => e.textContent)) === '1');
+await p.click('[data-rsvp="going"]');
+check('Going counts toward Mine', (await p.$eval('[data-mine-toggle] .count', (e) => e.textContent)) === '1');
 await p.keyboard.press('Escape');
 check('drawer closes on Esc', !(await p.isVisible('#drawer')));
-await p.click('[data-starred-toggle]');
-check('starred-only filter', (await p.$eval('.chip[data-topic=""] .count', (e) => Number(e.textContent))) === 1);
-await p.click('[data-starred-toggle]');
+await p.click('[data-mine-toggle]');
+check('Mine filter', (await p.$eval('.chip[data-topic=""] .count', (e) => Number(e.textContent))) === 1);
+await p.click('[data-mine-toggle]');
 
 await p.goto(base + '/#v=calendar&t=f1&d=2027-03-14', { waitUntil: 'networkidle' });
 check('link restores month view', (await p.$eval('.segmented [aria-selected="true"]', (e) => e.dataset.view)) === 'calendar');
