@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-28T19:22:22.441Z",
+  "generatedAt": "2026-11-28T19:25:18.408Z",
   "window": {
     "start": "2026-11-28",
     "end": "2027-11-28"
@@ -16,7 +16,7 @@
       "count": 22
     },
     "tech": {
-      "lastSuccess": "2026-11-28T19:22:22.441Z",
+      "lastSuccess": "2026-11-28T19:25:18.408Z",
       "lastError": null,
       "count": 8,
       "lastFull": null
@@ -27,7 +27,7 @@
       "count": 5
     },
     "science": {
-      "lastSuccess": "2026-11-28T19:22:22.441Z",
+      "lastSuccess": "2026-11-28T19:25:18.408Z",
       "lastError": null,
       "count": 4,
       "lastFull": null
@@ -43,9 +43,10 @@
       "count": 2
     },
     "sports": {
-      "lastSuccess": "2026-11-28T16:20:19.417Z",
+      "lastSuccess": "2026-11-28T19:25:18.408Z",
       "lastError": null,
-      "count": 4
+      "count": 4,
+      "lastFull": null
     },
     "ns-events": {
       "lastSuccess": "2026-11-28T19:22:22.441Z",
@@ -77,7 +78,9 @@
       "verifiedAt": "2026-11-28T19:22:22.441Z",
       "firstSeen": "2026-11-28T18:30:41.028Z",
       "lastSeen": "2026-11-28T19:22:22.441Z",
-      "missedRuns": 0
+      "missedRuns": 0,
+      "linkCheckedAt": "2026-11-28T19:24:13.934Z",
+      "linkState": "ok"
     },
     {
       "id": "ns-events--lynn-valley-parade-trees-tree-lighting--2026",
@@ -99,7 +102,9 @@
       "verifiedAt": "2026-11-28T19:22:22.441Z",
       "firstSeen": "2026-11-28T18:30:41.028Z",
       "lastSeen": "2026-11-28T19:22:22.441Z",
-      "missedRuns": 0
+      "missedRuns": 0,
+      "linkCheckedAt": "2026-11-28T19:24:13.934Z",
+      "linkState": "ok"
     },
     {
       "id": "elections--spain-general-election--2026",
@@ -118,7 +123,9 @@
       "verifiedAt": "2026-11-28T15:42:07.434Z",
       "firstSeen": "2026-11-28T15:42:07.434Z",
       "lastSeen": "2026-11-28T15:42:07.434Z",
-      "missedRuns": 0
+      "missedRuns": 0,
+      "linkCheckedAt": "2026-11-28T19:24:13.934Z",
+      "linkState": "ok"
     },
     {
       "id": "ns-events--dundarave-festival-lights--2026",
@@ -162,7 +169,9 @@
       "verifiedAt": "2026-11-28T19:22:22.441Z",
       "firstSeen": "2026-11-28T16:20:19.417Z",
       "lastSeen": "2026-11-28T19:22:22.441Z",
-      "missedRuns": 0
+      "missedRuns": 0,
+      "linkCheckedAt": "2026-11-28T19:24:13.934Z",
+      "linkState": "ok"
     },
     {
       "id": "bwf--world-tour-finals--2026",
@@ -182,7 +191,9 @@
       "firstSeen": "2026-11-28T15:52:29.609Z",
       "lastSeen": "2026-11-28T15:52:29.609Z",
       "missedRuns": 0,
-      "derived": true
+      "derived": true,
+      "linkCheckedAt": "2026-11-28T19:24:13.934Z",
+      "linkState": "ok"
     },
     {
       "id": "ns-events--deep-cove-bonfire-carol-ships--2026",
@@ -221,7 +232,9 @@
       "verifiedAt": "2026-11-28T15:42:07.434Z",
       "firstSeen": "2026-11-28T15:42:07.434Z",
       "lastSeen": "2026-11-28T15:42:07.434Z",
-      "missedRuns": 0
+      "missedRuns": 0,
+      "linkCheckedAt": "2026-11-28T19:24:13.934Z",
+      "linkState": "ok"
     },
     {
       "id": "bwf--malaysia-open-super-1000--2027",
@@ -241,7 +254,9 @@
       "firstSeen": "2026-11-28T15:52:29.609Z",
       "lastSeen": "2026-11-28T15:52:29.609Z",
       "missedRuns": 0,
-      "derived": true
+      "derived": true,
+      "linkCheckedAt": "2026-11-28T19:24:13.934Z",
+      "linkState": "ok"
     },
     {
       "id": "science--esa-plato-exoplanet-telescope-launch--2027",
@@ -260,7 +275,9 @@
       "firstSeen": "2026-11-28T15:42:07.434Z",
       "lastSeen": "2026-11-28T15:42:07.434Z",
       "missedRuns": 0,
-      "verifiedAt": null
+      "verifiedAt": null,
+      "linkCheckedAt": "2026-11-28T19:24:13.934Z",
+      "linkState": "ok"
     },
     {
       "id": "sports--super-bowl-lxi--2027",
@@ -279,7 +296,9 @@
       "verifiedAt": "2026-11-28T16:20:19.417Z",
       "firstSeen": "2026-11-28T16:20:19.417Z",
       "lastSeen": "2026-11-28T16:20:19.417Z",
-      "missedRuns": 0
+      "missedRuns": 0,
+      "linkCheckedAt": "2026-11-28T19:24:13.934Z",
+      "linkState": "ok"
     },
     {
       "id": "bwf--all-england-open-super-1000--2027",
@@ -299,7 +318,9 @@
       "firstSeen": "2026-11-28T15:52:29.609Z",
       "lastSeen": "2026-11-28T15:52:29.609Z",
       "missedRuns": 0,
-      "derived": true
+      "derived": true,
+      "linkCheckedAt": "2026-11-28T19:24:13.934Z",
+      "linkState": "ok"
     },
     {
       "id": "f1--bahrain--2027",
@@ -318,7 +339,9 @@
       "verifiedAt": "2026-11-28T15:52:29.609Z",
       "firstSeen": "2026-11-28T15:52:29.609Z",
       "lastSeen": "2026-11-28T15:52:29.609Z",
-      "missedRuns": 0
+      "missedRuns": 0,
+      "linkCheckedAt": "2026-11-28T19:24:13.934Z",
+      "linkState": "ok"
     },
     {
       "id": "tech--nvidia-gtc--2027",
@@ -337,7 +360,9 @@
       "verifiedAt": "2026-11-28T16:20:19.417Z",
       "firstSeen": "2026-11-28T16:20:19.417Z",
       "lastSeen": "2026-11-28T16:20:19.417Z",
-      "missedRuns": 0
+      "missedRuns": 0,
+      "linkCheckedAt": "2026-11-28T19:24:13.934Z",
+      "linkState": "ok"
     },
     {
       "id": "f1--saudi-arabian--2027",
@@ -356,7 +381,9 @@
       "verifiedAt": "2026-11-28T15:52:29.609Z",
       "firstSeen": "2026-11-28T15:52:29.609Z",
       "lastSeen": "2026-11-28T15:52:29.609Z",
-      "missedRuns": 0
+      "missedRuns": 0,
+      "linkCheckedAt": "2026-11-28T19:24:13.934Z",
+      "linkState": "ok"
     },
     {
       "id": "f1--australian--2027",
@@ -375,7 +402,9 @@
       "verifiedAt": "2026-11-28T15:52:29.609Z",
       "firstSeen": "2026-11-28T15:52:29.609Z",
       "lastSeen": "2026-11-28T15:52:29.609Z",
-      "missedRuns": 0
+      "missedRuns": 0,
+      "linkCheckedAt": "2026-11-28T19:24:13.934Z",
+      "linkState": "ok"
     },
     {
       "id": "f1--japanese--2027",
@@ -394,7 +423,9 @@
       "verifiedAt": "2026-11-28T15:52:29.609Z",
       "firstSeen": "2026-11-28T15:52:29.609Z",
       "lastSeen": "2026-11-28T15:52:29.609Z",
-      "missedRuns": 0
+      "missedRuns": 0,
+      "linkCheckedAt": "2026-11-28T19:24:13.934Z",
+      "linkState": "ok"
     },
     {
       "id": "f1--chinese--2027",
@@ -413,7 +444,9 @@
       "verifiedAt": "2026-11-28T15:52:29.609Z",
       "firstSeen": "2026-11-28T15:52:29.609Z",
       "lastSeen": "2026-11-28T15:52:29.609Z",
-      "missedRuns": 0
+      "missedRuns": 0,
+      "linkCheckedAt": "2026-11-28T19:24:13.934Z",
+      "linkState": "ok"
     },
     {
       "id": "elections--france-presidential-election-first-round--2027",
@@ -432,7 +465,9 @@
       "verifiedAt": "2026-11-28T15:42:07.434Z",
       "firstSeen": "2026-11-28T15:42:07.434Z",
       "lastSeen": "2026-11-28T15:42:07.434Z",
-      "missedRuns": 0
+      "missedRuns": 0,
+      "linkCheckedAt": "2026-11-28T19:24:13.934Z",
+      "linkState": "ok"
     },
     {
       "id": "bwf--sudirman-cup--2027",
@@ -452,7 +487,9 @@
       "firstSeen": "2026-11-28T15:52:29.609Z",
       "lastSeen": "2026-11-28T15:52:29.609Z",
       "missedRuns": 0,
-      "derived": true
+      "derived": true,
+      "linkCheckedAt": "2026-11-28T19:24:13.934Z",
+      "linkState": "ok"
     },
     {
       "id": "elections--france-presidential-election-runoff--2027",
@@ -471,7 +508,9 @@
       "verifiedAt": "2026-11-28T15:42:07.434Z",
       "firstSeen": "2026-11-28T15:42:07.434Z",
       "lastSeen": "2026-11-28T15:42:07.434Z",
-      "missedRuns": 0
+      "missedRuns": 0,
+      "linkCheckedAt": "2026-11-28T19:24:13.934Z",
+      "linkState": "ok"
     },
     {
       "id": "f1--miami--2027",
@@ -490,7 +529,9 @@
       "verifiedAt": "2026-11-28T15:52:29.609Z",
       "firstSeen": "2026-11-28T15:52:29.609Z",
       "lastSeen": "2026-11-28T15:52:29.609Z",
-      "missedRuns": 0
+      "missedRuns": 0,
+      "linkCheckedAt": "2026-11-28T19:24:13.934Z",
+      "linkState": "ok"
     },
     {
       "id": "f1--canadian--2027",
@@ -509,7 +550,9 @@
       "verifiedAt": "2026-11-28T15:52:29.609Z",
       "firstSeen": "2026-11-28T15:52:29.609Z",
       "lastSeen": "2026-11-28T15:52:29.609Z",
-      "missedRuns": 0
+      "missedRuns": 0,
+      "linkCheckedAt": "2026-11-28T19:24:13.934Z",
+      "linkState": "ok"
     },
     {
       "id": "sc2--asl-season-23-finals-starcraft-brood-war--2027",
@@ -528,7 +571,9 @@
       "firstSeen": "2026-11-28T16:20:19.417Z",
       "lastSeen": "2026-11-28T16:20:19.417Z",
       "missedRuns": 0,
-      "verifiedAt": null
+      "verifiedAt": null,
+      "linkCheckedAt": "2026-11-28T19:24:13.934Z",
+      "linkState": "ok"
     },
     {
       "id": "tech--google-i-o--2027",
@@ -544,11 +589,11 @@
       "sourceUrl": null,
       "sourceName": null,
       "notes": null,
+      "expectedBasis": "2026 edition: 19–20 May, Mountain View (Google; dates were announced in February)",
       "firstSeen": "2026-11-28T16:20:19.417Z",
-      "lastSeen": "2026-11-28T16:20:19.417Z",
+      "lastSeen": "2026-11-28T19:25:18.408Z",
       "missedRuns": 0,
-      "verifiedAt": null,
-      "expectedBasis": "2025 edition: 20–21 May"
+      "verifiedAt": null
     },
     {
       "id": "sc2--gsl-code-s-season-finals--2027",
@@ -567,27 +612,9 @@
       "firstSeen": "2026-11-28T16:20:19.417Z",
       "lastSeen": "2026-11-28T16:20:19.417Z",
       "missedRuns": 0,
-      "verifiedAt": null
-    },
-    {
-      "id": "tech--microsoft-build--2027",
-      "topicId": "tech",
-      "title": "Microsoft Build 2027",
-      "status": "tbd",
-      "start": null,
-      "end": null,
-      "timeUtc": null,
-      "expectedMonth": "2027-05",
-      "windowLabel": "Usually May–June; date not announced",
-      "location": null,
-      "sourceUrl": null,
-      "sourceName": null,
-      "notes": null,
-      "firstSeen": "2026-11-28T16:20:19.417Z",
-      "lastSeen": "2026-11-28T16:20:19.417Z",
-      "missedRuns": 0,
       "verifiedAt": null,
-      "expectedBasis": "2025 edition: 19–22 May"
+      "linkCheckedAt": "2026-11-28T19:24:13.934Z",
+      "linkState": "ok"
     },
     {
       "id": "bwf--indonesia-open-super-1000--2027",
@@ -607,7 +634,9 @@
       "firstSeen": "2026-11-28T15:52:29.609Z",
       "lastSeen": "2026-11-28T15:52:29.609Z",
       "missedRuns": 0,
-      "derived": true
+      "derived": true,
+      "linkCheckedAt": "2026-11-28T19:24:13.934Z",
+      "linkState": "ok"
     },
     {
       "id": "f1--monaco--2027",
@@ -626,7 +655,9 @@
       "verifiedAt": "2026-11-28T15:52:29.609Z",
       "firstSeen": "2026-11-28T15:52:29.609Z",
       "lastSeen": "2026-11-28T15:52:29.609Z",
-      "missedRuns": 0
+      "missedRuns": 0,
+      "linkCheckedAt": "2026-11-28T19:24:13.934Z",
+      "linkState": "ok"
     },
     {
       "id": "planning--lgma-conference--2027",
@@ -654,7 +685,9 @@
           "sourceUrl": "https://www.lgma.ca/lgma-annual-conference",
           "checked": true
         }
-      ]
+      ],
+      "linkCheckedAt": "2026-11-28T19:24:13.934Z",
+      "linkState": "ok"
     },
     {
       "id": "f1--portuguese--2027",
@@ -673,7 +706,9 @@
       "verifiedAt": "2026-11-28T15:52:29.609Z",
       "firstSeen": "2026-11-28T15:52:29.609Z",
       "lastSeen": "2026-11-28T15:52:29.609Z",
-      "missedRuns": 0
+      "missedRuns": 0,
+      "linkCheckedAt": "2026-11-28T19:24:13.934Z",
+      "linkState": "ok"
     },
     {
       "id": "tech--ai-engineer-world-s-fair--2027",
@@ -692,7 +727,9 @@
       "verifiedAt": "2026-11-28T16:20:19.417Z",
       "firstSeen": "2026-11-28T16:20:19.417Z",
       "lastSeen": "2026-11-28T16:20:19.417Z",
-      "missedRuns": 0
+      "missedRuns": 0,
+      "linkCheckedAt": "2026-11-28T19:24:13.934Z",
+      "linkState": "ok"
     },
     {
       "id": "tech--apple-wwdc--2027",
@@ -708,11 +745,11 @@
       "sourceUrl": null,
       "sourceName": null,
       "notes": null,
+      "expectedBasis": "2026 edition: 8–12 June, keynote 10 a.m. PT (Apple announced it on 23 March 2026)",
       "firstSeen": "2026-11-28T16:20:19.417Z",
-      "lastSeen": "2026-11-28T16:20:19.417Z",
+      "lastSeen": "2026-11-28T19:25:18.408Z",
       "missedRuns": 0,
-      "verifiedAt": null,
-      "expectedBasis": "2025 edition: 9–13 June"
+      "verifiedAt": null
     },
     {
       "id": "ns-events--lynn-valley-days--2027",
@@ -732,6 +769,28 @@
       "firstSeen": "2026-11-28T18:30:41.028Z",
       "lastSeen": "2026-11-28T18:30:41.028Z",
       "missedRuns": 0,
+      "verifiedAt": null,
+      "linkCheckedAt": "2026-11-28T19:24:13.934Z",
+      "linkState": "ok"
+    },
+    {
+      "id": "tech--microsoft-build--2027",
+      "topicId": "tech",
+      "title": "Microsoft Build 2027",
+      "status": "tbd",
+      "start": null,
+      "end": null,
+      "timeUtc": null,
+      "expectedMonth": "2027-06",
+      "windowLabel": "Usually late May to early June; date not announced",
+      "location": null,
+      "sourceUrl": null,
+      "sourceName": null,
+      "notes": null,
+      "expectedBasis": "2026 edition: 2–3 June, San Francisco (2025: 19–22 May)",
+      "firstSeen": "2026-11-28T16:20:19.417Z",
+      "lastSeen": "2026-11-28T19:25:18.408Z",
+      "missedRuns": 0,
       "verifiedAt": null
     },
     {
@@ -748,11 +807,11 @@
       "sourceUrl": "https://www.nba.com/news/key-dates",
       "sourceName": "NBA",
       "notes": null,
+      "expectedBasis": "Regular season ends 11 Apr 2027; the Finals usually start in early June (an unofficial projection says 3 June)",
       "firstSeen": "2026-11-28T16:20:19.417Z",
-      "lastSeen": "2026-11-28T16:20:19.417Z",
+      "lastSeen": "2026-11-28T19:25:18.408Z",
       "missedRuns": 0,
-      "verifiedAt": null,
-      "expectedBasis": "Finals start in early June most years"
+      "verifiedAt": null
     },
     {
       "id": "sports--stanley-cup-final-game--2027",
@@ -772,7 +831,9 @@
       "lastSeen": "2026-11-28T16:20:19.417Z",
       "missedRuns": 0,
       "verifiedAt": null,
-      "expectedBasis": "Final starts late May to early June most years"
+      "expectedBasis": "Final starts late May to early June most years",
+      "linkCheckedAt": "2026-11-28T19:24:13.934Z",
+      "linkState": "ok"
     },
     {
       "id": "f1--british--2027",
@@ -791,7 +852,9 @@
       "verifiedAt": "2026-11-28T15:52:29.609Z",
       "firstSeen": "2026-11-28T15:52:29.609Z",
       "lastSeen": "2026-11-28T15:52:29.609Z",
-      "missedRuns": 0
+      "missedRuns": 0,
+      "linkCheckedAt": "2026-11-28T19:24:13.934Z",
+      "linkState": "ok"
     },
     {
       "id": "planning--pibc-cip-national-planning-conference-momentum--2027",
@@ -819,7 +882,9 @@
           "sourceUrl": "https://pibc.bc.ca/annual-conference",
           "checked": true
         }
-      ]
+      ],
+      "linkCheckedAt": "2026-11-28T19:24:13.934Z",
+      "linkState": "ok"
     },
     {
       "id": "f1--austrian--2027",
@@ -838,7 +903,9 @@
       "verifiedAt": "2026-11-28T15:52:29.609Z",
       "firstSeen": "2026-11-28T15:52:29.609Z",
       "lastSeen": "2026-11-28T15:52:29.609Z",
-      "missedRuns": 0
+      "missedRuns": 0,
+      "linkCheckedAt": "2026-11-28T19:24:13.934Z",
+      "linkState": "ok"
     },
     {
       "id": "f1--belgian--2027",
@@ -857,7 +924,9 @@
       "verifiedAt": "2026-11-28T15:52:29.609Z",
       "firstSeen": "2026-11-28T15:52:29.609Z",
       "lastSeen": "2026-11-28T15:52:29.609Z",
-      "missedRuns": 0
+      "missedRuns": 0,
+      "linkCheckedAt": "2026-11-28T19:24:13.934Z",
+      "linkState": "ok"
     },
     {
       "id": "science--artemis-iii-launch--2027",
@@ -872,9 +941,10 @@
       "location": null,
       "sourceUrl": "https://www.nasa.gov/mission/artemis-iii/",
       "sourceName": "NASA",
-      "notes": "Low-Earth-orbit crewed test mission, not a landing.",
+      "notes": "Low-Earth-orbit crewed test mission, not a landing. Reports disagree on summer versus late 2027; NASA has not set a date.",
+      "expectedBasis": "NASA briefing: summer 2027; some reports say late 2027",
       "firstSeen": "2026-11-28T15:42:07.434Z",
-      "lastSeen": "2026-11-28T15:42:07.434Z",
+      "lastSeen": "2026-11-28T19:25:18.408Z",
       "missedRuns": 0,
       "verifiedAt": null
     },
@@ -896,7 +966,9 @@
       "firstSeen": "2026-11-28T18:30:41.028Z",
       "lastSeen": "2026-11-28T18:30:41.028Z",
       "missedRuns": 0,
-      "verifiedAt": null
+      "verifiedAt": null,
+      "linkCheckedAt": "2026-11-28T19:24:13.934Z",
+      "linkState": "ok"
     },
     {
       "id": "f1--hungarian--2027",
@@ -915,7 +987,9 @@
       "verifiedAt": "2026-11-28T15:52:29.609Z",
       "firstSeen": "2026-11-28T15:52:29.609Z",
       "lastSeen": "2026-11-28T15:52:29.609Z",
-      "missedRuns": 0
+      "missedRuns": 0,
+      "linkCheckedAt": "2026-11-28T19:24:13.934Z",
+      "linkState": "ok"
     },
     {
       "id": "science--total-solar-eclipse--2027",
@@ -937,7 +1011,9 @@
       "verifiedAt": "2026-11-28T19:22:22.441Z",
       "firstSeen": "2026-11-28T15:42:07.434Z",
       "lastSeen": "2026-11-28T19:22:22.441Z",
-      "missedRuns": 0
+      "missedRuns": 0,
+      "linkCheckedAt": "2026-11-28T19:24:13.934Z",
+      "linkState": "ok"
     },
     {
       "id": "bwf--world-championships--2027",
@@ -956,7 +1032,9 @@
       "firstSeen": "2026-11-28T15:52:29.609Z",
       "lastSeen": "2026-11-28T15:52:29.609Z",
       "missedRuns": 0,
-      "verifiedAt": null
+      "verifiedAt": null,
+      "linkCheckedAt": "2026-11-28T19:24:13.934Z",
+      "linkState": "ok"
     },
     {
       "id": "f1--italian--2027",
@@ -975,7 +1053,9 @@
       "verifiedAt": "2026-11-28T15:52:29.609Z",
       "firstSeen": "2026-11-28T15:52:29.609Z",
       "lastSeen": "2026-11-28T15:52:29.609Z",
-      "missedRuns": 0
+      "missedRuns": 0,
+      "linkCheckedAt": "2026-11-28T19:24:13.934Z",
+      "linkState": "ok"
     },
     {
       "id": "bwf--china-open-super-1000--2027",
@@ -995,7 +1075,9 @@
       "firstSeen": "2026-11-28T15:52:29.609Z",
       "lastSeen": "2026-11-28T15:52:29.609Z",
       "missedRuns": 0,
-      "derived": true
+      "derived": true,
+      "linkCheckedAt": "2026-11-28T19:24:13.934Z",
+      "linkState": "ok"
     },
     {
       "id": "f1--spanish--2027",
@@ -1014,7 +1096,9 @@
       "verifiedAt": "2026-11-28T15:52:29.609Z",
       "firstSeen": "2026-11-28T15:52:29.609Z",
       "lastSeen": "2026-11-28T15:52:29.609Z",
-      "missedRuns": 0
+      "missedRuns": 0,
+      "linkCheckedAt": "2026-11-28T19:24:13.934Z",
+      "linkState": "ok"
     },
     {
       "id": "planning--ubcm-convention--2027",
@@ -1033,7 +1117,9 @@
       "firstSeen": "2026-11-28T16:20:19.417Z",
       "lastSeen": "2026-11-28T16:20:19.417Z",
       "missedRuns": 0,
-      "verifiedAt": null
+      "verifiedAt": null,
+      "linkCheckedAt": "2026-11-28T19:24:13.934Z",
+      "linkState": "ok"
     },
     {
       "id": "f1--azerbaijan--2027",
@@ -1052,7 +1138,29 @@
       "verifiedAt": "2026-11-28T15:52:29.609Z",
       "firstSeen": "2026-11-28T15:52:29.609Z",
       "lastSeen": "2026-11-28T15:52:29.609Z",
-      "missedRuns": 0
+      "missedRuns": 0,
+      "linkCheckedAt": "2026-11-28T19:24:13.934Z",
+      "linkState": "ok"
+    },
+    {
+      "id": "tech--openai-devday--2027",
+      "topicId": "tech",
+      "title": "OpenAI DevDay 2027",
+      "status": "tbd",
+      "start": null,
+      "end": null,
+      "timeUtc": null,
+      "expectedMonth": "2027-09",
+      "windowLabel": "Usually late September to early October; date not announced",
+      "location": null,
+      "sourceUrl": null,
+      "sourceName": null,
+      "notes": null,
+      "expectedBasis": "2026 edition: 29 September, San Francisco (OpenAI)",
+      "firstSeen": "2026-11-28T16:20:19.417Z",
+      "lastSeen": "2026-11-28T19:25:18.408Z",
+      "missedRuns": 0,
+      "verifiedAt": null
     },
     {
       "id": "f1--turkish--2027",
@@ -1071,7 +1179,9 @@
       "verifiedAt": "2026-11-28T15:52:29.609Z",
       "firstSeen": "2026-11-28T15:52:29.609Z",
       "lastSeen": "2026-11-28T15:52:29.609Z",
-      "missedRuns": 0
+      "missedRuns": 0,
+      "linkCheckedAt": "2026-11-28T19:24:13.934Z",
+      "linkState": "ok"
     },
     {
       "id": "f1--singapore--2027",
@@ -1090,7 +1200,9 @@
       "verifiedAt": "2026-11-28T15:52:29.609Z",
       "firstSeen": "2026-11-28T15:52:29.609Z",
       "lastSeen": "2026-11-28T15:52:29.609Z",
-      "missedRuns": 0
+      "missedRuns": 0,
+      "linkCheckedAt": "2026-11-28T19:24:13.934Z",
+      "linkState": "ok"
     },
     {
       "id": "bwf--denmark-open-super-1000--2027",
@@ -1110,7 +1222,9 @@
       "firstSeen": "2026-11-28T15:52:29.609Z",
       "lastSeen": "2026-11-28T15:52:29.609Z",
       "missedRuns": 0,
-      "derived": true
+      "derived": true,
+      "linkCheckedAt": "2026-11-28T19:24:13.934Z",
+      "linkState": "ok"
     },
     {
       "id": "elections--argentina-general-election--2027",
@@ -1148,7 +1262,9 @@
       "verifiedAt": "2026-11-28T15:52:29.609Z",
       "firstSeen": "2026-11-28T15:52:29.609Z",
       "lastSeen": "2026-11-28T15:52:29.609Z",
-      "missedRuns": 0
+      "missedRuns": 0,
+      "linkCheckedAt": "2026-11-28T19:24:13.934Z",
+      "linkState": "ok"
     },
     {
       "id": "f1--mexico-city--2027",
@@ -1167,7 +1283,9 @@
       "verifiedAt": "2026-11-28T15:52:29.609Z",
       "firstSeen": "2026-11-28T15:52:29.609Z",
       "lastSeen": "2026-11-28T15:52:29.609Z",
-      "missedRuns": 0
+      "missedRuns": 0,
+      "linkCheckedAt": "2026-11-28T19:24:13.934Z",
+      "linkState": "ok"
     },
     {
       "id": "tech--github-universe--2027",
@@ -1183,11 +1301,11 @@
       "sourceUrl": null,
       "sourceName": null,
       "notes": null,
+      "expectedBasis": "2026 edition: 28–29 October, Fort Mason, San Francisco",
       "firstSeen": "2026-11-28T16:20:19.417Z",
-      "lastSeen": "2026-11-28T16:20:19.417Z",
+      "lastSeen": "2026-11-28T19:25:18.408Z",
       "missedRuns": 0,
-      "verifiedAt": null,
-      "expectedBasis": "2025 edition: 28–29 October"
+      "verifiedAt": null
     },
     {
       "id": "science--nobel-prize-announcements--2027",
@@ -1207,27 +1325,9 @@
       "lastSeen": "2026-11-28T15:42:07.434Z",
       "missedRuns": 0,
       "verifiedAt": null,
-      "expectedBasis": "2025 announcements began 6 October (Medicine)"
-    },
-    {
-      "id": "tech--openai-devday--2027",
-      "topicId": "tech",
-      "title": "OpenAI DevDay 2027",
-      "status": "tbd",
-      "start": null,
-      "end": null,
-      "timeUtc": null,
-      "expectedMonth": "2027-10",
-      "windowLabel": "Usually autumn; date not announced",
-      "location": null,
-      "sourceUrl": null,
-      "sourceName": null,
-      "notes": null,
-      "firstSeen": "2026-11-28T16:20:19.417Z",
-      "lastSeen": "2026-11-28T16:20:19.417Z",
-      "missedRuns": 0,
-      "verifiedAt": null,
-      "expectedBasis": "2025 edition: 6 October"
+      "expectedBasis": "2025 announcements began 6 October (Medicine)",
+      "linkCheckedAt": "2026-11-28T19:24:13.934Z",
+      "linkState": "ok"
     },
     {
       "id": "sports--world-series-game--2027",
@@ -1247,7 +1347,9 @@
       "lastSeen": "2026-11-28T16:20:19.417Z",
       "missedRuns": 0,
       "verifiedAt": null,
-      "expectedBasis": "World Series starts in late October most years"
+      "expectedBasis": "World Series starts in late October most years",
+      "linkCheckedAt": "2026-11-28T19:24:13.934Z",
+      "linkState": "ok"
     },
     {
       "id": "f1--sao-paulo--2027",
@@ -1266,7 +1368,9 @@
       "verifiedAt": "2026-11-28T15:52:29.609Z",
       "firstSeen": "2026-11-28T15:52:29.609Z",
       "lastSeen": "2026-11-28T15:52:29.609Z",
-      "missedRuns": 0
+      "missedRuns": 0,
+      "linkCheckedAt": "2026-11-28T19:24:13.934Z",
+      "linkState": "ok"
     },
     {
       "id": "f1--las-vegas--2027",
@@ -1286,7 +1390,9 @@
       "firstSeen": "2026-11-28T15:52:29.609Z",
       "lastSeen": "2026-11-28T15:52:29.609Z",
       "missedRuns": 0,
-      "derived": true
+      "derived": true,
+      "linkCheckedAt": "2026-11-28T19:24:13.934Z",
+      "linkState": "ok"
     }
   ]
 }

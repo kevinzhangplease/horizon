@@ -1,6 +1,24 @@
 {
-  "updatedAt": "2026-11-28T18:30:41.028Z",
+  "updatedAt": "2026-11-28T19:25:18.408Z",
   "changes": [
+    {
+      "at": "2026-11-28T19:25:18.408Z",
+      "topicId": "tech",
+      "eventId": "tech--microsoft-build--2027",
+      "title": "Microsoft Build 2027",
+      "type": "moved",
+      "from": "TBD (2027-05)",
+      "to": "TBD (2027-06)"
+    },
+    {
+      "at": "2026-11-28T19:25:18.408Z",
+      "topicId": "tech",
+      "eventId": "tech--openai-devday--2027",
+      "title": "OpenAI DevDay 2027",
+      "type": "moved",
+      "from": "TBD (2027-10)",
+      "to": "TBD (2027-09)"
+    },
     {
       "at": "2026-11-28T18:30:41.028Z",
       "topicId": "ns-events",
