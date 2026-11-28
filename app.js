@@ -85,6 +85,7 @@ function relative(e) {
   const last = e.end || e.start;
   if (e.start <= today && last >= today) return { label: 'Happening now', n: null, unit: 'now' };
   const n = daysBetween(today, e.start);
+  if (last < today) { const ago = daysBetween(last, today); return { label: ago === 1 ? 'Yesterday' : `${ago} days ago`, n: ago, unit: 'ago' }; }
   if (n === 0) return { label: 'Today', n: 0, unit: 'today' };
   if (n === 1) return { label: 'Tomorrow', n: 1, unit: 'day' };
   if (n < 60) return { label: `In ${n} days`, n, unit: n === 1 ? 'day' : 'days' };
@@ -160,6 +161,14 @@ const monthOf = (e) => (e.start ? e.start.slice(0, 7) : e.expectedMonth || 'late
 const daysAgo = (iso) => Math.max(0, Math.floor((Date.now() - Date.parse(iso)) / 864e5));
 const ago = (iso) => { const n = daysAgo(iso); return n === 0 ? 'today' : n === 1 ? 'yesterday' : `${n} days ago`; };
 const lastDayOf = (e) => e.end || e.start;
+/** 'today' for a short event happening today (long runs like a six-week market are only tagged Live), 'past' once it is over. */
+function dayState(e) {
+  if (!e.start) return '';
+  const last = lastDayOf(e);
+  if (last < today) return 'past';
+  if (e.start <= today && last >= today && daysBetween(e.start, last) <= 3) return 'today';
+  return '';
+}
 
 /** Recent edits to the data (new, moved, removed, status), newest first. */
 function recentChanges(days = 21) {
@@ -410,7 +419,7 @@ function row(e, { showRelative = true } = {}) {
   if (e.kids) end.push('<span class="badge badge-kids" title="Aimed at kids and families">Kids</span>');
   for (const x of extras.filter((y) => y.phone && y.cls !== 'cost-meta')) end.push(`<span class="${x.cls} mob-only">${x.html}</span>`);
   if (showRelative && rel && e.status !== 'tbd' && rel.unit !== 'now') end.push(`<span class="rel num">${esc(rel.label)}</span>`);
-  return `<button class="row" data-event="${esc(evId(e))}">
+  return `<button class="row ${dayState(e) ? `is-${dayState(e)}` : ''}" data-event="${esc(evId(e))}">
     <span class="datebox">${box}</span>
     <span class="row-main"><span class="row-title">${esc(e.title)}</span>
       <span class="row-meta">${meta.join('')}</span></span>
@@ -474,7 +483,7 @@ function renderDashboard(list) {
     const t = topicOf(e);
     const lt = localTime(e);
     const sub = [e.result && e.start && lastDayOf(e) < today ? `Result: ${e.result.text}` : null, e.cost, e.location, e.status !== 'confirmed' ? e.windowLabel : null].filter(Boolean).join(' · ');
-    return `${divider}<tr data-event="${esc(evId(e))}" tabindex="0">
+    return `${divider}<tr class="${dayState(e) ? `is-${dayState(e)}` : ''}" data-event="${esc(evId(e))}" tabindex="0">
       <td class="c-date">${esc(dateRange(e))}${lt ? `<span class="muted"> · ${esc(lt.time.replace(/ (PST|PDT)$/, ''))}</span>` : ''}</td>
       <td class="c-title">${esc(e.title)}${sub ? `<span class="sub">${esc(sub)}</span>` : ''}</td>
       <td class="c-topic"><span class="inline">${ticon(t)}${esc(t.name)}</span></td>
@@ -1099,7 +1108,7 @@ function dayCardHtml(d, mode = 'pop', pinned = false) {
     const meta = [t.name, lt ? lt.time : null, e.location, dayOf].filter(Boolean).map(esc).join(' · ');
     const note = e.status !== 'confirmed' && e.windowLabel ? `<span class="dp-note">${esc(e.windowLabel)}</span>` : '';
     const attrs = pane ? ` data-event="${esc(evId(e))}" role="button" tabindex="0"` : '';
-    return `<div class="dp-row"${attrs} style="--c:${esc(t.color)}">
+    return `<div class="dp-row ${dayState(e) ? `is-${dayState(e)}` : ''}"${attrs} style="--c:${esc(t.color)}">
       <span class="dp-ic">${iconSvg(t.icon)}</span>
       <span class="dp-main"><span class="dp-title">${esc(e.title)}</span><span class="dp-meta">${meta}</span>${note}</span>
       ${rsvpOf(e) ? `<span class="rsvp-mark rsvp-${rsvpOf(e)}" aria-label="${RSVP_MARK[rsvpOf(e)][1]}">${RSVP_MARK[rsvpOf(e)][0]}</span>` : ''}${statusBadge(e)}
