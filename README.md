@@ -27,6 +27,8 @@ Each run uses your Claude plan's usage, not a separate bill. A full `/horizon-up
 - **Starred events**, status filter, optional "past 7 days", per-category calendar feeds (Subscribe), density / text size / contrast options, and offline support (the last copy opens without a connection).
 - Small tags: **derived** (the headline day was worked out from the official dates), and for TBD events the **basis** of the expected month.
 
+- **Phone layout**: switches on by itself on small screens (bottom tab bar, one-row filters, tap a day for a bottom sheet, swipe sideways to change month). Options > Layout can force Phone or Desktop.
+
 ## Skills
 `/horizon-update` (everything, `soon` for a quick check of the next 60 days, or named topics) · `/horizon-topic` · `/horizon-check` (source-link health, no research) · `/horizon-event` (your own dates).
 

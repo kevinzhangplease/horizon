@@ -1,0 +1,72 @@
+// Phone-layout browser test (needs Playwright; see smoke.mjs for how to start the preview).
+import { createRequire } from 'node:module';
+const { chromium, devices } = createRequire(import.meta.url)('playwright');
+const base = process.env.BASE || 'http://localhost:3002';
+const fail = [];
+const check = (name, ok, extra = '') => { console.log(`${ok ? 'PASS' : 'FAIL'}  ${name} ${extra}`); if (!ok) fail.push(name); };
+
+const b = await chromium.launch();
+const errs = [];
+
+// ---- a phone
+const phone = await b.newContext({ ...devices['iPhone 13'] });
+const p = await phone.newPage();
+p.on('pageerror', (e) => errs.push(e.message));
+await p.goto(base + '/', { waitUntil: 'networkidle' });
+check('phone detected automatically', await p.evaluate(() => document.documentElement.classList.contains('mobile')));
+const noXScroll = () => p.evaluate(() => document.scrollingElement.scrollWidth <= innerWidth + 1);
+const tabBar = () => p.evaluate(() => { const r = document.querySelector('.segmented[aria-label="View"]').getBoundingClientRect(); return { atBottom: Math.abs(r.bottom - innerHeight) < 2, wide: r.width >= innerWidth - 1 }; });
+const tb = await tabBar();
+check('tabs are a bottom bar', tb.atBottom && tb.wide);
+for (const v of ['dashboard', 'agenda', 'calendar', 'year']) {
+  await p.tap(`[data-view="${v}"]`);
+  await p.waitForTimeout(350);
+  check(`${v}: no sideways scrolling`, await noXScroll());
+}
+// month view: tap a day with an event -> bottom sheet
+await p.tap('[data-view="calendar"]');
+await p.waitForTimeout(350);
+check('month grid is compact', (await p.$eval('#calScroller', (e) => e.clientHeight)) < 420);
+await p.tap('.cal-cell[data-day="2026-11-29"]');
+await p.waitForTimeout(300);
+const sheet = await p.evaluate(() => { const c = document.querySelector('.daycard'); const cs = c && getComputedStyle(c); return c && cs.position; });
+check('tapped day opens a bottom sheet', sheet === 'fixed', `(${sheet})`);
+check('sheet is inside the screen', await p.evaluate(() => { const r = document.querySelector('.daycard').getBoundingClientRect(); return r.bottom <= innerHeight && r.left >= 0 && r.right <= innerWidth; }));
+await p.tap('[data-unpin]');
+check('Unpin closes the sheet', (await p.$('.dp-pinned')) === null);
+// next month via button
+await p.tap('[data-cal="1"]');
+await p.waitForTimeout(600);
+check('next month button works', (await p.textContent('#calTitle')).includes('December'));
+// drawer is a bottom sheet
+await p.tap('[data-view="dashboard"]');
+await p.tap('.np >> nth=0');
+await p.waitForTimeout(300);
+check('details open as a bottom sheet', await p.evaluate(() => { const r = document.querySelector('#drawer').getBoundingClientRect(); return r.bottom >= innerHeight - 1 && r.width >= innerWidth - 1 && r.top > 0; }));
+await p.keyboard.press('Escape');
+// options panel fits
+await p.tap('#optionsBtn');
+check('options panel fits the screen', await p.evaluate(() => { const r = document.querySelector('#optionsPanel').getBoundingClientRect(); return r.left >= 0 && r.right <= innerWidth && r.bottom <= innerHeight; }));
+await p.tap('#optionsBtn');
+
+// ---- a desktop window that gets narrower
+const d = await b.newPage({ viewport: { width: 1280, height: 800 } });
+d.on('pageerror', (e) => errs.push(e.message));
+await d.goto(base + '/', { waitUntil: 'networkidle' });
+check('desktop is not in phone layout', !(await d.evaluate(() => document.documentElement.classList.contains('mobile'))));
+await d.setViewportSize({ width: 600, height: 800 });
+await d.waitForTimeout(400);
+check('narrowing the window switches to phone layout', await d.evaluate(() => document.documentElement.classList.contains('mobile')));
+await d.setViewportSize({ width: 1280, height: 800 });
+await d.waitForTimeout(400);
+check('widening switches back', !(await d.evaluate(() => document.documentElement.classList.contains('mobile'))));
+// forced phone layout on a big screen
+await d.click('#optionsBtn');
+await d.click('[data-pref="layout"][data-val="phone"]');
+check('Options can force phone layout', await d.evaluate(() => document.documentElement.classList.contains('mobile')));
+await d.click('[data-pref-reset]');
+check('reset returns to automatic', !(await d.evaluate(() => document.documentElement.classList.contains('mobile'))));
+
+check('no page errors', errs.length === 0, errs.join(' | '));
+await b.close();
+process.exit(fail.length ? 1 : 0);

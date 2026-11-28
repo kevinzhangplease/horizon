@@ -9,7 +9,7 @@ const store = {
   get(k, d) { try { const v = localStorage.getItem(`horizon:${k}`); return v === null ? d : JSON.parse(v); } catch { return d; } },
   set(k, v) { try { localStorage.setItem(`horizon:${k}`, JSON.stringify(v)); } catch { /* private mode */ } },
 };
-const PREF_DEFAULTS = { theme: 'system', weekStart: 0, tz: 'pacific', startView: 'last', showTbd: true, reduceMotion: false, showPast: false, density: 'comfortable', textSize: 'normal', contrast: 'normal' };
+const PREF_DEFAULTS = { theme: 'system', weekStart: 0, tz: 'pacific', startView: 'last', showTbd: true, reduceMotion: false, showPast: false, layout: 'auto', density: 'comfortable', textSize: 'normal', contrast: 'normal' };
 let prefs = { ...PREF_DEFAULTS, ...store.get('prefs', {}) };
 const tzOpt = () => (prefs.tz === 'local' ? {} : { timeZone: TIME_ZONE });
 const tzLabel = () => (prefs.tz === 'local' ? 'your time zone' : 'Pacific time');
@@ -244,7 +244,7 @@ function renderFooter() {
 function render() {
   state.hoverDay = null;
   syncUrl();
-  document.body.classList.toggle('fit', state.view === 'calendar' || state.view === 'year'); // month and year views fit the screen
+  document.body.classList.toggle('fit', (state.view === 'calendar' || state.view === 'year') && !isMobile()); // month and year views fit the screen (desktop only)
   renderTabs();
   renderChips();
   renderFooter();
@@ -574,6 +574,14 @@ function fitPills() {
   });
 }
 
+/** Phone layout: automatic below 720px wide, or forced from Options. */
+const isMobile = () => document.documentElement.classList.contains('mobile');
+function detectMobile() {
+  const on = prefs.layout === 'phone' || (prefs.layout !== 'desktop' && window.matchMedia('(max-width: 720px)').matches);
+  const was = isMobile();
+  document.documentElement.classList.toggle('mobile', on);
+  return on !== was;
+}
 const reduceMotion = () => prefs.reduceMotion || window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 /** Called after the month view is drawn: jump to the current month and follow the scroll. */
@@ -586,6 +594,17 @@ function initCalendar() {
   const cellOf = (el) => el?.closest?.('.cal-cell[data-day]');
   sc.addEventListener('mouseover', (ev) => { const c = cellOf(ev.target); if (c) setHoverDay(c.dataset.day); });
   sc.addEventListener('mouseleave', clearHoverSoon);
+  let t0 = null; // swipe left/right on a phone to change month
+  sc.addEventListener('touchstart', (ev) => { t0 = ev.touches.length === 1 ? { x: ev.touches[0].clientX, y: ev.touches[0].clientY } : null; }, { passive: true });
+  sc.addEventListener('touchend', (ev) => {
+    if (!t0) return;
+    const dx = ev.changedTouches[0].clientX - t0.x;
+    const dy = ev.changedTouches[0].clientY - t0.y;
+    t0 = null;
+    if (Math.abs(dx) < 60 || Math.abs(dx) < Math.abs(dy) * 1.5) return;
+    const months = calMonths();
+    scrollToMonth(months[Math.max(0, Math.min(months.length - 1, months.indexOf(state.calMonth) + (dx < 0 ? 1 : -1)))]);
+  }, { passive: true });
   sc.addEventListener('focusin', (ev) => { const c = cellOf(ev.target); if (c) setHoverDay(c.dataset.day); });
   sc.addEventListener('focusout', clearHoverSoon);
   const side = $('#calSide');
@@ -911,8 +930,8 @@ function dayCardHtml(d, mode = 'pop', pinned = false) {
   const more = evs.length > max ? `<div class="dp-more">+${evs.length - max} more</div>` : '';
   const bar = colors.length ? (colors.length === 1 ? esc(colors[0]) : `linear-gradient(90deg, ${colors.map(esc).join(', ')})`) : 'var(--border-strong)';
   const foot = !pane ? '<div class="dp-foot">Click for details</div>'
-    : pinned ? '<div class="dp-foot dp-pinned"><span>Pinned. Click the day again, or press Esc, to release.</span><button type="button" class="btn btn-sm" data-unpin>Unpin</button></div>'
-      : '<div class="dp-foot">Click the day to keep this open.</div>';
+    : pinned ? `<div class="dp-foot dp-pinned"><span>${isMobile() ? 'Pinned. Tap the day again to release.' : 'Pinned. Click the day again, or press Esc, to release.'}</span><button type="button" class="btn btn-sm" data-unpin>Unpin</button></div>`
+      : `<div class="dp-foot">${isMobile() ? 'Tap the day to keep this open.' : 'Click the day to keep this open.'}</div>`;
   return `<div class="dp-bar" style="background:${bar}"></div>
     <div class="dp-head"><strong>${esc(fmt(d, { weekday: 'long', month: 'long', day: 'numeric' }))}</strong>
       <span>${evs.length ? `${evs.length} event${evs.length > 1 ? 's' : ''}` : 'No events'}</span></div>
@@ -993,7 +1012,7 @@ document.addEventListener('click', async (ev) => {
     syncYear();
     syncUrl();
     announceDay();
-    if (state.calDay && !window.matchMedia('(min-width: 960px)').matches) $('#calSide')?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    if (state.calDay && !isMobile() && !window.matchMedia('(min-width: 960px)').matches) $('#calSide')?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
     return;
   }
   if (el.dataset.ymonth) {
@@ -1010,7 +1029,7 @@ document.addEventListener('click', async (ev) => {
     syncCalendar();
     syncUrl();
     announceDay();
-    if (state.calDay && !window.matchMedia('(min-width: 960px)').matches) $('#calSide')?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    if (state.calDay && !isMobile() && !window.matchMedia('(min-width: 960px)').matches) $('#calSide')?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
     return;
   }
   if (el.dataset.unpin !== undefined) { state.calDay = null; syncUrl(); return syncPane(); }
@@ -1070,6 +1089,7 @@ optsPanel.hidden = true;
 document.body.appendChild(optsPanel);
 
 function applyPrefs() {
+  detectMobile();
   const r = document.documentElement;
   if (prefs.theme === 'light' || prefs.theme === 'dark') r.setAttribute('data-theme', prefs.theme); else r.removeAttribute('data-theme');
   if (prefs.reduceMotion) r.setAttribute('data-motion', 'reduce'); else r.removeAttribute('data-motion');
@@ -1087,7 +1107,7 @@ function setPref(key, val) {
   prefs[key] = key === 'weekStart' ? Number(val) : val;
   savePrefs();
   renderOptions();
-  if (['weekStart', 'tz', 'showTbd', 'showPast', 'density'].includes(key)) render(); // these change what the views show
+  if (['weekStart', 'tz', 'showTbd', 'showPast', 'density', 'layout'].includes(key)) render(); // these change what the views show
 }
 
 function renderOptions() {
@@ -1100,6 +1120,7 @@ function renderOptions() {
     <div class="opt"><span class="opt-label">Times shown in</span>${seg('tz', [['pacific', 'Pacific (Vancouver)'], ['local', 'This device']])}</div>
     <div class="opt"><label for="optStart">Open on</label>
       <select id="optStart" class="input" data-pref-select="startView">${views.map(([v, l]) => `<option value="${v}" ${prefs.startView === v ? 'selected' : ''}>${l}</option>`).join('')}</select></div>
+    <div class="opt"><span class="opt-label">Layout</span>${seg('layout', [['auto', 'Auto'], ['phone', 'Phone'], ['desktop', 'Desktop']])}</div>
     <div class="opt"><span class="opt-label">Spacing</span>${seg('density', [['comfortable', 'Comfortable'], ['compact', 'Compact']])}</div>
     <div class="opt"><span class="opt-label">Text size</span>${seg('textSize', [['normal', 'Normal'], ['large', 'Large'], ['xlarge', 'Larger']])}</div>
     <div class="opt"><span class="opt-label">Contrast</span>${seg('contrast', [['normal', 'Standard'], ['high', 'High']])}</div>
@@ -1139,7 +1160,10 @@ document.addEventListener('change', (ev) => {
 let resizeTimer = null;
 window.addEventListener('resize', () => {
   clearTimeout(resizeTimer);
-  resizeTimer = setTimeout(() => { if (state.view === 'calendar') { fitPills(); scrollToMonth(state.calMonth, false); } }, 120);
+  resizeTimer = setTimeout(() => {
+    if (detectMobile()) render(); // crossed the phone/desktop line (rotation, window resize)
+    else if (state.view === 'calendar') { fitPills(); scrollToMonth(state.calMonth, false); }
+  }, 120);
 });
 
 // ---------------------------------------------------------------- boot

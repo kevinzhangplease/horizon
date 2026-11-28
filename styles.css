@@ -571,3 +571,92 @@ button.chg-row:hover { background: var(--surface-2); }
 .guide-meta { color: var(--muted); font-size: 12.5px !important; }
 .guide code, .fine code { font-size: .92em; background: var(--surface-2); padding: 1px 5px; border-radius: 5px; }
 .modal.wide .guide { max-height: 72vh; overflow-y: auto; }
+
+/* ================= Phone layout =================
+   Switched on automatically below 720px wide (or from Options > Layout) by the class "mobile" on <html>. */
+.tab-ic { display: none; }
+html.mobile .app { max-width: 520px; margin: 0 auto; padding: 10px 14px calc(84px + env(safe-area-inset-bottom)); }
+html.mobile .topbar { flex-wrap: nowrap; gap: 8px; margin-bottom: 10px; align-items: center; }
+html.mobile .topbar .brand { flex: none; }
+html.mobile .topbar .brand > div { display: none; }
+html.mobile .topbar .search { order: 0; flex: 1 1 auto; min-width: 0; max-width: none; }
+html.mobile .search input { height: 42px; font-size: 16px; } /* 16px stops iOS zooming into the field */
+html.mobile .topbar-actions { order: 0; margin-left: 0; display: flex; gap: 2px; }
+html.mobile .topbar-actions .btn { min-width: 44px; height: 44px; padding: 0 10px; }
+html.mobile .topbar-actions .hide-sm { display: none; }
+
+/* views become a bottom tab bar */
+html.mobile .topbar .segmented {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 30; width: auto; order: 0; margin: 0;
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 2px; border-radius: 0; border: 0; border-top: 1px solid var(--border);
+  background: var(--surface); padding: 6px 6px calc(6px + env(safe-area-inset-bottom)); box-shadow: 0 -4px 16px rgba(16, 24, 40, .06);
+}
+html.mobile .segmented[aria-label="View"] button { display: flex; flex-direction: column; align-items: center; gap: 3px; height: 52px; padding: 6px 2px 4px; font-size: 11.5px; background: transparent; box-shadow: none; border-radius: 10px; color: var(--muted); }
+html.mobile .segmented[aria-label="View"] button .long { display: none; }
+html.mobile .segmented[aria-label="View"] button[aria-selected="true"] { color: var(--text); background: var(--surface-2); font-weight: 700; }
+html.mobile .segmented[aria-label="View"] .tab-ic { display: block; width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+
+/* filters: one swipeable row */
+html.mobile .chips { flex-wrap: nowrap; overflow-x: auto; margin: 0 -14px 10px; padding: 0 14px 2px; scrollbar-width: none; scroll-snap-type: x proximity; scroll-padding: 0 14px; }
+html.mobile .chips::-webkit-scrollbar { display: none; }
+html.mobile .chip { flex: none; height: 40px; padding: 0 14px; font-size: 14px; scroll-snap-align: start; }
+html.mobile .segmented.mini button { height: 36px; padding: 0 12px; }
+html.mobile .chip-sep { display: none; }
+
+/* dashboard */
+html.mobile .section { margin-bottom: 22px; }
+html.mobile .hero { min-height: 0; padding: 18px; }
+html.mobile .hero h2 { font-size: 24px; }
+html.mobile .countdown strong { font-size: 36px; }
+html.mobile .np-grid { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; margin: 0 -14px; padding: 2px 14px 8px; gap: 10px; scrollbar-width: none; }
+html.mobile .np-grid::-webkit-scrollbar { display: none; }
+html.mobile .np { flex: 0 0 74%; scroll-snap-align: start; }
+html.mobile .cov-grid { grid-template-columns: 1fr; }
+html.mobile .card-list .row { padding: 12px 14px; min-height: 60px; }
+html.mobile .chg-row { padding: 12px 14px; }
+html.mobile .events thead { display: none; }
+html.mobile .events, html.mobile .events tbody, html.mobile .events tr, html.mobile .events td { display: block; width: auto; }
+html.mobile .events tbody tr:not(.month-row) { display: grid; grid-template-columns: 1fr auto; gap: 2px 10px; padding: 12px 16px; border-bottom: 1px solid var(--border); }
+html.mobile .events td { padding: 0; border: 0; }
+html.mobile .events .c-date { grid-column: 1; font-size: 13px; width: auto; }
+html.mobile .events .c-status { grid-column: 2; grid-row: 1; width: auto; }
+html.mobile .events .c-title { grid-column: 1 / -1; }
+html.mobile .events .c-topic { grid-column: 1 / -1; font-size: 13px; width: auto; }
+
+/* month view: compact grid with dots, details below (or in a sheet when a day is tapped) */
+html.mobile .cal-layout { grid-template-columns: minmax(0, 1fr); gap: 0; }
+html.mobile .cal-side { position: static; max-height: none; overflow: visible; margin-top: 14px; }
+html.mobile .cal-scroller { height: 344px; }
+html.mobile .cal-evs { display: none; }
+html.mobile .cal-cell { min-height: 0; align-items: center; padding: 4px 2px; }
+html.mobile .cal-page .cal-dots { display: flex; justify-content: center; }
+html.mobile .cal-dots .ticon svg { width: 13px; height: 13px; }
+html.mobile .cal-page .cal-dow { text-align: center; padding: 8px 2px; font-size: 11px; }
+html.mobile .cal-head { margin-bottom: 8px; }
+html.mobile .cal-head h3 { font-size: 22px; }
+html.mobile .cal-nav .btn { min-width: 44px; height: 44px; }
+html.mobile .y-wrap { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+html.mobile .y-grid { grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; }
+html.mobile .y-day { font-size: 14px; }
+html.mobile .y-dow { font-size: 11px; }
+
+/* tapped day = bottom sheet above the tab bar */
+html.mobile .daycard:has(.dp-pinned) {
+  position: fixed; left: 8px; right: 8px; bottom: calc(70px + env(safe-area-inset-bottom)); z-index: 35;
+  max-height: 48vh; overflow-y: auto; box-shadow: var(--shadow-lg);
+}
+html.mobile .daycard:has(.dp-pinned) .dp-foot { position: sticky; bottom: 0; background: var(--surface); }
+
+/* sheets and panels */
+html.mobile .drawer { top: auto; left: 0; right: 0; width: 100vw; max-height: 90vh; border-radius: 20px 20px 0 0; padding: 22px 18px calc(28px + env(safe-area-inset-bottom)); animation: rise .22s ease; }
+html.mobile .drawer::before { content: ""; display: block; width: 40px; height: 4px; border-radius: 4px; background: var(--border-strong); margin: -10px auto 12px; }
+html.mobile .drawer-actions .btn { min-height: 46px; }
+html.mobile .opts { left: 8px !important; right: 8px !important; top: 60px !important; width: auto !important; max-height: calc(100vh - 150px); }
+html.mobile .modal, html.mobile .modal.wide { width: calc(100vw - 16px); max-height: 92vh; }
+html.mobile .modal-inner { padding: 18px 16px; }
+html.mobile .feed-row { flex-wrap: wrap; }
+html.mobile .toast { bottom: calc(84px + env(safe-area-inset-bottom)); }
+html.mobile .footer { font-size: 12.5px; }
+html.mobile .btn, html.mobile .chip, html.mobile .row, html.mobile .np { -webkit-tap-highlight-color: transparent; }
+.drawer > .two { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+html.mobile .drawer > .two .btn { min-height: 44px; justify-content: center; }
