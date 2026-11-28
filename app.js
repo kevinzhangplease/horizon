@@ -7,19 +7,27 @@ const store = {
   get(k, d) { try { const v = localStorage.getItem(`horizon:${k}`); return v === null ? d : JSON.parse(v); } catch { return d; } },
   set(k, v) { try { localStorage.setItem(`horizon:${k}`, JSON.stringify(v)); } catch { /* private mode */ } },
 };
+const PREF_DEFAULTS = { theme: 'system', weekStart: 0, tz: 'pacific', startView: 'last', showTbd: true, reduceMotion: false };
+let prefs = { ...PREF_DEFAULTS, ...store.get('prefs', {}) };
+const tzOpt = () => (prefs.tz === 'local' ? {} : { timeZone: TIME_ZONE });
+const tzLabel = () => (prefs.tz === 'local' ? 'your time zone' : 'Pacific time');
+const wk = () => Number(prefs.weekStart) || 0;
+const rotateDow = (arr) => arr.slice(wk()).concat(arr.slice(0, wk()));
+
 const today = todayIn();
 const state = {
   topics: [],
   events: [],
   meta: {},
   generatedAt: null,
-  view: store.get('view', 'dashboard'),
+  view: prefs.startView && prefs.startView !== 'last' ? prefs.startView : store.get('view', 'dashboard'),
   selected: new Set(store.get('topics', [])),
   query: '',
   sort: { key: 'date', dir: 1 },
   calMonth: today.slice(0, 7),
   calDay: null,
   hoverDay: null,
+  yearMonth: today.slice(0, 7),
 };
 
 const $ = (s, el = document) => el.querySelector(s);
@@ -47,8 +55,8 @@ function dateRange(e, { long = false } = {}) {
 function localTime(e) {
   if (!e.timeUtc || !e.start) return null;
   const d = new Date(`${e.start}T${e.timeUtc}:00Z`);
-  const t = new Intl.DateTimeFormat('en-US', { timeZone: TIME_ZONE, hour: 'numeric', minute: '2-digit', timeZoneName: 'short' }).format(d);
-  const day = new Intl.DateTimeFormat('en-CA', { timeZone: TIME_ZONE, weekday: 'short', month: 'short', day: 'numeric' }).format(d);
+  const t = new Intl.DateTimeFormat('en-US', { ...tzOpt(), hour: 'numeric', minute: '2-digit', timeZoneName: 'short' }).format(d);
+  const day = new Intl.DateTimeFormat('en-CA', { ...tzOpt(), weekday: 'short', month: 'short', day: 'numeric' }).format(d);
   return { time: t, day };
 }
 
@@ -104,6 +112,7 @@ function filtered({ ignoreTopicFilter = false } = {}) {
   const q = state.query.trim().toLowerCase();
   return state.events.filter((e) => {
     if (!enabled.has(e.topicId)) return false;
+    if (!prefs.showTbd && !e.start) return false;
     if (!ignoreTopicFilter && state.selected.size && !state.selected.has(e.topicId)) return false;
     if (!q) return true;
     return [e.title, e.location, topicOf(e).name, e.notes, e.windowLabel].some((v) => v && v.toLowerCase().includes(q));
@@ -134,15 +143,14 @@ function renderFooter() {
   const el = $('#updatedLine');
   if (!state.generatedAt) { el.textContent = 'Not updated yet.'; return; }
   const d = new Date(state.generatedAt);
-  const when = new Intl.DateTimeFormat('en-CA', { timeZone: TIME_ZONE, weekday: 'short', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' }).format(d);
+  const when = new Intl.DateTimeFormat('en-CA', { ...tzOpt(), weekday: 'short', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' }).format(d);
   const failed = Object.entries(state.meta).filter(([, m]) => m.lastError).map(([id]) => state.topics.find((t) => t.id === id)?.name || id);
-  el.textContent = `Last researched ${when} (Pacific).${failed.length ? ` Last check failed for: ${failed.join(', ')} — showing previous results.` : ''}`;
+  el.textContent = `Last researched ${when} (${prefs.tz === 'local' ? 'your time' : 'Pacific'}).${failed.length ? ` Last check failed for: ${failed.join(', ')} — showing previous results.` : ''}`;
 }
 
 function render() {
-  hidePop();
   state.hoverDay = null;
-  document.body.classList.toggle('fit', state.view === 'calendar'); // month view fits the screen
+  document.body.classList.toggle('fit', state.view === 'calendar' || state.view === 'year'); // month and year views fit the screen
   renderTabs();
   renderChips();
   renderFooter();
@@ -151,7 +159,7 @@ function render() {
   if (!state.events.length) { view.innerHTML = emptyState(); return; }
   if (state.view === 'agenda') view.innerHTML = renderAgenda(list);
   else if (state.view === 'calendar') { view.innerHTML = renderCalendar(list); initCalendar(); }
-  else if (state.view === 'year') view.innerHTML = renderYear(list);
+  else if (state.view === 'year') { view.innerHTML = renderYear(list); initYear(); }
   else view.innerHTML = renderDashboard(list);
 }
 
@@ -284,6 +292,8 @@ function renderAgenda(list) {
 }
 
 // ---------------------------------------------------------------- calendar
+const dowIndex = (d) => (parse(d).getUTCDay() - wk() + 7) % 7; // 0 = first day of the week
+
 function monthShift(ym, n) {
   const [y, m] = ym.split('-').map(Number);
   const d = new Date(Date.UTC(y, m - 1 + n, 1));
@@ -300,10 +310,10 @@ const MAX_BLOCKS = 4; // events that get their own block in a day cell before "+
 
 function monthPage(list, ym) {
   const first = `${ym}-01`;
-  const startDow = parse(first).getUTCDay();
+  const startDow = dowIndex(first);
   const daysIn = Number(addDays(`${monthShift(ym, 1)}-01`, -1).slice(8));
   const weeks = Math.ceil((startDow + daysIn) / 7);
-  const dows = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].map((d) => `<div class="cal-dow">${d}</div>`).join('');
+  const dows = rotateDow(['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat']).map((d) => `<div class="cal-dow">${d}</div>`).join('');
   let cells = '';
   for (let i = 0; i < weeks * 7; i++) {
     const d = addDays(addDays(first, -startDow), i);
@@ -321,8 +331,7 @@ function monthPage(list, ym) {
     <div class="cal-dows">${dows}</div><div class="cal-grid" style="--rows:${weeks}">${cells}</div></section>`;
 }
 
-function calSide(list) {
-  const ym = state.calMonth;
+function sidePane(list, ym) {
   const tbd = list.filter((e) => !e.start && e.expectedMonth === ym).sort(byDate);
   const tray = `<section>
       <div class="section-head"><h2 class="eyebrow">Expected in ${esc(monthName(ym, false))} · date TBD</h2></div>
@@ -338,6 +347,9 @@ function calSide(list) {
   const foot = `<div class="side-foot">${($('.footer')?.innerHTML || '').replace(' id="updatedLine"', '')}<p class="muted">Scroll the calendar to move between months. Hover a day to preview it; click to keep it open.</p></div>`;
   return detail + agenda + tray + foot;
 }
+
+const calSide = (list) => sidePane(list, state.calMonth);
+const yearSide = (list) => sidePane(list, (state.calDay || state.hoverDay)?.slice(0, 7) || state.yearMonth);
 
 function renderCalendar(list) {
   const months = calMonths();
@@ -395,7 +407,7 @@ function fitPills() {
   });
 }
 
-const reduceMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const reduceMotion = () => prefs.reduceMotion || window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 /** Called after the month view is drawn: jump to the current month and follow the scroll. */
 function initCalendar() {
@@ -414,7 +426,6 @@ function initCalendar() {
   side?.addEventListener('mouseleave', clearHoverSoon);
   let raf = 0;
   sc.addEventListener('scroll', () => {
-    hidePop();
     cancelAnimationFrame(raf);
     raf = requestAnimationFrame(() => {
       const idx = Math.max(0, Math.min(months.length - 1, Math.round(sc.scrollTop / sc.clientHeight)));
@@ -429,7 +440,7 @@ function initCalendar() {
 let hoverClear = null;
 function updateSide() {
   const side = $('#calSide');
-  if (side) side.innerHTML = calSide(filtered());
+  if (side) side.innerHTML = state.view === 'year' ? yearSide(filtered()) : calSide(filtered());
 }
 /** Hovering a day previews it in the side pane (unless a day is pinned). */
 function setHoverDay(d) {
@@ -473,44 +484,71 @@ function scrollToMonth(ym, smooth = true) {
 }
 
 // ---------------------------------------------------------------- year
-// Twelve small month grids for the next 12 months. A day with events is highlighted in the topic's
-// colour; clicking a day (or a month title) opens that month in the month view.
+// Twelve small months for the next 12 months on the left, the side pane on the right. A day with events is
+// shaded in the topic colour; hover a day to preview it in the pane, click to pin it, click a month title to open it.
 function renderYear(list) {
   const start = today.slice(0, 7);
   const months = Array.from({ length: 12 }, (_, i) => monthShift(start, i));
-  const dows = ['S', 'M', 'T', 'W', 'T', 'F', 'S'].map((d, i) => `<span class="y-dow" aria-hidden="true">${d}</span>`).join('');
+  const dows = rotateDow(['S', 'M', 'T', 'W', 'T', 'F', 'S']).map((d) => `<span class="y-dow" aria-hidden="true">${d}</span>`).join('');
   const cards = months.map((ym) => {
     const first = `${ym}-01`;
-    const lead = parse(first).getUTCDay();
+    const lead = dowIndex(first);
     const days = Number(addDays(`${monthShift(ym, 1)}-01`, -1).slice(8));
     let cells = '<span></span>'.repeat(lead);
-    let dated = 0;
     for (let n = 1; n <= days; n++) {
       const d = `${ym}-${String(n).padStart(2, '0')}`;
       const evs = eventsOnDay(list, d);
-      const past = d < today;
-      const cls = ['y-day', d === today ? 'today' : '', past ? 'past' : ''].join(' ');
+      const cls = ['y-day', d === today ? 'today' : '', d < today ? 'past' : '', d === state.calDay ? 'selected' : ''].join(' ');
       if (!evs.length) { cells += `<span class="${cls}">${n}</span>`; continue; }
       const colors = [...new Set(evs.map((e) => topicOf(e).color))].slice(0, 3);
-      const titles = evs.map((e) => e.title).join(', ');
       const bg = colors.length === 1
         ? `background:color-mix(in srgb, ${esc(colors[0])} 24%, transparent);`
         : `background:linear-gradient(135deg, ${colors.map((c, i) => `color-mix(in srgb, ${esc(c)} 34%, transparent) ${Math.round((i / colors.length) * 100)}% ${Math.round(((i + 1) / colors.length) * 100)}%`).join(', ')});`;
-      cells += `<button type="button" class="${cls} has" data-yday="${d}" style="${bg}--c:${esc(colors[0])}" title="${esc(titles)}" aria-label="${esc(fmt(d, { month: 'long', day: 'numeric' }))}: ${evs.length} event${evs.length > 1 ? 's' : ''}">${n}</button>`;
+      cells += `<button type="button" class="${cls} has" data-yday="${d}" style="${bg}--c:${esc(colors[0])}" aria-label="${esc(fmt(d, { month: 'long', day: 'numeric' }))}: ${evs.length} event${evs.length > 1 ? 's' : ''}">${n}</button>`;
     }
-    const inMonth = list.filter((e) => e.start && e.start.slice(0, 7) <= ym && (e.end || e.start).slice(0, 7) >= ym);
-    dated = inMonth.length;
+    const dated = list.filter((e) => e.start && e.start.slice(0, 7) <= ym && (e.end || e.start).slice(0, 7) >= ym).length;
     const tbd = list.filter((e) => !e.start && e.expectedMonth === ym).length;
     const label = ym.slice(0, 4) === today.slice(0, 4) ? monthName(ym, false) : monthName(ym);
-    return `<section class="y-month">
+    return `<section class="y-month" data-ym="${ym}">
       <button type="button" class="y-head" data-ymonth="${ym}"><strong>${esc(label)}</strong>
         <span class="muted">${dated ? `${dated}` : ''}${tbd ? `${dated ? ' · ' : ''}${tbd} TBD` : ''}</span></button>
       <div class="y-grid">${dows}${cells}</div>
     </section>`;
   }).join('');
-  return `<div class="y-wrap">${cards}</div>
-    <p class="fine" style="margin-top:14px">Coloured days have events (several topics share the colour). Click a day or a month to see its events. TBD = expected that month, date not announced.</p>`;
+  return `<div class="cal-layout"><div class="cal-main"><div class="y-wrap">${cards}</div></div>
+    <aside class="cal-side" id="calSide" aria-label="Agenda and day details">${yearSide(list)}</aside></div>`;
 }
+
+function initYear() {
+  const wrap = $('.y-wrap');
+  if (!wrap) return;
+  const dayOf = (el) => el?.closest?.('[data-yday]');
+  const hover = (el) => {
+    const d = dayOf(el);
+    if (d) {
+      state.yearMonth = d.dataset.yday.slice(0, 7);
+      setHoverDay(d.dataset.yday);
+      return;
+    }
+    const m = el?.closest?.('.y-month');
+    if (m && !state.calDay && !state.hoverDay && state.yearMonth !== m.dataset.ym) { state.yearMonth = m.dataset.ym; updateSide(); }
+  };
+  wrap.addEventListener('mouseover', (ev) => hover(ev.target));
+  wrap.addEventListener('focusin', (ev) => hover(ev.target));
+  wrap.addEventListener('mouseleave', clearHoverSoon);
+  wrap.addEventListener('focusout', clearHoverSoon);
+  const side = $('#calSide');
+  side?.addEventListener('mouseenter', () => clearTimeout(hoverClear));
+  side?.addEventListener('mouseleave', clearHoverSoon);
+}
+
+/** Update the highlighted day and the side pane in the year view. */
+function syncYear() {
+  document.querySelectorAll('.y-day.selected').forEach((c) => c.classList.remove('selected'));
+  if (state.calDay) $(`.y-day[data-yday="${state.calDay}"]`)?.classList.add('selected');
+  updateSide();
+}
+const syncPane = () => (state.view === 'year' ? syncYear() : syncCalendar());
 
 // ---------------------------------------------------------------- drawer
 let lastFocus = null;
@@ -532,13 +570,13 @@ function openEvent(id) {
   const facts = [
     `<div class="fact">${ICON.cal}<div><div>${esc(dateRange(e, { long: true }))}</div>${rel ? `<div class="label">${esc(rel.label)}</div>` : ''}</div></div>`,
   ];
-  if (lt) facts.push(`<div class="fact">${ICON.clock}<div><div>Starts ${esc(lt.time)}</div><div class="label">${esc(lt.day)} · your time</div></div></div>`);
+  if (lt) facts.push(`<div class="fact">${ICON.clock}<div><div>Starts ${esc(lt.time)}</div><div class="label">${esc(lt.day)} · ${esc(tzLabel())}</div></div></div>`);
   if (e.location) facts.push(`<div class="fact">${ICON.pin}<div>${esc(e.location)}</div></div>`);
   if (src) facts.push(`<div class="fact">${ICON.link}<div><a href="${esc(src)}" target="_blank" rel="noopener noreferrer">${esc(e.sourceName || host)}</a><div class="label">${esc(host)}</div></div></div>`);
   if (e.previousStart) facts.push(`<div class="fact">${ICON.info}<div>Date changed — previously ${esc(fmt(e.previousStart, { month: 'short', day: 'numeric', year: 'numeric' }))}</div></div>`);
 
   const exportable = isExportable(e);
-  const verified = e.verifiedAt ? `Double-checked ${new Intl.DateTimeFormat('en-CA', { timeZone: TIME_ZONE, month: 'short', day: 'numeric' }).format(new Date(e.verifiedAt))}.` : '';
+  const verified = e.verifiedAt ? `Double-checked ${new Intl.DateTimeFormat('en-CA', { ...tzOpt(), month: 'short', day: 'numeric' }).format(new Date(e.verifiedAt))}.` : '';
 
   const drawer = $('#drawer');
   drawer.innerHTML = `
@@ -623,17 +661,7 @@ function openSubscribe() {
   <div class="modal-foot"><button class="btn" data-modal-close>Done</button></div>`);
 }
 
-// ---------------------------------------------------------------- hover card
-// A card that appears when the pointer rests on a calendar day (month or year view) that has events.
-const canHover = window.matchMedia('(hover: hover)').matches;
-const pop = document.createElement('div');
-pop.className = 'daypop';
-pop.setAttribute('role', 'tooltip');
-pop.hidden = true;
-document.body.appendChild(pop);
-let popTimer = null;
-let popFor = null;
-
+// ---------------------------------------------------------------- day details
 function dayCardHtml(d, mode = 'pop', pinned = false) {
   const evs = eventsOnDay(filtered(), d).sort(byDate);
   const pane = mode === 'pane';
@@ -666,56 +694,6 @@ function dayCardHtml(d, mode = 'pop', pinned = false) {
     ${foot}`;
 }
 
-function showPop(cell) {
-  const d = cell.dataset.yday;
-  const html = d && dayCardHtml(d);
-  if (!html) return hidePop();
-  popFor = cell;
-  pop.innerHTML = html;
-  pop.style.visibility = 'hidden';
-  pop.hidden = false;
-  const r = cell.getBoundingClientRect();
-  const w = pop.offsetWidth;
-  const h = pop.offsetHeight;
-  const gap = 10;
-  let x = r.right + gap;
-  let y = r.top + r.height / 2 - h / 2;
-  if (x + w > window.innerWidth - 8) x = r.left - w - gap; // flip to the left
-  if (x < 8) { // narrow window: centre under (or over) the day instead
-    x = r.left + r.width / 2 - w / 2;
-    y = r.bottom + gap;
-    if (y + h > window.innerHeight - 8) y = r.top - h - gap;
-  }
-  x = Math.max(8, Math.min(window.innerWidth - w - 8, x));
-  y = Math.max(8, Math.min(window.innerHeight - h - 8, y));
-  pop.style.left = `${x}px`;
-  pop.style.top = `${y}px`;
-  pop.style.visibility = '';
-}
-
-function hidePop() {
-  clearTimeout(popTimer);
-  pop.hidden = true;
-  popFor = null;
-}
-
-const dayCell = (el) => el?.closest?.('[data-yday]'); // the floating card is for the year view; the month view uses the side pane
-if (canHover) {
-  document.addEventListener('mouseover', (ev) => {
-    const cell = dayCell(ev.target);
-    if (!cell || cell === popFor) return;
-    clearTimeout(popTimer);
-    popTimer = setTimeout(() => showPop(cell), 110);
-  });
-  document.addEventListener('mouseout', (ev) => {
-    const cell = dayCell(ev.target);
-    if (cell && !cell.contains(ev.relatedTarget)) hidePop();
-  });
-}
-document.addEventListener('focusin', (ev) => { const c = dayCell(ev.target); if (c) showPop(c); });
-document.addEventListener('focusout', (ev) => { if (dayCell(ev.target)) hidePop(); });
-window.addEventListener('scroll', hidePop, { passive: true });
-
 // ---------------------------------------------------------------- events
 function setView(v) {
   state.view = v;
@@ -724,8 +702,12 @@ function setView(v) {
 }
 
 document.addEventListener('click', async (ev) => {
+  if (!optsPanel.hidden && !ev.target.closest('#optionsPanel') && !ev.target.closest('#optionsBtn')) { closeOptions(); return; } // an outside click only closes the panel
   const el = ev.target.closest('button, [data-event], [data-day], a, tr[data-event]');
   if (!el) return;
+  if (el.id === 'optionsBtn') return optsPanel.hidden ? openOptions() : closeOptions();
+  if (el.dataset.pref) return setPref(el.dataset.pref, el.dataset.val);
+  if (el.dataset.prefReset !== undefined) { prefs = { ...PREF_DEFAULTS }; savePrefs(); renderOptions(); return render(); }
 
   if (el.dataset.view) return setView(el.dataset.view);
   if (el.dataset.topic !== undefined && el.classList.contains('chip')) {
@@ -750,12 +732,13 @@ document.addEventListener('click', async (ev) => {
   }
   if (el.dataset.event) { ev.stopPropagation(); return openEvent(el.dataset.event); }
   if (el.dataset.yday) {
-    state.calDay = el.dataset.yday;
-    state.calMonth = el.dataset.yday.slice(0, 7);
-    state.view = 'calendar';
-    store.set('view', 'calendar');
-    render();
-    return window.scrollTo({ top: 0 });
+    const d = el.dataset.yday;
+    state.calDay = state.calDay === d ? null : d;
+    state.hoverDay = null;
+    state.yearMonth = d.slice(0, 7);
+    syncYear();
+    if (state.calDay && !window.matchMedia('(min-width: 960px)').matches) $('#calSide')?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    return;
   }
   if (el.dataset.ymonth) {
     state.calMonth = el.dataset.ymonth;
@@ -772,7 +755,7 @@ document.addEventListener('click', async (ev) => {
     if (state.calDay && !window.matchMedia('(min-width: 960px)').matches) $('#calSide')?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
     return;
   }
-  if (el.dataset.unpin !== undefined) { state.calDay = null; return syncCalendar(); }
+  if (el.dataset.unpin !== undefined) { state.calDay = null; return syncPane(); }
   if (el.dataset.close !== undefined) return closeDrawer();
   if (el.dataset.ics) {
     const e = state.events.find((x) => x.id === el.dataset.ics);
@@ -790,8 +773,9 @@ document.addEventListener('click', async (ev) => {
 
 document.addEventListener('keydown', (ev) => {
   if (ev.key === 'Escape') {
-    if (!$('#drawer').hidden) closeDrawer();
-    else if (state.view === 'calendar' && state.calDay) { state.calDay = null; syncCalendar(); }
+    if (!optsPanel.hidden) { closeOptions(); $('#optionsBtn')?.focus(); }
+    else if (!$('#drawer').hidden) closeDrawer();
+    else if ((state.view === 'calendar' || state.view === 'year') && state.calDay) { state.calDay = null; syncPane(); }
   }
   if ((ev.key === 'Enter' || ev.key === ' ') && ev.target.matches('tr[data-event], .cal-cell, .pill')) {
     ev.preventDefault();
@@ -803,6 +787,74 @@ $('#scrim').addEventListener('click', closeDrawer);
 $('#search').addEventListener('input', (ev) => { state.query = ev.target.value; render(); });
 $('#modal').addEventListener('click', (ev) => { if (ev.target.id === 'modal') closeModal(); });
 
+// ---------------------------------------------------------------- options
+const optsPanel = document.createElement('div');
+optsPanel.className = 'opts';
+optsPanel.id = 'optionsPanel';
+optsPanel.setAttribute('role', 'dialog');
+optsPanel.setAttribute('aria-label', 'Options');
+optsPanel.hidden = true;
+document.body.appendChild(optsPanel);
+
+function applyPrefs() {
+  const r = document.documentElement;
+  if (prefs.theme === 'light' || prefs.theme === 'dark') r.setAttribute('data-theme', prefs.theme); else r.removeAttribute('data-theme');
+  if (prefs.reduceMotion) r.setAttribute('data-motion', 'reduce'); else r.removeAttribute('data-motion');
+}
+
+function savePrefs() {
+  store.set('prefs', prefs);
+  applyPrefs();
+}
+
+function setPref(key, val) {
+  prefs[key] = key === 'weekStart' ? Number(val) : val;
+  savePrefs();
+  renderOptions();
+  if (['weekStart', 'tz', 'showTbd'].includes(key)) render(); // these change what the views show
+}
+
+function renderOptions() {
+  const seg = (key, items) => `<div class="segmented" role="group">${items.map(([v, l]) =>
+    `<button type="button" data-pref="${key}" data-val="${v}" aria-selected="${String(prefs[key]) === String(v)}">${l}</button>`).join('')}</div>`;
+  const views = [['last', 'The view I used last'], ['dashboard', 'Dashboard'], ['agenda', 'Agenda'], ['calendar', 'Calendar month'], ['year', 'Calendar year']];
+  optsPanel.innerHTML = `<h2>Options</h2>
+    <div class="opt"><span class="opt-label">Appearance</span>${seg('theme', [['light', 'Light'], ['dark', 'Dark'], ['system', 'System']])}</div>
+    <div class="opt"><span class="opt-label">Week starts on</span>${seg('weekStart', [[0, 'Sunday'], [1, 'Monday']])}</div>
+    <div class="opt"><span class="opt-label">Times shown in</span>${seg('tz', [['pacific', 'Pacific (Vancouver)'], ['local', 'This device']])}</div>
+    <div class="opt"><label for="optStart">Open on</label>
+      <select id="optStart" class="input" data-pref-select="startView">${views.map(([v, l]) => `<option value="${v}" ${prefs.startView === v ? 'selected' : ''}>${l}</option>`).join('')}</select></div>
+    <div class="opt">
+      <div class="switch-row"><span>Show events with no date yet (TBD)</span><input type="checkbox" class="toggle" data-pref-toggle="showTbd" aria-label="Show events with no date yet" ${prefs.showTbd ? 'checked' : ''}></div>
+      <div class="switch-row"><span>Reduce animations</span><input type="checkbox" class="toggle" data-pref-toggle="reduceMotion" aria-label="Reduce animations" ${prefs.reduceMotion ? 'checked' : ''}></div>
+    </div>
+    <div class="opt"><button type="button" class="btn btn-sm reset" data-pref-reset>Reset to defaults</button></div>`;
+}
+
+function openOptions() {
+  renderOptions();
+  optsPanel.hidden = false;
+  const btn = $('#optionsBtn');
+  btn.setAttribute('aria-expanded', 'true');
+  const r = btn.getBoundingClientRect();
+  const w = optsPanel.offsetWidth;
+  optsPanel.style.left = `${Math.max(8, Math.min(window.innerWidth - w - 8, r.right - w))}px`;
+  optsPanel.style.top = `${r.bottom + 8}px`;
+}
+
+function closeOptions() {
+  if (optsPanel.hidden) return;
+  optsPanel.hidden = true;
+  $('#optionsBtn')?.setAttribute('aria-expanded', 'false');
+}
+
+document.addEventListener('change', (ev) => {
+  const sel = ev.target.closest?.('[data-pref-select]');
+  if (sel) return setPref(sel.dataset.prefSelect, sel.value);
+  const tog = ev.target.closest?.('[data-pref-toggle]');
+  if (tog) setPref(tog.dataset.prefToggle, tog.checked);
+});
+
 let resizeTimer = null;
 window.addEventListener('resize', () => {
   clearTimeout(resizeTimer);
@@ -811,6 +863,7 @@ window.addEventListener('resize', () => {
 
 // ---------------------------------------------------------------- boot
 (async function boot() {
+  applyPrefs();
   await loadData();
   render();
 })();
