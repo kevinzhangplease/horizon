@@ -224,3 +224,42 @@ test('school and holiday layer is valid', () => {
     assert.ok(d.start >= prev, 'days must be in date order'); prev = d.start;
   }
 });
+
+test('school feed: days off are picked out of the real calendar, noise is left out', async () => {
+  const { parseSchoolICS } = await import('../lib/schoolcal.mjs');
+  const days = parseSchoolICS(readFileSync('tests/fixtures/school.sample.ics', 'utf8'));
+  const on = (d) => days.filter((x) => x.start === d);
+  assert.equal(on('2026-11-23')[0].kind, 'pd');
+  assert.match(on('2026-11-23')[0].label, /School-based Pro-D/);
+  assert.equal(on('2026-12-04').filter((x) => x.kind === 'pd').length, 1, 'duplicate feed entries for one day are merged');
+  assert.match(on('2026-12-04')[0].label, /Curriculum/);
+  const spring = days.find((x) => x.kind === 'break' && x.start === '2027-03-15');
+  assert.equal(spring.end, '2027-03-26', 'the feed end date is exclusive');
+  const conf = days.find((x) => x.label === 'Conferences');
+  assert.deepEqual([conf.start, conf.end], ['2027-03-01', '2027-03-05']);
+  assert.equal(days.find((x) => x.start === '2026-12-18').label, 'Last day before winter break');
+  assert.equal(days.find((x) => x.start === '2027-02-24').label, 'Early dismissal 2 PM');
+  assert.ok(!days.some((x) => /equinox|solstice|Diwali|Halloween|World/.test(x.label)), 'awareness days are ignored');
+  assert.ok(days.every((x, i) => i === 0 || days[i - 1].start <= x.start), 'sorted by date');
+  assert.deepEqual(parseSchoolICS('garbage'), []);
+});
+
+test('school endpoint returns the parsed days, and an error when the school site is down', async () => {
+  const { default: handler } = await import('../api/school.js');
+  const run = async (fetchImpl) => {
+    const real = globalThis.fetch;
+    globalThis.fetch = fetchImpl;
+    const res = { headers: {}, setHeader(k, v) { this.headers[k] = v; }, status(c) { this.code = c; return this; }, json(b) { this.body = b; return this; } };
+    await handler({}, res);
+    globalThis.fetch = real;
+    return res;
+  };
+  const ok = await run(async () => ({ ok: true, text: async () => readFileSync('tests/fixtures/school.sample.ics', 'utf8') }));
+  assert.equal(ok.code, 200);
+  assert.ok(ok.body.days.length > 20 && ok.body.fetchedAt);
+  assert.match(ok.headers['Cache-Control'], /s-maxage=3600/);
+  const down = await run(async () => { throw new Error('offline'); });
+  assert.equal(down.code, 502);
+  const html = await run(async () => ({ ok: true, text: async () => '<html>blocked</html>' }));
+  assert.equal(html.code, 502, 'a page that is not a calendar is refused');
+});

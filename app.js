@@ -39,6 +39,7 @@ const state = {
   changes: [],
   schedules: [],
   layer: [],
+  layerLive: null,
   status: 'all', // all | confirmed | tentative | tbd
   rsvp: loadRsvp(),
   onlyMine: false,
@@ -99,11 +100,27 @@ function statusBadge(e) {
 }
 
 // ---------------------------------------------------------------- data
+/** The school's calendar, read live through our own endpoint (null when unavailable, e.g. the local preview). */
+async function getLiveSchool() {
+  try {
+    const r = await fetch('/api/school', { cache: 'no-store' });
+    if (!r.ok) return null;
+    const j = await r.json();
+    return Array.isArray(j.days) && j.days.length ? j : null;
+  } catch { return null; }
+}
+
 async function loadData() {
   const get = (u) => fetch(u, { cache: 'no-store' }).then((r) => (r.ok ? r.json() : null)).catch(() => null);
-  const [t, e, c, sch, lay] = await Promise.all([get('/data/topics.json'), get('/data/events.json'), get('/data/changes.json'), get('/data/schedules.json'), get('/data/calendar-layer.json')]);
+  const [t, e, c, sch, lay, live] = await Promise.all([get('/data/topics.json'), get('/data/events.json'), get('/data/changes.json'), get('/data/schedules.json'), get('/data/calendar-layer.json'), getLiveSchool()]);
   state.schedules = sch?.tasks || [];
-  state.layer = lay?.days || [];
+  // BC holidays come from the saved file; the school's own days off come live from the school calendar (saved copy if it is down)
+  const saved = lay?.days || [];
+  const holidays = saved.filter((x) => x.kind === 'holiday');
+  const holidayDates = new Set(holidays.map((x) => x.start));
+  const school = live ? live.days.filter((x) => x.kind !== 'holiday' || !holidayDates.has(x.start)) : saved.filter((x) => x.kind !== 'holiday');
+  state.layer = [...holidays, ...school].filter((x) => (x.end || x.start) >= addDays(today, -7)).sort((a, b) => a.start.localeCompare(b.start));
+  state.layerLive = live ? live.fetchedAt : null;
   state.topics = t?.topics || [];
   const keepFrom = addDays(today, -7); // the last week stays loaded so "Show the past 7 days" works
   state.events = (e?.events || []).filter((ev) => (ev.start
@@ -612,7 +629,7 @@ function sidePane(list, ym) {
       <div class="section-head"><h2 class="eyebrow">Agenda · ${esc(monthName(ym, false))} · ${monthEvs.length}</h2></div>
       <div class="card-list">${monthEvs.map((e) => row(e)).join('') || '<div class="tray-empty">No dated events this month.</div>'}</div>
     </section>`;
-  const foot = `<div class="side-foot">${($('.footer')?.innerHTML || '').replace(' id="updatedLine"', '')}<p class="legend-lay"><span class="lay-chip lay-holiday">Holiday</span> <span class="lay-chip lay-break">School break</span> <span class="lay-chip lay-pd">No school</span></p><p class="muted">Scroll the calendar to move between months. Hover a day to preview it; click to keep it open.</p></div>`;
+  const foot = `<div class="side-foot">${($('.footer')?.innerHTML || '').replace(' id="updatedLine"', '')}<p class="legend-lay"><span class="lay-chip lay-holiday">Holiday</span> <span class="lay-chip lay-break">School break</span> <span class="lay-chip lay-pd">No school</span></p><p class="muted legend-src">${state.layerLive ? 'School days come live from the school calendar.' : 'School days from a saved copy of the school calendar.'}</p><p class="muted">Scroll the calendar to move between months. Hover a day to preview it; click to keep it open.</p></div>`;
   return detail + agenda + tray + foot;
 }
 

@@ -1,0 +1,1416 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//TERMINALFOUR//Events Calendar//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:EventsCalendar
+X-WR-TIMEZONE:America/Vancouver
+REFRESH-INTERVAL;VALUE=DURATION:PT1H
+X-PUBLISHED-TTL:PT1H
+BEGIN:VEVENT
+UID:13882-origin@lynnvalley.sd44.ca
+DTSTAMP:20261128T202721Z
+DTSTART;VALUE=DATE:20260907
+DTEND;VALUE=DATE:20260908
+SUMMARY:Lynn Valley Elementary: Labour Day
+DESCRIPTION:Labour Day is a day to celebrate the accomplishments of the la
+ bour movement and the benefits of having a union at work. It is observed 
+ annually on the first Monday of September and is a statutory holiday in B
+ ritish Columbia. Resources:  The Canadian Encyclopedia - Labour Day in Ca
+ nada BCTF - A History of Labour in BC (Gold Fever\, Working People) BCTF 
+ - A History of Labour in BC (Dark Day at the Second Narrows 13882
+CATEGORIES:Category,Significant Dates and Events,Category,Statutory Holida
+ ys
+URL:/about-our-school/events-calendar/all-events/labour-day.php
+END:VEVENT
+BEGIN:VEVENT
+UID:13796-origin@lynnvalley.sd44.ca
+DTSTAMP:20261128T202721Z
+DTSTART;VALUE=DATE:20260908
+DTEND;VALUE=DATE:20260909
+SUMMARY:Lynn Valley Elementary: First day of school
+DESCRIPTION:13796
+CATEGORIES:Category,School Events
+URL:/about-our-school/events-calendar/all-events/first-day-of-school.php
+END:VEVENT
+BEGIN:VEVENT
+UID:14198-origin@lynnvalley.sd44.ca
+DTSTAMP:20261128T202721Z
+DTSTART;VALUE=DATE:20260908
+DTEND;VALUE=DATE:20260909
+SUMMARY:Lynn Valley Elementary: First day of school
+DESCRIPTION:The first day of school is the Tuesday following Labour Day. T
+ his is a shortened school day. Please confirm the hours students attend&n
+ bsp\;with your child&rsquo\;s school.14198
+CATEGORIES:Category,School District Events,Featured,Featured
+URL:/about-our-school/events-calendar/all-events/first-day-of-school-1.php
+END:VEVENT
+BEGIN:VEVENT
+UID:14568-origin@lynnvalley.sd44.ca
+DTSTAMP:20261128T202721Z
+DTSTART;VALUE=DATE:20260922
+DTEND;VALUE=DATE:20260923
+SUMMARY:Lynn Valley Elementary: Autumnal equinox
+DESCRIPTION:The autumn equinox&nbsp\;marks the start of the fall season.&n
+ bsp\;It&nbsp\;is&nbsp\;observed&nbsp\;annually in September\; the&nbsp\;d
+ ate&nbsp\;may change from year to year. Resources:  National Geographic -
+  Equinox Time and Date - When is the first day of fall? 14568
+CATEGORIES:Category,Significant Dates and Events
+URL:/about-our-school/events-calendar/all-events/autumnal-equinox.php
+END:VEVENT
+BEGIN:VEVENT
+UID:15268-origin@lynnvalley.sd44.ca
+DTSTAMP:20261128T202721Z
+DTSTART;VALUE=DATE:20260929
+DTEND;VALUE=DATE:20260930
+SUMMARY:Lynn Valley Elementary: Photo Day
+DESCRIPTION:Class &amp\; Individual photos taken.&nbsp\;15268
+CATEGORIES:Category,School Events
+URL:/about-our-school/events-calendar/all-events/photo-day.php
+END:VEVENT
+BEGIN:VEVENT
+UID:14106-origin@lynnvalley.sd44.ca
+DTSTAMP:20261128T202721Z
+DTSTART;VALUE=DATE:20260930
+DTEND;VALUE=DATE:20261001
+SUMMARY:Lynn Valley Elementary: National Day for Truth and Reconciliation
+DESCRIPTION:14106
+CATEGORIES:Category,Statutory Holidays
+URL:/about-our-school/events-calendar/all-events/national-day-for-truth-an
+ d-reconciliation.php
+END:VEVENT
+BEGIN:VEVENT
+UID:14203-origin@lynnvalley.sd44.ca
+DTSTAMP:20261128T202721Z
+DTSTART;VALUE=DATE:20260930
+DTEND;VALUE=DATE:20261001
+SUMMARY:Lynn Valley Elementary: National Day for Truth and Reconciliation
+DESCRIPTION:National Day for Truth and Reconciliation is a day for all Can
+ adians to commemorate the history and legacy of the residential school sy
+ stem. It&rsquo\;s a day to honour the resilience\, dignity and strength o
+ f survivors and intergenerational survivors and remember the children who
+  never came home. It's a chance to engage and educate people about B.C.'s
+  colonial history and how it has and continues to impact Indigenous commu
+ nities. [Source] National Day for Truth and Reconciliation&nbsp\;is&nbsp\
+ ;observed&nbsp\;annually on September 30.&nbsp\;It&nbsp\;is a statutory h
+ oliday in British Columbia.  Note: September 30 is also Orange Shirt Day.
+   Resources:  Government of Canada - National Day for Truth and Reconcili
+ ation Province of British Columbia - National Day for Truth and Reconcili
+ ation Orange Shirt Society - Orange Shirt Day BCTF - Truth and Reconcilia
+ tion BCTF - Orange Shirt Activities 14203
+CATEGORIES:Category,Significant Dates and Events,Category,Statutory Holida
+ ys,Featured,Featured
+URL:/about-our-school/events-calendar/all-events/national-day-for-truth-an
+ d-reconciliation-1.php
+END:VEVENT
+BEGIN:VEVENT
+UID:14576-origin@lynnvalley.sd44.ca
+DTSTAMP:20261128T202721Z
+DTSTART;VALUE=DATE:20261005
+DTEND;VALUE=DATE:20261006
+SUMMARY:Lynn Valley Elementary: World Teachers' Day
+DESCRIPTION: World Teachers' Day is an international day held annually on 
+ October 5 to celebrate the work of teachers and educational staff. It has
+  been celebrated since 1994. Resources:  UNESCO - World Teachers Day  145
+ 76
+CATEGORIES:Category,Significant Dates and Events,Featured,Sub-featured
+URL:/about-our-school/events-calendar/all-events/world-teachers-day.php
+END:VEVENT
+BEGIN:VEVENT
+UID:16601-origin@lynnvalley.sd44.ca
+DTSTAMP:20261128T202721Z
+DTSTART;VALUE=DATE:20261010
+DTEND;VALUE=DATE:20261011
+SUMMARY:Lynn Valley Elementary: World Mental Health Day
+DESCRIPTION:​World Mental Health Day is celebrated to raise awareness of
+  mental health issues around the world and to mobilize efforts in support
+  of mental health. Starting in 1992\, it is observed annually on October 
+ 10. Resources:  World Federation for Mental Health - Mental Health Day Wo
+ rld Health Organization - World Mental Health Day 16601
+CATEGORIES:Category,Significant Dates and Events,Featured,Sub-featured
+URL:/about-our-school/events-calendar/all-events/world-mental-health-day.p
+ hp
+END:VEVENT
+BEGIN:VEVENT
+UID:14107-origin@lynnvalley.sd44.ca
+DTSTAMP:20261128T202721Z
+DTSTART;VALUE=DATE:20261012
+DTEND;VALUE=DATE:20261013
+SUMMARY:Lynn Valley Elementary: Thanksgiving Day
+DESCRIPTION:14107
+CATEGORIES:Category,Statutory Holidays
+URL:/about-our-school/events-calendar/all-events/thanksgiving-day.php
+END:VEVENT
+BEGIN:VEVENT
+UID:14213-origin@lynnvalley.sd44.ca
+DTSTAMP:20261128T202721Z
+DTSTART;VALUE=DATE:20261012
+DTEND;VALUE=DATE:20261013
+SUMMARY:Lynn Valley Elementary: Thanksgiving Day
+DESCRIPTION:​Thanksgiving Day was first observed as an annual event on N
+ ovember 6\, 1879\, though Indigenous peoples have a history of celebratin
+ g the fall harvest that predates the arrival of European settlers. Since 
+ 1957\, Thanksgiving is observed as an annual event on the second Monday o
+ f October. It is a statutory holiday in British Columbia. Resources:  The
+  Canadian Encyclopedia - Thanksgiving Day Canada's History - The History 
+ of Thanksgiving in Canada 14213
+CATEGORIES:Category,Significant Dates and Events,Category,Statutory Holida
+ ys
+URL:/about-our-school/events-calendar/all-events/thanksgiving-day-1.php
+END:VEVENT
+BEGIN:VEVENT
+UID:15273-origin@lynnvalley.sd44.ca
+DTSTAMP:20261128T202721Z
+DTSTART;VALUE=DATE:20261015
+DTEND;VALUE=DATE:20261016
+SUMMARY:Lynn Valley Elementary: Kindergarten Audiology Screening
+DESCRIPTION:15273
+CATEGORIES:Category,School Events
+URL:/about-our-school/events-calendar/all-events/kindergarten-audiology-sc
+ reening.php
+END:VEVENT
+BEGIN:VEVENT
+UID:14222-origin@lynnvalley.sd44.ca
+DTSTAMP:20261128T202721Z
+DTSTART;VALUE=DATE:20261023
+DTEND;VALUE=DATE:20261024
+SUMMARY:Lynn Valley Elementary: School district-wide (NVTA) Pro-D Day
+DESCRIPTION:A is a work day for school staff where staff participate in or
+ ganized\, professional development activities such as workshops\, seminar
+ s\, conferences\, and other educational events. Students do not attend sc
+ hool on these days.14222
+CATEGORIES:Category,Pro-D,Featured,Featured
+URL:/about-our-school/events-calendar/all-events/school-district-wide-nvta
+ -pro-d-day.php
+END:VEVENT
+BEGIN:VEVENT
+UID:14108-origin@lynnvalley.sd44.ca
+DTSTAMP:20261128T202721Z
+DTSTART;VALUE=DATE:20261023
+DTEND;VALUE=DATE:20261024
+SUMMARY:Lynn Valley Elementary: Province-Wide Non-Instructional Day (NVTA)
+DESCRIPTION:14108
+CATEGORIES:Category,Pro-D
+URL:/about-our-school/events-calendar/all-events/province-wide-non-instruc
+ tional-day-nvta.php
+END:VEVENT
+BEGIN:VEVENT
+UID:16602-origin@lynnvalley.sd44.ca
+DTSTAMP:20261128T202721Z
+DTSTART;VALUE=DATE:20261026
+DTEND;VALUE=DATE:20261027
+SUMMARY:Lynn Valley Elementary: Canadian School Library Day
+DESCRIPTION:Canadian School Library Day celebrates the role school librari
+ es have in the development and education of young people. It is observed 
+ annually on the fourth Monday of October. Resources:  Canadian School Lib
+ raries - Canadian School Library Day 16602
+CATEGORIES:Category,Significant Dates and Events,Featured,Sub-featured
+URL:/about-our-school/events-calendar/all-events/canadian-school-library-d
+ ay.php
+END:VEVENT
+BEGIN:VEVENT
+UID:16763-origin@lynnvalley.sd44.ca
+DTSTAMP:20261128T202721Z
+DTSTART;TZID=America/Vancouver:20261027T140000
+DTEND;TZID=America/Vancouver:20261027T140000
+SUMMARY:Lynn Valley Elementary: Early Dismissal 2:00 PM
+DESCRIPTION:16763
+CATEGORIES:Category,Early Dismissal
+URL:/about-our-school/events-calendar/all-events/early-dismissal-200-pm.ph
+ p
+END:VEVENT
+BEGIN:VEVENT
+UID:14236-origin@lynnvalley.sd44.ca
+DTSTAMP:20261128T202721Z
+DTSTART;TZID=America/Vancouver:20261028T085000
+DTEND;TZID=America/Vancouver:20261028T145000
+SUMMARY:Lynn Valley Elementary: Staff Collaboration Day – Elementary
+DESCRIPTION:The school day for students is shortened by 60 minutes at elem
+ entary schools (early dismissal) and by 75 minutes (late start) at second
+ ary schools. The school day remains the same length for school staff. The
+ se periods of time\, called \, provide the opportunity for school staff t
+ o come together to engage in activities and discussions that support and 
+ enhance student progress and achievement.14236
+CATEGORIES:Category,Early Dismissal,Featured,Sub-featured
+URL:/about-our-school/events-calendar/all-events/staff-collaboration-day--
+ elementary.php
+END:VEVENT
+BEGIN:VEVENT
+UID:14109-origin@lynnvalley.sd44.ca
+DTSTAMP:20261128T202721Z
+DTSTART;TZID=America/Vancouver:20261028T140000
+DTEND;TZID=America/Vancouver:20261028T150000
+SUMMARY:Lynn Valley Elementary: Staff Collaboration- Early Dismissal 2:00 
+ pm
+DESCRIPTION:14109
+CATEGORIES:Category,School Events,Category,Early Dismissal
+URL:/about-our-school/events-calendar/all-events/staff-collaboration--earl
+ y-dismissal-200-pm.php
+END:VEVENT
+BEGIN:VEVENT
+UID:16764-origin@lynnvalley.sd44.ca
+DTSTAMP:20261128T202721Z
+DTSTART;TZID=America/Vancouver:20261029T140000
+DTEND;TZID=America/Vancouver:20261029T140000
+SUMMARY:Lynn Valley Elementary: Early Dismissal 2:00 PM 
+DESCRIPTION:16764
+CATEGORIES:Category,Early Dismissal
+URL:/about-our-school/events-calendar/all-events/early-dismissal-200-pm-.p
+ hp
+END:VEVENT
+BEGIN:VEVENT
+UID:16606-origin@lynnvalley.sd44.ca
+DTSTAMP:20261128T202721Z
+DTSTART;VALUE=DATE:20261031
+DTEND;VALUE=DATE:20261101
+SUMMARY:Lynn Valley Elementary: Halloween
+DESCRIPTION: ​Halloween is a day when many people dress up in costumes\,
+  carve pumpkins into Jack-o-lanterns\, and younger children go out trick-
+ or-treating to receive candy. It is observed annually on October 31. Reso
+ urces:  The Canadian Encyclopedia - Halloween in Canada Britannica - Why 
+ do we celebrate Halloween? Government of Canada - Halloween safety  16606
+CATEGORIES:Category,Significant Dates and Events,Featured,Sub-featured
+URL:/about-our-school/events-calendar/all-events/halloween.php
+END:VEVENT
+BEGIN:VEVENT
+UID:15269-origin@lynnvalley.sd44.ca
+DTSTAMP:20261128T202721Z
+DTSTART;VALUE=DATE:20261102
+DTEND;VALUE=DATE:20261103
+SUMMARY:Lynn Valley Elementary: Photo Retake Day
+DESCRIPTION:15269
+CATEGORIES:Category,School Events
+URL:/about-our-school/events-calendar/all-events/photo-retake-day.php
+END:VEVENT
+BEGIN:VEVENT
+UID:16888-origin@lynnvalley.sd44.ca
+DTSTAMP:20261128T202721Z
+DTSTART;VALUE=DATE:20261106
+DTEND;VALUE=DATE:20261111
+SUMMARY:Lynn Valley Elementary: Diwali
+DESCRIPTION: Diwali is a religious five-day festival marking the start of 
+ the Hindu New Year. It is held on the 15th day of the month of Kartika in
+  the Hindu calendar. Resources:   Britannica - Diwali Time and Date - Diw
+ ali/Deepavali in Canada Global News - What is Diwali?   16888
+CATEGORIES:Category,Significant Dates and Events,Featured,Sub-featured
+URL:/about-our-school/events-calendar/all-events/diwali.php
+END:VEVENT
+BEGIN:VEVENT
+UID:14111-origin@lynnvalley.sd44.ca
+DTSTAMP:20261128T202721Z
+DTSTART;VALUE=DATE:20261111
+DTEND;VALUE=DATE:20261112
+SUMMARY:Lynn Valley Elementary: Remembrance Day 
+DESCRIPTION:14111
+CATEGORIES:Category,Statutory Holidays
+URL:/about-our-school/events-calendar/all-events/remembrance-day-.php
+END:VEVENT
+BEGIN:VEVENT
+UID:14257-origin@lynnvalley.sd44.ca
+DTSTAMP:20261128T202721Z
+DTSTART;VALUE=DATE:20261111
+DTEND;VALUE=DATE:20261112
+SUMMARY:Lynn Valley Elementary: Remembrance Day
+DESCRIPTION:Remembrance Day is a memorial day for those who served and con
+ tinue to serve Canada during times of war\, conflict and peace. It is cel
+ ebrated annually on November 11 to recall the end of the First World War 
+ hostilities at the 11th hour of the 11th day of the 11th month. Remembran
+ ce Day&nbsp\;is a statutory holiday in British Columbia. Resources:  Gove
+ rnment of Canada - A Day of Remembrance The Canadian Encyclopedia - Remem
+ brance Day in Canada The Canadian Encyclopedia - Remembrance Day Poppy Th
+ e Royal Canadian Legion - Remembrance Day BCTF - William Wood's War: A WW
+ I Historical Thinking Activity BCTF - Canadian Letters and Images Project
+  - Teacher's Guide 14257
+CATEGORIES:Category,Significant Dates and Events,Category,Statutory Holida
+ ys
+URL:/about-our-school/events-calendar/all-events/remembrance-day.php
+END:VEVENT
+BEGIN:VEVENT
+UID:14112-origin@lynnvalley.sd44.ca
+DTSTAMP:20261128T202721Z
+DTSTART;VALUE=DATE:20261123
+DTEND;VALUE=DATE:20261124
+SUMMARY:Lynn Valley Elementary: School Based Pro-D Day
+DESCRIPTION:14112
+CATEGORIES:Category,School Events
+URL:/about-our-school/events-calendar/all-events/school-based-pro-d-day.ph
+ p
+END:VEVENT
+BEGIN:VEVENT
+UID:16672-origin@lynnvalley.sd44.ca
+DTSTAMP:20261128T202721Z
+DTSTART;TZID=America/Vancouver:20261128T120000
+DTEND;TZID=America/Vancouver:20261128T150000
+SUMMARY:Lynn Valley Elementary: Digital Media Youth Expo
+LOCATION:Argyle Secondary\, 1131 Frederick Road
+DESCRIPTION:Join us for the 2026 Digital Media Youth Expo\, hosted by the 
+ North Vancouver School District&rsquo\;s Digital Media Academy (DMA). ​
+ This free event invites students\, parents\, educators\, and community me
+ mbers to explore the exciting educational and career opportunities in the
+  digital media industry. Meet representatives from leading Lower Mainland
+  post-secondary institutions\, local and global organizations\, and indus
+ try experts working in:  Visual Effects Animation Film Sound Design Photo
+ graphy Web &amp\; Game Design Virtual Reality And much more!  DMA student
+ s will be present in the DMA&nbsp\;studio space to share their experience
+ s\, showcase current projects\, and answer questions about the program&rs
+ quo\;s offerings.16672
+CATEGORIES:Category,School District Events,Featured,Featured
+URL:/about-our-school/events-calendar/all-events/digital-media-youth-expo.
+ php
+END:VEVENT
+BEGIN:VEVENT
+UID:14259-origin@lynnvalley.sd44.ca
+DTSTAMP:20261128T202721Z
+DTSTART;VALUE=DATE:20261204
+DTEND;VALUE=DATE:20261205
+SUMMARY:Lynn Valley Elementary: Curriculum Implementation Day
+DESCRIPTION:Curriculum Implementation Day is a non-instructional day where
+  students do not attend school\, but educators and staff engage in profes
+ sional development\, training\, and collaborative planning focused on pro
+ vincial or school district-wide educational curriculum updates.14259
+CATEGORIES:Category,Pro-D,Featured,Sub-featured
+URL:/about-our-school/events-calendar/all-events/curriculum-implementation
+ -day.php
+END:VEVENT
+BEGIN:VEVENT
+UID:14113-origin@lynnvalley.sd44.ca
+DTSTAMP:20261128T202721Z
+DTSTART;VALUE=DATE:20261204
+DTEND;VALUE=DATE:20261205
+SUMMARY:Lynn Valley Elementary: District-Wide Non-Instructional Day
+DESCRIPTION:14113
+CATEGORIES:Category,Pro-D
+URL:/about-our-school/events-calendar/all-events/district-wide-non-instruc
+ tional-day.php
+END:VEVENT
+BEGIN:VEVENT
+UID:16960-origin@lynnvalley.sd44.ca
+DTSTAMP:20261128T202721Z
+DTSTART;VALUE=DATE:20261207
+DTEND;VALUE=DATE:20261208
+SUMMARY:Lynn Valley Elementary: Kindergarten Audiology Testing
+DESCRIPTION:16960
+CATEGORIES:Category,School Events
+URL:/about-our-school/events-calendar/all-events/kindergarten-audiology-te
+ sting.php
+END:VEVENT
+BEGIN:VEVENT
+UID:15267-origin@lynnvalley.sd44.ca
+DTSTAMP:20261128T202721Z
+DTSTART;VALUE=DATE:20261208
+DTEND;VALUE=DATE:20261212
+SUMMARY:Lynn Valley Elementary: Grade 6 Outdoor School 
+LOCATION:Cheakamus Centre
+DESCRIPTION:Four-day\, three-night outdoor school program.&nbsp\;15267
+CATEGORIES:Category,Significant Dates and Events,Category,School Events
+URL:/about-our-school/events-calendar/all-events/grade-6-outdoor-school-.p
+ hp
+END:VEVENT
+BEGIN:VEVENT
+UID:15271-origin@lynnvalley.sd44.ca
+DTSTAMP:20261128T202721Z
+DTSTART;VALUE=DATE:20261210
+DTEND;VALUE=DATE:20261211
+SUMMARY:Lynn Valley Elementary: Learning Updates Published
+DESCRIPTION:15271
+CATEGORIES:Category,School Events
+URL:/about-our-school/events-calendar/all-events/learning-updates-publishe
+ d.php
+END:VEVENT
+BEGIN:VEVENT
+UID:14114-origin@lynnvalley.sd44.ca
+DTSTAMP:20261128T202721Z
+DTSTART;TZID=America/Vancouver:20261218T150000
+DTEND;TZID=America/Vancouver:20261218T150000
+SUMMARY:Lynn Valley Elementary: Last Day of Classes Before Winter Break
+DESCRIPTION:14114
+CATEGORIES:Category,Significant Dates and Events
+URL:/about-our-school/events-calendar/all-events/last-day-of-classes-befor
+ e-winter-break.php
+END:VEVENT
+BEGIN:VEVENT
+UID:14570-origin@lynnvalley.sd44.ca
+DTSTAMP:20261128T202721Z
+DTSTART;VALUE=DATE:20261221
+DTEND;VALUE=DATE:20261222
+SUMMARY:Lynn Valley Elementary: Winter solstice
+DESCRIPTION:The winter solstice&nbsp\;marks the start of the winter season
+ . It has the shortest day and the longest night. Many countries and relig
+ ions hold festivals and ceremonies marking the winter solstice\, the day 
+ of the "sun&rsquo\;s rebirth."&nbsp\;It is&nbsp\;observed&nbsp\;annually 
+ in December\, and&nbsp\;the date may change from year to year. Resources:
+   Britannica - Winter solstice Reader's Digest - 13 Fascinating Winter So
+ lstice Traditions around the World Time and Date - December Solstice: Lon
+ gest and Shortest Day of the Year 14570
+CATEGORIES:Category,Significant Dates and Events
+URL:/about-our-school/events-calendar/all-events/winter-solstice.php
+END:VEVENT
+BEGIN:VEVENT
+UID:14116-origin@lynnvalley.sd44.ca
+DTSTAMP:20261128T202721Z
+DTSTART;VALUE=DATE:20261221
+DTEND;VALUE=DATE:20270104
+SUMMARY:Lynn Valley Elementary: Winter Vacation Period
+DESCRIPTION:14116
+CATEGORIES:Category,School District Events,Category,Significant Dates and 
+ Events
+URL:/about-our-school/events-calendar/all-events/winter-vacation-period.ph
+ p
+END:VEVENT
+BEGIN:VEVENT
+UID:13279-origin@lynnvalley.sd44.ca
+DTSTAMP:20261128T202721Z
+DTSTART;VALUE=DATE:20261221
+DTEND;VALUE=DATE:20270102
+SUMMARY:Lynn Valley Elementary: Winter break
+DESCRIPTION:Schools are closed for winter break. Classes resume on Monday\
+ , January 4\, 2027.13279
+CATEGORIES:Category,School District Events
+URL:/about-our-school/events-calendar/all-events/winter-break.php
+END:VEVENT
+BEGIN:VEVENT
+UID:14263-origin@lynnvalley.sd44.ca
+DTSTAMP:20261128T202721Z
+DTSTART;VALUE=DATE:20261225
+DTEND;VALUE=DATE:20261226
+SUMMARY:Lynn Valley Elementary: Christmas Day
+DESCRIPTION:Christmas is a religious holiday&nbsp\;in the Christian faith&
+ nbsp\;that is observed annually on December 25. It is a statutory holiday
+  in British Columbia. Resources:  Britannica - Christmas The Canadian Enc
+ yclopedia - Christmas in Canada HMH - 8 Fun Christmas Classroom Activitie
+ s National Geographic Kids - 10 facts about Christmas 14263
+CATEGORIES:Category,Significant Dates and Events,Category,Statutory Holida
+ ys
+URL:/about-our-school/events-calendar/all-events/christmas-day.php
+END:VEVENT
+BEGIN:VEVENT
+UID:14269-origin@lynnvalley.sd44.ca
+DTSTAMP:20261128T202721Z
+DTSTART;VALUE=DATE:20270101
+DTEND;VALUE=DATE:20270102
+SUMMARY:Lynn Valley Elementary: New Year's Day
+DESCRIPTION:New Year&rsquo\;s Day is the date the new calendar year begins
+ \, according to the Gregorian calendar\, which is the most widely used ca
+ lendar system. Often\, on the first day of the year\, people take time to
+  reflect and make New Year&rsquo\;s resolutions. It is&nbsp\;observed ann
+ ually on January 1&nbsp\;and&nbsp\;is a statutory holiday in British Colu
+ mbia. Resources:  Britannica - New Year festival HMH - 12 Classroom New Y
+ ear's Activities for Students The Old Farmers Almanac - New Year's Day 20
+ 24: Why Does the Year Start on January 1? 14269
+CATEGORIES:Category,Significant Dates and Events,Category,Statutory Holida
+ ys
+URL:/about-our-school/events-calendar/all-events/new-years-day.php
+END:VEVENT
+BEGIN:VEVENT
+UID:14117-origin@lynnvalley.sd44.ca
+DTSTAMP:20261128T202721Z
+DTSTART;VALUE=DATE:20270104
+DTEND;VALUE=DATE:20270105
+SUMMARY:Lynn Valley Elementary: Schools Reopen after Winter Vacation Perio
+ d
+DESCRIPTION:14117
+CATEGORIES:Category,School District Events,Category,Significant Dates and 
+ Events,Category,School Events
+URL:/about-our-school/events-calendar/all-events/schools-reopen-after-wint
+ er-vacation-period.php
+END:VEVENT
+BEGIN:VEVENT
+UID:17674-origin@lynnvalley.sd44.ca
+DTSTAMP:20261128T202721Z
+DTSTART;VALUE=DATE:20270104
+DTEND;VALUE=DATE:20270105
+SUMMARY:Lynn Valley Elementary: First day back after Winter Break
+DESCRIPTION:Classes resume after winter break on Monday\, January 4\, 2027
+ .17674
+CATEGORIES:Category,School District Events
+URL:/about-our-school/events-calendar/all-events/first-day-back-after-wint
+ er-break.php
+END:VEVENT
+BEGIN:VEVENT
+UID:14118-origin@lynnvalley.sd44.ca
+DTSTAMP:20261128T202721Z
+DTSTART;VALUE=DATE:20270122
+DTEND;VALUE=DATE:20270123
+SUMMARY:Lynn Valley Elementary: School Based Pro-D Day
+DESCRIPTION:14118
+CATEGORIES:Category,Significant Dates and Events,Category,Pro-D,Category,S
+ chool Events
+URL:/about-our-school/events-calendar/all-events/school-based-pro-d-day-1.
+ php
+END:VEVENT
+BEGIN:VEVENT
+UID:14222-recurs_1@lynnvalley.sd44.ca
+DTSTAMP:20261128T202721Z
+DTSTART;VALUE=DATE:20270212
+DTEND;VALUE=DATE:20270213
+SUMMARY:Lynn Valley Elementary: School district-wide (NVTA) Pro-D Day
+DESCRIPTION:A is a work day for school staff where staff participate in or
+ ganized\, professional development activities such as workshops\, seminar
+ s\, conferences\, and other educational events. Students do not attend sc
+ hool on these days.14222
+CATEGORIES:Category,Pro-D,Featured,Featured
+URL:/about-our-school/events-calendar/all-events/school-district-wide-nvta
+ -pro-d-day.php
+END:VEVENT
+BEGIN:VEVENT
+UID:14120-origin@lynnvalley.sd44.ca
+DTSTAMP:20261128T202721Z
+DTSTART;VALUE=DATE:20270212
+DTEND;VALUE=DATE:20270213
+SUMMARY:Lynn Valley Elementary: District-Wide Non-Instructional Day
+DESCRIPTION:14120
+CATEGORIES:Category,School District Events,Category,Significant Dates and 
+ Events,Category,Pro-D,Category,School Events
+URL:/about-our-school/events-calendar/all-events/district-wide-non-instruc
+ tional-day-1.php
+END:VEVENT
+BEGIN:VEVENT
+UID:14283-origin@lynnvalley.sd44.ca
+DTSTAMP:20261128T202721Z
+DTSTART;VALUE=DATE:20270215
+DTEND;VALUE=DATE:20270216
+SUMMARY:Lynn Valley Elementary: Family Day
+DESCRIPTION:Family Day is observed annually on the third Monday of Februar
+ y and is a statutory holiday in British Columbia. It provides families an
+  opportunity to spend time with each other. Resources:  B.C. Government -
+  B.C. Family Day 14283
+CATEGORIES:Category,Significant Dates and Events,Category,Statutory Holida
+ ys
+URL:/about-our-school/events-calendar/all-events/family-day.php
+END:VEVENT
+BEGIN:VEVENT
+UID:14131-origin@lynnvalley.sd44.ca
+DTSTAMP:20261128T202721Z
+DTSTART;VALUE=DATE:20270215
+DTEND;VALUE=DATE:20270216
+SUMMARY:Lynn Valley Elementary: BC Family Day
+DESCRIPTION:14131
+CATEGORIES:Category,Significant Dates and Events,Category,Statutory Holida
+ ys
+URL:/about-our-school/events-calendar/all-events/bc-family-day.php
+END:VEVENT
+BEGIN:VEVENT
+UID:14236-recurs_1@lynnvalley.sd44.ca
+DTSTAMP:20261128T202721Z
+DTSTART;TZID=America/Vancouver:20270224T140000
+DTEND;TZID=America/Vancouver:20270224T200000
+SUMMARY:Lynn Valley Elementary: Staff Collaboration Day – Elementary
+DESCRIPTION:The school day for students is shortened by 60 minutes at elem
+ entary schools (early dismissal) and by 75 minutes (late start) at second
+ ary schools. The school day remains the same length for school staff. The
+ se periods of time\, called \, provide the opportunity for school staff t
+ o come together to engage in activities and discussions that support and 
+ enhance student progress and achievement.14236
+CATEGORIES:Category,Early Dismissal,Featured,Sub-featured
+URL:/about-our-school/events-calendar/all-events/staff-collaboration-day--
+ elementary.php
+END:VEVENT
+BEGIN:VEVENT
+UID:14132-origin@lynnvalley.sd44.ca
+DTSTAMP:20261128T202721Z
+DTSTART;TZID=America/Vancouver:20270224T140000
+DTEND;TZID=America/Vancouver:20270224T140000
+SUMMARY:Lynn Valley Elementary: Staff Collaboration- Early Dismissal 2:00 
+ pm
+DESCRIPTION:14132
+CATEGORIES:Category,Early Dismissal
+URL:/about-our-school/events-calendar/all-events/staff-collaboration--earl
+ y-dismissal-200-pm-1.php
+END:VEVENT
+BEGIN:VEVENT
+UID:15270-origin@lynnvalley.sd44.ca
+DTSTAMP:20261128T202721Z
+DTSTART;TZID=America/Vancouver:20270301T150000
+DTEND;TZID=America/Vancouver:20270305T150000
+SUMMARY:Lynn Valley Elementary: Conferences
+DESCRIPTION:15270
+CATEGORIES:Category,Significant Dates and Events,Category,School Events
+URL:/about-our-school/events-calendar/all-events/conferences.php
+END:VEVENT
+BEGIN:VEVENT
+UID:15266-origin@lynnvalley.sd44.ca
+DTSTAMP:20261128T202721Z
+DTSTART;VALUE=DATE:20270308
+DTEND;VALUE=DATE:20270311
+SUMMARY:Lynn Valley Elementary: Grade 4 Outdoor School 
+LOCATION:Cheakamus Centre
+DESCRIPTION:Three-day\, two night outdoor school program.&nbsp\;15266
+CATEGORIES:Category,Significant Dates and Events,Category,School Events
+URL:/about-our-school/events-calendar/all-events/grade-4-outdoor-school-.p
+ hp
+END:VEVENT
+BEGIN:VEVENT
+UID:14134-origin@lynnvalley.sd44.ca
+DTSTAMP:20261128T202721Z
+DTSTART;TZID=America/Vancouver:20270312T150000
+DTEND;TZID=America/Vancouver:20270312T150000
+SUMMARY:Lynn Valley Elementary: Schools Close for Spring Vacation
+DESCRIPTION:14134
+CATEGORIES:Category,School District Events,Category,Significant Dates and 
+ Events,Category,School Events
+URL:/about-our-school/events-calendar/all-events/schools-close-for-spring-
+ vacation.php
+END:VEVENT
+BEGIN:VEVENT
+UID:14274-origin@lynnvalley.sd44.ca
+DTSTAMP:20261128T202721Z
+DTSTART;VALUE=DATE:20270315
+DTEND;VALUE=DATE:20270327
+SUMMARY:Lynn Valley Elementary: Spring break
+DESCRIPTION:Schools are closed for spring break. Classes resume on Tuesday
+ \, March 30\, 2027.14274
+CATEGORIES:Category,School District Events
+URL:/about-our-school/events-calendar/all-events/spring-break.php
+END:VEVENT
+BEGIN:VEVENT
+UID:14135-origin@lynnvalley.sd44.ca
+DTSTAMP:20261128T202721Z
+DTSTART;VALUE=DATE:20270315
+DTEND;VALUE=DATE:20270327
+SUMMARY:Lynn Valley Elementary: Spring Vacation Period
+DESCRIPTION:14135
+CATEGORIES:Category,School District Events,Category,Significant Dates and 
+ Events,Category,School Events
+URL:/about-our-school/events-calendar/all-events/spring-vacation-period.ph
+ p
+END:VEVENT
+BEGIN:VEVENT
+UID:14285-origin@lynnvalley.sd44.ca
+DTSTAMP:20261128T202721Z
+DTSTART;VALUE=DATE:20270326
+DTEND;VALUE=DATE:20270327
+SUMMARY:Lynn Valley Elementary: Good Friday
+DESCRIPTION:Good Friday is a religious holiday in the Christian faith. It 
+ is a statutory holiday in British Columbia and the date changes each year
+ .&nbsp\; Resources:  Time and Date - Good Friday in Canada 14285
+CATEGORIES:Category,Significant Dates and Events,Category,Statutory Holida
+ ys
+URL:/about-our-school/events-calendar/all-events/good-friday.php
+END:VEVENT
+BEGIN:VEVENT
+UID:14136-origin@lynnvalley.sd44.ca
+DTSTAMP:20261128T202721Z
+DTSTART;VALUE=DATE:20270326
+DTEND;VALUE=DATE:20270327
+SUMMARY:Lynn Valley Elementary: Good Friday
+DESCRIPTION:14136
+CATEGORIES:Category,Significant Dates and Events,Category,Statutory Holida
+ ys
+URL:/about-our-school/events-calendar/all-events/good-friday-1.php
+END:VEVENT
+BEGIN:VEVENT
+UID:14286-origin@lynnvalley.sd44.ca
+DTSTAMP:20261128T202721Z
+DTSTART;VALUE=DATE:20270329
+DTEND;VALUE=DATE:20270330
+SUMMARY:Lynn Valley Elementary: Easter Monday
+DESCRIPTION:Easter is a religious holiday in the Christian faith. Easter M
+ onday takes place the day after Easter Sunday\, which commemorates Jesus 
+ Christ's resurrection. Easter is not a fixed date on the Gregorian calend
+ ar. Schools are closed on Easter Monday. Resources:  Time and Date - East
+ er Monday in Canada 14286
+CATEGORIES:Category,Significant Dates and Events
+URL:/about-our-school/events-calendar/all-events/easter-monday.php
+END:VEVENT
+BEGIN:VEVENT
+UID:14138-origin@lynnvalley.sd44.ca
+DTSTAMP:20261128T202721Z
+DTSTART;VALUE=DATE:20270329
+DTEND;VALUE=DATE:20270330
+SUMMARY:Lynn Valley Elementary: Easter Monday
+DESCRIPTION:14138
+CATEGORIES:Category,Statutory Holidays
+URL:/about-our-school/events-calendar/all-events/easter-monday-1.php
+END:VEVENT
+BEGIN:VEVENT
+UID:14139-origin@lynnvalley.sd44.ca
+DTSTAMP:20261128T202721Z
+DTSTART;VALUE=DATE:20270330
+DTEND;VALUE=DATE:20270331
+SUMMARY:Lynn Valley Elementary: Schools Reopen After Spring Vacation
+DESCRIPTION:14139
+CATEGORIES:Category,School District Events,Category,Significant Dates and 
+ Events,Category,School Events
+URL:/about-our-school/events-calendar/all-events/schools-reopen-after-spri
+ ng-vacation.php
+END:VEVENT
+BEGIN:VEVENT
+UID:17676-origin@lynnvalley.sd44.ca
+DTSTAMP:20261128T202721Z
+DTSTART;VALUE=DATE:20270330
+DTEND;VALUE=DATE:20270331
+SUMMARY:Lynn Valley Elementary: First day back after Spring Break
+DESCRIPTION:Classes resume after spring break on Tuesday\, March 30\, 2027
+ .17676
+CATEGORIES:Category,School District Events
+URL:/about-our-school/events-calendar/all-events/first-day-back-after-spri
+ ng-break.php
+END:VEVENT
+BEGIN:VEVENT
+UID:15265-origin@lynnvalley.sd44.ca
+DTSTAMP:20261128T202721Z
+DTSTART;VALUE=DATE:20270414
+DTEND;VALUE=DATE:20270415
+SUMMARY:Lynn Valley Elementary: Grade 3 Longhouse Cultural Program Day
+DESCRIPTION:One day cultural program at the Longhouse.&nbsp\;15265
+CATEGORIES:Category,Significant Dates and Events,Category,School Events
+URL:/about-our-school/events-calendar/all-events/grade-3-longhouse-cultura
+ l-program-day.php
+END:VEVENT
+BEGIN:VEVENT
+UID:14222-recurs_2@lynnvalley.sd44.ca
+DTSTAMP:20261128T202721Z
+DTSTART;VALUE=DATE:20270426
+DTEND;VALUE=DATE:20270427
+SUMMARY:Lynn Valley Elementary: School district-wide (NVTA) Pro-D Day
+DESCRIPTION:A is a work day for school staff where staff participate in or
+ ganized\, professional development activities such as workshops\, seminar
+ s\, conferences\, and other educational events. Students do not attend sc
+ hool on these days.14222
+CATEGORIES:Category,Pro-D,Featured,Featured
+URL:/about-our-school/events-calendar/all-events/school-district-wide-nvta
+ -pro-d-day.php
+END:VEVENT
+BEGIN:VEVENT
+UID:14140-origin@lynnvalley.sd44.ca
+DTSTAMP:20261128T202721Z
+DTSTART;TZID=America/Vancouver:20270426T085300
+DTEND;TZID=America/Vancouver:20270426T150000
+SUMMARY:Lynn Valley Elementary: District-Wide Non-Instructional Day
+DESCRIPTION:14140
+CATEGORIES:Category,School District Events,Category,Significant Dates and 
+ Events,Category,Pro-D,Category,School Events
+URL:/about-our-school/events-calendar/all-events/district-wide-non-instruc
+ tional-day-2.php
+END:VEVENT
+BEGIN:VEVENT
+UID:14236-recurs_2@lynnvalley.sd44.ca
+DTSTAMP:20261128T202721Z
+DTSTART;TZID=America/Vancouver:20270428T140000
+DTEND;TZID=America/Vancouver:20270428T200000
+SUMMARY:Lynn Valley Elementary: Staff Collaboration Day – Elementary
+DESCRIPTION:The school day for students is shortened by 60 minutes at elem
+ entary schools (early dismissal) and by 75 minutes (late start) at second
+ ary schools. The school day remains the same length for school staff. The
+ se periods of time\, called \, provide the opportunity for school staff t
+ o come together to engage in activities and discussions that support and 
+ enhance student progress and achievement.14236
+CATEGORIES:Category,Early Dismissal,Featured,Sub-featured
+URL:/about-our-school/events-calendar/all-events/staff-collaboration-day--
+ elementary.php
+END:VEVENT
+BEGIN:VEVENT
+UID:14141-origin@lynnvalley.sd44.ca
+DTSTAMP:20261128T202721Z
+DTSTART;TZID=America/Vancouver:20270428T140000
+DTEND;TZID=America/Vancouver:20270428T140000
+SUMMARY:Lynn Valley Elementary: Staff Collaboration- Early Dismissal 2:00 
+ pm
+DESCRIPTION:14141
+CATEGORIES:Category,Significant Dates and Events,Category,Early Dismissal
+URL:/about-our-school/events-calendar/all-events/staff-collaboration--earl
+ y-dismissal-200-pm-2.php
+END:VEVENT
+BEGIN:VEVENT
+UID:14290-origin@lynnvalley.sd44.ca
+DTSTAMP:20261128T202721Z
+DTSTART;VALUE=DATE:20270524
+DTEND;VALUE=DATE:20270525
+SUMMARY:Lynn Valley Elementary: Victoria Day
+DESCRIPTION:Victoria Day&nbsp\;was&nbsp\;established&nbsp\;around 1845 to 
+ honour Queen Victoria.&nbsp\;It&nbsp\;is observed annually on the last Mo
+ nday preceding May 25. It is a statutory holiday in British Columbia. Res
+ ources:  Britannica - Victoria Day The Canadian Encyclopedia - Victoria D
+ ay 14290
+CATEGORIES:Category,Significant Dates and Events,Category,Statutory Holida
+ ys
+URL:/about-our-school/events-calendar/all-events/victoria-day.php
+END:VEVENT
+BEGIN:VEVENT
+UID:14142-origin@lynnvalley.sd44.ca
+DTSTAMP:20261128T202721Z
+DTSTART;VALUE=DATE:20270524
+DTEND;VALUE=DATE:20270525
+SUMMARY:Lynn Valley Elementary: Victoria Day
+DESCRIPTION:14142
+CATEGORIES:Category,Significant Dates and Events,Category,Statutory Holida
+ ys
+URL:/about-our-school/events-calendar/all-events/victoria-day-1.php
+END:VEVENT
+BEGIN:VEVENT
+UID:14236-recurs_3@lynnvalley.sd44.ca
+DTSTAMP:20261128T202721Z
+DTSTART;TZID=America/Vancouver:20270526T140000
+DTEND;TZID=America/Vancouver:20270526T200000
+SUMMARY:Lynn Valley Elementary: Staff Collaboration Day – Elementary
+DESCRIPTION:The school day for students is shortened by 60 minutes at elem
+ entary schools (early dismissal) and by 75 minutes (late start) at second
+ ary schools. The school day remains the same length for school staff. The
+ se periods of time\, called \, provide the opportunity for school staff t
+ o come together to engage in activities and discussions that support and 
+ enhance student progress and achievement.14236
+CATEGORIES:Category,Early Dismissal,Featured,Sub-featured
+URL:/about-our-school/events-calendar/all-events/staff-collaboration-day--
+ elementary.php
+END:VEVENT
+BEGIN:VEVENT
+UID:14143-origin@lynnvalley.sd44.ca
+DTSTAMP:20261128T202721Z
+DTSTART;TZID=America/Vancouver:20270526T140000
+DTEND;TZID=America/Vancouver:20270526T140000
+SUMMARY:Lynn Valley Elementary: Staff Collaboration- Early Dismissal 2:00 
+ pm
+DESCRIPTION:14143
+CATEGORIES:Category,Significant Dates and Events,Category,Early Dismissal
+URL:/about-our-school/events-calendar/all-events/staff-collaboration--earl
+ y-dismissal-200-pm-3.php
+END:VEVENT
+BEGIN:VEVENT
+UID:14282-origin@lynnvalley.sd44.ca
+DTSTAMP:20261128T202721Z
+DTSTART;VALUE=DATE:20270629
+DTEND;VALUE=DATE:20270630
+SUMMARY:Lynn Valley Elementary: Last day of school
+DESCRIPTION:The last day of instruction for students. Have a wonderful sum
+ mer!14282
+CATEGORIES:Category,School District Events,Featured,Featured
+URL:/about-our-school/events-calendar/all-events/last-day-of-school.php
+END:VEVENT
+BEGIN:VEVENT
+UID:14145-origin@lynnvalley.sd44.ca
+DTSTAMP:20261128T202721Z
+DTSTART;VALUE=DATE:20270629
+DTEND;VALUE=DATE:20270630
+SUMMARY:Lynn Valley Elementary: Last Day of Classes For Students
+DESCRIPTION:14145
+CATEGORIES:Category,School District Events,Category,Significant Dates and 
+ Events,Category,School Events
+URL:/about-our-school/events-calendar/all-events/last-day-of-classes-for-s
+ tudents.php
+END:VEVENT
+BEGIN:VEVENT
+UID:14147-origin@lynnvalley.sd44.ca
+DTSTAMP:20261128T202721Z
+DTSTART;VALUE=DATE:20270630
+DTEND;VALUE=DATE:20270701
+SUMMARY:Lynn Valley Elementary: Administrative Day (Non-Instructional Day)
+DESCRIPTION:Administrative day\, students do not attend.&nbsp\;14147
+CATEGORIES:Category,Significant Dates and Events
+URL:/about-our-school/events-calendar/all-events/administrative-day-non-in
+ structional-day.php
+END:VEVENT
+BEGIN:VEVENT
+UID:14297-origin@lynnvalley.sd44.ca
+DTSTAMP:20261128T202721Z
+DTSTART;VALUE=DATE:20270701
+DTEND;VALUE=DATE:20270702
+SUMMARY:Lynn Valley Elementary: Canada Day
+DESCRIPTION:Canada Day marks the anniversary of Confederation in 1867. It 
+ was originally known as Dominion Day and was renamed in 1982. Canada Day 
+ is observed annually on July 1 and is a statutory holiday in British Colu
+ mbia. Resources:  Government of Canada - Canada Day The Canadian Encyclop
+ edia - Canada Day The Canadian Encyclopedia - Confederation Britannica - 
+ Canada Day 14297
+CATEGORIES:Category,Significant Dates and Events,Category,Statutory Holida
+ ys
+URL:/about-our-school/events-calendar/all-events/canada-day.php
+END:VEVENT
+BEGIN:VEVENT
+UID:14294-origin@lynnvalley.sd44.ca
+DTSTAMP:20261128T202721Z
+DTSTART;VALUE=DATE:20270802
+DTEND;VALUE=DATE:20270803
+SUMMARY:Lynn Valley Elementary: B.C. Day
+DESCRIPTION:B.C. Day was first introduced in 1974 as the&nbsp\;British Col
+ umbia Day Act&nbsp\;with the idea of recognizing the pioneers that helped
+  build&nbsp\;the province. B.C. Day is observed&nbsp\;annually on the fir
+ st Monday of&nbsp\;August&nbsp\;and&nbsp\;is a statutory holiday in B.C. 
+  Resources:&nbsp\;     Time and Date - British Columbia Day   14294
+CATEGORIES:Category,Significant Dates and Events,Category,Statutory Holida
+ ys
+URL:/about-our-school/events-calendar/all-events/bc-day.php
+END:VEVENT
+BEGIN:VEVENT
+UID:13882-recurs_1@lynnvalley.sd44.ca
+DTSTAMP:20261128T202721Z
+DTSTART;VALUE=DATE:20270906
+DTEND;VALUE=DATE:20270907
+SUMMARY:Lynn Valley Elementary: Labour Day
+DESCRIPTION:Labour Day is a day to celebrate the accomplishments of the la
+ bour movement and the benefits of having a union at work. It is observed 
+ annually on the first Monday of September and is a statutory holiday in B
+ ritish Columbia. Resources:  The Canadian Encyclopedia - Labour Day in Ca
+ nada BCTF - A History of Labour in BC (Gold Fever\, Working People) BCTF 
+ - A History of Labour in BC (Dark Day at the Second Narrows 13882
+CATEGORIES:Category,Significant Dates and Events,Category,Statutory Holida
+ ys
+URL:/about-our-school/events-calendar/all-events/labour-day.php
+END:VEVENT
+BEGIN:VEVENT
+UID:14568-recurs_1@lynnvalley.sd44.ca
+DTSTAMP:20261128T202721Z
+DTSTART;VALUE=DATE:20270923
+DTEND;VALUE=DATE:20270924
+SUMMARY:Lynn Valley Elementary: Autumnal equinox
+DESCRIPTION:The autumn equinox&nbsp\;marks the start of the fall season.&n
+ bsp\;It&nbsp\;is&nbsp\;observed&nbsp\;annually in September\; the&nbsp\;d
+ ate&nbsp\;may change from year to year. Resources:  National Geographic -
+  Equinox Time and Date - When is the first day of fall? 14568
+CATEGORIES:Category,Significant Dates and Events
+URL:/about-our-school/events-calendar/all-events/autumnal-equinox.php
+END:VEVENT
+BEGIN:VEVENT
+UID:14213-recurs_1@lynnvalley.sd44.ca
+DTSTAMP:20261128T202721Z
+DTSTART;VALUE=DATE:20271011
+DTEND;VALUE=DATE:20271012
+SUMMARY:Lynn Valley Elementary: Thanksgiving Day
+DESCRIPTION:​Thanksgiving Day was first observed as an annual event on N
+ ovember 6\, 1879\, though Indigenous peoples have a history of celebratin
+ g the fall harvest that predates the arrival of European settlers. Since 
+ 1957\, Thanksgiving is observed as an annual event on the second Monday o
+ f October. It is a statutory holiday in British Columbia. Resources:  The
+  Canadian Encyclopedia - Thanksgiving Day Canada's History - The History 
+ of Thanksgiving in Canada 14213
+CATEGORIES:Category,Significant Dates and Events,Category,Statutory Holida
+ ys
+URL:/about-our-school/events-calendar/all-events/thanksgiving-day-1.php
+END:VEVENT
+BEGIN:VEVENT
+UID:16602-recurs_1@lynnvalley.sd44.ca
+DTSTAMP:20261128T202721Z
+DTSTART;VALUE=DATE:20271025
+DTEND;VALUE=DATE:20271026
+SUMMARY:Lynn Valley Elementary: Canadian School Library Day
+DESCRIPTION:Canadian School Library Day celebrates the role school librari
+ es have in the development and education of young people. It is observed 
+ annually on the fourth Monday of October. Resources:  Canadian School Lib
+ raries - Canadian School Library Day 16602
+CATEGORIES:Category,Significant Dates and Events,Featured,Sub-featured
+URL:/about-our-school/events-calendar/all-events/canadian-school-library-d
+ ay.php
+END:VEVENT
+BEGIN:VEVENT
+UID:16888-recurs_1@lynnvalley.sd44.ca
+DTSTAMP:20261128T202721Z
+DTSTART;VALUE=DATE:20271027
+DTEND;VALUE=DATE:20271101
+SUMMARY:Lynn Valley Elementary: Diwali
+DESCRIPTION: Diwali is a religious five-day festival marking the start of 
+ the Hindu New Year. It is held on the 15th day of the month of Kartika in
+  the Hindu calendar. Resources:   Britannica - Diwali Time and Date - Diw
+ ali/Deepavali in Canada Global News - What is Diwali?   16888
+CATEGORIES:Category,Significant Dates and Events,Featured,Sub-featured
+URL:/about-our-school/events-calendar/all-events/diwali.php
+END:VEVENT
+BEGIN:VEVENT
+UID:14570-recurs_1@lynnvalley.sd44.ca
+DTSTAMP:20261128T202721Z
+DTSTART;VALUE=DATE:20271221
+DTEND;VALUE=DATE:20271222
+SUMMARY:Lynn Valley Elementary: Winter solstice
+DESCRIPTION:The winter solstice&nbsp\;marks the start of the winter season
+ . It has the shortest day and the longest night. Many countries and relig
+ ions hold festivals and ceremonies marking the winter solstice\, the day 
+ of the "sun&rsquo\;s rebirth."&nbsp\;It is&nbsp\;observed&nbsp\;annually 
+ in December\, and&nbsp\;the date may change from year to year. Resources:
+   Britannica - Winter solstice Reader's Digest - 13 Fascinating Winter So
+ lstice Traditions around the World Time and Date - December Solstice: Lon
+ gest and Shortest Day of the Year 14570
+CATEGORIES:Category,Significant Dates and Events
+URL:/about-our-school/events-calendar/all-events/winter-solstice.php
+END:VEVENT
+BEGIN:VEVENT
+UID:14283-recurs_1@lynnvalley.sd44.ca
+DTSTAMP:20261128T202721Z
+DTSTART;VALUE=DATE:20280221
+DTEND;VALUE=DATE:20280222
+SUMMARY:Lynn Valley Elementary: Family Day
+DESCRIPTION:Family Day is observed annually on the third Monday of Februar
+ y and is a statutory holiday in British Columbia. It provides families an
+  opportunity to spend time with each other. Resources:  B.C. Government -
+  B.C. Family Day 14283
+CATEGORIES:Category,Significant Dates and Events,Category,Statutory Holida
+ ys
+URL:/about-our-school/events-calendar/all-events/family-day.php
+END:VEVENT
+BEGIN:VEVENT
+UID:14285-recurs_1@lynnvalley.sd44.ca
+DTSTAMP:20261128T202721Z
+DTSTART;VALUE=DATE:20280414
+DTEND;VALUE=DATE:20280415
+SUMMARY:Lynn Valley Elementary: Good Friday
+DESCRIPTION:Good Friday is a religious holiday in the Christian faith. It 
+ is a statutory holiday in British Columbia and the date changes each year
+ .&nbsp\; Resources:  Time and Date - Good Friday in Canada 14285
+CATEGORIES:Category,Significant Dates and Events,Category,Statutory Holida
+ ys
+URL:/about-our-school/events-calendar/all-events/good-friday.php
+END:VEVENT
+BEGIN:VEVENT
+UID:14286-recurs_1@lynnvalley.sd44.ca
+DTSTAMP:20261128T202721Z
+DTSTART;VALUE=DATE:20280417
+DTEND;VALUE=DATE:20280418
+SUMMARY:Lynn Valley Elementary: Easter Monday
+DESCRIPTION:Easter is a religious holiday in the Christian faith. Easter M
+ onday takes place the day after Easter Sunday\, which commemorates Jesus 
+ Christ's resurrection. Easter is not a fixed date on the Gregorian calend
+ ar. Schools are closed on Easter Monday. Resources:  Time and Date - East
+ er Monday in Canada 14286
+CATEGORIES:Category,Significant Dates and Events
+URL:/about-our-school/events-calendar/all-events/easter-monday.php
+END:VEVENT
+BEGIN:VEVENT
+UID:14290-recurs_1@lynnvalley.sd44.ca
+DTSTAMP:20261128T202721Z
+DTSTART;VALUE=DATE:20280522
+DTEND;VALUE=DATE:20280523
+SUMMARY:Lynn Valley Elementary: Victoria Day
+DESCRIPTION:Victoria Day&nbsp\;was&nbsp\;established&nbsp\;around 1845 to 
+ honour Queen Victoria.&nbsp\;It&nbsp\;is observed annually on the last Mo
+ nday preceding May 25. It is a statutory holiday in British Columbia. Res
+ ources:  Britannica - Victoria Day The Canadian Encyclopedia - Victoria D
+ ay 14290
+CATEGORIES:Category,Significant Dates and Events,Category,Statutory Holida
+ ys
+URL:/about-our-school/events-calendar/all-events/victoria-day.php
+END:VEVENT
+BEGIN:VEVENT
+UID:14294-recurs_1@lynnvalley.sd44.ca
+DTSTAMP:20261128T202721Z
+DTSTART;VALUE=DATE:20280807
+DTEND;VALUE=DATE:20280808
+SUMMARY:Lynn Valley Elementary: B.C. Day
+DESCRIPTION:B.C. Day was first introduced in 1974 as the&nbsp\;British Col
+ umbia Day Act&nbsp\;with the idea of recognizing the pioneers that helped
+  build&nbsp\;the province. B.C. Day is observed&nbsp\;annually on the fir
+ st Monday of&nbsp\;August&nbsp\;and&nbsp\;is a statutory holiday in B.C. 
+  Resources:&nbsp\;     Time and Date - British Columbia Day   14294
+CATEGORIES:Category,Significant Dates and Events,Category,Statutory Holida
+ ys
+URL:/about-our-school/events-calendar/all-events/bc-day.php
+END:VEVENT
+BEGIN:VEVENT
+UID:13882-recurs_2@lynnvalley.sd44.ca
+DTSTAMP:20261128T202721Z
+DTSTART;VALUE=DATE:20280904
+DTEND;VALUE=DATE:20280905
+SUMMARY:Lynn Valley Elementary: Labour Day
+DESCRIPTION:Labour Day is a day to celebrate the accomplishments of the la
+ bour movement and the benefits of having a union at work. It is observed 
+ annually on the first Monday of September and is a statutory holiday in B
+ ritish Columbia. Resources:  The Canadian Encyclopedia - Labour Day in Ca
+ nada BCTF - A History of Labour in BC (Gold Fever\, Working People) BCTF 
+ - A History of Labour in BC (Dark Day at the Second Narrows 13882
+CATEGORIES:Category,Significant Dates and Events,Category,Statutory Holida
+ ys
+URL:/about-our-school/events-calendar/all-events/labour-day.php
+END:VEVENT
+BEGIN:VEVENT
+UID:14568-recurs_2@lynnvalley.sd44.ca
+DTSTAMP:20261128T202721Z
+DTSTART;VALUE=DATE:20280922
+DTEND;VALUE=DATE:20280923
+SUMMARY:Lynn Valley Elementary: Autumnal equinox
+DESCRIPTION:The autumn equinox&nbsp\;marks the start of the fall season.&n
+ bsp\;It&nbsp\;is&nbsp\;observed&nbsp\;annually in September\; the&nbsp\;d
+ ate&nbsp\;may change from year to year. Resources:  National Geographic -
+  Equinox Time and Date - When is the first day of fall? 14568
+CATEGORIES:Category,Significant Dates and Events
+URL:/about-our-school/events-calendar/all-events/autumnal-equinox.php
+END:VEVENT
+BEGIN:VEVENT
+UID:14213-recurs_2@lynnvalley.sd44.ca
+DTSTAMP:20261128T202721Z
+DTSTART;VALUE=DATE:20281009
+DTEND;VALUE=DATE:20281010
+SUMMARY:Lynn Valley Elementary: Thanksgiving Day
+DESCRIPTION:​Thanksgiving Day was first observed as an annual event on N
+ ovember 6\, 1879\, though Indigenous peoples have a history of celebratin
+ g the fall harvest that predates the arrival of European settlers. Since 
+ 1957\, Thanksgiving is observed as an annual event on the second Monday o
+ f October. It is a statutory holiday in British Columbia. Resources:  The
+  Canadian Encyclopedia - Thanksgiving Day Canada's History - The History 
+ of Thanksgiving in Canada 14213
+CATEGORIES:Category,Significant Dates and Events,Category,Statutory Holida
+ ys
+URL:/about-our-school/events-calendar/all-events/thanksgiving-day-1.php
+END:VEVENT
+BEGIN:VEVENT
+UID:16888-recurs_2@lynnvalley.sd44.ca
+DTSTAMP:20261128T202721Z
+DTSTART;VALUE=DATE:20281015
+DTEND;VALUE=DATE:20281020
+SUMMARY:Lynn Valley Elementary: Diwali
+DESCRIPTION: Diwali is a religious five-day festival marking the start of 
+ the Hindu New Year. It is held on the 15th day of the month of Kartika in
+  the Hindu calendar. Resources:   Britannica - Diwali Time and Date - Diw
+ ali/Deepavali in Canada Global News - What is Diwali?   16888
+CATEGORIES:Category,Significant Dates and Events,Featured,Sub-featured
+URL:/about-our-school/events-calendar/all-events/diwali.php
+END:VEVENT
+BEGIN:VEVENT
+UID:16602-recurs_2@lynnvalley.sd44.ca
+DTSTAMP:20261128T202721Z
+DTSTART;VALUE=DATE:20281023
+DTEND;VALUE=DATE:20281024
+SUMMARY:Lynn Valley Elementary: Canadian School Library Day
+DESCRIPTION:Canadian School Library Day celebrates the role school librari
+ es have in the development and education of young people. It is observed 
+ annually on the fourth Monday of October. Resources:  Canadian School Lib
+ raries - Canadian School Library Day 16602
+CATEGORIES:Category,Significant Dates and Events,Featured,Sub-featured
+URL:/about-our-school/events-calendar/all-events/canadian-school-library-d
+ ay.php
+END:VEVENT
+BEGIN:VEVENT
+UID:14570-recurs_2@lynnvalley.sd44.ca
+DTSTAMP:20261128T202721Z
+DTSTART;VALUE=DATE:20281221
+DTEND;VALUE=DATE:20281222
+SUMMARY:Lynn Valley Elementary: Winter solstice
+DESCRIPTION:The winter solstice&nbsp\;marks the start of the winter season
+ . It has the shortest day and the longest night. Many countries and relig
+ ions hold festivals and ceremonies marking the winter solstice\, the day 
+ of the "sun&rsquo\;s rebirth."&nbsp\;It is&nbsp\;observed&nbsp\;annually 
+ in December\, and&nbsp\;the date may change from year to year. Resources:
+   Britannica - Winter solstice Reader's Digest - 13 Fascinating Winter So
+ lstice Traditions around the World Time and Date - December Solstice: Lon
+ gest and Shortest Day of the Year 14570
+CATEGORIES:Category,Significant Dates and Events
+URL:/about-our-school/events-calendar/all-events/winter-solstice.php
+END:VEVENT
+BEGIN:VEVENT
+UID:14283-recurs_2@lynnvalley.sd44.ca
+DTSTAMP:20261128T202721Z
+DTSTART;VALUE=DATE:20290219
+DTEND;VALUE=DATE:20290220
+SUMMARY:Lynn Valley Elementary: Family Day
+DESCRIPTION:Family Day is observed annually on the third Monday of Februar
+ y and is a statutory holiday in British Columbia. It provides families an
+  opportunity to spend time with each other. Resources:  B.C. Government -
+  B.C. Family Day 14283
+CATEGORIES:Category,Significant Dates and Events,Category,Statutory Holida
+ ys
+URL:/about-our-school/events-calendar/all-events/family-day.php
+END:VEVENT
+BEGIN:VEVENT
+UID:14285-recurs_2@lynnvalley.sd44.ca
+DTSTAMP:20261128T202721Z
+DTSTART;VALUE=DATE:20290330
+DTEND;VALUE=DATE:20290331
+SUMMARY:Lynn Valley Elementary: Good Friday
+DESCRIPTION:Good Friday is a religious holiday in the Christian faith. It 
+ is a statutory holiday in British Columbia and the date changes each year
+ .&nbsp\; Resources:  Time and Date - Good Friday in Canada 14285
+CATEGORIES:Category,Significant Dates and Events,Category,Statutory Holida
+ ys
+URL:/about-our-school/events-calendar/all-events/good-friday.php
+END:VEVENT
+BEGIN:VEVENT
+UID:14286-recurs_2@lynnvalley.sd44.ca
+DTSTAMP:20261128T202721Z
+DTSTART;VALUE=DATE:20290402
+DTEND;VALUE=DATE:20290403
+SUMMARY:Lynn Valley Elementary: Easter Monday
+DESCRIPTION:Easter is a religious holiday in the Christian faith. Easter M
+ onday takes place the day after Easter Sunday\, which commemorates Jesus 
+ Christ's resurrection. Easter is not a fixed date on the Gregorian calend
+ ar. Schools are closed on Easter Monday. Resources:  Time and Date - East
+ er Monday in Canada 14286
+CATEGORIES:Category,Significant Dates and Events
+URL:/about-our-school/events-calendar/all-events/easter-monday.php
+END:VEVENT
+BEGIN:VEVENT
+UID:14290-recurs_2@lynnvalley.sd44.ca
+DTSTAMP:20261128T202721Z
+DTSTART;VALUE=DATE:20290521
+DTEND;VALUE=DATE:20290522
+SUMMARY:Lynn Valley Elementary: Victoria Day
+DESCRIPTION:Victoria Day&nbsp\;was&nbsp\;established&nbsp\;around 1845 to 
+ honour Queen Victoria.&nbsp\;It&nbsp\;is observed annually on the last Mo
+ nday preceding May 25. It is a statutory holiday in British Columbia. Res
+ ources:  Britannica - Victoria Day The Canadian Encyclopedia - Victoria D
+ ay 14290
+CATEGORIES:Category,Significant Dates and Events,Category,Statutory Holida
+ ys
+URL:/about-our-school/events-calendar/all-events/victoria-day.php
+END:VEVENT
+BEGIN:VEVENT
+UID:14294-recurs_2@lynnvalley.sd44.ca
+DTSTAMP:20261128T202721Z
+DTSTART;VALUE=DATE:20290806
+DTEND;VALUE=DATE:20290807
+SUMMARY:Lynn Valley Elementary: B.C. Day
+DESCRIPTION:B.C. Day was first introduced in 1974 as the&nbsp\;British Col
+ umbia Day Act&nbsp\;with the idea of recognizing the pioneers that helped
+  build&nbsp\;the province. B.C. Day is observed&nbsp\;annually on the fir
+ st Monday of&nbsp\;August&nbsp\;and&nbsp\;is a statutory holiday in B.C. 
+  Resources:&nbsp\;     Time and Date - British Columbia Day   14294
+CATEGORIES:Category,Significant Dates and Events,Category,Statutory Holida
+ ys
+URL:/about-our-school/events-calendar/all-events/bc-day.php
+END:VEVENT
+BEGIN:VEVENT
+UID:13882-recurs_3@lynnvalley.sd44.ca
+DTSTAMP:20261128T202721Z
+DTSTART;VALUE=DATE:20290903
+DTEND;VALUE=DATE:20290904
+SUMMARY:Lynn Valley Elementary: Labour Day
+DESCRIPTION:Labour Day is a day to celebrate the accomplishments of the la
+ bour movement and the benefits of having a union at work. It is observed 
+ annually on the first Monday of September and is a statutory holiday in B
+ ritish Columbia. Resources:  The Canadian Encyclopedia - Labour Day in Ca
+ nada BCTF - A History of Labour in BC (Gold Fever\, Working People) BCTF 
+ - A History of Labour in BC (Dark Day at the Second Narrows 13882
+CATEGORIES:Category,Significant Dates and Events,Category,Statutory Holida
+ ys
+URL:/about-our-school/events-calendar/all-events/labour-day.php
+END:VEVENT
+BEGIN:VEVENT
+UID:14568-recurs_3@lynnvalley.sd44.ca
+DTSTAMP:20261128T202721Z
+DTSTART;VALUE=DATE:20290922
+DTEND;VALUE=DATE:20290923
+SUMMARY:Lynn Valley Elementary: Autumnal equinox
+DESCRIPTION:The autumn equinox&nbsp\;marks the start of the fall season.&n
+ bsp\;It&nbsp\;is&nbsp\;observed&nbsp\;annually in September\; the&nbsp\;d
+ ate&nbsp\;may change from year to year. Resources:  National Geographic -
+  Equinox Time and Date - When is the first day of fall? 14568
+CATEGORIES:Category,Significant Dates and Events
+URL:/about-our-school/events-calendar/all-events/autumnal-equinox.php
+END:VEVENT
+BEGIN:VEVENT
+UID:14213-recurs_3@lynnvalley.sd44.ca
+DTSTAMP:20261128T202721Z
+DTSTART;VALUE=DATE:20291008
+DTEND;VALUE=DATE:20291009
+SUMMARY:Lynn Valley Elementary: Thanksgiving Day
+DESCRIPTION:​Thanksgiving Day was first observed as an annual event on N
+ ovember 6\, 1879\, though Indigenous peoples have a history of celebratin
+ g the fall harvest that predates the arrival of European settlers. Since 
+ 1957\, Thanksgiving is observed as an annual event on the second Monday o
+ f October. It is a statutory holiday in British Columbia. Resources:  The
+  Canadian Encyclopedia - Thanksgiving Day Canada's History - The History 
+ of Thanksgiving in Canada 14213
+CATEGORIES:Category,Significant Dates and Events,Category,Statutory Holida
+ ys
+URL:/about-our-school/events-calendar/all-events/thanksgiving-day-1.php
+END:VEVENT
+BEGIN:VEVENT
+UID:16602-recurs_3@lynnvalley.sd44.ca
+DTSTAMP:20261128T202721Z
+DTSTART;VALUE=DATE:20291022
+DTEND;VALUE=DATE:20291023
+SUMMARY:Lynn Valley Elementary: Canadian School Library Day
+DESCRIPTION:Canadian School Library Day celebrates the role school librari
+ es have in the development and education of young people. It is observed 
+ annually on the fourth Monday of October. Resources:  Canadian School Lib
+ raries - Canadian School Library Day 16602
+CATEGORIES:Category,Significant Dates and Events,Featured,Sub-featured
+URL:/about-our-school/events-calendar/all-events/canadian-school-library-d
+ ay.php
+END:VEVENT
+BEGIN:VEVENT
+UID:16888-recurs_3@lynnvalley.sd44.ca
+DTSTAMP:20261128T202721Z
+DTSTART;VALUE=DATE:20291103
+DTEND;VALUE=DATE:20291108
+SUMMARY:Lynn Valley Elementary: Diwali
+DESCRIPTION: Diwali is a religious five-day festival marking the start of 
+ the Hindu New Year. It is held on the 15th day of the month of Kartika in
+  the Hindu calendar. Resources:   Britannica - Diwali Time and Date - Diw
+ ali/Deepavali in Canada Global News - What is Diwali?   16888
+CATEGORIES:Category,Significant Dates and Events,Featured,Sub-featured
+URL:/about-our-school/events-calendar/all-events/diwali.php
+END:VEVENT
+BEGIN:VEVENT
+UID:14570-recurs_3@lynnvalley.sd44.ca
+DTSTAMP:20261128T202721Z
+DTSTART;VALUE=DATE:20291221
+DTEND;VALUE=DATE:20291222
+SUMMARY:Lynn Valley Elementary: Winter solstice
+DESCRIPTION:The winter solstice&nbsp\;marks the start of the winter season
+ . It has the shortest day and the longest night. Many countries and relig
+ ions hold festivals and ceremonies marking the winter solstice\, the day 
+ of the "sun&rsquo\;s rebirth."&nbsp\;It is&nbsp\;observed&nbsp\;annually 
+ in December\, and&nbsp\;the date may change from year to year. Resources:
+   Britannica - Winter solstice Reader's Digest - 13 Fascinating Winter So
+ lstice Traditions around the World Time and Date - December Solstice: Lon
+ gest and Shortest Day of the Year 14570
+CATEGORIES:Category,Significant Dates and Events
+URL:/about-our-school/events-calendar/all-events/winter-solstice.php
+END:VEVENT
+BEGIN:VEVENT
+UID:14283-recurs_3@lynnvalley.sd44.ca
+DTSTAMP:20261128T202721Z
+DTSTART;VALUE=DATE:20300218
+DTEND;VALUE=DATE:20300219
+SUMMARY:Lynn Valley Elementary: Family Day
+DESCRIPTION:Family Day is observed annually on the third Monday of Februar
+ y and is a statutory holiday in British Columbia. It provides families an
+  opportunity to spend time with each other. Resources:  B.C. Government -
+  B.C. Family Day 14283
+CATEGORIES:Category,Significant Dates and Events,Category,Statutory Holida
+ ys
+URL:/about-our-school/events-calendar/all-events/family-day.php
+END:VEVENT
+BEGIN:VEVENT
+UID:14285-recurs_3@lynnvalley.sd44.ca
+DTSTAMP:20261128T202721Z
+DTSTART;VALUE=DATE:20300419
+DTEND;VALUE=DATE:20300420
+SUMMARY:Lynn Valley Elementary: Good Friday
+DESCRIPTION:Good Friday is a religious holiday in the Christian faith. It 
+ is a statutory holiday in British Columbia and the date changes each year
+ .&nbsp\; Resources:  Time and Date - Good Friday in Canada 14285
+CATEGORIES:Category,Significant Dates and Events,Category,Statutory Holida
+ ys
+URL:/about-our-school/events-calendar/all-events/good-friday.php
+END:VEVENT
+BEGIN:VEVENT
+UID:14286-recurs_3@lynnvalley.sd44.ca
+DTSTAMP:20261128T202721Z
+DTSTART;VALUE=DATE:20300422
+DTEND;VALUE=DATE:20300423
+SUMMARY:Lynn Valley Elementary: Easter Monday
+DESCRIPTION:Easter is a religious holiday in the Christian faith. Easter M
+ onday takes place the day after Easter Sunday\, which commemorates Jesus 
+ Christ's resurrection. Easter is not a fixed date on the Gregorian calend
+ ar. Schools are closed on Easter Monday. Resources:  Time and Date - East
+ er Monday in Canada 14286
+CATEGORIES:Category,Significant Dates and Events
+URL:/about-our-school/events-calendar/all-events/easter-monday.php
+END:VEVENT
+BEGIN:VEVENT
+UID:14290-recurs_3@lynnvalley.sd44.ca
+DTSTAMP:20261128T202721Z
+DTSTART;VALUE=DATE:20300520
+DTEND;VALUE=DATE:20300521
+SUMMARY:Lynn Valley Elementary: Victoria Day
+DESCRIPTION:Victoria Day&nbsp\;was&nbsp\;established&nbsp\;around 1845 to 
+ honour Queen Victoria.&nbsp\;It&nbsp\;is observed annually on the last Mo
+ nday preceding May 25. It is a statutory holiday in British Columbia. Res
+ ources:  Britannica - Victoria Day The Canadian Encyclopedia - Victoria D
+ ay 14290
+CATEGORIES:Category,Significant Dates and Events,Category,Statutory Holida
+ ys
+URL:/about-our-school/events-calendar/all-events/victoria-day.php
+END:VEVENT
+BEGIN:VEVENT
+UID:14294-recurs_3@lynnvalley.sd44.ca
+DTSTAMP:20261128T202721Z
+DTSTART;VALUE=DATE:20300805
+DTEND;VALUE=DATE:20300806
+SUMMARY:Lynn Valley Elementary: B.C. Day
+DESCRIPTION:B.C. Day was first introduced in 1974 as the&nbsp\;British Col
+ umbia Day Act&nbsp\;with the idea of recognizing the pioneers that helped
+  build&nbsp\;the province. B.C. Day is observed&nbsp\;annually on the fir
+ st Monday of&nbsp\;August&nbsp\;and&nbsp\;is a statutory holiday in B.C. 
+  Resources:&nbsp\;     Time and Date - British Columbia Day   14294
+CATEGORIES:Category,Significant Dates and Events,Category,Statutory Holida
+ ys
+URL:/about-our-school/events-calendar/all-events/bc-day.php
+END:VEVENT
+END:VCALENDAR

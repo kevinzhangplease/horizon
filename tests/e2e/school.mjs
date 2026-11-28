@@ -30,6 +30,21 @@ await p.waitForTimeout(250);
 check('Options can switch the shading off', (await p.$$('.y-day.lay-holiday, .y-day.lay-break, .y-day.lay-pd')).length === 0);
 await p.click('[data-pref-reset]');
 
+// live feed: the site reads /api/school; when it is down the saved copy is used
+await p.route('**/api/school', (r) => r.fulfill({ json: { fetchedAt: new Date().toISOString(), days: [{ start: '2027-03-17', kind: 'pd', label: 'Live Test Pro-D: no school' }] } }));
+await p.goto(base + '/#v=calendar&m=2027-03&d=2027-03-17', { waitUntil: 'networkidle' });
+await p.reload({ waitUntil: 'networkidle' }); // a hash-only change does not reload the data
+await p.waitForTimeout(300);
+check('live school days are used when the feed answers', (await p.textContent('.daycard')).includes('Live Test Pro-D'));
+check('and the legend says so', (await p.textContent('.legend-src')).includes('live'));
+await p.unroute('**/api/school');
+await p.route('**/api/school', (r) => r.fulfill({ status: 502, json: { error: 'down' } }));
+await p.goto(base + '/#v=calendar&m=2027-02&d=2027-02-12', { waitUntil: 'networkidle' });
+await p.reload({ waitUntil: 'networkidle' });
+await p.waitForTimeout(300);
+check('saved copy is used when the feed is down', (await p.textContent('.daycard')).includes('Pro-D'));
+check('and the legend says so', (await p.textContent('.legend-src')).includes('saved copy'));
+
 check('no page errors', errs.length === 0, errs.join(' | '));
 await b.close();
 process.exit(fail.length ? 1 : 0);

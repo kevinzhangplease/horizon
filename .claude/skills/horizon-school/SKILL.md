@@ -1,17 +1,15 @@
 ---
 name: horizon-school
-description: Refresh the school days off and BC statutory holidays shown as shading on the Horizon calendar (data/calendar-layer.json), then deploy. Use once a year when the new school calendar is approved, and again if the district changes it.
-argument-hint: "[school year, e.g. 2027-28] (optional; default = the next school year not yet in the file)"
+description: Refresh the SAVED copy of the school days off, and the BC statutory holidays, that shade the Horizon calendar, then deploy. The site reads the school's live calendar feed by itself; this keeps the fallback copy and the holidays current. Use about once a year, or if the live shading looks wrong.
+argument-hint: "(no arguments)"
 disable-model-invocation: true
 ---
 
-Update the school and holiday layer and deploy.
+How it works: the website reads the school's calendar feed live through `api/school.js` (cached for an hour), so Pro-D days, breaks, early dismissals and the school's own days always match the school's calendar with no action from anyone. A saved copy in `data/calendar-layer.json` is used only when the live feed is down, and it also holds the BC statutory holidays.
 
-1. Open the official North Vancouver School District calendar page (https://www.sd44.ca/district/calendar/; read it with `node scripts/readpage.mjs <url> "Pro-?D|Spring|Winter|Break|first day|last day|Curriculum" 40`). Record: the three district-wide Pro-D days, any curriculum implementation day, winter break and spring break (first and last day, inclusive), and the first and last day of school. The district approves the next calendar around February; if the next year is not published yet, say so and change nothing.
-2. Open the BC government statutory holidays page (https://www2.gov.bc.ca/gov/content/employment-business/employment-standards-advice/employment-standards/statutory-holidays) and record the holidays for the years the file covers. Only list what the page states.
-3. Edit `data/calendar-layer.json`: one entry per day or range with `start`, optional `end` (inclusive), `kind` (`holiday`, `break`, `pd`, or `note`), a short `label`, and `source` (0 = school district, 1 = BC government). Keep entries in date order, drop ones that are over, set `updatedAt`.
-4. Each school also picks two school-based Pro-D days, published by the end of May on the school's own site. If the user names their school, look for those too and add them with the school named in the label; otherwise mention they are not included.
-5. Run `npm test` (the file is validated), then publish by following `.claude/horizon/publish.md`.
-6. Report in plain English what days were added or changed and the live link.
+1. Refresh the saved copy from the live feed: `node scripts/school.mjs`. Read its output (entries read, kept, whether the copy changed). If it reports an error, say so; the live site is unaffected.
+2. BC statutory holidays (entries with `"source": 1`): open https://www2.gov.bc.ca/gov/content/employment-business/employment-standards-advice/employment-standards/statutory-holidays (`node scripts/readpage.mjs <url> "Monday|Friday|Thursday|Wednesday|Tuesday|statutory holidays" 80`). If a year that is now inside the next 13 months is missing from the file, add its holidays (`kind: "holiday"`, `source: 1`, dates exactly as the page states). Do not guess.
+3. Run `npm test` (the file is validated), then publish by following `.claude/horizon/publish.md`.
+4. Report in plain English what changed and the live link. Mention that the live site updates itself from the school feed.
 
-Never guess a date. If a page cannot be opened, leave the file as it is and say which page failed.
+If the feed address ever changes, edit `SCHOOL_FEED_URL` in `lib/schoolcal.mjs`.

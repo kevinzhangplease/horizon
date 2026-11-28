@@ -1,27 +1,175 @@
 {
-  "note": "Days that change family plans: BC statutory holidays and North Vancouver School District (SD44) days off. Shown as shading on the month and year views. Update yearly with the /horizon-school skill (.claude/skills/horizon-school/SKILL.md).",
+  "note": "Days that change family plans: BC statutory holidays and North Vancouver School District (SD44) days off. Shown as shading on the month and year views. The site reads the school calendar live (api/school.js); this file is the saved fallback copy plus the BC holidays. Refresh with /horizon-school.",
   "updatedAt": "2026-11-28",
   "sources": [
-    { "name": "North Vancouver School District 2026/27 calendar", "url": "https://www.sd44.ca/district/calendar/" },
-    { "name": "BC statutory holidays", "url": "https://www2.gov.bc.ca/gov/content/employment-business/employment-standards-advice/employment-standards/statutory-holidays" }
+    {
+      "name": "School calendar feed (North Vancouver School District)",
+      "url": "https://www.sd44.ca/district/calendar/"
+    },
+    {
+      "name": "BC statutory holidays",
+      "url": "https://www2.gov.bc.ca/gov/content/employment-business/employment-standards-advice/employment-standards/statutory-holidays"
+    }
   ],
   "days": [
-    { "start": "2026-12-04", "kind": "pd", "label": "Curriculum Implementation Day: no school", "source": 0 },
-    { "start": "2026-12-21", "end": "2027-01-01", "kind": "break", "label": "Winter break", "source": 0 },
-    { "start": "2026-12-25", "kind": "holiday", "label": "Christmas Day", "source": 1 },
-    { "start": "2027-01-01", "kind": "holiday", "label": "New Year's Day", "source": 1 },
-    { "start": "2027-02-12", "kind": "pd", "label": "Pro-D day: no school", "source": 0 },
-    { "start": "2027-02-15", "kind": "holiday", "label": "Family Day", "source": 1 },
-    { "start": "2027-03-15", "end": "2027-03-29", "kind": "break", "label": "Spring break", "source": 0 },
-    { "start": "2027-03-26", "kind": "holiday", "label": "Good Friday", "source": 1 },
-    { "start": "2027-04-26", "kind": "pd", "label": "Pro-D day: no school", "source": 0 },
-    { "start": "2027-05-24", "kind": "holiday", "label": "Victoria Day", "source": 1 },
-    { "start": "2027-06-29", "kind": "note", "label": "Last day of school", "source": 0 },
-    { "start": "2027-07-01", "kind": "holiday", "label": "Canada Day", "source": 1 },
-    { "start": "2027-08-02", "kind": "holiday", "label": "B.C. Day", "source": 1 },
-    { "start": "2027-09-06", "kind": "holiday", "label": "Labour Day", "source": 1 },
-    { "start": "2027-09-30", "kind": "holiday", "label": "National Day for Truth and Reconciliation", "source": 1 },
-    { "start": "2027-10-11", "kind": "holiday", "label": "Thanksgiving Day", "source": 1 },
-    { "start": "2027-11-11", "kind": "holiday", "label": "Remembrance Day", "source": 1 }
+    {
+      "start": "2026-11-23",
+      "kind": "pd",
+      "label": "School-based Pro-D day: no school",
+      "source": 0
+    },
+    {
+      "start": "2026-12-04",
+      "kind": "pd",
+      "label": "Curriculum Implementation Day: no school",
+      "source": 0
+    },
+    {
+      "start": "2026-12-18",
+      "kind": "note",
+      "label": "Last day before winter break",
+      "source": 0
+    },
+    {
+      "start": "2026-12-21",
+      "end": "2027-01-01",
+      "kind": "break",
+      "label": "Winter break",
+      "source": 0
+    },
+    {
+      "start": "2026-12-25",
+      "kind": "holiday",
+      "label": "Christmas Day",
+      "source": 1
+    },
+    {
+      "start": "2027-01-01",
+      "kind": "holiday",
+      "label": "New Year's Day",
+      "source": 1
+    },
+    {
+      "start": "2027-01-22",
+      "kind": "pd",
+      "label": "School-based Pro-D day: no school",
+      "source": 0
+    },
+    {
+      "start": "2027-02-12",
+      "kind": "pd",
+      "label": "District Pro-D day: no school",
+      "source": 0
+    },
+    {
+      "start": "2027-02-15",
+      "kind": "holiday",
+      "label": "Family Day",
+      "source": 1
+    },
+    {
+      "start": "2027-02-24",
+      "kind": "note",
+      "label": "Early dismissal 2 PM",
+      "source": 0
+    },
+    {
+      "start": "2027-03-01",
+      "end": "2027-03-05",
+      "kind": "note",
+      "label": "Conferences",
+      "source": 0
+    },
+    {
+      "start": "2027-03-15",
+      "end": "2027-03-26",
+      "kind": "break",
+      "label": "Spring break",
+      "source": 0
+    },
+    {
+      "start": "2027-03-26",
+      "kind": "holiday",
+      "label": "Good Friday",
+      "source": 1
+    },
+    {
+      "start": "2027-03-29",
+      "kind": "holiday",
+      "label": "Easter Monday",
+      "source": 0
+    },
+    {
+      "start": "2027-04-26",
+      "kind": "pd",
+      "label": "District Pro-D day: no school",
+      "source": 0
+    },
+    {
+      "start": "2027-04-28",
+      "kind": "note",
+      "label": "Early dismissal 2 PM",
+      "source": 0
+    },
+    {
+      "start": "2027-05-24",
+      "kind": "holiday",
+      "label": "Victoria Day",
+      "source": 1
+    },
+    {
+      "start": "2027-05-26",
+      "kind": "note",
+      "label": "Early dismissal 2 PM",
+      "source": 0
+    },
+    {
+      "start": "2027-06-29",
+      "kind": "note",
+      "label": "Last day of school",
+      "source": 0
+    },
+    {
+      "start": "2027-06-30",
+      "kind": "pd",
+      "label": "Non-instructional day: no school",
+      "source": 0
+    },
+    {
+      "start": "2027-07-01",
+      "kind": "holiday",
+      "label": "Canada Day",
+      "source": 1
+    },
+    {
+      "start": "2027-08-02",
+      "kind": "holiday",
+      "label": "B.C. Day",
+      "source": 1
+    },
+    {
+      "start": "2027-09-06",
+      "kind": "holiday",
+      "label": "Labour Day",
+      "source": 1
+    },
+    {
+      "start": "2027-09-30",
+      "kind": "holiday",
+      "label": "National Day for Truth and Reconciliation",
+      "source": 1
+    },
+    {
+      "start": "2027-10-11",
+      "kind": "holiday",
+      "label": "Thanksgiving Day",
+      "source": 1
+    },
+    {
+      "start": "2027-11-11",
+      "kind": "holiday",
+      "label": "Remembrance Day",
+      "source": 1
+    }
   ]
 }
