@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-28T16:20:19.417Z",
+  "generatedAt": "2026-11-28T18:30:41.028Z",
   "window": {
     "start": "2026-11-28",
     "end": "2027-11-28"
@@ -44,9 +44,53 @@
       "lastSuccess": "2026-11-28T16:20:19.417Z",
       "lastError": null,
       "count": 4
+    },
+    "ns-events": {
+      "lastSuccess": "2026-11-28T18:30:41.028Z",
+      "lastFull": "2026-11-28T18:30:41.028Z",
+      "lastError": null,
+      "count": 6
     }
   },
   "events": [
+    {
+      "id": "ns-events--spirit-season-festival--2026",
+      "topicId": "ns-events",
+      "title": "Spirit of the Season Festival",
+      "status": "confirmed",
+      "start": "2026-11-28",
+      "end": null,
+      "timeUtc": null,
+      "expectedMonth": "2026-11",
+      "windowLabel": null,
+      "location": "The Shipyards, foot of Lonsdale Ave, North Vancouver",
+      "sourceUrl": "https://www.cnv.org/Parks-Recreation/Annual-Events/Spirit-of-the-Season",
+      "sourceName": "City of North Vancouver",
+      "notes": "4–9 p.m. Free family festival: tree lighting, Santa and Mrs. Claus arrive 5 p.m. by fire truck, outdoor skating, live music.",
+      "verifiedAt": "2026-11-28T18:30:41.028Z",
+      "firstSeen": "2026-11-28T18:30:41.028Z",
+      "lastSeen": "2026-11-28T18:30:41.028Z",
+      "missedRuns": 0
+    },
+    {
+      "id": "ns-events--lynn-valley-parade-trees-tree-lighting--2026",
+      "topicId": "ns-events",
+      "title": "Lynn Valley Parade of Trees: tree lighting",
+      "status": "confirmed",
+      "start": "2026-11-29",
+      "end": null,
+      "timeUtc": null,
+      "expectedMonth": "2026-11",
+      "windowLabel": null,
+      "location": "Lynn Valley Village, North Vancouver",
+      "sourceUrl": "https://lynnvalleylife.com/news-events/parade-of-trees-2026",
+      "sourceName": "LynnValleyLife (Lynn Valley Community Association)",
+      "notes": "Lighting ceremony 5 p.m. with face painting and children's crafts; the decorated trees stay up through the holiday season (end date not stated).",
+      "verifiedAt": "2026-11-28T18:30:41.028Z",
+      "firstSeen": "2026-11-28T18:30:41.028Z",
+      "lastSeen": "2026-11-28T18:30:41.028Z",
+      "missedRuns": 0
+    },
     {
       "id": "elections--spain-general-election--2026",
       "topicId": "elections",
@@ -65,6 +109,26 @@
       "firstSeen": "2026-11-28T15:42:07.434Z",
       "lastSeen": "2026-11-28T15:42:07.434Z",
       "missedRuns": 0
+    },
+    {
+      "id": "ns-events--dundarave-festival-lights--2026",
+      "topicId": "ns-events",
+      "title": "Dundarave Festival of Lights",
+      "status": "tbd",
+      "start": null,
+      "end": null,
+      "timeUtc": null,
+      "expectedMonth": "2026-11",
+      "windowLabel": "Usually runs late Nov to early Jan; 2026 dates not found",
+      "location": "Dundarave, West Vancouver",
+      "sourceUrl": null,
+      "sourceName": null,
+      "notes": "Free waterfront display of decorated Christmas trees with Saturday family events.",
+      "expectedBasis": "2025 edition: lights 29 Nov–6 Jan, Saturday events through December (event listing, not opened)",
+      "firstSeen": "2026-11-28T18:30:41.028Z",
+      "lastSeen": "2026-11-28T18:30:41.028Z",
+      "missedRuns": 0,
+      "verifiedAt": null
     },
     {
       "id": "tech--aws-re-invent-ceo-keynote--2026",
@@ -104,6 +168,26 @@
       "lastSeen": "2026-11-28T15:52:29.609Z",
       "missedRuns": 0,
       "derived": true
+    },
+    {
+      "id": "ns-events--deep-cove-bonfire-carol-ships--2026",
+      "topicId": "ns-events",
+      "title": "Deep Cove Bonfire and Carol Ships",
+      "status": "tbd",
+      "start": null,
+      "end": null,
+      "timeUtc": null,
+      "expectedMonth": "2026-12",
+      "windowLabel": "Usually early December; date not announced",
+      "location": "Panorama Park, Deep Cove",
+      "sourceUrl": null,
+      "sourceName": null,
+      "notes": "Community bonfire, lanterns and live music while the carol ships pass by.",
+      "expectedBasis": "2025 edition: Sat 6 Dec at Panorama Park (event listing, not opened)",
+      "firstSeen": "2026-11-28T18:30:41.028Z",
+      "lastSeen": "2026-11-28T18:30:41.028Z",
+      "missedRuns": 0,
+      "verifiedAt": null
     },
     {
       "id": "elections--nigeria-presidential-national-assembly-elections--2027",
@@ -616,6 +700,26 @@
       "expectedBasis": "2025 edition: 9–13 June"
     },
     {
+      "id": "ns-events--lynn-valley-days--2027",
+      "topicId": "ns-events",
+      "title": "Lynn Valley Days",
+      "status": "tbd",
+      "start": null,
+      "end": null,
+      "timeUtc": null,
+      "expectedMonth": "2027-06",
+      "windowLabel": "Returns in 2027; date not announced",
+      "location": "Lynn Valley Park, North Vancouver",
+      "sourceUrl": "https://lynnvalleylife.com/news-events/lynn-valley-days-cancelled-due-to-world-cup-security-demands",
+      "sourceName": "LynnValleyLife",
+      "notes": "Parade, free family festival, food and entertainment. The Lions Club says it is coming back in 2027.",
+      "expectedBasis": "Traditionally a Saturday in June (2025: 21 June); 2026 edition postponed to 2027 (Lynn Valley Lions Club)",
+      "firstSeen": "2026-11-28T18:30:41.028Z",
+      "lastSeen": "2026-11-28T18:30:41.028Z",
+      "missedRuns": 0,
+      "verifiedAt": null
+    },
+    {
       "id": "sports--nba-finals-game--2027",
       "topicId": "sports",
       "title": "NBA Finals — Game 1",
@@ -756,6 +860,26 @@
       "notes": "Low-Earth-orbit crewed test mission, not a landing.",
       "firstSeen": "2026-11-28T15:42:07.434Z",
       "lastSeen": "2026-11-28T15:42:07.434Z",
+      "missedRuns": 0,
+      "verifiedAt": null
+    },
+    {
+      "id": "ns-events--harmony-arts-festival--2027",
+      "topicId": "ns-events",
+      "title": "Harmony Arts Festival",
+      "status": "tbd",
+      "start": null,
+      "end": null,
+      "timeUtc": null,
+      "expectedMonth": "2027-07",
+      "windowLabel": "Usually late July to early August; 2027 dates not announced",
+      "location": "Ambleside waterfront, West Vancouver",
+      "sourceUrl": "https://westvancouver.ca/harmonyarts/info/highlights/festival-returns-july-31-august-9-2026",
+      "sourceName": "District of West Vancouver",
+      "notes": "10-day free arts festival with an art market, live music and kids' activities.",
+      "expectedBasis": "2026 edition: 31 Jul–9 Aug (District of West Vancouver)",
+      "firstSeen": "2026-11-28T18:30:41.028Z",
+      "lastSeen": "2026-11-28T18:30:41.028Z",
       "missedRuns": 0,
       "verifiedAt": null
     },

@@ -1,0 +1,38 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Horizon//Major Events//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Horizon — NS events
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:ns-events--spirit-season-festival--2026@horizon
+DTSTAMP:20261128T183042Z
+DTSTART;VALUE=DATE:20261128
+DTEND;VALUE=DATE:20261129
+SUMMARY:Spirit of the Season Festival · NS events
+LOCATION:The Shipyards\, foot of Lonsdale Ave\, North Vancouver
+DESCRIPTION:4–9 p.m. Free family festival: tree lighting\, Santa and Mrs.
+  Claus arrive 5 p.m. by fire truck\, outdoor skating\, live music.\nSource
+ : https://www.cnv.org/Parks-Recreation/Annual-Events/Spirit-of-the-Season
+URL:https://www.cnv.org/Parks-Recreation/Annual-Events/Spirit-of-the-Season
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:ns-events--lynn-valley-parade-trees-tree-lighting--2026@horizon
+DTSTAMP:20261128T183042Z
+DTSTART;VALUE=DATE:20261129
+DTEND;VALUE=DATE:20261130
+SUMMARY:Lynn Valley Parade of Trees: tree lighting · NS events
+LOCATION:Lynn Valley Village\, North Vancouver
+DESCRIPTION:Lighting ceremony 5 p.m. with face painting and children's craf
+ ts\; the decorated trees stay up through the holiday season (end date not 
+ stated).\nSource: https://lynnvalleylife.com/news-events/parade-of-trees-2
+ 026
+URL:https://lynnvalleylife.com/news-events/parade-of-trees-2026
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR
