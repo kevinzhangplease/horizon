@@ -296,7 +296,7 @@ function urlFromState() {
   if (state.familyWeekend) p.set('fw', '1');
   if (state.view === 'calendar' && state.calMonth !== today.slice(0, 7)) p.set('m', state.calMonth);
   if (state.view === 'week' && state.weekStart && state.weekStart !== weekStartOf(today)) p.set('w', state.weekStart);
-  if ((state.view === 'calendar' || state.view === 'year') && state.calDay) p.set('d', state.calDay);
+  if ((state.view === 'calendar' || state.view === 'year' || state.view === 'week') && state.calDay) p.set('d', state.calDay);
   const open = !$('#drawer').hidden && $('#drawer').dataset.eventId;
   if (open) p.set('e', open);
   const str = p.toString();
@@ -320,7 +320,7 @@ function stateFromUrl() {
   state.familyWeekend = p.get('fw') === '1';
   state.calMonth = calMonths().includes(p.get('m')) ? p.get('m') : today.slice(0, 7);
   state.calDay = /^\d{4}-\d{2}-\d{2}$/.test(p.get('d') || '') ? p.get('d') : null;
-  state.weekStart = /^\d{4}-\d{2}-\d{2}$/.test(p.get('w') || '') ? weekStartOf(p.get('w')) : null;
+  state.weekStart = /^\d{4}-\d{2}-\d{2}$/.test(p.get('w') || '') ? weekStartOf(p.get('w')) : (state.calDay && p.get('v') === 'week' ? weekStartOf(state.calDay) : null);
   if (state.calDay) { state.calMonth = state.calDay.slice(0, 7); state.yearMonth = state.calMonth; }
   const search = $('#search');
   if (search) search.value = state.query;
@@ -367,7 +367,7 @@ function renderFooter() {
 function render() {
   state.hoverDay = null;
   syncUrl();
-  document.body.classList.toggle('fit', (state.view === 'calendar' || state.view === 'year') && !isMobile()); // month and year views fit the screen (desktop only)
+  document.body.classList.toggle('fit', (state.view === 'calendar' || state.view === 'year' || (state.view === 'week' && weekWide())) && !isMobile()); // month and year views fit the screen (desktop only)
   renderTabs();
   renderChips();
   renderFooter();
@@ -375,7 +375,7 @@ function render() {
   const view = $('#view');
   if (!state.events.length) { view.innerHTML = emptyState(); return; }
   if (state.view === 'agenda') view.innerHTML = renderAgenda(withDeadlines(list));
-  else if (state.view === 'week') view.innerHTML = renderWeek(withDeadlines(list));
+  else if (state.view === 'week') { if (weekWide()) { view.innerHTML = renderWeekWide(withDeadlines(list)); initWeek(); } else view.innerHTML = renderWeekStacked(withDeadlines(list)); }
   else if (state.view === 'calendar') { view.innerHTML = renderCalendar(withDeadlines(list)); initCalendar(); }
   else if (state.view === 'year') { view.innerHTML = renderYear(withDeadlines(list)); initYear(); }
   else view.innerHTML = renderDashboard(list);
@@ -606,12 +606,12 @@ function renderAgenda(list) {
 // ---------------------------------------------------------------- week
 const weekStartOf = (d) => addDays(d, -dowIndex(d));
 
-function weekEventHtml(e, d) {
+function weekEventHtml(e, d, compact = false) {
   const t = topicOf(e);
   const days = e.end && e.end !== e.start ? daysBetween(e.start, e.end) + 1 : 1;
   const dayOf = days > 1 ? `Day ${daysBetween(e.start, d) + 1} of ${days}` : null;
   const lt = e.start === d ? localTime(e) : null; // a time applies to the first day
-  const meta = [lt ? lt.time : null, dayOf, catLabel(t.name, e.sub), e.location].filter(Boolean).map(esc).join(' · ');
+  const meta = (compact ? [lt ? lt.time : null, dayOf] : [lt ? lt.time : null, dayOf, catLabel(t.name, e.sub), e.location]).filter(Boolean).map(esc).join(' · ');
   const mark = rsvpOf(e) ? `<span class="rsvp-mark rsvp-${rsvpOf(e)}" aria-label="${RSVP_MARK[rsvpOf(e)][1]}">${RSVP_MARK[rsvpOf(e)][0]}</span>` : '';
   const dl = e.kind === 'deadline' ? ' wk-deadline' : '';
   return `<button type="button" class="wk-ev${dl} ${dayState(e) ? `is-${dayState(e)}` : ''}" data-event="${esc(evId(e))}" style="--c:${esc(t.color)}">
@@ -620,7 +620,7 @@ function weekEventHtml(e, d) {
     <span class="wk-tags">${mark}${statusBadge(e)}</span></button>`;
 }
 
-function renderWeek(list) {
+function renderWeekStacked(list) {
   const base = weekStartOf(today);
   if (!state.weekStart) state.weekStart = base;
   const first = state.weekStart;
@@ -654,6 +654,126 @@ function renderWeek(list) {
     </div>
     <div class="wk-grid">${cols}</div>
     <p class="muted wk-foot">${total ? `${total} item${total === 1 ? '' : 's'} this week.` : 'Nothing dated this week.'} Events whose date is not announced yet are not shown here; see the Agenda for those.</p></div>`;
+}
+
+
+// Wide screens: like the month view — weeks stacked and scrolled vertically (one week fills the pane), side pane on the right.
+const weekWide = () => !isMobile() && window.matchMedia('(min-width: 960px)').matches;
+const weekList = () => { const b = weekStartOf(today); return Array.from({ length: 55 }, (_, i) => addDays(b, (i - 2) * 7)); };
+const weekTitle = (ws) => {
+  const we = addDays(ws, 6);
+  const sameYear = ws.slice(0, 4) === we.slice(0, 4);
+  return `${fmt(ws, { month: 'short', day: 'numeric', ...(sameYear ? {} : { year: 'numeric' }) })} – ${fmt(we, { month: 'short', day: 'numeric', year: 'numeric' })}`;
+};
+const weekLabelHtml = (ws) => `${esc(weekTitle(ws))}${ws === weekStartOf(today) ? ' <span class="muted wk-now">This week</span>' : ''}`;
+
+function weekPageHtml(list, ws) {
+  const cols = Array.from({ length: 7 }, (_, i) => {
+    const d = addDays(ws, i);
+    const evs = eventsOnDay(list, d).sort(byDate).sort((a, b) => (b.kind === 'deadline') - (a.kind === 'deadline'));
+    const lay = layerOn(d);
+    const lk = lay.find((x) => x.kind !== 'note')?.kind;
+    const cls = ['wk-col', d === today ? 'today' : '', d < today ? 'past' : '', d === state.calDay ? 'selected' : '', lk ? `wk-lay-${lk}` : ''].join(' ');
+    const layHtml = lay.map((x) => `<span class="wk-lay lay-chip lay-${esc(x.kind)}">${esc(x.label)}</span>`).join('');
+    return `<div class="${cls}" data-day="${d}" role="button" tabindex="0" aria-label="${esc(fmt(d, { weekday: 'long', month: 'long', day: 'numeric' }))}${evs.length ? `, ${evs.length} event${evs.length > 1 ? 's' : ''}` : ''}">
+      <div class="wk-head"><span class="wk-dow">${esc(fmt(d, { weekday: 'short' }))}</span><span class="wk-num">${esc(fmt(d, { day: 'numeric' }))}${Number(d.slice(8)) === 1 ? `<span class="wk-mon">${esc(fmt(d, { month: 'short' }))}</span>` : ''}</span></div>
+      ${layHtml ? `<div class="wk-lays">${layHtml}</div>` : ''}
+      <div class="wk-evs">${evs.length ? evs.map((e) => weekEventHtml(e, d, true)).join('') : '<div class="wk-empty">Nothing scheduled</div>'}</div></div>`;
+  }).join('');
+  return `<section class="cal-page wk-wide" data-ws="${ws}" aria-label="Week of ${esc(weekTitle(ws))}"><div class="wk-wgrid">${cols}</div></section>`;
+}
+
+function weekSide(list) {
+  const ws = state.weekStart;
+  const we = addDays(ws, 6);
+  const months = [...new Set([ws.slice(0, 7), we.slice(0, 7)])];
+  const tbd = list.filter((e) => !e.start && months.includes(e.expectedMonth)).sort(byDate);
+  const tray = `<section>
+      <div class="section-head"><h2 class="eyebrow">Expected in ${esc(months.map((m) => monthName(m, false)).join(' / '))} · date TBD</h2></div>
+      <div class="card-list">${tbd.map((e) => row(e, { showRelative: false })).join('') || '<div class="tray-empty">Nothing waiting on an announcement.</div>'}</div>
+    </section>`;
+  const day = state.calDay || state.hoverDay;
+  const detail = day && day >= ws && day <= we ? `<div class="daycard">${dayCardHtml(day, 'pane', Boolean(state.calDay))}</div>` : '';
+  const evs = list.filter((e) => e.start && e.start <= we && (e.end || e.start) >= ws).sort(byDate);
+  const agenda = `<section>
+      <div class="section-head"><h2 class="eyebrow">This week · ${esc(weekTitle(ws))} · ${evs.length}</h2></div>
+      <div class="card-list">${evs.map((e) => row(e)).join('') || '<div class="tray-empty">No dated events this week.</div>'}</div>
+    </section>`;
+  const foot = `<div class="side-foot">${($('.footer')?.innerHTML || '').replace(' id="updatedLine"', '')}<p class="legend-lay"><span class="lay-chip lay-holiday">Holiday</span> <span class="lay-chip lay-break">School break</span> <span class="lay-chip lay-pd">No school</span></p><p class="muted legend-src">${state.layerLive ? 'School days come live from the school calendar.' : 'School days from a saved copy of the school calendar.'}</p><p class="muted">Scroll to move between weeks. Hover a day to preview it; click to keep it open.</p></div>`;
+  return detail + agenda + tray + foot;
+}
+
+function renderWeekWide(list) {
+  const weeks = weekList();
+  if (!weeks.includes(state.weekStart)) state.weekStart = weekStartOf(today);
+  const i = weeks.indexOf(state.weekStart);
+  return `<div class="cal-layout"><div class="cal-main"><div class="cal-head">
+      <h3 id="wkTitle">${weekLabelHtml(state.weekStart)}</h3>
+      <div class="cal-nav">
+        <button class="btn icon-btn" data-week="-1" aria-label="Previous week" ${i === 0 ? 'disabled' : ''}>${ICON.left}</button>
+        <button class="btn btn-sm" data-week="0" style="height:36px">Today</button>
+        <button class="btn icon-btn" data-week="1" aria-label="Next week" ${i === weeks.length - 1 ? 'disabled' : ''}>${ICON.right}</button>
+      </div>
+    </div>
+    <div class="cal-scroller" id="wkScroller" tabindex="0" aria-label="Weeks, scroll to move between them">${weeks.map((ws) => weekPageHtml(list, ws)).join('')}</div>
+    </div>
+    <aside class="cal-side" id="calSide" aria-label="Agenda and day details">${weekSide(list)}</aside></div>`;
+}
+
+function initWeek() {
+  const sc = $('#wkScroller');
+  if (!sc) return;
+  const weeks = weekList();
+  sc.scrollTop = weeks.indexOf(state.weekStart) * sc.clientHeight;
+  const colOf = (el) => el?.closest?.('.wk-col[data-day]');
+  sc.addEventListener('mouseover', (ev) => { const c = colOf(ev.target); if (c) setHoverDay(c.dataset.day); });
+  sc.addEventListener('mouseleave', clearHoverSoon);
+  sc.addEventListener('focusin', (ev) => { const c = colOf(ev.target); if (c) setHoverDay(c.dataset.day); });
+  sc.addEventListener('focusout', clearHoverSoon);
+  const side = $('#calSide');
+  side?.addEventListener('mouseenter', () => clearTimeout(hoverClear));
+  side?.addEventListener('mouseleave', clearHoverSoon);
+  let raf = 0;
+  sc.addEventListener('scroll', () => {
+    cancelAnimationFrame(raf);
+    raf = requestAnimationFrame(() => {
+      const idx = Math.max(0, Math.min(weeks.length - 1, Math.round(sc.scrollTop / sc.clientHeight)));
+      if (weeks[idx] === state.weekStart) return;
+      state.weekStart = weeks[idx];
+      if (state.calDay && (state.calDay < state.weekStart || state.calDay > addDays(state.weekStart, 6))) state.calDay = null;
+      syncWeek();
+      syncUrl();
+    });
+  }, { passive: true });
+}
+
+/** Update the title, arrows, selected day and side pane without redrawing the weeks. */
+function syncWeek() {
+  const weeks = weekList();
+  const i = weeks.indexOf(state.weekStart);
+  const title = $('#wkTitle');
+  if (title) {
+    title.innerHTML = weekLabelHtml(state.weekStart);
+    title.classList.remove('swap');
+    void title.offsetWidth;
+    title.classList.add('swap');
+  }
+  const prev = $('[data-week="-1"]');
+  const next = $('[data-week="1"]');
+  if (prev) prev.disabled = i === 0;
+  if (next) next.disabled = i === weeks.length - 1;
+  document.querySelectorAll('.wk-col.selected').forEach((c) => c.classList.remove('selected'));
+  if (state.calDay) $(`.wk-col[data-day="${state.calDay}"]`)?.classList.add('selected');
+  if (state.hoverDay && (state.hoverDay < state.weekStart || state.hoverDay > addDays(state.weekStart, 6))) state.hoverDay = null;
+  updateSide();
+}
+
+function scrollToWeek(ws, smooth = true) {
+  const sc = $('#wkScroller');
+  if (!sc) return;
+  const idx = weekList().indexOf(ws);
+  if (idx < 0) return;
+  sc.scrollTo({ top: idx * sc.clientHeight, behavior: smooth && !reduceMotion() ? 'smooth' : 'auto' });
 }
 
 // ---------------------------------------------------------------- calendar
@@ -830,7 +950,7 @@ let lastPointerDay = null; // the day the mouse is over, so the preview returns 
 document.addEventListener('mouseover', (ev) => { lastPointerDay = ev.target.closest?.('[data-day], [data-yday]')?.dataset.day || ev.target.closest?.('[data-yday]')?.dataset.yday || null; });
 function updateSide() {
   const side = $('#calSide');
-  if (side) side.innerHTML = state.view === 'year' ? yearSide(withDeadlines(filtered())) : calSide(withDeadlines(filtered()));
+  if (side) side.innerHTML = state.view === 'year' ? yearSide(withDeadlines(filtered())) : state.view === 'week' ? weekSide(withDeadlines(filtered())) : calSide(withDeadlines(filtered()));
 }
 /** Hovering a day previews it in the side pane (unless a day is pinned). */
 function setHoverDay(d) {
@@ -940,7 +1060,7 @@ function syncYear() {
   if (state.calDay) $(`.y-day[data-yday="${state.calDay}"]`)?.classList.add('selected');
   updateSide();
 }
-const syncPane = () => (state.view === 'year' ? syncYear() : syncCalendar());
+const syncPane = () => (state.view === 'year' ? syncYear() : state.view === 'week' ? syncWeek() : syncCalendar());
 
 // ---------------------------------------------------------------- drawer
 let lastFocus = null;
@@ -1220,6 +1340,12 @@ document.addEventListener('click', async (ev) => {
   if (el.dataset.week !== undefined) {
     const base = weekStartOf(today);
     const n = Number(el.dataset.week);
+    if (weekWide()) {
+      const weeks = weekList();
+      const i = weeks.indexOf(state.weekStart);
+      if (n === 0) { state.calDay = today; scrollToWeek(base); syncWeek(); syncUrl(); return; }
+      return scrollToWeek(weeks[Math.max(0, Math.min(weeks.length - 1, i + n))]);
+    }
     const next = n === 0 ? base : addDays(state.weekStart || base, n * 7);
     state.weekStart = next < addDays(base, -14) ? addDays(base, -14) : next > addDays(base, 7 * 52) ? addDays(base, 7 * 52) : next;
     render();
@@ -1287,7 +1413,7 @@ document.addEventListener('click', async (ev) => {
   if (el.dataset.day) {
     state.calDay = state.calDay === el.dataset.day ? null : el.dataset.day;
     state.hoverDay = null;
-    syncCalendar();
+    syncPane();
     syncUrl();
     announceDay();
     if (state.calDay && !isMobile() && !window.matchMedia('(min-width: 960px)').matches) $('#calSide')?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
@@ -1313,9 +1439,9 @@ document.addEventListener('keydown', (ev) => {
   if (ev.key === 'Escape') {
     if (!optsPanel.hidden) { closeOptions(); $('#optionsBtn')?.focus(); }
     else if (!$('#drawer').hidden) closeDrawer();
-    else if ((state.view === 'calendar' || state.view === 'year') && state.calDay) { state.calDay = null; state.hoverDay = lastPointerDay; syncPane(); syncUrl(); }
+    else if ((state.view === 'calendar' || state.view === 'year' || state.view === 'week') && state.calDay) { state.calDay = null; state.hoverDay = lastPointerDay; syncPane(); syncUrl(); }
   }
-  if ((ev.key === 'Enter' || ev.key === ' ') && ev.target.matches('tr[data-event], .cal-cell, .pill')) {
+  if ((ev.key === 'Enter' || ev.key === ' ') && ev.target.matches('tr[data-event], .cal-cell, .wk-col, .pill')) {
     ev.preventDefault();
     ev.target.click();
   }
@@ -1329,9 +1455,9 @@ document.addEventListener('keydown', (ev) => {
     }
   }
   const arrow = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: -7, ArrowDown: 7 }[ev.key];
-  if (arrow && ev.target.matches?.('.cal-cell[data-day]')) { // move between days with the arrow keys
+  if (arrow && ev.target.matches?.('.cal-cell[data-day], .wk-col[data-day]')) { // move between days with the arrow keys
     ev.preventDefault();
-    const next = $(`.cal-cell[data-day="${addDays(ev.target.dataset.day, arrow)}"]`);
+    const next = $(`.cal-cell[data-day="${addDays(ev.target.dataset.day, arrow)}"], .wk-col[data-day="${addDays(ev.target.dataset.day, arrow)}"]`);
     if (next) next.focus();
   }
   if (ev.key === '/' && !ev.target.matches('input, textarea')) { ev.preventDefault(); $('#search').focus(); }
@@ -1426,6 +1552,7 @@ window.addEventListener('resize', () => {
   clearTimeout(resizeTimer);
   resizeTimer = setTimeout(() => {
     if (detectMobile()) render(); // crossed the phone/desktop line (rotation, window resize)
+    else if (state.view === 'week') render();
     else if (state.view === 'calendar') { fitPills(); scrollToMonth(state.calMonth, false); }
   }, 120);
 });
