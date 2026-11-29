@@ -10,6 +10,7 @@ Every date must be traceable to a source. Never guess a date.
 
 ## Which days to show (keep the list uncluttered)
 List only the **headline day(s)** of an event, not its whole span, whenever the topic's definition says which they are:
+- **Any tournament or competition, in any category** (sports, chess, esports, racing, contests such as Eurovision): list only the **finals day(s)**, never the whole event. For a match or tournament that has no "finals weekend", use the final scheduled game or round day (and any tiebreak day). Put the full span in `notes`.
 - Tournaments: the **finals weekend** (normally Saturday and Sunday), e.g. badminton. Put the full tournament dates in `notes` ("Finals weekend (Sat–Sun). Full event runs 4–14 March 2027.").
 - Race weekends: the **race day only** as a single date (normally Sunday; if the official weekend ends on another day, such as Saturday, use the day the race is held and say so in `notes`). No practice, qualifying or sprint days.
 - Conferences/festivals and other multi-day events: use the full official dates **unless** the topic's definition names a key day (keynote day, opening night). Do not guess a key day that no official page states.
