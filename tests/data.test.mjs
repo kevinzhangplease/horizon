@@ -65,7 +65,7 @@ test('ingest: unchecked source is downgraded, bad items rejected, unknown topic 
   const root = scratch();
   const findings = path.join(root, 'f.json');
   writeFileSync(findings, JSON.stringify({
-    f1: [
+    sports: [
       ev({ title: 'Canadian Grand Prix', start: '2027-05-21', end: '2027-05-23' }), // confirmed but source never checked
       ev({ title: 'Old Race', start: '2026-10-01', end: '2026-10-03', sourceChecked: true }),
       ev({ title: 'Far Future', start: '2029-01-01', end: null, sourceChecked: true }),
@@ -87,7 +87,7 @@ test('ingest: unchecked source is downgraded, bad items rejected, unknown topic 
 test('ingest --replace drops old events of that topic; default merge keeps them one round', () => {
   const root = scratch();
   const f = path.join(root, 'f.json');
-  const write = (list) => writeFileSync(f, JSON.stringify({ f1: list }));
+  const write = (list) => writeFileSync(f, JSON.stringify({ sports: list }));
   write([ev({ title: 'Monaco Grand Prix', sourceChecked: true }), ev({ title: 'Canadian Grand Prix', start: '2027-05-21', end: '2027-05-23', sourceChecked: true })]);
   run(root, 'scripts/ingest.mjs', ['--findings', f, '--no-links']);
   write([ev({ title: 'Monaco Grand Prix', sourceChecked: true })]);

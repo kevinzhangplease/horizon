@@ -39,21 +39,21 @@ test('data safety: every saved event is valid and honestly labelled', () => {
 
 test('changes feed records new, moved and removed events; partial runs leave the rest alone', () => {
   const root = scratch();
-  let r = ingest(root, { f1: [ev({}), ev({ title: 'Canadian Grand Prix', start: '2027-06-13' })] });
+  let r = ingest(root, { sports: [ev({}), ev({ title: 'Canadian Grand Prix', start: '2027-06-13' })] });
   assert.equal(r.status, 0, r.stdout + r.stderr);
   assert.equal(read(root, 'data/changes.json').changes[0].type, 'new-topic');
 
-  r = ingest(root, { f1: [ev({ start: '2027-06-07' }), ev({ title: 'Canadian Grand Prix', start: '2027-06-13' }), ev({ title: 'Miami Grand Prix', start: '2027-05-02' })] });
+  r = ingest(root, { sports: [ev({ start: '2027-06-07' }), ev({ title: 'Canadian Grand Prix', start: '2027-06-13' }), ev({ title: 'Miami Grand Prix', start: '2027-05-02' })] });
   const types = read(root, 'data/changes.json').changes.map((c) => `${c.type}:${c.title}`);
   assert.ok(types.includes('moved:Monaco Grand Prix'));
   assert.ok(types.includes('new:Miami Grand Prix'));
 
   // a partial run that reports only one event must not count the others as missing
-  for (let i = 0; i < 3; i++) ingest(root, { f1: [ev({ start: '2027-06-07' })] }, ['--partial']);
+  for (let i = 0; i < 3; i++) ingest(root, { sports: [ev({ start: '2027-06-07' })] }, ['--partial']);
   assert.equal(read(root, 'data/events.json').events.length, 3);
   // a normal run drops events that stay missing
-  ingest(root, { f1: [ev({ start: '2027-06-07' })] });
-  ingest(root, { f1: [ev({ start: '2027-06-07' })] });
+  ingest(root, { sports: [ev({ start: '2027-06-07' })] });
+  ingest(root, { sports: [ev({ start: '2027-06-07' })] });
   assert.equal(read(root, 'data/events.json').events.length, 1);
   assert.ok(read(root, 'data/changes.json').changes.some((c) => c.type === 'removed'));
 });
@@ -93,10 +93,10 @@ test('personal events survive research runs; rename keeps events attached', () =
 
 test('finished events stay for 7 days, then go', () => {
   const root = scratch();
-  const base = { topicId: 'f1', status: 'confirmed', end: null, sourceUrl: 'https://x.com', verifiedAt: 'now', expectedMonth: '2026-11', missedRuns: 0 };
+  const base = { topicId: 'sports', status: 'confirmed', end: null, sourceUrl: 'https://x.com', verifiedAt: 'now', expectedMonth: '2026-11', missedRuns: 0 };
   writeFileSync(path.join(root, 'data/events.json'), JSON.stringify({ generatedAt: null, window: null, topics: {}, events: [
-    { ...base, id: 'f1--recent--2026', title: 'Recent GP', start: '2026-11-25' },
-    { ...base, id: 'f1--old--2026', title: 'Old GP', start: '2026-11-18' },
+    { ...base, id: 'sports--recent--2026', title: 'Recent GP', start: '2026-11-25' },
+    { ...base, id: 'sports--old--2026', title: 'Old GP', start: '2026-11-18' },
   ] }));
   assert.equal(run(root, 'scripts/ingest.mjs', ['--rebuild']).status, 0);
   assert.deepEqual(read(root, 'data/events.json').events.map((e) => e.title), ['Recent GP']);
@@ -139,7 +139,7 @@ test('exact times: clock time + zone become an exact moment; calendar export use
   assert.equal(e.startsAt, '2027-06-05T13:00:00Z');
   // personal event with a time
   const root = scratch();
-  const r = run(root, 'scripts/event.mjs', ['add', '--topic', 'f1', '--title', 'Dinner', '--start', '2027-02-01', '--time', '18:30', '--tz', 'Europe/Madrid']);
+  const r = run(root, 'scripts/event.mjs', ['add', '--topic', 'sports', '--title', 'Dinner', '--start', '2027-02-01', '--time', '18:30', '--tz', 'Europe/Madrid']);
   assert.match(r.stdout, /Added/, r.stderr);
   assert.equal(read(root, 'data/events.json').events[0].startsAt, '2027-02-01T17:30:00Z');
 });
@@ -181,7 +181,7 @@ test('annual events get a next-year placeholder when they end; one-off events do
   const opts = { today: '2026-12-20', windowEnd: '2027-12-20', runAt: 'now' };
   const ended = [
     { id: 'ns-events--spirit--2026', topicId: 'ns-events', title: 'Spirit of the Season Festival', status: 'confirmed', start: '2026-11-28', end: null, annual: true, kids: true, setting: 'outdoor' },
-    { id: 'f1--abu-dhabi--2026', topicId: 'f1', title: 'Abu Dhabi Grand Prix 2026', status: 'confirmed', start: '2026-12-06', end: null, annual: true },
+    { id: 'sports--abu-dhabi--2026', topicId: 'sports', title: 'Abu Dhabi Grand Prix 2026', status: 'confirmed', start: '2026-12-06', end: null, annual: true },
     { id: 'elections--spain--2026', topicId: 'elections', title: 'Spain general election', status: 'confirmed', start: '2026-11-29', end: null },
   ];
   const out = rollForward(ended, [], opts);
@@ -191,7 +191,7 @@ test('annual events get a next-year placeholder when they end; one-off events do
   assert.equal(spirit.status, 'tbd');
   assert.equal(spirit.expectedBasis, '2026 edition: 2026-11-28');
   assert.equal(spirit.kids, true);
-  assert.equal(out.find((x) => x.topicId === 'f1').title, 'Abu Dhabi Grand Prix 2027', 'the year in the title moves on');
+  assert.equal(out.find((x) => x.topicId === 'sports').title, 'Abu Dhabi Grand Prix 2027', 'the year in the title moves on');
   // no duplicate if next year's event is already known
   const have = [{ topicId: 'ns-events', id: 'x', title: 'Spirit of the Season Festival', status: 'tbd', expectedMonth: '2027-11', start: null }];
   assert.equal(rollForward(ended.slice(0, 1), have, opts).length, 0);
@@ -203,7 +203,7 @@ test('annual events get a next-year placeholder when they end; one-off events do
 test('ingest rolls annual events forward end to end', () => {
   const root = scratch();
   writeFileSync(path.join(root, 'data/events.json'), JSON.stringify({ generatedAt: null, window: null, topics: {}, events: [
-    { id: 'f1--old--2026', topicId: 'f1', title: 'Old Grand Prix', status: 'confirmed', start: '2026-11-10', end: null, annual: true, expectedMonth: '2026-11', sourceUrl: 'https://x.com', verifiedAt: 'now', missedRuns: 0 },
+    { id: 'sports--old--2026', topicId: 'sports', title: 'Old Grand Prix', status: 'confirmed', start: '2026-11-10', end: null, annual: true, expectedMonth: '2026-11', sourceUrl: 'https://x.com', verifiedAt: 'now', missedRuns: 0 },
   ] }));
   const r = run(root, 'scripts/ingest.mjs', ['--rebuild']);
   assert.equal(r.status, 0, r.stderr);

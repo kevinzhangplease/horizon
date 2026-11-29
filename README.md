@@ -10,7 +10,7 @@ Open this repository in **Claude Code** (on the web at claude.ai/code, or on you
 
 | You type | What happens |
 |---|---|
-| `/horizon-update` | Re-researches every topic (or just ones you name, e.g. `/horizon-update formula 1`), verifies dates against official pages, saves, and deploys. |
+| `/horizon-update` | Re-researches every topic (or just ones you name, e.g. `/horizon-update sports`), verifies dates against official pages, saves, and deploys. |
 | `/horizon-topic add Cricket: the ICC World Cup final only` | Adds a category with your definition of a "key event", researches it, and deploys. |
 | `/horizon-topic edit Tech: also include Nvidia GTC` | Changes a definition (re-researches that topic) or a name/colour/icon/visibility, and deploys. |
 | `/horizon-topic remove Elections` | Deletes a category and its events (asks you first), and deploys. |

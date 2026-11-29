@@ -13,7 +13,7 @@ const errs = [];
 p.on('pageerror', (e) => errs.push(e.message));
 const iso = (n) => new Date(Date.now() + n * 864e5).toISOString();
 await p.route('**/data/changes.json', (r) => r.fulfill({ json: { changes: [
-  { at: iso(-1), topicId: 'f1', eventId: 'f1--las-vegas--2027', title: 'Las Vegas Grand Prix', type: 'moved', from: '2027-11-19', to: '2027-11-20' },
+  { at: iso(-1), topicId: 'sports', eventId: 'sports--las-vegas--2027', title: 'Las Vegas Grand Prix', type: 'moved', from: '2027-11-19', to: '2027-11-20' },
   { at: iso(-2), topicId: 'sports', eventId: 'x', title: 'Gone Open', type: 'removed', from: '2027-02-01' },
 ] } }));
 await p.goto(base + '/', { waitUntil: 'networkidle' });
@@ -43,9 +43,9 @@ await p.click('[data-mine-toggle]');
 check('Mine filter', (await p.$eval('.chip[data-topic=""] .count', (e) => Number(e.textContent))) === 1);
 await p.click('[data-mine-toggle]');
 
-await p.goto(base + '/#v=calendar&t=f1&d=2027-03-14', { waitUntil: 'networkidle' });
+await p.goto(base + '/#v=calendar&t=sports&d=2027-03-14', { waitUntil: 'networkidle' });
 check('link restores month view', (await p.$eval('.segmented [aria-selected="true"]', (e) => e.dataset.view)) === 'calendar');
-check('link restores topic filter', (await p.$$eval('.chip[aria-pressed="true"]', (e) => e.map((x) => x.dataset.topic))).includes('f1'));
+check('link restores topic filter', (await p.$$eval('.chip[aria-pressed="true"]', (e) => e.map((x) => x.dataset.topic))).includes('sports'));
 check('link restores pinned day', (await p.$('.dp-pinned')) !== null);
 await p.goto(base + '/#e=planning--lgma-conference--2027', { waitUntil: 'networkidle' });
 check('link opens an event', await p.isVisible('#drawer'));

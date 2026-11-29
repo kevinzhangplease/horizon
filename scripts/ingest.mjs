@@ -5,7 +5,7 @@
 //   node scripts/ingest.mjs --rebuild        # re-check saved data and regenerate calendar.ics
 //
 // findings.json looks like:
-//   { "f1": [ { "title": "...", "status": "confirmed|tentative|tbd", "start": "YYYY-MM-DD" | null, ... } ], "tech": [ ... ] }
+//   { "sports": [ { "title": "...", "status": "confirmed|tentative|tbd", "start": "YYYY-MM-DD" | null, ... } ], "tech": [ ... ] }
 // Topics listed in the file are updated; topics not listed are left untouched.
 // --keep-verified: a metadata-only re-save (tags, family info): do not stamp events as freshly verified.
 // --partial: the run only re-checked some events (a quick "soon" update); events it did not mention are left alone.

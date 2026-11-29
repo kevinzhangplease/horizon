@@ -21,7 +21,7 @@ await p.route('**/data/events.json', async (route) => {
     mk('t--adults', 'Test Adults Gala', sat),
     mk('t--later', 'Test Kids Later', day(30), { kids: true }),
     mk('t--game', 'Test Final', day(50), { topicId: 'sports', watch: { text: 'Sportsnet (Canada)', url: 'https://sportsnet.ca' } }),
-    mk('t--past', 'Test Race Done', day(-2), { topicId: 'f1', result: { text: 'Winner: Test Driver', url: null } }),
+    mk('t--past', 'Test Race Done', day(-2), { topicId: 'sports', result: { text: 'Winner: Test Driver', url: null } }),
   );
   await route.fulfill({ json: doc });
 });

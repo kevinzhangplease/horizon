@@ -39,7 +39,7 @@ Only record a date you read on an official page. If the page only says "spring" 
 
 ## Family details, where to watch, results (optional fields)
 - For events in the attend categories (and anything clearly aimed at children), set `kids: true` when it is aimed at kids and families, `cost` ("Free", "From $29" — only what the page states), `ages` ("All ages", "Ages 3 to 10") and `setting` (`indoor`, `outdoor` or `both`). The site uses `kids` for the "This weekend" filter and the Kids badge.
-- For sports, F1, badminton and awards shows, record `watch: { "text": "Sportsnet (Canada)", "url": "…" }` when an official or broadcaster page says where to watch in Canada.
+- For sports (including Formula 1), badminton and awards shows, record `watch: { "text": "Sportsnet (Canada)", "url": "…" }` when an official or broadcaster page says where to watch in Canada.
 - When an update runs, for each event that **finished in the last 7 days**, record `result: { "text": "Winner: …", "url": "…" }` with the headline outcome from an official source. Leave it out if you cannot find one.
 - Mark `annual: true` on events that repeat every year. When such an event ends, the tools automatically create next year's "date not announced" placeholder with this year's dates as the evidence.
 
@@ -60,7 +60,7 @@ The site shows each event's time next to its date, so look for the start time (a
 ## Findings file
 Write one JSON file outside the repo, `/tmp/horizon-findings.json`:
 ```json
-{ "f1": [ { "title": "…", "status": "confirmed", "start": "2027-03-14", "end": null, "sourceUrl": "https://…", "sourceName": "Formula 1", "sourceChecked": true } ],
+{ "sports": [ { "title": "…", "status": "confirmed", "start": "2027-03-14", "end": null, "sourceUrl": "https://…", "sourceName": "Formula 1", "sourceChecked": true } ],
   "tech": [ … ] }
 ```
 Keys are topic ids from `node scripts/topics.mjs list`. List **every** event you want shown for that topic (the tool merges with what is saved).
