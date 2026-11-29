@@ -31,7 +31,7 @@ Derive the headline day from the official dates (for example a tournament that e
 `title` (short, specific, with the edition or year if that is how it is known, e.g. "Monaco Grand Prix", "Super Bowl LXI"), `status`, `start` (YYYY-MM-DD or null), `end` (YYYY-MM-DD or null; last day for multi-day events), `startTime`, `endTime`, `timeZone` (see Times above), `expectedMonth`, `expectedWindow`, `location`, `sourceUrl`, `sourceName` (e.g. "Formula 1"), `sourceChecked` (true only if you opened the page), `notes` (one short sentence or null).
 
 ## Registration and ticket deadlines (always, for events the user attends)
-Categories marked **attend** in `node scripts/topics.mjs list` are ones the user goes to in person (currently Planning, NS events, Metro Events). For **every** event in those categories, look for the dates the user must act on and record them in `related`:
+Categories marked **attend** in `node scripts/topics.mjs list` are ones the user goes to in person (currently Planning, NS events, Metro Events, Entertainment). For **every** event in those categories, look for the dates the user must act on and record them in `related`:
 - registration opens, early-bird / discounted rate ends, registration closes, call for speakers or abstracts closes;
 - for ticketed events: tickets on sale (public and member pre-sale), season or flex packs, timed-entry booking, reservations opening (e.g. Dine Out);
 - hotel-block or room-booking deadlines for conferences out of town.

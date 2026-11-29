@@ -155,7 +155,7 @@ test('data safety: a saved exact time always has a valid zone and matching UTC t
 
 test('different festivals that share generic words are not merged', async () => {
   const { dedupe } = await import('../scripts/lib/merge.mjs');
-  const mk = (title) => ({ topicId: 'film', id: title, title, status: 'tbd', start: null, expectedMonth: '2027-09' });
+  const mk = (title) => ({ topicId: 'entertainment', id: title, title, status: 'tbd', start: null, expectedMonth: '2027-09' });
   const out = dedupe([mk('Toronto International Film Festival 2027'), mk('Vancouver International Film Festival 2027'), mk('Venice Film Festival 2027')]);
   assert.equal(out.length, 3);
   assert.equal(dedupe([mk('Monaco Grand Prix'), mk('Monaco GP 2027')]).length, 1); // real duplicates still collapse

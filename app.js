@@ -626,7 +626,7 @@ function monthPage(list, ym) {
   for (let i = 0; i < weeks * 7; i++) {
     const d = addDays(addDays(first, -startDow), i);
     if (d.slice(0, 7) !== ym) { cells += '<div class="cal-cell out" aria-hidden="true"></div>'; continue; }
-    const evs = eventsOnDay(list, d).sort(byDate);
+    const evs = eventsOnDay(list, d).sort(byDate).sort((a, b) => (b.kind === 'deadline') - (a.kind === 'deadline')); // deadlines first: they need action, so they must not hide under "+N more"
     const lay = layerOn(d);
     const lk = lay.find((x) => x.kind !== 'note')?.kind;
     const cls = ['cal-cell', d === today ? 'today' : '', d < today ? 'past' : '', d === state.calDay ? 'selected' : '', lk ? `lay-${lk}` : ''].join(' ');
