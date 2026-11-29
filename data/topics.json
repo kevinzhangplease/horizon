@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-11-29T04:02:50.206Z",
+  "updatedAt": "2026-11-29T04:21:41.174Z",
   "topics": [
     {
       "id": "sports",
@@ -7,9 +7,9 @@
       "color": "#009E73",
       "icon": "trophy",
       "enabled": true,
-      "rules": "Championship rounds only, shown as key days. North American pro: the Super Bowl (game day), the NBA Finals, Stanley Cup Final and World Series (Game 1 of each). Soccer finals: the FIFA World Cup (men's and women's), UEFA Champions League, MLS Cup, Concacaf Gold Cup and Concacaf Nations League Finals (match day). Racquet sports, finals weekend only with the full dates in the notes: badminton (BWF Super 1000 events: All England, Indonesia, China, Malaysia and Denmark Opens; the World Tour Finals; the World Championships; Thomas, Uber and Sudirman Cups; the Olympics) and tennis (the four Grand Slams, ATP and WTA Finals, Davis Cup Finals, Billie Jean King Cup Finals). Cycling: the Tour de France final stage only. Formula 1: every World Championship Grand Prix, shown as the Sunday race day only, as a single date (add the race start time if the official schedule gives it; not practice, qualifying or sprint days). Olympic Games (Summer and Winter): the opening ceremony day and the closing ceremony day. Swimming: the World Aquatics Championships (final day) and the Olympic swimming finals. Athletics: World Athletics Championships final weekend, the Diamond League Final, and the World Marathon Majors (race day).",
+      "rules": "Championship rounds only, shown as key days. North American pro: the Super Bowl (game day), the NBA Finals, Stanley Cup Final and World Series (Game 1 of each). Soccer finals: the FIFA World Cup (men's and women's), UEFA Champions League, MLS Cup, Concacaf Gold Cup and Concacaf Nations League Finals (match day). Racquet sports, finals weekend only with the full dates in the notes: badminton (BWF Super 1000 events: All England, Indonesia, China, Malaysia and Denmark Opens; the World Tour Finals; the World Championships; Thomas, Uber and Sudirman Cups; the Olympics) and tennis (the four Grand Slams, ATP and WTA Finals, Davis Cup Finals, Billie Jean King Cup Finals). Cycling: the Tour de France final stage only. Formula 1: every World Championship Grand Prix, shown as the Sunday race day only, as a single date (add the race start time if the official schedule gives it; not practice, qualifying or sprint days). Olympic Games (Summer and Winter): the opening ceremony day and the closing ceremony day. Swimming: the World Aquatics Championships (final day) and the Olympic swimming finals. Athletics: World Athletics Championships final weekend, the Diamond League Final, and the World Marathon Majors (race day). Every tournament or competition: show only its finals day(s), never the whole event.",
       "ignore": "Regular season, earlier rounds, playoff games other than those named, all-star games, drafts, trades, other leagues. Soccer: anything before the final (groups, semi-finals). Badminton below Super 1000, ATP and WTA events below Grand Slam and Finals level, junior, para and exhibition events. All cycling except the Tour de France final stage, one-day classics, other athletics meets, player news. Formula 1 pre-season testing, car launches, practice/qualifying/sprint sessions as separate events, F2/F3/F1 Academy, driver or team news. Swimming and Olympic heats, qualifying rounds and trials.",
-      "updatedAt": "2026-11-29T04:02:50.155Z"
+      "updatedAt": "2026-11-29T04:21:41.025Z"
     },
     {
       "id": "tech",
@@ -58,9 +58,9 @@
       "color": "#E69F00",
       "icon": "gamepad",
       "enabled": true,
-      "rules": "Premier StarCraft II and StarCraft: Brood War tournaments, offline finals and official franchise announcements, including GSL, GSTL, RSL, HomeStory Cup, ASL, Blizzard Classic Cup and BlizzCon (show only the finals day or finals weekend; for BlizzCon the event dates). Chess: the World Chess Championship match (show its start day), the Candidates Tournament, the Chess World Cup, Tata Steel Chess, Norway Chess and the Grand Chess Tour finals (show the final round day).",
+      "rules": "Premier StarCraft II and StarCraft: Brood War tournaments, offline finals and official franchise announcements, including GSL, GSTL, RSL, HomeStory Cup, ASL, Blizzard Classic Cup and BlizzCon (show only the finals day or finals weekend; for BlizzCon the event dates). Chess: the World Chess Championship match (show its start day), the Candidates Tournament, the Chess World Cup, Tata Steel Chess, Norway Chess and the Grand Chess Tour finals (show the final round day). Every tournament or competition: show only its finals day(s) (for a chess match, the final scheduled game and any tiebreak day; for a tournament, its final round day), never the whole event; put the full span in the notes.",
       "ignore": "Qualifiers, group stages and early rounds, minor community cups and online blitz events, patch notes, player transfers and news.",
-      "updatedAt": "2026-11-29T04:02:49.906Z"
+      "updatedAt": "2026-11-29T04:21:41.075Z"
     },
     {
       "id": "ns-events",
@@ -101,9 +101,9 @@
       "icon": "film",
       "enabled": true,
       "attend": true,
-      "rules": "Major film festivals, local screenings, awards-season milestones and theatrical release windows: Sundance, Cannes, Venice, TIFF, VIFF, the Golden Globes, BAFTAs and the Academy Awards. Music: the Grammy Awards, Juno Awards, the Eurovision final, Coachella, and the biggest concert tours' Vancouver dates at BC Place and Rogers Arena (show the concert day and the ticket on-sale date). Show the whole festival with its full dates; for an awards show the ceremony day; for a release or concert its date.",
+      "rules": "Major film festivals, local screenings, awards-season milestones and theatrical release windows: Sundance, Cannes, Venice, TIFF, VIFF, the Golden Globes, BAFTAs and the Academy Awards. Music: the Grammy Awards, Juno Awards, the Eurovision final, Coachella, and the biggest concert tours' Vancouver dates at BC Place and Rogers Arena (show the concert day and the ticket on-sale date). Show the whole festival with its full dates; for an awards show the ceremony day; for a release or concert its date. Competitions (such as Eurovision): show only the final or ceremony day, never the whole contest.",
       "ignore": "Minor festivals, trailers and casting news, streaming-only releases, small local gigs, box-office and chart results.",
-      "updatedAt": "2026-11-29T04:02:50.011Z"
+      "updatedAt": "2026-11-29T04:21:41.173Z"
     },
     {
       "id": "economy",
@@ -131,9 +131,9 @@
       "color": "#0072B2",
       "icon": "flag",
       "enabled": true,
-      "rules": "Auto shows and major car-world events: the international and local auto shows (Detroit, Paris Motor Show, Vancouver International Auto Show, LA Auto Show), Goodwood Festival of Speed, Monterey Car Week and the Pebble Beach Concours, plus major motorsport other than F1: the Indianapolis 500, Daytona 500 and 24 Hours of Le Mans. Show the race day, or the full official dates of a show.",
+      "rules": "Auto shows and major car-world events: the international and local auto shows (Detroit, Paris Motor Show, Vancouver International Auto Show, LA Auto Show), Goodwood Festival of Speed, Monterey Car Week and the Pebble Beach Concours, plus major motorsport other than F1: the Indianapolis 500, Daytona 500 and 24 Hours of Le Mans. Show the race day, or the full official dates of a show. Competitions (races): show only the race or finals day(s), never the whole event week.",
       "ignore": "Formula 1 (tracked under Sports), new-model press releases, dealership events, other racing series.",
-      "updatedAt": "2026-11-29T04:02:49.959Z"
+      "updatedAt": "2026-11-29T04:21:41.127Z"
     },
     {
       "id": "ai",

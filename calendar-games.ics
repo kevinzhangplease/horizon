@@ -8,36 +8,38 @@ REFRESH-INTERVAL;VALUE=DURATION:PT12H
 X-PUBLISHED-TTL:PT12H
 BEGIN:VEVENT
 UID:games--fide-world-championship-match-gukesh-vs-sindarov--2026@horizon
-DTSTAMP:20261129T040659Z
-DTSTART;VALUE=DATE:20261125
-DTEND;VALUE=DATE:20261216
+DTSTAMP:20261129T042141Z
+DTSTART;VALUE=DATE:20261211
+DTEND;VALUE=DATE:20261213
 SUMMARY:FIDE World Championship Match 2026 (Gukesh vs Sindarov) · Games - 
  Chess
 LOCATION:Geneva\, Switzerland
-DESCRIPTION:Under way. FIDE's announcement says 25 Nov to 15 Dec\; other FI
- DE and press pages quote 22 Nov (opening) and 12 Dec (tiebreaks)\, so the 
- final day may be earlier if the match is decided sooner.\nSource: https://
- www.fide.com/geneva-to-host-fide-world-championship-match-2026/
-URL:https://www.fide.com/geneva-to-host-fide-world-championship-match-2026/
+DESCRIPTION:Final scheduled game on 11 Dec\; tiebreaks on 12 Dec if the mat
+ ch is level. The match runs 22 Nov to 12 Dec 2026 (opening ceremony 22 Nov
+ \, first game 24 Nov).\nSource: https://www.fide.com/salesforce-fide-world
+ -championship-match-2026-schedule-format-and-prize-fund-confirmed/
+URL:https://www.fide.com/salesforce-fide-world-championship-match-2026-sche
+ dule-format-and-prize-fund-confirmed/
 STATUS:CONFIRMED
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:games--tata-steel-chess-tournament--2027@horizon
-DTSTAMP:20261129T040659Z
-DTSTART;VALUE=DATE:20270115
+DTSTAMP:20261129T042141Z
+DTSTART;VALUE=DATE:20270131
 DTEND;VALUE=DATE:20270201
 SUMMARY:Tata Steel Chess Tournament 2027 · Games - Chess
 LOCATION:Wijk aan Zee\, Netherlands
-DESCRIPTION:89th edition\, Masters and Challengers sections.\nSource: https
- ://tatasteelchess.com/en
+DESCRIPTION:Final day of the tournament. The 89th edition runs 15 to 31 Jan
+  2027 (Masters and Challengers sections).\nSource: https://tatasteelchess.
+ com/en
 URL:https://tatasteelchess.com/en
 STATUS:CONFIRMED
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:games--chess-tour-finals--2027@horizon
-DTSTAMP:20261129T040659Z
+DTSTAMP:20261129T042141Z
 DTSTART;VALUE=DATE:20271004
 DTEND;VALUE=DATE:20271005
 SUMMARY:Grand Chess Tour Finals 2027 · Games - Chess
