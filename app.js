@@ -405,7 +405,7 @@ function row(e, { showRelative = true } = {}) {
   if (e.cost) extras.push({ cls: 'cost-meta', html: esc(e.cost), phone: true });
   if (off) extras.push({ cls: 'off-meta', html: esc(off.kind === 'break' ? 'School break' : off.kind === 'pd' ? 'No school' : off.label), phone: true });
   if (dl) extras.push({ cls: 'dl-meta', html: `${esc(dl.label)} ${esc(fmt(dl.date, { month: 'short', day: 'numeric' }))}`, phone: true });
-  const meta = [`<span class="cat" title="${esc(catLabel(t.name, e.sub))}">${ticon(t)}<span class="cat-name">${esc(catLabel(t.name, e.sub))}</span></span>`];
+  const meta = [`<span class="cat" title="${esc(catLabel(t.name, e.sub))}">${ticon(t)}<span class="cat-text"><span class="cat-name">${esc(t.name)}${e.sub ? ' - ' : ''}</span>${e.sub ? `<span class="cat-sub">${esc(e.sub)}</span>` : ''}</span></span>`];
   meta.push(e.location ? `<span class="loc">${esc(e.location)}</span>` : '<span class="loc loc-tbd">Location TBD</span>');
   if (e.result && e.start && lastDayOf(e) < today) meta.unshift(`<span class="result-meta">Result: ${esc(e.result.text)}</span>`);
   for (const x of extras) meta.push(`<span class="${x.cls} desk-only">${x.html}</span>`);
@@ -635,7 +635,7 @@ function monthPage(list, ym) {
     const more = evs.length > MAX_BLOCKS ? `<span class="more">+${evs.length - shown.length} more</span>` : '';
     const dots = evs.length ? `<span class="cal-dots">${evs.slice(0, 4).map((e) => ticon(topicOf(e))).join('')}</span>` : '';
     cells += `<div class="${cls}" data-day="${d}" role="button" tabindex="0" aria-label="${esc(fmt(d, { weekday: 'long', month: 'long', day: 'numeric' }))}${evs.length ? `, ${evs.length} event${evs.length > 1 ? 's' : ''}` : ''}">
-      <span class="cal-num">${Number(d.slice(8))}${lay.length ? `<span class="cal-lay" title="${esc(lay.map((x) => x.label).join(' · '))}">${esc(lay[0].label.replace(/: no school| \(Pro-D\)/, '').slice(0, 18))}</span>` : ''}</span><span class="cal-evs" data-n="${shown.length}">${blocks}${more}</span>${dots}</div>`;
+      <span class="cal-num">${Number(d.slice(8))}</span>${lay.length ? `<span class="cal-lay" title="${esc(lay.map((x) => x.label).join(' · '))}">${esc(lay[0].label.replace(/: no school| \(Pro-D\)/, ''))}</span>` : ''}<span class="cal-evs" data-n="${shown.length}">${blocks}${more}</span>${dots}</div>`;
   }
   return `<section class="cal-page" data-ym="${ym}" aria-label="${esc(monthName(ym))}">
     <div class="cal-dows">${dows}</div><div class="cal-grid" style="--rows:${weeks}">${cells}</div></section>`;

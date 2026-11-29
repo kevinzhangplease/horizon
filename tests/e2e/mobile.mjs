@@ -40,8 +40,8 @@ check('title gets the full right-hand width', rowInfo.titleW >= rowInfo.rowW - 8
 check('title, category line and tags are stacked in that order', rowInfo.order && rowInfo.sameLeft);
 check('TBD is not repeated in the tags', await p.evaluate(() => ![...document.querySelectorAll('.row')].some((r) => r.querySelector('.datebox .day.small') && /\bTBD\b/.test(r.querySelector('.row-end')?.textContent || ''))));
 
-const gap = await p.evaluate(() => { const r = [...document.querySelectorAll('.row')].find((x) => x.querySelector('.row-meta .loc:not(.loc-tbd)')).querySelector('.row-meta'); return r.querySelector('.loc').getBoundingClientRect().left - r.querySelector('.ticon svg').getBoundingClientRect().right; });
-check('category icon sits close to the location', gap <= 7, `(${Math.round(gap)}px)`);
+const gap = await p.evaluate(() => { const r = [...document.querySelectorAll('.row')].find((x) => x.querySelector('.row-meta .loc:not(.loc-tbd)') && !x.querySelector('.cat-sub')).querySelector('.row-meta'); return r.querySelector('.loc').getBoundingClientRect().left - r.querySelector('.ticon svg').getBoundingClientRect().right; });
+check('category icon sits close to the location (rows without a sub-category)', gap <= 7, `(${Math.round(gap)}px)`);
 check('events without a place say "Location TBD"', await p.evaluate(() => [...document.querySelectorAll('.row')].some((r) => r.querySelector('.row-meta .loc-tbd')?.textContent === 'Location TBD')));
 await p.evaluate(() => { document.querySelector('.chips-scroll').scrollLeft = 600; });
 await p.waitForTimeout(200);

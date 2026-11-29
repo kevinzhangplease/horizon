@@ -682,7 +682,7 @@ html.mobile .drawer > .two .btn { min-height: 44px; justify-content: center; }
 .cal-cell.lay-holiday { background: color-mix(in srgb, #DC2626 7%, var(--surface)); }
 .cal-cell.lay-break { background: color-mix(in srgb, #16A34A 8%, var(--surface)); }
 .cal-cell.lay-pd { background: color-mix(in srgb, #2563EB 7%, var(--surface)); }
-.cal-lay { display: block; font-size: 9.5px; font-weight: 600; line-height: 1.15; color: var(--muted); margin-top: 1px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 100%; }
+.cal-lay { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; font-size: 10px; font-weight: 600; line-height: 1.2; color: var(--muted); overflow: hidden; align-self: stretch; text-align: left; overflow-wrap: anywhere; }
 .y-day.lay-holiday { background: color-mix(in srgb, #DC2626 12%, transparent); }
 .y-day.lay-break { background: color-mix(in srgb, #16A34A 14%, transparent); }
 .y-day.lay-pd { background: color-mix(in srgb, #2563EB 12%, transparent); }
@@ -765,7 +765,9 @@ html.mobile .np-grid { margin-left: -10px; margin-right: -10px; padding-left: 10
 html.mobile .datebox { align-self: center; padding-top: 0; }
 html.mobile .row-meta .cat-name { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 html.mobile .row-meta .cat { gap: 0; }
+html.mobile .row-meta .cat:has(.cat-sub) { gap: 6px; }
 html.mobile .row-meta .cat + *::before { content: none; }
+html.mobile .row-meta .cat:has(.cat-sub) + *::before { content: "·"; }
 html.mobile .row-meta .cat { margin-right: 0; }
 
 /* cards for today are highlighted, finished ones are greyed out */
