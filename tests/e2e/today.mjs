@@ -7,7 +7,7 @@ const check = (name, ok, extra = '') => { console.log(`${ok ? 'PASS' : 'FAIL'}  
 
 const b = await chromium.launch();
 const errs = [];
-const day = (n) => new Date(Date.now() + n * 864e5).toISOString().slice(0, 10);
+const day = (n) => new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Vancouver' }).format(new Date(Date.now() + n * 864e5)); // the site's own "today" is Vancouver time
 for (const [label, ctxOpts] of [['desktop', { viewport: { width: 1440, height: 900 } }], ['phone', { ...devices['Pixel 7'] }]]) {
   const ctx = await b.newContext(ctxOpts);
   const p = await ctx.newPage();

@@ -9,8 +9,8 @@ const b = await chromium.launch();
 const p = await b.newPage({ viewport: { width: 1440, height: 900 } });
 const errs = [];
 p.on('pageerror', (e) => errs.push(e.message));
-const day = (n) => new Date(Date.now() + n * 864e5).toISOString().slice(0, 10);
-const dow = new Date().getUTCDay();
+const day = (n) => new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Vancouver' }).format(new Date(Date.now() + n * 864e5)); // the site's own "today" is Vancouver time
+const dow = new Date(day(0) + 'T12:00:00Z').getUTCDay();
 const toFri = dow === 0 ? -2 : dow === 6 ? -1 : (5 - dow + 7) % 7;
 const sat = day(toFri + 1); // this weekend's Saturday
 await p.route('**/data/events.json', async (route) => {

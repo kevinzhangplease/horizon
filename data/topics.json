@@ -1,15 +1,15 @@
 {
-  "updatedAt": "2026-11-28T20:05:32.899Z",
+  "updatedAt": "2026-11-29T02:44:54.830Z",
   "topics": [
     {
-      "id": "bwf",
-      "name": "BWF",
+      "id": "racquet",
+      "name": "Racquet",
       "color": "#0072B2",
-      "icon": "shuttlecock",
+      "icon": "tennis",
       "enabled": true,
-      "rules": "BWF World Tour Super 1000 tournaments (All England Open, Indonesia Open, China Open, Malaysia Open, Denmark Open), the BWF World Tour Finals, the BWF World Championships, and the major team championships (Thomas Cup, Uber Cup, Sudirman Cup). Include badminton at the Olympic Games if it falls in the window. Show ONLY the finals weekend (Saturday and Sunday) of each event, not the whole tournament; put the full tournament dates in the notes.",
-      "ignore": "Super 750, Super 500, Super 300 and lower tournaments, junior and para events, continental championships, individual match schedules, player news.",
-      "updatedAt": "2026-11-28T15:52:03.378Z"
+      "rules": "Major racquet-sport events. Badminton: BWF World Tour Super 1000 tournaments (All England Open, Indonesia Open, China Open, Malaysia Open, Denmark Open), the BWF World Tour Finals, the BWF World Championships, and the team championships (Thomas Cup, Uber Cup, Sudirman Cup), plus badminton at the Olympics if in the window. Tennis: the four Grand Slams (Australian Open, French Open, Wimbledon, US Open), the ATP Finals and WTA Finals, the Davis Cup Finals and Billie Jean King Cup Finals. Show only the finals weekend (or the singles finals days) of each event, not the whole tournament; put the full dates in the notes.",
+      "ignore": "Super 750 and lower badminton tournaments, ATP and WTA events below Grand Slam and Finals level, junior, para and exhibition events, individual match schedules, player news",
+      "updatedAt": "2026-11-29T02:44:54.652Z"
     },
     {
       "id": "f1",
@@ -27,9 +27,9 @@
       "color": "#009E73",
       "icon": "trophy",
       "enabled": true,
-      "rules": "The championship final of the major North American pro leagues only: the Super Bowl (NFL), the NBA Finals, the Stanley Cup Final (NHL), and the World Series (MLB). Show only each final's start: the game day for the Super Bowl, and Game 1 for the three series, not the whole series window. Also international soccer, finals ONLY: major global and continental national-team and club finals beyond MLS, including the FIFA Women's World Cup, Concacaf Gold Cup, Concacaf Nations League Finals, and UEFA Champions League Final; show the final's match day.",
-      "ignore": "Regular season, earlier playoff rounds, conference and league championship series, drafts, all-star games, trades, other leagues, and for soccer anything before the final (group stages, semi-finals) and MLS.",
-      "updatedAt": "2026-11-28T19:29:25.852Z"
+      "rules": "The championship final of the major North American pro leagues only: the Super Bowl (NFL), the NBA Finals, the Stanley Cup Final (NHL), and the World Series (MLB). Show only each final's start: the game day for the Super Bowl, and Game 1 for the three series, not the whole series window. Also international soccer, finals ONLY: major global and continental national-team and club finals beyond MLS, including the FIFA Women's World Cup, Concacaf Gold Cup, Concacaf Nations League Finals, and UEFA Champions League Final; show the final's match day. Also cycling and athletics, key days only: the final stage day of the Tour de France, Giro d'Italia and Vuelta a España, the UCI Road World Championships road race days, the World Athletics Championships (show the final weekend), the Diamond League Final, and the six World Marathon Majors (race day).",
+      "ignore": "Regular season, earlier playoff rounds, conference and league championship series, drafts, all-star games, trades, other leagues, and for soccer anything before the final (group stages, semi-finals) and MLS. Individual stages other than the final stage, one-day classics, other athletics meets.",
+      "updatedAt": "2026-11-29T02:44:54.829Z"
     },
     {
       "id": "tech",
@@ -37,9 +37,9 @@
       "color": "#7B3FA0",
       "icon": "chip",
       "enabled": true,
-      "rules": "Major flagship AI keynotes, frontier model launches, and developer conferences—including Google I/O, NVIDIA GTC, AI Engineer World's Fair, GitHub Universe, AWS re:Invent. Show only the headline day(s): the main keynote day where the official schedule names it, otherwise the main conference days (not pre-conference workshops, training or side events). List a frontier model launch only if an official launch event or date has been announced.",
-      "ignore": "Earnings calls, minor product releases, software updates, rumours without an announced event, consumer-electronics and telecom trade shows (such as CES and MWC).",
-      "updatedAt": "2026-11-28T16:17:11.367Z"
+      "rules": "Major flagship AI keynotes, frontier model launches, and developer conferences—including Google I/O, NVIDIA GTC, AI Engineer World's Fair, GitHub Universe, AWS re:Invent. Show only the headline day(s): the main keynote day where the official schedule names it, otherwise the main conference days (not pre-conference workshops, training or side events). List a frontier model launch only if an official launch event or date has been announced. Also consumer tech: major consumer-technology launch events and trade shows, including Apple's September iPhone event and WWDC, Samsung Unpacked, the Google Pixel launch, CES, Computex and Mobile World Congress. Show the keynote or launch day where announced, otherwise the main show days.",
+      "ignore": "Earnings calls, minor product releases, software updates, rumours without an announced event.",
+      "updatedAt": "2026-11-29T02:44:54.703Z"
     },
     {
       "id": "elections",
@@ -123,6 +123,26 @@
       "rules": "Major international film festivals, local screenings and awards-season milestones: Sundance, Cannes, Venice, the Toronto International Film Festival (TIFF), the Vancouver International Film Festival (VIFF), the Golden Globes, the BAFTA Film Awards and the Academy Awards, alongside major theatrical release windows. Show the whole festival with its full official dates; for an awards show, the ceremony day; for a release, the release date.",
       "ignore": "Minor festivals, trailers and casting news, small premieres, streaming-only releases, film-school screenings, box-office results.",
       "updatedAt": "2026-11-28T19:29:25.890Z"
+    },
+    {
+      "id": "economy",
+      "name": "Economy",
+      "color": "#0072B2",
+      "icon": "chart",
+      "enabled": true,
+      "rules": "Scheduled Canadian and US economic announcements that move interest rates and household finances: Bank of Canada interest-rate announcements, US Federal Reserve (FOMC) rate decisions, and the federal and BC budget days. Show the announcement day only.",
+      "ignore": "Monthly data releases such as CPI and jobs reports, other central banks, forecasts and commentary",
+      "updatedAt": "2026-11-29T02:44:54.744Z"
+    },
+    {
+      "id": "money",
+      "name": "Money",
+      "color": "#D55E00",
+      "icon": "calendar",
+      "enabled": true,
+      "rules": "Canadian and BC tax and household-money deadlines: the personal income tax filing and payment deadline, the RRSP contribution deadline, tax instalment due dates, T4 and T5 slip deadlines, BC property tax due date, the BC Home Owner Grant claim deadline, and the BC speculation and vacancy tax declaration deadline. Show the deadline day only.",
+      "ignore": "Monthly benefit payment dates, provincial programs outside BC, tax tips and rule changes",
+      "updatedAt": "2026-11-29T02:44:54.781Z"
     }
   ]
 }

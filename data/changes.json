@@ -1,6 +1,252 @@
 {
-  "updatedAt": "2026-11-28T19:35:22.591Z",
+  "updatedAt": "2026-11-29T02:52:03.701Z",
   "changes": [
+    {
+      "at": "2026-11-29T02:52:03.701Z",
+      "topicId": "sports",
+      "eventId": "sports--uci-road-world-championships-elite-men-s-road-race--2027",
+      "title": "UCI Road World Championships 2027 — elite men's road race",
+      "type": "new",
+      "to": "TBD (2027-08)"
+    },
+    {
+      "at": "2026-11-29T02:51:40.465Z",
+      "topicId": "economy",
+      "type": "new-topic",
+      "title": "18 events added",
+      "count": 18
+    },
+    {
+      "at": "2026-11-29T02:51:40.465Z",
+      "topicId": "money",
+      "type": "new-topic",
+      "title": "10 events added",
+      "count": 10
+    },
+    {
+      "at": "2026-11-29T02:51:35.940Z",
+      "topicId": "racquet",
+      "eventId": "racquet--australian-open-finals-weekend--2027",
+      "title": "Australian Open 2027 — finals weekend",
+      "type": "new",
+      "to": "2027-01-30 to 2027-01-31"
+    },
+    {
+      "at": "2026-11-29T02:51:35.940Z",
+      "topicId": "racquet",
+      "eventId": "racquet--french-open-finals-weekend--2027",
+      "title": "French Open 2027 — finals weekend",
+      "type": "new",
+      "to": "2027-06-05 to 2027-06-06"
+    },
+    {
+      "at": "2026-11-29T02:51:35.940Z",
+      "topicId": "racquet",
+      "eventId": "racquet--wimbledon-finals-weekend--2027",
+      "title": "Wimbledon 2027 — finals weekend",
+      "type": "new",
+      "to": "2027-07-10 to 2027-07-11"
+    },
+    {
+      "at": "2026-11-29T02:51:35.940Z",
+      "topicId": "racquet",
+      "eventId": "racquet--us-open-finals-weekend--2027",
+      "title": "US Open 2027 — finals weekend",
+      "type": "new",
+      "to": "2027-09-11 to 2027-09-12"
+    },
+    {
+      "at": "2026-11-29T02:51:35.940Z",
+      "topicId": "racquet",
+      "eventId": "racquet--atp-finals--2027",
+      "title": "ATP Finals 2027",
+      "type": "new",
+      "to": "TBD (2027-11)"
+    },
+    {
+      "at": "2026-11-29T02:51:35.940Z",
+      "topicId": "racquet",
+      "eventId": "racquet--wta-finals--2027",
+      "title": "WTA Finals 2027",
+      "type": "new",
+      "to": "TBD (2027-11)"
+    },
+    {
+      "at": "2026-11-29T02:51:35.940Z",
+      "topicId": "racquet",
+      "eventId": "racquet--davis-cup-finals--2027",
+      "title": "Davis Cup Finals 2027",
+      "type": "new",
+      "to": "TBD (2027-11)"
+    },
+    {
+      "at": "2026-11-29T02:51:35.940Z",
+      "topicId": "racquet",
+      "eventId": "racquet--billie-jean-king-cup-finals--2027",
+      "title": "Billie Jean King Cup Finals 2027",
+      "type": "new",
+      "to": "TBD (2027-09)"
+    },
+    {
+      "at": "2026-11-29T02:51:35.940Z",
+      "topicId": "tech",
+      "eventId": "tech--ces--2027",
+      "title": "CES 2027",
+      "type": "new",
+      "to": "2027-01-06 to 2027-01-09"
+    },
+    {
+      "at": "2026-11-29T02:51:35.940Z",
+      "topicId": "tech",
+      "eventId": "tech--mwc-barcelona--2027",
+      "title": "MWC Barcelona 2027",
+      "type": "new",
+      "to": "2027-03-01 to 2027-03-04"
+    },
+    {
+      "at": "2026-11-29T02:51:35.940Z",
+      "topicId": "tech",
+      "eventId": "tech--computex--2027",
+      "title": "Computex 2027",
+      "type": "new",
+      "to": "2027-06-01 to 2027-06-04"
+    },
+    {
+      "at": "2026-11-29T02:51:35.940Z",
+      "topicId": "tech",
+      "eventId": "tech--samsung-galaxy-unpacked-winter-launch--2027",
+      "title": "Samsung Galaxy Unpacked (winter launch)",
+      "type": "new",
+      "to": "TBD (2027-02)"
+    },
+    {
+      "at": "2026-11-29T02:51:35.940Z",
+      "topicId": "tech",
+      "eventId": "tech--made-by-google-pixel-launch--2027",
+      "title": "Made by Google (Pixel launch) 2027",
+      "type": "new",
+      "to": "TBD (2027-08)"
+    },
+    {
+      "at": "2026-11-29T02:51:35.940Z",
+      "topicId": "tech",
+      "eventId": "tech--apple-september-iphone--2027",
+      "title": "Apple September iPhone event 2027",
+      "type": "new",
+      "to": "TBD (2027-09)"
+    },
+    {
+      "at": "2026-11-29T02:51:35.940Z",
+      "topicId": "sports",
+      "eventId": "sports--giro-d-italia-final-stage--2027",
+      "title": "Giro d'Italia 2027 — final stage",
+      "type": "new",
+      "to": "2027-05-30"
+    },
+    {
+      "at": "2026-11-29T02:51:35.940Z",
+      "topicId": "sports",
+      "eventId": "sports--tour-de-france-final-stage--2027",
+      "title": "Tour de France 2027 — final stage",
+      "type": "new",
+      "to": "2027-07-25"
+    },
+    {
+      "at": "2026-11-29T02:51:35.940Z",
+      "topicId": "sports",
+      "eventId": "sports--diamond-league-final--2027",
+      "title": "Diamond League Final 2027",
+      "type": "new",
+      "to": "2027-08-25 to 2027-08-26"
+    },
+    {
+      "at": "2026-11-29T02:51:35.940Z",
+      "topicId": "sports",
+      "eventId": "sports--vuelta-espana-final-stage--2027",
+      "title": "Vuelta a España 2027 — final stage",
+      "type": "new",
+      "to": "2027-09-26"
+    },
+    {
+      "at": "2026-11-29T02:51:35.940Z",
+      "topicId": "sports",
+      "eventId": "sports--uci-road-world-championships-elite-women-s-road-race--2027",
+      "title": "UCI Road World Championships 2027 — elite women's road race",
+      "type": "new",
+      "to": "2027-09-05"
+    },
+    {
+      "at": "2026-11-29T02:51:35.940Z",
+      "topicId": "sports",
+      "eventId": "sports--world-athletics-championships-final-weekend--2027",
+      "title": "World Athletics Championships 2027 — final weekend",
+      "type": "new",
+      "to": "2027-09-18 to 2027-09-19"
+    },
+    {
+      "at": "2026-11-29T02:51:35.940Z",
+      "topicId": "sports",
+      "eventId": "sports--tokyo-marathon--2027",
+      "title": "Tokyo Marathon 2027",
+      "type": "new",
+      "to": "2027-03-07"
+    },
+    {
+      "at": "2026-11-29T02:51:35.940Z",
+      "topicId": "sports",
+      "eventId": "sports--boston-marathon--2027",
+      "title": "Boston Marathon 2027",
+      "type": "new",
+      "to": "2027-04-19"
+    },
+    {
+      "at": "2026-11-29T02:51:35.940Z",
+      "topicId": "sports",
+      "eventId": "sports--london-marathon--2027",
+      "title": "London Marathon 2027",
+      "type": "new",
+      "to": "2027-04-24 to 2027-04-25"
+    },
+    {
+      "at": "2026-11-29T02:51:35.940Z",
+      "topicId": "sports",
+      "eventId": "sports--cape-town-marathon--2027",
+      "title": "Cape Town Marathon 2027",
+      "type": "new",
+      "to": "2027-05-22 to 2027-05-23"
+    },
+    {
+      "at": "2026-11-29T02:51:35.940Z",
+      "topicId": "sports",
+      "eventId": "sports--sydney-marathon--2027",
+      "title": "Sydney Marathon 2027",
+      "type": "new",
+      "to": "2027-08-29"
+    },
+    {
+      "at": "2026-11-29T02:51:35.940Z",
+      "topicId": "sports",
+      "eventId": "sports--berlin-marathon--2027",
+      "title": "Berlin Marathon 2027",
+      "type": "new",
+      "to": "2027-09-26"
+    },
+    {
+      "at": "2026-11-29T02:51:35.940Z",
+      "topicId": "sports",
+      "eventId": "sports--chicago-marathon--2027",
+      "title": "Chicago Marathon 2027",
+      "type": "new",
+      "to": "2027-10-10"
+    },
+    {
+      "at": "2026-11-29T02:51:35.940Z",
+      "topicId": "sports",
+      "eventId": "sports--new-york-city-marathon--2027",
+      "title": "New York City Marathon 2027",
+      "type": "new",
+      "to": "2027-11-07"
+    },
     {
       "at": "2026-11-28T19:35:22.591Z",
       "topicId": "ns-events",

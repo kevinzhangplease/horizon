@@ -263,3 +263,12 @@ test('school endpoint returns the parsed days, and an error when the school site
   const html = await run(async () => ({ ok: true, text: async () => '<html>blocked</html>' }));
   assert.equal(html.code, 502, 'a page that is not a calendar is refused');
 });
+
+test('monthly series with similar titles are kept apart', async () => {
+  const { dedupe } = await import('../scripts/lib/merge.mjs');
+  const mk = (title, start) => ({ topicId: 'economy', id: title, title, status: 'confirmed', start, expectedMonth: start.slice(0, 7) });
+  const out = dedupe([mk('Bank of Canada rate decision — January', '2027-01-27'), mk('Bank of Canada rate decision — March', '2027-03-03'), mk('Federal Reserve rate decision — January', '2027-01-27')]);
+  assert.equal(out.length, 3);
+  const race = dedupe([mk("UCI Road World Championships — elite women's road race", '2027-09-05'), mk("UCI Road World Championships — elite men's road race", '2027-08-29')]);
+  assert.equal(race.length, 2);
+});

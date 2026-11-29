@@ -35,10 +35,18 @@ function datesCompatible(a, b) {
   return true;
 }
 
+// words that make two similar titles different events: months (monthly series) and men's / women's versions
+const MONTHS = new Set(['january', 'february', 'march', 'april', 'may', 'june', 'july', 'august', 'september', 'october', 'november', 'december', 'men', 'women', 'mens', 'womens']);
+const monthWords = (title) => new Set(String(title || '').toLowerCase().split(/[^a-z]+/).filter((w) => MONTHS.has(w)));
+
 /** Same real-world event? (titles drift between runs, e.g. "Monaco GP" vs "Monaco Grand Prix 2027") */
 export function sameEvent(a, b) {
   if (a.topicId !== b.topicId) return false;
   if (a.id === b.id) return true;
+  // a series with one entry per month ("… — March" vs "— April") or separate men's and women's races is never the same event
+  const ma = monthWords(a.title);
+  const mb = monthWords(b.title);
+  if (ma.size && mb.size && [...ma].some((m) => !mb.has(m))) return false;
   return jaccard(a.title, b.title) >= 0.6 && datesCompatible(a, b);
 }
 

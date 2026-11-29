@@ -14,7 +14,7 @@ p.on('pageerror', (e) => errs.push(e.message));
 const iso = (n) => new Date(Date.now() + n * 864e5).toISOString();
 await p.route('**/data/changes.json', (r) => r.fulfill({ json: { changes: [
   { at: iso(-1), topicId: 'f1', eventId: 'f1--las-vegas--2027', title: 'Las Vegas Grand Prix', type: 'moved', from: '2027-11-19', to: '2027-11-20' },
-  { at: iso(-2), topicId: 'bwf', eventId: 'x', title: 'Gone Open', type: 'removed', from: '2027-02-01' },
+  { at: iso(-2), topicId: 'racquet', eventId: 'x', title: 'Gone Open', type: 'removed', from: '2027-02-01' },
 ] } }));
 await p.goto(base + '/', { waitUntil: 'networkidle' });
 
@@ -50,7 +50,7 @@ check('link restores pinned day', (await p.$('.dp-pinned')) !== null);
 await p.goto(base + '/#e=planning--lgma-conference--2027', { waitUntil: 'networkidle' });
 check('link opens an event', await p.isVisible('#drawer'));
 check('deadline listed for LGMA', (await p.textContent('#drawer')).includes('Registration opens'));
-await p.goto(base + '/#e=bwf--all-england-open-super-1000--2027', { waitUntil: 'networkidle' });
+await p.goto(base + '/#e=racquet--all-england-open-super-1000--2027', { waitUntil: 'networkidle' });
 check('derived tag shown for BWF finals', (await p.textContent('#drawer')).includes('derived'));
 
 await p.goto(base + '/', { waitUntil: 'networkidle' });
