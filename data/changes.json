@@ -1,6 +1,22 @@
 {
-  "updatedAt": "2026-11-29T03:22:17.796Z",
+  "updatedAt": "2026-11-29T03:40:25.394Z",
   "changes": [
+    {
+      "at": "2026-11-29T03:40:25.394Z",
+      "topicId": "sports",
+      "eventId": "sports--mls-cup--2026",
+      "title": "MLS Cup 2026",
+      "type": "new",
+      "to": "2026-12-18"
+    },
+    {
+      "at": "2026-11-29T03:40:25.394Z",
+      "topicId": "sports",
+      "eventId": "sports--mls-cup--2027",
+      "title": "MLS Cup 2027",
+      "type": "new",
+      "to": "TBD (2027-05)"
+    },
     {
       "at": "2026-11-29T03:22:17.796Z",
       "topicId": "sports",
@@ -57,64 +73,64 @@
     },
     {
       "at": "2026-11-29T02:51:35.940Z",
-      "topicId": "racquet",
-      "eventId": "racquet--australian-open-finals-weekend--2027",
+      "topicId": "sports",
+      "eventId": "sports--australian-open-finals-weekend--2027",
       "title": "Australian Open 2027 — finals weekend",
       "type": "new",
       "to": "2027-01-30 to 2027-01-31"
     },
     {
       "at": "2026-11-29T02:51:35.940Z",
-      "topicId": "racquet",
-      "eventId": "racquet--french-open-finals-weekend--2027",
+      "topicId": "sports",
+      "eventId": "sports--french-open-finals-weekend--2027",
       "title": "French Open 2027 — finals weekend",
       "type": "new",
       "to": "2027-06-05 to 2027-06-06"
     },
     {
       "at": "2026-11-29T02:51:35.940Z",
-      "topicId": "racquet",
-      "eventId": "racquet--wimbledon-finals-weekend--2027",
+      "topicId": "sports",
+      "eventId": "sports--wimbledon-finals-weekend--2027",
       "title": "Wimbledon 2027 — finals weekend",
       "type": "new",
       "to": "2027-07-10 to 2027-07-11"
     },
     {
       "at": "2026-11-29T02:51:35.940Z",
-      "topicId": "racquet",
-      "eventId": "racquet--us-open-finals-weekend--2027",
+      "topicId": "sports",
+      "eventId": "sports--us-open-finals-weekend--2027",
       "title": "US Open 2027 — finals weekend",
       "type": "new",
       "to": "2027-09-11 to 2027-09-12"
     },
     {
       "at": "2026-11-29T02:51:35.940Z",
-      "topicId": "racquet",
-      "eventId": "racquet--atp-finals--2027",
+      "topicId": "sports",
+      "eventId": "sports--atp-finals--2027",
       "title": "ATP Finals 2027",
       "type": "new",
       "to": "TBD (2027-11)"
     },
     {
       "at": "2026-11-29T02:51:35.940Z",
-      "topicId": "racquet",
-      "eventId": "racquet--wta-finals--2027",
+      "topicId": "sports",
+      "eventId": "sports--wta-finals--2027",
       "title": "WTA Finals 2027",
       "type": "new",
       "to": "TBD (2027-11)"
     },
     {
       "at": "2026-11-29T02:51:35.940Z",
-      "topicId": "racquet",
-      "eventId": "racquet--davis-cup-finals--2027",
+      "topicId": "sports",
+      "eventId": "sports--davis-cup-finals--2027",
       "title": "Davis Cup Finals 2027",
       "type": "new",
       "to": "TBD (2027-11)"
     },
     {
       "at": "2026-11-29T02:51:35.940Z",
-      "topicId": "racquet",
-      "eventId": "racquet--billie-jean-king-cup-finals--2027",
+      "topicId": "sports",
+      "eventId": "sports--billie-jean-king-cup-finals--2027",
       "title": "Billie Jean King Cup Finals 2027",
       "type": "new",
       "to": "TBD (2027-09)"

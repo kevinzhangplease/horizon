@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-29T03:22:17.796Z",
+  "generatedAt": "2026-11-29T03:40:25.394Z",
   "window": {
     "start": "2026-11-28",
     "end": "2027-11-28"
@@ -42,9 +42,9 @@
       "lastFull": null
     },
     "sports": {
-      "lastSuccess": "2026-11-29T03:22:17.796Z",
+      "lastSuccess": "2026-11-29T03:40:25.394Z",
       "lastError": null,
-      "count": 19,
+      "count": 37,
       "lastFull": "2026-11-29T03:22:17.796Z"
     },
     "ns-events": {
@@ -70,12 +70,6 @@
       "lastFull": "2026-11-28T19:35:22.474Z",
       "lastError": null,
       "count": 12
-    },
-    "racquet": {
-      "lastSuccess": "2026-11-29T02:51:35.940Z",
-      "lastError": null,
-      "count": 16,
-      "lastFull": null
     },
     "economy": {
       "lastSuccess": "2026-11-29T02:51:40.465Z",
@@ -340,8 +334,8 @@
       "missedRuns": 0
     },
     {
-      "id": "racquet--world-tour-finals--2026",
-      "topicId": "racquet",
+      "id": "sports--world-tour-finals--2026",
+      "topicId": "sports",
       "title": "BWF World Tour Finals 2026",
       "status": "confirmed",
       "start": "2026-12-12",
@@ -379,6 +373,26 @@
       "lastSeen": "2026-11-29T02:51:40.465Z",
       "missedRuns": 0,
       "verifiedAt": null
+    },
+    {
+      "id": "sports--mls-cup--2026",
+      "topicId": "sports",
+      "title": "MLS Cup 2026",
+      "status": "confirmed",
+      "start": "2026-12-18",
+      "end": null,
+      "timeUtc": null,
+      "expectedMonth": "2026-12",
+      "windowLabel": null,
+      "location": "Hosted by the finalist with the better regular-season record",
+      "sourceUrl": "https://www.mlssoccer.com/news/audi-2026-mls-cup-playoffs-key-dates-schedule-information",
+      "sourceName": "MLS",
+      "notes": "Friday primetime final. The last MLS Cup in December before the league moves to a summer-spring calendar.",
+      "annual": true,
+      "verifiedAt": "2026-11-29T03:40:25.394Z",
+      "firstSeen": "2026-11-29T03:40:25.394Z",
+      "lastSeen": "2026-11-29T03:40:25.394Z",
+      "missedRuns": 0
     },
     {
       "id": "ns-events--deep-cove-bonfire-carol-ships--2026",
@@ -505,8 +519,8 @@
       "missedRuns": 0
     },
     {
-      "id": "racquet--australian-open-finals-weekend--2027",
-      "topicId": "racquet",
+      "id": "sports--australian-open-finals-weekend--2027",
+      "topicId": "sports",
       "title": "Australian Open 2027 — finals weekend",
       "status": "confirmed",
       "start": "2027-01-30",
@@ -525,8 +539,8 @@
       "missedRuns": 0
     },
     {
-      "id": "racquet--malaysia-open-super-1000--2027",
-      "topicId": "racquet",
+      "id": "sports--malaysia-open-super-1000--2027",
+      "topicId": "sports",
       "title": "Malaysia Open (Super 1000)",
       "status": "confirmed",
       "start": "2027-01-30",
@@ -799,8 +813,8 @@
       "missedRuns": 0
     },
     {
-      "id": "racquet--all-england-open-super-1000--2027",
-      "topicId": "racquet",
+      "id": "sports--all-england-open-super-1000--2027",
+      "topicId": "sports",
       "title": "All England Open (Super 1000)",
       "status": "confirmed",
       "start": "2027-03-13",
@@ -1219,8 +1233,8 @@
       "verifiedAt": null
     },
     {
-      "id": "racquet--sudirman-cup--2027",
-      "topicId": "racquet",
+      "id": "sports--sudirman-cup--2027",
+      "topicId": "sports",
       "title": "Sudirman Cup",
       "status": "confirmed",
       "start": "2027-05-01",
@@ -1418,6 +1432,27 @@
       "verifiedAt": null
     },
     {
+      "id": "sports--mls-cup--2027",
+      "topicId": "sports",
+      "title": "MLS Cup 2027",
+      "status": "tbd",
+      "start": null,
+      "end": null,
+      "timeUtc": null,
+      "expectedMonth": "2027-05",
+      "windowLabel": "Memorial Day weekend (29–31 May); exact day not announced",
+      "location": null,
+      "sourceUrl": "https://www.mlssoccer.com/news/2027-mls-sprint-season-schedule-unveiled",
+      "sourceName": "MLS",
+      "notes": null,
+      "annual": true,
+      "expectedBasis": "MLS: the 2027 Sprint Season regular season runs 19 February–8 May, and MLS Cup is set for Memorial Day weekend in May",
+      "firstSeen": "2026-11-29T03:40:25.394Z",
+      "lastSeen": "2026-11-29T03:40:25.394Z",
+      "missedRuns": 0,
+      "verifiedAt": null
+    },
+    {
       "id": "ns-events--shipyards-night-market--2027",
       "topicId": "ns-events",
       "title": "Shipyards Night Market",
@@ -1481,8 +1516,8 @@
       "missedRuns": 0
     },
     {
-      "id": "racquet--french-open-finals-weekend--2027",
-      "topicId": "racquet",
+      "id": "sports--french-open-finals-weekend--2027",
+      "topicId": "sports",
       "title": "French Open 2027 — finals weekend",
       "status": "confirmed",
       "start": "2027-06-05",
@@ -1502,8 +1537,8 @@
       "missedRuns": 0
     },
     {
-      "id": "racquet--indonesia-open-super-1000--2027",
-      "topicId": "racquet",
+      "id": "sports--indonesia-open-super-1000--2027",
+      "topicId": "sports",
       "title": "Indonesia Open (Super 1000)",
       "status": "confirmed",
       "start": "2027-06-05",
@@ -1906,8 +1941,8 @@
       "missedRuns": 0
     },
     {
-      "id": "racquet--wimbledon-finals-weekend--2027",
-      "topicId": "racquet",
+      "id": "sports--wimbledon-finals-weekend--2027",
+      "topicId": "sports",
       "title": "Wimbledon 2027 — finals weekend",
       "status": "tentative",
       "start": "2027-07-10",
@@ -2303,8 +2338,8 @@
       "verifiedAt": null
     },
     {
-      "id": "racquet--world-championships--2027",
-      "topicId": "racquet",
+      "id": "sports--world-championships--2027",
+      "topicId": "sports",
       "title": "BWF World Championships",
       "status": "tbd",
       "start": null,
@@ -2430,8 +2465,8 @@
       "missedRuns": 0
     },
     {
-      "id": "racquet--china-open-super-1000--2027",
-      "topicId": "racquet",
+      "id": "sports--china-open-super-1000--2027",
+      "topicId": "sports",
       "title": "China Open (Super 1000)",
       "status": "confirmed",
       "start": "2027-09-11",
@@ -2451,8 +2486,8 @@
       "missedRuns": 0
     },
     {
-      "id": "racquet--us-open-finals-weekend--2027",
-      "topicId": "racquet",
+      "id": "sports--us-open-finals-weekend--2027",
+      "topicId": "sports",
       "title": "US Open 2027 — finals weekend",
       "status": "tentative",
       "start": "2027-09-11",
@@ -2647,8 +2682,8 @@
       "verifiedAt": null
     },
     {
-      "id": "racquet--billie-jean-king-cup-finals--2027",
-      "topicId": "racquet",
+      "id": "sports--billie-jean-king-cup-finals--2027",
+      "topicId": "sports",
       "title": "Billie Jean King Cup Finals 2027",
       "status": "tbd",
       "start": null,
@@ -2811,8 +2846,8 @@
       "missedRuns": 0
     },
     {
-      "id": "racquet--denmark-open-super-1000--2027",
-      "topicId": "racquet",
+      "id": "sports--denmark-open-super-1000--2027",
+      "topicId": "sports",
       "title": "Denmark Open (Super 1000)",
       "status": "confirmed",
       "start": "2027-10-23",
@@ -3056,8 +3091,8 @@
       "missedRuns": 0
     },
     {
-      "id": "racquet--atp-finals--2027",
-      "topicId": "racquet",
+      "id": "sports--atp-finals--2027",
+      "topicId": "sports",
       "title": "ATP Finals 2027",
       "status": "tbd",
       "start": null,
@@ -3077,8 +3112,8 @@
       "verifiedAt": null
     },
     {
-      "id": "racquet--davis-cup-finals--2027",
-      "topicId": "racquet",
+      "id": "sports--davis-cup-finals--2027",
+      "topicId": "sports",
       "title": "Davis Cup Finals 2027",
       "status": "tbd",
       "start": null,
@@ -3140,8 +3175,8 @@
       "verifiedAt": null
     },
     {
-      "id": "racquet--wta-finals--2027",
-      "topicId": "racquet",
+      "id": "sports--wta-finals--2027",
+      "topicId": "sports",
       "title": "WTA Finals 2027",
       "status": "tbd",
       "start": null,

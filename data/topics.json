@@ -1,16 +1,6 @@
 {
-  "updatedAt": "2026-11-29T03:22:17.636Z",
+  "updatedAt": "2026-11-29T03:40:19.841Z",
   "topics": [
-    {
-      "id": "racquet",
-      "name": "Racquet",
-      "color": "#0072B2",
-      "icon": "tennis",
-      "enabled": true,
-      "rules": "Major racquet-sport events. Badminton: BWF World Tour Super 1000 tournaments (All England Open, Indonesia Open, China Open, Malaysia Open, Denmark Open), the BWF World Tour Finals, the BWF World Championships, and the team championships (Thomas Cup, Uber Cup, Sudirman Cup), plus badminton at the Olympics if in the window. Tennis: the four Grand Slams (Australian Open, French Open, Wimbledon, US Open), the ATP Finals and WTA Finals, the Davis Cup Finals and Billie Jean King Cup Finals. Show only the finals weekend (or the singles finals days) of each event, not the whole tournament; put the full dates in the notes.",
-      "ignore": "Super 750 and lower badminton tournaments, ATP and WTA events below Grand Slam and Finals level, junior, para and exhibition events, individual match schedules, player news",
-      "updatedAt": "2026-11-29T02:44:54.652Z"
-    },
     {
       "id": "f1",
       "name": "F1",
@@ -27,9 +17,9 @@
       "color": "#009E73",
       "icon": "trophy",
       "enabled": true,
-      "rules": "The championship final of the major North American pro leagues only: the Super Bowl (NFL), the NBA Finals, the Stanley Cup Final (NHL), and the World Series (MLB). Show only each final's start: the game day for the Super Bowl, and Game 1 for the three series, not the whole series window. Also international soccer, finals ONLY: major global and continental national-team and club finals beyond MLS, including the FIFA Women's World Cup, Concacaf Gold Cup, Concacaf Nations League Finals, and UEFA Champions League Final; show the final's match day. Also cycling and athletics, key days only: the final stage day of the Tour de France only (no other cycling races), the World Athletics Championships (show the final weekend), the Diamond League Final, and the six World Marathon Majors (race day).",
-      "ignore": "Regular season, earlier playoff rounds, conference and league championship series, drafts, all-star games, trades, other leagues, and for soccer anything before the final (group stages, semi-finals) and MLS. Individual Tour de France stages other than the final stage, all other cycling (Giro d'Italia, Vuelta a España, UCI World Championships, one-day classics), other athletics meets.",
-      "updatedAt": "2026-11-29T03:22:17.628Z"
+      "rules": "Championship rounds only, shown as key days. North American pro: the Super Bowl (game day), the NBA Finals, Stanley Cup Final and World Series (Game 1 of each). Soccer finals: the FIFA World Cup (men's and women's), UEFA Champions League, MLS Cup, Concacaf Gold Cup and Concacaf Nations League Finals (match day). Racquet sports, finals weekend only with the full dates in the notes: badminton (BWF Super 1000 events: All England, Indonesia, China, Malaysia and Denmark Opens; the World Tour Finals; the World Championships; Thomas, Uber and Sudirman Cups; the Olympics) and tennis (the four Grand Slams, ATP and WTA Finals, Davis Cup Finals, Billie Jean King Cup Finals). Cycling: the Tour de France final stage only. Athletics: World Athletics Championships final weekend, the Diamond League Final, and the World Marathon Majors (race day).",
+      "ignore": "Regular season, earlier rounds, playoff games other than those named, all-star games, drafts, trades, other leagues. Soccer: anything before the final (groups, semi-finals). Badminton below Super 1000, ATP and WTA events below Grand Slam and Finals level, junior, para and exhibition events. All cycling except the Tour de France final stage, one-day classics, other athletics meets, player news.",
+      "updatedAt": "2026-11-29T03:40:19.798Z"
     },
     {
       "id": "tech",
