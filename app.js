@@ -2,7 +2,7 @@ import { todayIn, addDays, daysBetween, TIME_ZONE } from '/lib/dates.mjs';
 import { iconSvg } from '/lib/icons.mjs';
 import { buildICS, googleCalendarUrl, isExportable } from '/lib/ics.mjs';
 import { SKILLS } from '/lib/skills.mjs';
-import { esc, safeUrl, parse, fmt, monthName, ICON } from '/lib/format.mjs';
+import { esc, safeUrl, parse, fmt, monthName, ICON, catLabel } from '/lib/format.mjs';
 
 // ---------------------------------------------------------------- state
 const store = {
@@ -149,7 +149,7 @@ function filtered({ ignoreTopicFilter = false } = {}) {
     if (!prefs.showNo && state.rsvp[e.id] === 'no' && !state.onlyMine) return false;
     if (!ignoreTopicFilter && state.selected.size && !state.selected.has(e.topicId)) return false;
     if (!q) return true;
-    return [e.title, e.location, topicOf(e).name, e.notes, e.windowLabel, e.sourceName, e.expectedBasis, ...(e.related || []).map((r) => r.label)].some((v) => v && v.toLowerCase().includes(q));
+    return [e.title, e.location, topicOf(e).name, e.sub, e.notes, e.windowLabel, e.sourceName, e.expectedBasis, ...(e.related || []).map((r) => r.label)].some((v) => v && v.toLowerCase().includes(q));
   });
 }
 
@@ -405,7 +405,7 @@ function row(e, { showRelative = true } = {}) {
   if (e.cost) extras.push({ cls: 'cost-meta', html: esc(e.cost), phone: true });
   if (off) extras.push({ cls: 'off-meta', html: esc(off.kind === 'break' ? 'School break' : off.kind === 'pd' ? 'No school' : off.label), phone: true });
   if (dl) extras.push({ cls: 'dl-meta', html: `${esc(dl.label)} ${esc(fmt(dl.date, { month: 'short', day: 'numeric' }))}`, phone: true });
-  const meta = [`<span class="cat" title="${esc(t.name)}">${ticon(t)}<span class="cat-name">${esc(t.name)}</span></span>`];
+  const meta = [`<span class="cat" title="${esc(catLabel(t.name, e.sub))}">${ticon(t)}<span class="cat-name">${esc(catLabel(t.name, e.sub))}</span></span>`];
   meta.push(e.location ? `<span class="loc">${esc(e.location)}</span>` : '<span class="loc loc-tbd">Location TBD</span>');
   if (e.result && e.start && lastDayOf(e) < today) meta.unshift(`<span class="result-meta">Result: ${esc(e.result.text)}</span>`);
   for (const x of extras) meta.push(`<span class="${x.cls} desk-only">${x.html}</span>`);
@@ -448,7 +448,7 @@ function renderDashboard(list) {
       <div class="spotlight">
         <button class="hero" data-event="${esc(hero.id)}" style="--c:${esc(t.color)}">
           <div>
-            <div class="hero-topic">${ticon(t)}${esc(t.name)} ${statusBadge(hero)}</div>
+            <div class="hero-topic">${ticon(t)}${esc(catLabel(t.name, hero.sub))} ${statusBadge(hero)}</div>
             <h2>${esc(hero.title)}</h2>
             <div class="hero-meta">${esc(hero.location || '')}</div>
           </div>
@@ -470,7 +470,7 @@ function renderDashboard(list) {
   const { key, dir } = state.sort;
   const sorted = [...list].sort((a, b) => {
     let c = 0;
-    if (key === 'topic') c = topicOf(a).name.localeCompare(topicOf(b).name) || byDate(a, b);
+    if (key === 'topic') c = catLabel(topicOf(a).name, a.sub).localeCompare(catLabel(topicOf(b).name, b.sub)) || byDate(a, b);
     else if (key === 'title') c = a.title.localeCompare(b.title);
     else c = byDate(a, b);
     return c * dir;
@@ -489,7 +489,7 @@ function renderDashboard(list) {
     return `${divider}<tr class="${dayState(e) ? `is-${dayState(e)}` : ''}" data-event="${esc(evId(e))}" tabindex="0">
       <td class="c-date">${esc(dateRange(e))}${lt ? `<span class="muted"> · ${esc(lt.time.replace(/ (PST|PDT)$/, ''))}</span>` : ''}</td>
       <td class="c-title">${esc(e.title)}${sub ? `<span class="sub">${esc(sub)}</span>` : ''}</td>
-      <td class="c-topic"><span class="inline">${ticon(t)}${esc(t.name)}</span></td>
+      <td class="c-topic"><span class="inline">${ticon(t)}${esc(catLabel(t.name, e.sub))}</span></td>
       <td class="c-status">${changeBadge(e)}${statusBadge(e)}</td>
     </tr>`;
   }).join('');
@@ -540,7 +540,7 @@ function renderNextPerTopic(list) {
     if (!next) return '';
     const rel = relative(next);
     return `<button class="np" data-event="${esc(next.id)}" style="--c:${esc(t.color)}">
-      <span class="np-top">${ticon(t)}<span>${esc(t.name)}</span></span>
+      <span class="np-top">${ticon(t)}<span>${esc(catLabel(t.name, next.sub))}</span></span>
       <span class="np-title">${esc(next.title)}</span>
       <span class="np-meta num">${esc(dateRange(next))}${localTime(next) ? ` · ${esc(localTime(next).short)}` : ''}${rel ? ` · ${esc(rel.label)}` : ''}</span></button>`;
   }).join('');
@@ -926,7 +926,7 @@ function openEvent(id, { fromUrl = false } = {}) {
   const drawer = $('#drawer');
   drawer.innerHTML = `
     <div class="drawer-top">
-      <span class="hero-topic">${ticon(t)}${esc(t.name)}</span>
+      <span class="hero-topic">${ticon(t)}${esc(catLabel(t.name, e.sub))}</span>
       <button class="btn btn-ghost icon-btn" data-close aria-label="Close">${ICON.close}</button>
     </div>
     <h2 id="drawerTitle">${esc(e.title)}</h2>
@@ -937,7 +937,7 @@ function openEvent(id, { fromUrl = false } = {}) {
     <div class="drawer-actions">
       ${src ? `<a class="btn btn-primary btn-block" href="${esc(src)}" target="_blank" rel="noopener noreferrer">${ICON.link} View source</a>` : ''}
       ${exportable ? `<div class="two">
-        <a class="btn" href="${esc(googleCalendarUrl(e, t.name))}" target="_blank" rel="noopener noreferrer">Google Calendar</a>
+        <a class="btn" href="${esc(googleCalendarUrl(e, catLabel(t.name, e.sub)))}" target="_blank" rel="noopener noreferrer">Google Calendar</a>
         <button class="btn" data-ics="${esc(e.id)}">${ICON.down} .ics file</button>
       </div>` : '<p class="fine" style="margin:0">Calendar export becomes available once a date is announced.</p>'}
     </div>
@@ -1108,7 +1108,7 @@ function dayCardHtml(d, mode = 'pop', pinned = false) {
     const days = e.end && e.end !== e.start ? daysBetween(e.start, e.end) + 1 : 1;
     const dayOf = days > 1 ? `Day ${daysBetween(e.start, d) + 1} of ${days}` : null;
     const lt = e.start === d ? localTime(e) : null; // a time applies to the first day
-    const meta = [t.name, lt ? lt.time : null, e.location, dayOf].filter(Boolean).map(esc).join(' · ');
+    const meta = [catLabel(t.name, e.sub), lt ? lt.time : null, e.location, dayOf].filter(Boolean).map(esc).join(' · ');
     const note = e.status !== 'confirmed' && e.windowLabel ? `<span class="dp-note">${esc(e.windowLabel)}</span>` : '';
     const attrs = pane ? ` data-event="${esc(evId(e))}" role="button" tabindex="0"` : '';
     return `<div class="dp-row ${dayState(e) ? `is-${dayState(e)}` : ''}"${attrs} style="--c:${esc(t.color)}">

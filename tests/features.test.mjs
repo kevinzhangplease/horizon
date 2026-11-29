@@ -272,3 +272,16 @@ test('monthly series with similar titles are kept apart', async () => {
   const race = dedupe([mk("UCI Road World Championships — elite women's road race", '2027-09-05'), mk("UCI Road World Championships — elite men's road race", '2027-08-29')]);
   assert.equal(race.length, 2);
 });
+
+test('sub-category is cleaned, kept, shown after the category and carried into calendar entries', async () => {
+  const { catLabel } = await import('../lib/format.mjs');
+  const { googleCalendarUrl } = await import('../lib/ics.mjs');
+  const win = { today: '2026-11-29', windowEnd: '2027-11-28' };
+  const { normalizeEvent } = await import('../scripts/lib/validate.mjs');
+  const e = normalizeEvent({ title: 'Wimbledon 2027', status: 'tbd', expectedMonth: '2027-07', sub: '  Tennis ' }, 'sports', win).event;
+  assert.equal(e.sub, 'Tennis');
+  assert.equal(normalizeEvent({ title: 'Plain', status: 'tbd', expectedMonth: '2027-07' }, 'sports', win).event.sub, undefined);
+  assert.equal(catLabel('Sports', 'Tennis'), 'Sports - Tennis');
+  assert.equal(catLabel('Formula 1', undefined), 'Formula 1');
+  assert.ok(decodeURIComponent(googleCalendarUrl({ title: 'X', status: 'confirmed', start: '2027-07-10' }, catLabel('Sports', 'Tennis')).replace(/\+/g, ' ')).includes('Sports - Tennis'));
+});

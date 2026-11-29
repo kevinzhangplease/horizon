@@ -121,6 +121,8 @@ export function normalizeEvent(raw, topicId, { today, windowEnd }) {
     notes: notes.length ? notes.join(' ') : null,
     sourceChecked: raw.sourceChecked === true,
   };
+  const subCat = cleanText(raw.sub, 40);
+  if (subCat) event.sub = subCat; // sub-category shown after the category, e.g. "Sports - Football"
   if (raw.kids === true) event.kids = true; // aimed at children and families
   if (raw.annual === true) event.annual = true; // happens every year: a next-year placeholder is created when it ends
   const cost = cleanText(raw.cost, 40);

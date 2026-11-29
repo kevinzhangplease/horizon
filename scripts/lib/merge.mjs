@@ -197,7 +197,7 @@ export function rollForward(ended, existing, { today, windowEnd, runAt }) {
       id: makeId(e.topicId, title, String(year)), topicId: e.topicId, title, status: 'tbd', start: null, end: null, timeUtc: null,
       expectedMonth: month, windowLabel: 'Date not announced', location: e.location || null, sourceUrl: null, sourceName: null,
       notes: null, expectedBasis: `${base.slice(0, 4)} edition: ${span(e)}`, annual: true, autoRolled: true,
-      ...(e.kids ? { kids: true } : {}), ...(e.setting ? { setting: e.setting } : {}),
+      ...(e.sub ? { sub: e.sub } : {}), ...(e.kids ? { kids: true } : {}), ...(e.setting ? { setting: e.setting } : {}),
       firstSeen: runAt, lastSeen: runAt, missedRuns: 0, verifiedAt: null,
     };
     const dup = [...existing, ...out].some((x) => x.topicId === next.topicId && (x.id === next.id || (sameEvent(x, next) && Math.abs(monthIdx(x.start ? x.start.slice(0, 7) : x.expectedMonth) - monthIdx(month)) <= 2)));
