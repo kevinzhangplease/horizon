@@ -34,6 +34,7 @@ const state = {
   sort: { key: 'date', dir: 1 },
   calMonth: today.slice(0, 7),
   calDay: null,
+  weekStart: null,
   hoverDay: null,
   yearMonth: today.slice(0, 7),
   changes: [],
@@ -294,6 +295,7 @@ function urlFromState() {
   if (state.onlyMine) p.set('mine', '1');
   if (state.familyWeekend) p.set('fw', '1');
   if (state.view === 'calendar' && state.calMonth !== today.slice(0, 7)) p.set('m', state.calMonth);
+  if (state.view === 'week' && state.weekStart && state.weekStart !== weekStartOf(today)) p.set('w', state.weekStart);
   if ((state.view === 'calendar' || state.view === 'year') && state.calDay) p.set('d', state.calDay);
   const open = !$('#drawer').hidden && $('#drawer').dataset.eventId;
   if (open) p.set('e', open);
@@ -307,7 +309,7 @@ function syncUrl(push = false) {
 }
 function stateFromUrl() {
   const p = new URLSearchParams(location.hash.slice(1));
-  const views = ['dashboard', 'agenda', 'calendar', 'year'];
+  const views = ['dashboard', 'agenda', 'week', 'calendar', 'year'];
   state.view = views.includes(p.get('v')) ? p.get('v') : (prefs.startView && prefs.startView !== 'last' ? prefs.startView : store.get('view', 'dashboard'));
   if (location.hash) state.view = views.includes(p.get('v')) ? p.get('v') : 'dashboard';
   state.selected = new Set((p.get('t') || '').split(',').filter((id) => state.topics.some((t) => t.id === id)));
@@ -318,6 +320,7 @@ function stateFromUrl() {
   state.familyWeekend = p.get('fw') === '1';
   state.calMonth = calMonths().includes(p.get('m')) ? p.get('m') : today.slice(0, 7);
   state.calDay = /^\d{4}-\d{2}-\d{2}$/.test(p.get('d') || '') ? p.get('d') : null;
+  state.weekStart = /^\d{4}-\d{2}-\d{2}$/.test(p.get('w') || '') ? weekStartOf(p.get('w')) : null;
   if (state.calDay) { state.calMonth = state.calDay.slice(0, 7); state.yearMonth = state.calMonth; }
   const search = $('#search');
   if (search) search.value = state.query;
@@ -372,6 +375,7 @@ function render() {
   const view = $('#view');
   if (!state.events.length) { view.innerHTML = emptyState(); return; }
   if (state.view === 'agenda') view.innerHTML = renderAgenda(withDeadlines(list));
+  else if (state.view === 'week') view.innerHTML = renderWeek(withDeadlines(list));
   else if (state.view === 'calendar') { view.innerHTML = renderCalendar(withDeadlines(list)); initCalendar(); }
   else if (state.view === 'year') { view.innerHTML = renderYear(withDeadlines(list)); initYear(); }
   else view.innerHTML = renderDashboard(list);
@@ -597,6 +601,59 @@ function renderAgenda(list) {
       </div>
     </section>`;
   }).join('');
+}
+
+// ---------------------------------------------------------------- week
+const weekStartOf = (d) => addDays(d, -dowIndex(d));
+
+function weekEventHtml(e, d) {
+  const t = topicOf(e);
+  const days = e.end && e.end !== e.start ? daysBetween(e.start, e.end) + 1 : 1;
+  const dayOf = days > 1 ? `Day ${daysBetween(e.start, d) + 1} of ${days}` : null;
+  const lt = e.start === d ? localTime(e) : null; // a time applies to the first day
+  const meta = [lt ? lt.time : null, dayOf, catLabel(t.name, e.sub), e.location].filter(Boolean).map(esc).join(' · ');
+  const mark = rsvpOf(e) ? `<span class="rsvp-mark rsvp-${rsvpOf(e)}" aria-label="${RSVP_MARK[rsvpOf(e)][1]}">${RSVP_MARK[rsvpOf(e)][0]}</span>` : '';
+  const dl = e.kind === 'deadline' ? ' wk-deadline' : '';
+  return `<button type="button" class="wk-ev${dl} ${dayState(e) ? `is-${dayState(e)}` : ''}" data-event="${esc(evId(e))}" style="--c:${esc(t.color)}">
+    <span class="wk-ic">${iconSvg(t.icon)}</span>
+    <span class="wk-main"><span class="wk-title">${esc(e.title)}</span><span class="wk-meta">${meta}</span></span>
+    <span class="wk-tags">${mark}${statusBadge(e)}</span></button>`;
+}
+
+function renderWeek(list) {
+  const base = weekStartOf(today);
+  if (!state.weekStart) state.weekStart = base;
+  const first = state.weekStart;
+  const last = addDays(first, 6);
+  const names = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+  let total = 0;
+  const cols = Array.from({ length: 7 }, (_, i) => {
+    const d = addDays(first, i);
+    const evs = eventsOnDay(list, d).sort(byDate).sort((a, b) => (b.kind === 'deadline') - (a.kind === 'deadline'));
+    total += evs.length;
+    const lay = layerOn(d);
+    const lk = lay.find((x) => x.kind !== 'note')?.kind;
+    const cls = ['wk-day', d === today ? 'today' : '', d < today ? 'past' : '', lk ? `wk-lay-${lk}` : ''].join(' ');
+    const layHtml = lay.map((x) => `<span class="wk-lay lay-chip lay-${esc(x.kind)}">${esc(x.label)}</span>`).join('');
+    return `<section class="${cls}" aria-label="${esc(fmt(d, { weekday: 'long', month: 'long', day: 'numeric' }))}">
+      <header class="wk-head"><span class="wk-dow">${esc(fmt(d, { weekday: 'short' }) || names[i])}</span><span class="wk-num">${esc(fmt(d, { day: 'numeric' }))}${Number(d.slice(8)) === 1 ? `<span class="wk-mon">${esc(fmt(d, { month: 'short' }))}</span>` : ''}</span></header>
+      ${layHtml ? `<div class="wk-lays">${layHtml}</div>` : ''}
+      <div class="wk-evs">${evs.length ? evs.map((e) => weekEventHtml(e, d)).join('') : '<div class="wk-empty">Nothing scheduled</div>'}</div>
+    </section>`;
+  }).join('');
+  const sameYear = first.slice(0, 4) === last.slice(0, 4);
+  const title = `${fmt(first, { month: 'short', day: 'numeric', ...(sameYear ? {} : { year: 'numeric' }) })} – ${fmt(last, { month: 'short', day: 'numeric', year: 'numeric' })}`;
+  const thisWeek = first === base;
+  return `<div class="wk-page"><div class="cal-head">
+      <h3 id="wkTitle">${esc(title)}${thisWeek ? ' <span class="muted wk-now">This week</span>' : ''}</h3>
+      <div class="cal-nav">
+        <button class="btn icon-btn" data-week="-1" aria-label="Previous week" ${first <= addDays(base, -14) ? 'disabled' : ''}>${ICON.left}</button>
+        <button class="btn btn-sm" data-week="0" style="height:36px" ${thisWeek ? 'disabled' : ''}>Today</button>
+        <button class="btn icon-btn" data-week="1" aria-label="Next week" ${first >= addDays(base, 7 * 52) ? 'disabled' : ''}>${ICON.right}</button>
+      </div>
+    </div>
+    <div class="wk-grid">${cols}</div>
+    <p class="muted wk-foot">${total ? `${total} item${total === 1 ? '' : 's'} this week.` : 'Nothing dated this week.'} Events whose date is not announced yet are not shown here; see the Agenda for those.</p></div>`;
 }
 
 // ---------------------------------------------------------------- calendar
@@ -1160,6 +1217,14 @@ document.addEventListener('click', async (ev) => {
 
   if (el.dataset.openGuide !== undefined) { closeOptions(); return el.dataset.openGuide === 'skills' ? openSkills() : openCategories(); }
   if (el.dataset.view) return setView(el.dataset.view);
+  if (el.dataset.week !== undefined) {
+    const base = weekStartOf(today);
+    const n = Number(el.dataset.week);
+    const next = n === 0 ? base : addDays(state.weekStart || base, n * 7);
+    state.weekStart = next < addDays(base, -14) ? addDays(base, -14) : next > addDays(base, 7 * 52) ? addDays(base, 7 * 52) : next;
+    render();
+    return syncUrl(true);
+  }
   if (el.dataset.topic && el.classList.contains('chg-row')) { state.selected = new Set([el.dataset.topic]); store.set('topics', [...state.selected]); state.view = 'dashboard'; return render(); }
   if (el.dataset.status) { state.status = el.dataset.status; return render(); }
   if (el.dataset.weekendToggle !== undefined) { state.familyWeekend = !state.familyWeekend; return render(); }
@@ -1309,7 +1374,7 @@ function setPref(key, val) {
 function renderOptions() {
   const seg = (key, items) => `<div class="segmented" role="group">${items.map(([v, l]) =>
     `<button type="button" data-pref="${key}" data-val="${v}" aria-selected="${String(prefs[key]) === String(v)}">${l}</button>`).join('')}</div>`;
-  const views = [['last', 'The view I used last'], ['dashboard', 'Dashboard'], ['agenda', 'Agenda'], ['calendar', 'Calendar month'], ['year', 'Calendar year']];
+  const views = [['last', 'The view I used last'], ['dashboard', 'Dashboard'], ['agenda', 'Agenda'], ['week', 'Week'], ['calendar', 'Calendar month'], ['year', 'Calendar year']];
   optsPanel.innerHTML = `<h2>Options</h2>
     <div class="opt"><span class="opt-label">Appearance</span>${seg('theme', [['light', 'Light'], ['dark', 'Dark'], ['system', 'System']])}</div>
     <div class="opt"><span class="opt-label">Week starts on</span>${seg('weekStart', [[0, 'Sunday'], [1, 'Monday']])}</div>
