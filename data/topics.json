@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-11-29T02:44:54.830Z",
+  "updatedAt": "2026-11-29T03:22:17.636Z",
   "topics": [
     {
       "id": "racquet",
@@ -27,9 +27,9 @@
       "color": "#009E73",
       "icon": "trophy",
       "enabled": true,
-      "rules": "The championship final of the major North American pro leagues only: the Super Bowl (NFL), the NBA Finals, the Stanley Cup Final (NHL), and the World Series (MLB). Show only each final's start: the game day for the Super Bowl, and Game 1 for the three series, not the whole series window. Also international soccer, finals ONLY: major global and continental national-team and club finals beyond MLS, including the FIFA Women's World Cup, Concacaf Gold Cup, Concacaf Nations League Finals, and UEFA Champions League Final; show the final's match day. Also cycling and athletics, key days only: the final stage day of the Tour de France, Giro d'Italia and Vuelta a España, the UCI Road World Championships road race days, the World Athletics Championships (show the final weekend), the Diamond League Final, and the six World Marathon Majors (race day).",
-      "ignore": "Regular season, earlier playoff rounds, conference and league championship series, drafts, all-star games, trades, other leagues, and for soccer anything before the final (group stages, semi-finals) and MLS. Individual stages other than the final stage, one-day classics, other athletics meets.",
-      "updatedAt": "2026-11-29T02:44:54.829Z"
+      "rules": "The championship final of the major North American pro leagues only: the Super Bowl (NFL), the NBA Finals, the Stanley Cup Final (NHL), and the World Series (MLB). Show only each final's start: the game day for the Super Bowl, and Game 1 for the three series, not the whole series window. Also international soccer, finals ONLY: major global and continental national-team and club finals beyond MLS, including the FIFA Women's World Cup, Concacaf Gold Cup, Concacaf Nations League Finals, and UEFA Champions League Final; show the final's match day. Also cycling and athletics, key days only: the final stage day of the Tour de France only (no other cycling races), the World Athletics Championships (show the final weekend), the Diamond League Final, and the six World Marathon Majors (race day).",
+      "ignore": "Regular season, earlier playoff rounds, conference and league championship series, drafts, all-star games, trades, other leagues, and for soccer anything before the final (group stages, semi-finals) and MLS. Individual Tour de France stages other than the final stage, all other cycling (Giro d'Italia, Vuelta a España, UCI World Championships, one-day classics), other athletics meets.",
+      "updatedAt": "2026-11-29T03:22:17.628Z"
     },
     {
       "id": "tech",

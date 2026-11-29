@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-29T02:52:03.701Z",
+  "generatedAt": "2026-11-29T03:22:17.796Z",
   "window": {
     "start": "2026-11-28",
     "end": "2027-11-28"
@@ -42,10 +42,10 @@
       "lastFull": null
     },
     "sports": {
-      "lastSuccess": "2026-11-29T02:52:03.701Z",
+      "lastSuccess": "2026-11-29T03:22:17.796Z",
       "lastError": null,
-      "count": 23,
-      "lastFull": null
+      "count": 19,
+      "lastFull": "2026-11-29T03:22:17.796Z"
     },
     "ns-events": {
       "lastSuccess": "2026-11-28T20:20:58.283Z",
@@ -650,8 +650,8 @@
       "sourceName": "NFL",
       "notes": null,
       "verifiedAt": "2026-11-28T20:20:58.283Z",
-      "firstSeen": "2026-11-28T16:20:19.417Z",
-      "lastSeen": "2026-11-28T20:20:58.283Z",
+      "firstSeen": "2026-11-29T03:22:17.796Z",
+      "lastSeen": "2026-11-29T03:22:17.796Z",
       "missedRuns": 0
     },
     {
@@ -794,8 +794,8 @@
       "notes": null,
       "annual": true,
       "verifiedAt": "2026-11-29T02:52:03.701Z",
-      "firstSeen": "2026-11-29T02:51:35.940Z",
-      "lastSeen": "2026-11-29T02:52:03.701Z",
+      "firstSeen": "2026-11-29T03:22:17.796Z",
+      "lastSeen": "2026-11-29T03:22:17.796Z",
       "missedRuns": 0
     },
     {
@@ -972,8 +972,8 @@
       "notes": "Final on Sunday 28 March 2027 (USA v Mexico and Canada v Panama semi-finals are on 25 March).",
       "annual": true,
       "verifiedAt": "2026-11-28T20:20:58.283Z",
-      "firstSeen": "2026-11-28T19:33:03.464Z",
-      "lastSeen": "2026-11-28T20:20:58.283Z",
+      "firstSeen": "2026-11-29T03:22:17.796Z",
+      "lastSeen": "2026-11-29T03:22:17.796Z",
       "missedRuns": 0
     },
     {
@@ -1133,8 +1133,8 @@
       "notes": null,
       "annual": true,
       "verifiedAt": "2026-11-29T02:52:03.701Z",
-      "firstSeen": "2026-11-29T02:51:35.940Z",
-      "lastSeen": "2026-11-29T02:52:03.701Z",
+      "firstSeen": "2026-11-29T03:22:17.796Z",
+      "lastSeen": "2026-11-29T03:22:17.796Z",
       "missedRuns": 0
     },
     {
@@ -1153,8 +1153,8 @@
       "notes": "For one year only the marathon runs across two days, Saturday 24 and Sunday 25 April.",
       "annual": true,
       "verifiedAt": "2026-11-29T02:52:03.701Z",
-      "firstSeen": "2026-11-29T02:51:35.940Z",
-      "lastSeen": "2026-11-29T02:52:03.701Z",
+      "firstSeen": "2026-11-29T03:22:17.796Z",
+      "lastSeen": "2026-11-29T03:22:17.796Z",
       "missedRuns": 0
     },
     {
@@ -1313,8 +1313,8 @@
       "notes": "Joins the World Marathon Majors in 2027 as the eighth Major.",
       "annual": true,
       "verifiedAt": "2026-11-29T02:52:03.701Z",
-      "firstSeen": "2026-11-29T02:51:35.940Z",
-      "lastSeen": "2026-11-29T02:52:03.701Z",
+      "firstSeen": "2026-11-29T03:22:17.796Z",
+      "lastSeen": "2026-11-29T03:22:17.796Z",
       "missedRuns": 0
     },
     {
@@ -1355,27 +1355,6 @@
       "lastSeen": "2026-11-28T20:20:58.283Z",
       "missedRuns": 0,
       "verifiedAt": null
-    },
-    {
-      "id": "sports--giro-d-italia-final-stage--2027",
-      "topicId": "sports",
-      "title": "Giro d'Italia 2027 — final stage",
-      "status": "confirmed",
-      "start": "2027-05-30",
-      "end": null,
-      "timeUtc": null,
-      "expectedMonth": "2027-05",
-      "windowLabel": null,
-      "location": "Rome",
-      "sourceUrl": "https://www.giroditalia.it/en/",
-      "sourceName": "Giro d'Italia",
-      "notes": "Race runs 8–30 May 2027 from Trieste to Rome; the final stage is the last day.",
-      "annual": true,
-      "derived": true,
-      "verifiedAt": "2026-11-29T02:52:03.701Z",
-      "firstSeen": "2026-11-29T02:51:35.940Z",
-      "lastSeen": "2026-11-29T02:52:03.701Z",
-      "missedRuns": 0
     },
     {
       "id": "sc2--asl-season-23-finals-starcraft-brood-war--2027",
@@ -1558,8 +1537,8 @@
       "sourceName": "Sports Illustrated (UEFA announcement)",
       "notes": "Saturday 5 June 2027. UEFA's own page could not be opened from here, so this is not shown as confirmed.",
       "annual": true,
-      "firstSeen": "2026-11-28T19:33:03.464Z",
-      "lastSeen": "2026-11-28T20:20:58.283Z",
+      "firstSeen": "2026-11-29T03:22:17.796Z",
+      "lastSeen": "2026-11-29T03:22:17.796Z",
       "missedRuns": 0,
       "verifiedAt": null
     },
@@ -1830,8 +1809,8 @@
       "notes": null,
       "annual": true,
       "expectedBasis": "Regular season ends 11 Apr 2027; the Finals usually start in early June (an unofficial projection says 3 June)",
-      "firstSeen": "2026-11-28T16:20:19.417Z",
-      "lastSeen": "2026-11-28T20:20:58.283Z",
+      "firstSeen": "2026-11-29T03:22:17.796Z",
+      "lastSeen": "2026-11-29T03:22:17.796Z",
       "missedRuns": 0,
       "verifiedAt": null
     },
@@ -1851,8 +1830,8 @@
       "notes": "The 2026–27 regular season ends 10 April 2027; the NHL sets Final dates once the playoffs are underway.",
       "annual": true,
       "expectedBasis": "Final starts late May to early June most years",
-      "firstSeen": "2026-11-28T16:20:19.417Z",
-      "lastSeen": "2026-11-28T20:20:58.283Z",
+      "firstSeen": "2026-11-29T03:22:17.796Z",
+      "lastSeen": "2026-11-29T03:22:17.796Z",
       "missedRuns": 0,
       "verifiedAt": null
     },
@@ -1983,8 +1962,8 @@
       "notes": "Final on Sunday 11 July 2027; the tournament runs 17 June to 11 July.",
       "annual": true,
       "verifiedAt": "2026-11-28T20:20:58.283Z",
-      "firstSeen": "2026-11-28T19:33:03.464Z",
-      "lastSeen": "2026-11-28T20:20:58.283Z",
+      "firstSeen": "2026-11-29T03:22:17.796Z",
+      "lastSeen": "2026-11-29T03:22:17.796Z",
       "missedRuns": 0
     },
     {
@@ -2045,8 +2024,8 @@
       "notes": "Final on Sunday 25 July 2027; the tournament runs 24 June to 25 July.",
       "annual": true,
       "verifiedAt": "2026-11-28T20:20:58.283Z",
-      "firstSeen": "2026-11-28T19:33:03.464Z",
-      "lastSeen": "2026-11-28T20:20:58.283Z",
+      "firstSeen": "2026-11-29T03:22:17.796Z",
+      "lastSeen": "2026-11-29T03:22:17.796Z",
       "missedRuns": 0
     },
     {
@@ -2066,8 +2045,8 @@
       "annual": true,
       "derived": true,
       "verifiedAt": "2026-11-29T02:52:03.701Z",
-      "firstSeen": "2026-11-29T02:51:35.940Z",
-      "lastSeen": "2026-11-29T02:52:03.701Z",
+      "firstSeen": "2026-11-29T03:22:17.796Z",
+      "lastSeen": "2026-11-29T03:22:17.796Z",
       "missedRuns": 0
     },
     {
@@ -2299,8 +2278,8 @@
       "notes": "Two-day final.",
       "annual": true,
       "verifiedAt": "2026-11-29T02:52:03.701Z",
-      "firstSeen": "2026-11-29T02:51:35.940Z",
-      "lastSeen": "2026-11-29T02:52:03.701Z",
+      "firstSeen": "2026-11-29T03:22:17.796Z",
+      "lastSeen": "2026-11-29T03:22:17.796Z",
       "missedRuns": 0
     },
     {
@@ -2318,8 +2297,8 @@
       "sourceName": "The Running Channel",
       "notes": null,
       "annual": true,
-      "firstSeen": "2026-11-29T02:51:35.940Z",
-      "lastSeen": "2026-11-29T02:52:03.701Z",
+      "firstSeen": "2026-11-29T03:22:17.796Z",
+      "lastSeen": "2026-11-29T03:22:17.796Z",
       "missedRuns": 0,
       "verifiedAt": null
     },
@@ -2409,27 +2388,6 @@
       "verifiedAt": null
     },
     {
-      "id": "sports--uci-road-world-championships-elite-men-s-road-race--2027",
-      "topicId": "sports",
-      "title": "UCI Road World Championships 2027 — elite men's road race",
-      "status": "tbd",
-      "start": null,
-      "end": null,
-      "timeUtc": null,
-      "expectedMonth": "2027-08",
-      "windowLabel": "Within the 24 Aug–5 Sept championships; date not found",
-      "location": "Sallanches, Haute-Savoie, France",
-      "sourceUrl": null,
-      "sourceName": null,
-      "notes": null,
-      "annual": true,
-      "expectedBasis": "UCI: championships run 24 August–5 September; men's and women's road races are on separate weekends",
-      "firstSeen": "2026-11-29T02:52:03.701Z",
-      "lastSeen": "2026-11-29T02:52:03.701Z",
-      "missedRuns": 0,
-      "verifiedAt": null
-    },
-    {
       "id": "f1--italian--2027",
       "topicId": "f1",
       "title": "Italian Grand Prix",
@@ -2447,26 +2405,6 @@
       "verifiedAt": "2026-11-28T20:20:58.283Z",
       "firstSeen": "2026-11-28T15:52:29.609Z",
       "lastSeen": "2026-11-28T20:20:58.283Z",
-      "missedRuns": 0
-    },
-    {
-      "id": "sports--uci-road-world-championships-elite-women-s-road-race--2027",
-      "topicId": "sports",
-      "title": "UCI Road World Championships 2027 — elite women's road race",
-      "status": "confirmed",
-      "start": "2027-09-05",
-      "end": null,
-      "timeUtc": null,
-      "expectedMonth": "2027-09",
-      "windowLabel": null,
-      "location": "Sallanches, Haute-Savoie, France",
-      "sourceUrl": "https://www.uci.org/pressrelease/discover-the-calendar-for-the-2027-uci-cycling-world-championships-in-haute-savoie-mont-blanc/1tEIUtEoRq13aaef4p3bdx",
-      "sourceName": "UCI",
-      "notes": "Closes the 'Super Worlds', which run 24 August–5 September 2027.",
-      "annual": true,
-      "verifiedAt": "2026-11-29T02:52:03.701Z",
-      "firstSeen": "2026-11-29T02:51:35.940Z",
-      "lastSeen": "2026-11-29T02:52:03.701Z",
       "missedRuns": 0
     },
     {
@@ -2608,8 +2546,8 @@
       "notes": "Championships run 10–19 September 2027; the final weekend worked out from the official dates.",
       "derived": true,
       "verifiedAt": "2026-11-29T02:52:03.701Z",
-      "firstSeen": "2026-11-29T02:51:35.940Z",
-      "lastSeen": "2026-11-29T02:52:03.701Z",
+      "firstSeen": "2026-11-29T03:22:17.796Z",
+      "lastSeen": "2026-11-29T03:22:17.796Z",
       "missedRuns": 0
     },
     {
@@ -2684,29 +2622,9 @@
       "notes": null,
       "annual": true,
       "verifiedAt": "2026-11-29T02:52:03.701Z",
-      "firstSeen": "2026-11-29T02:51:35.940Z",
-      "lastSeen": "2026-11-29T02:52:03.701Z",
+      "firstSeen": "2026-11-29T03:22:17.796Z",
+      "lastSeen": "2026-11-29T03:22:17.796Z",
       "missedRuns": 0
-    },
-    {
-      "id": "sports--vuelta-espana-final-stage--2027",
-      "topicId": "sports",
-      "title": "Vuelta a España 2027 — final stage",
-      "status": "tentative",
-      "start": "2027-09-26",
-      "end": null,
-      "timeUtc": null,
-      "expectedMonth": "2027-09",
-      "windowLabel": "Cycling press reports 4–26 Sept; one summary says 24 Sept",
-      "location": null,
-      "sourceUrl": "https://www.cyclingnews.com/pro-cycling/racing/uci-reveals-2027-worldtour-racing-calendars-with-super-world-championships-in-france-forcing-changes/",
-      "sourceName": "Cyclingnews",
-      "notes": "The Vuelta moves entirely to September in 2027.",
-      "annual": true,
-      "firstSeen": "2026-11-29T02:51:35.940Z",
-      "lastSeen": "2026-11-29T02:52:03.701Z",
-      "missedRuns": 0,
-      "verifiedAt": null
     },
     {
       "id": "tech--apple-september-iphone--2027",
@@ -2868,8 +2786,8 @@
       "notes": null,
       "annual": true,
       "verifiedAt": "2026-11-29T02:52:03.701Z",
-      "firstSeen": "2026-11-29T02:51:35.940Z",
-      "lastSeen": "2026-11-29T02:52:03.701Z",
+      "firstSeen": "2026-11-29T03:22:17.796Z",
+      "lastSeen": "2026-11-29T03:22:17.796Z",
       "missedRuns": 0
     },
     {
@@ -3052,8 +2970,8 @@
       "notes": "The 2027 regular season ends 26 September 2027.",
       "annual": true,
       "expectedBasis": "World Series starts in late October most years",
-      "firstSeen": "2026-11-28T16:20:19.417Z",
-      "lastSeen": "2026-11-28T20:20:58.283Z",
+      "firstSeen": "2026-11-29T03:22:17.796Z",
+      "lastSeen": "2026-11-29T03:22:17.796Z",
       "missedRuns": 0,
       "verifiedAt": null
     },
@@ -3072,8 +2990,8 @@
       "sourceName": "The Running Channel",
       "notes": null,
       "annual": true,
-      "firstSeen": "2026-11-29T02:51:35.940Z",
-      "lastSeen": "2026-11-29T02:52:03.701Z",
+      "firstSeen": "2026-11-29T03:22:17.796Z",
+      "lastSeen": "2026-11-29T03:22:17.796Z",
       "missedRuns": 0,
       "verifiedAt": null
     },

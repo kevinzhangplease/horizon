@@ -1,6 +1,38 @@
 {
-  "updatedAt": "2026-11-29T02:52:03.701Z",
+  "updatedAt": "2026-11-29T03:22:17.796Z",
   "changes": [
+    {
+      "at": "2026-11-29T03:22:17.796Z",
+      "topicId": "sports",
+      "eventId": "sports--giro-d-italia-final-stage--2027",
+      "title": "Giro d'Italia 2027 — final stage",
+      "type": "removed",
+      "from": "2027-05-30"
+    },
+    {
+      "at": "2026-11-29T03:22:17.796Z",
+      "topicId": "sports",
+      "eventId": "sports--uci-road-world-championships-elite-men-s-road-race--2027",
+      "title": "UCI Road World Championships 2027 — elite men's road race",
+      "type": "removed",
+      "from": "TBD (2027-08)"
+    },
+    {
+      "at": "2026-11-29T03:22:17.796Z",
+      "topicId": "sports",
+      "eventId": "sports--uci-road-world-championships-elite-women-s-road-race--2027",
+      "title": "UCI Road World Championships 2027 — elite women's road race",
+      "type": "removed",
+      "from": "2027-09-05"
+    },
+    {
+      "at": "2026-11-29T03:22:17.796Z",
+      "topicId": "sports",
+      "eventId": "sports--vuelta-espana-final-stage--2027",
+      "title": "Vuelta a España 2027 — final stage",
+      "type": "removed",
+      "from": "2027-09-26"
+    },
     {
       "at": "2026-11-29T02:52:03.701Z",
       "topicId": "sports",
