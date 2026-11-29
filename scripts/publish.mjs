@@ -50,9 +50,18 @@ function pushWithRetry(args) {
   return { ok: false, reason: 'network' };
 }
 
+// Keep `main` in step with the production branch (fast-forward only), so that switching production to `main` later changes nothing.
+function mirrorMain() {
+  if (base === 'main') return;
+  if (!out(git('ls-remote', '--heads', 'origin', 'main'))) return;
+  const m = pushWithRetry(['push', 'origin', 'HEAD:refs/heads/main']);
+  console.log(m.ok ? 'MIRRORED main' : `NOTE: could not update main (${(m.reason || '').split('\n')[0]})`);
+}
+
 if (head === base) {
   const p = pushWithRetry(['push', 'origin', head]);
   if (!p.ok) fail(`push to ${base} failed: ${p.reason}`);
+  mirrorMain();
   console.log(`PUBLISHED ${base}`);
   process.exit(0);
 }
@@ -60,7 +69,7 @@ if (head === base) {
 // On a side branch: try to update the production branch directly (works on a normal computer).
 git('fetch', 'origin', base);
 const direct = pushWithRetry(['push', 'origin', `HEAD:${base}`]);
-if (direct.ok) { console.log(`PUBLISHED ${base}`); process.exit(0); }
+if (direct.ok) { mirrorMain(); console.log(`PUBLISHED ${base}`); process.exit(0); }
 
 // Otherwise push the side branch and ask for a merge.
 const side = pushWithRetry(['push', '-u', 'origin', head]);

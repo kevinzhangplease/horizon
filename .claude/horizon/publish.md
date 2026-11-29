@@ -2,7 +2,7 @@
 
 The website is deployed by Vercel from the repository's **default branch** (currently shown in the Vercel project as Production). Changing data is only "live" once it is on that branch.
 
-1. `node scripts/publish.mjs "<short commit message>"` — runs the tests, commits `data/` and `calendar.ics`, and publishes.
+1. `node scripts/publish.mjs "<short commit message>"` — runs the tests, commits `data/` and `calendar.ics`, and publishes (it also keeps the `main` branch in step with the production branch).
 2. Read its last line:
    - `PUBLISHED <branch>`: done; Vercel starts deploying automatically.
    - `NOTHING_TO_PUBLISH`: no changes; tell the user and stop.
