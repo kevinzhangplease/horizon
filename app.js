@@ -35,6 +35,8 @@ const state = {
   calMonth: today.slice(0, 7),
   calDay: null,
   weekStart: null,
+  news: [],
+  newsAt: null,
   hoverDay: null,
   yearMonth: today.slice(0, 7),
   changes: [],
@@ -114,7 +116,9 @@ async function getLiveSchool() {
 
 async function loadData() {
   const get = (u) => fetch(u, { cache: 'no-store' }).then((r) => (r.ok ? r.json() : null)).catch(() => null);
-  const [t, e, c, sch, lay, live] = await Promise.all([get('/data/topics.json'), get('/data/events.json'), get('/data/changes.json'), get('/data/schedules.json'), get('/data/calendar-layer.json'), getLiveSchool()]);
+  const [t, e, c, sch, lay, live, nw] = await Promise.all([get('/data/topics.json'), get('/data/events.json'), get('/data/changes.json'), get('/data/schedules.json'), get('/data/calendar-layer.json'), getLiveSchool(), get('/data/news.json')]);
+  state.news = (nw?.items || []).filter((x) => x && safeUrl(x.url));
+  state.newsAt = nw?.generatedAt || null;
   state.schedules = sch?.tasks || [];
   // BC holidays come from the saved file; the school's own days off come live from the school calendar (saved copy if it is down)
   const saved = lay?.days || [];
@@ -309,7 +313,7 @@ function syncUrl(push = false) {
 }
 function stateFromUrl() {
   const p = new URLSearchParams(location.hash.slice(1));
-  const views = ['dashboard', 'agenda', 'week', 'calendar', 'year'];
+  const views = ['dashboard', 'agenda', 'week', 'calendar', 'year', 'news'];
   state.view = views.includes(p.get('v')) ? p.get('v') : (prefs.startView && prefs.startView !== 'last' ? prefs.startView : store.get('view', 'dashboard'));
   if (location.hash) state.view = views.includes(p.get('v')) ? p.get('v') : 'dashboard';
   state.selected = new Set((p.get('t') || '').split(',').filter((id) => state.topics.some((t) => t.id === id)));
@@ -329,7 +333,7 @@ function stateFromUrl() {
 
 // ---------------------------------------------------------------- chrome
 function renderChips() {
-  const base = filtered({ ignoreTopicFilter: true });
+  const base = state.view === 'news' ? state.news.filter(newsMatches) : filtered({ ignoreTopicFilter: true }); // on the News view the chips count headlines
   const count = (id) => base.filter((e) => e.topicId === id).length;
   const all = !state.selected.size;
   // "All" sits outside the scrolling strip, so on a phone it stays put while the other chips slide sideways
@@ -375,6 +379,7 @@ function render() {
   const view = $('#view');
   if (!state.events.length) { view.innerHTML = emptyState(); return; }
   if (state.view === 'agenda') view.innerHTML = renderAgenda(withDeadlines(list));
+  else if (state.view === 'news') view.innerHTML = renderNews();
   else if (state.view === 'week') { if (weekWide()) { view.innerHTML = renderWeekWide(withDeadlines(list)); initWeek(); } else view.innerHTML = renderWeekStacked(withDeadlines(list)); }
   else if (state.view === 'calendar') { view.innerHTML = renderCalendar(withDeadlines(list)); initCalendar(); }
   else if (state.view === 'year') { view.innerHTML = renderYear(withDeadlines(list)); initYear(); }
@@ -601,6 +606,44 @@ function renderAgenda(list) {
       </div>
     </section>`;
   }).join('');
+}
+
+// ---------------------------------------------------------------- news
+// A saved snapshot of the most relevant recent headlines per category (refreshed by /horizon-news), each linking to the article.
+function newsAge(d) {
+  const n = daysBetween(d, today);
+  return n <= 0 ? 'Today' : n === 1 ? 'Yesterday' : `${n} days ago`;
+}
+
+function newsMatches(x) {
+  const q = state.query.trim().toLowerCase();
+  return !q || [x.title, x.summary, x.source, x.sub].some((v) => v && String(v).toLowerCase().includes(q));
+}
+
+function renderNews() {
+  const topics = enabledTopics().filter((t) => !state.selected.size || state.selected.has(t.id));
+  const eventById = new Map(state.events.map((e) => [e.id, e]));
+  const age = state.newsAt ? Math.floor((Date.now() - new Date(state.newsAt).getTime()) / 864e5) : null;
+  const banner = !state.news.length
+    ? '<p class="nw-note">No headlines yet. Type <strong>/horizon-news</strong> in Claude Code to gather them.</p>'
+    : `<p class="nw-note${age !== null && age > 7 ? ' nw-stale' : ''}">Headlines saved ${age === null ? 'at an unknown time' : age <= 0 ? 'today' : age === 1 ? 'yesterday' : `${age} days ago`}${age !== null && age > 7 ? ' — getting old; type /horizon-news in Claude Code to refresh them' : ''}. They are a snapshot, not live. Each link opens the original article.</p>`;
+  const cards = topics.map((t) => {
+    const items = state.news.filter((x) => x.topicId === t.id && newsMatches(x))
+      .sort((a, b) => b.publishedAt.localeCompare(a.publishedAt));
+    if (!items.length) return '';
+    const list = items.map((x) => {
+      const ev = x.eventId ? eventById.get(x.eventId) : null;
+      return `<article class="nw-item">
+        <a class="nw-title" href="${esc(safeUrl(x.url))}" target="_blank" rel="noopener noreferrer">${esc(x.title)}</a>
+        <div class="nw-meta">${esc(x.source)} · ${esc(newsAge(x.publishedAt))}${x.sub ? ` · ${esc(x.sub)}` : ''}</div>
+        <p class="nw-sum">${esc(x.summary)}</p>
+        ${ev ? `<button type="button" class="nw-ev" data-event="${esc(ev.id)}">${ICON.info} See event: ${esc(ev.title)}</button>` : ''}
+      </article>`;
+    }).join('');
+    return `<section class="nw-card" style="--c:${esc(t.color)}"><h3 class="nw-head">${ticon(t)}${esc(t.name)} <span class="count">${items.length}</span></h3>${list}</section>`;
+  }).join('');
+  return `<div class="nw-page"><div class="section-head"><h2 id="newsHead" class="eyebrow">News · latest by category</h2></div>${banner}
+    <div class="nw-grid">${cards || (state.news.length ? '<p class="muted">No headlines match your filters.</p>' : '')}</div></div>`;
 }
 
 // ---------------------------------------------------------------- week
@@ -1500,7 +1543,7 @@ function setPref(key, val) {
 function renderOptions() {
   const seg = (key, items) => `<div class="segmented" role="group">${items.map(([v, l]) =>
     `<button type="button" data-pref="${key}" data-val="${v}" aria-selected="${String(prefs[key]) === String(v)}">${l}</button>`).join('')}</div>`;
-  const views = [['last', 'The view I used last'], ['dashboard', 'Dashboard'], ['agenda', 'Agenda'], ['week', 'Week'], ['calendar', 'Calendar month'], ['year', 'Calendar year']];
+  const views = [['last', 'The view I used last'], ['dashboard', 'Dashboard'], ['agenda', 'Agenda'], ['week', 'Week'], ['calendar', 'Calendar month'], ['year', 'Calendar year'], ['news', 'News']];
   optsPanel.innerHTML = `<h2>Options</h2>
     <div class="opt"><span class="opt-label">Appearance</span>${seg('theme', [['light', 'Light'], ['dark', 'Dark'], ['system', 'System']])}</div>
     <div class="opt"><span class="opt-label">Week starts on</span>${seg('weekStart', [[0, 'Sunday'], [1, 'Monday']])}</div>

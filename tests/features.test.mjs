@@ -285,3 +285,67 @@ test('sub-category is cleaned, kept, shown after the category and carried into c
   assert.equal(catLabel('Formula 1', undefined), 'Formula 1');
   assert.ok(decodeURIComponent(googleCalendarUrl({ title: 'X', status: 'confirmed', start: '2027-07-10' }, catLabel('Sports', 'Tennis')).replace(/\+/g, ' ')).includes('Sports - Tennis'));
 });
+
+test('news: a headline needs a https link, a recent real date and a summary; tracking tags do not make duplicates', async () => {
+  const { cleanNewsItem, newsId, urlKey } = await import('../scripts/lib/news.mjs');
+  const ctx = { today: '2026-11-28', eventIds: new Set(['sports--super-bowl-lxi--2027']) };
+  const good = { title: 'Super Bowl LXI date and halftime show announced', source: 'ESPN', url: 'https://www.espn.com/nfl/story/abc?utm_source=x', publishedAt: '2026-11-26', summary: 'The league confirmed the game day and named the halftime performer.', eventId: 'sports--super-bowl-lxi--2027' };
+  const ok = cleanNewsItem(good, 'sports', ctx);
+  assert.ok(ok.item && ok.item.eventId === 'sports--super-bowl-lxi--2027' && ok.item.id.startsWith('sports--'));
+  assert.equal(cleanNewsItem({ ...good, eventId: 'nope' }, 'sports', ctx).item.eventId, undefined, 'an unknown event id is dropped');
+  assert.ok(cleanNewsItem({ ...good, url: 'http://insecure.example/a' }, 'sports', ctx).reason, 'http links are rejected');
+  assert.ok(cleanNewsItem({ ...good, url: 'javascript:alert(1)' }, 'sports', ctx).reason);
+  assert.match(cleanNewsItem({ ...good, publishedAt: '2026-09-01' }, 'sports', ctx).reason, /older/);
+  assert.match(cleanNewsItem({ ...good, publishedAt: '2026-12-25' }, 'sports', ctx).reason, /future/);
+  assert.ok(cleanNewsItem({ ...good, summary: '' }, 'sports', ctx).reason);
+  assert.equal(urlKey('https://www.a.com/x/?utm_campaign=1#top'), urlKey('https://a.com/x'));
+  assert.equal(newsId('sports', 'https://a.com/x?utm_source=1'), newsId('sports', 'https://www.a.com/x/'));
+});
+
+test('news: a listed category is replaced, others are kept until old, five per category, duplicates once', async () => {
+  const { mergeNews } = await import('../scripts/lib/news.mjs');
+  const it = (topicId, n, day, extra = {}) => ({ id: `${topicId}-${n}`, topicId, title: `Headline number ${n} for ${topicId}`, source: 'X', url: `https://x.com/${topicId}/${n}`, publishedAt: day, summary: 'A summary long enough to count.', ...extra });
+  const ctx = { today: '2026-11-28', topicIds: new Set(['sports', 'tech']) };
+  const existing = [it('sports', 1, '2026-11-20'), it('tech', 1, '2026-11-21'), it('tech', 2, '2026-10-01'), it('gone', 1, '2026-11-25')];
+  const fresh = Array.from({ length: 7 }, (_, i) => it('sports', 10 + i, `2026-11-${20 + i}`)).concat([it('sports', 99, '2026-11-27', { url: 'https://x.com/sports/16?utm_source=a', title: 'Different title but same article' })]);
+  const out = mergeNews(existing, { sports: fresh }, ctx);
+  const sports = out.filter((x) => x.topicId === 'sports');
+  assert.equal(sports.length, 5, 'five per category');
+  assert.ok(!sports.some((x) => x.id === 'sports-1'), 'old headlines of a refreshed category are replaced');
+  assert.equal(new Set(sports.map((x) => x.url.split('?')[0])).size, 5, 'the same article counts once');
+  assert.deepEqual(out.filter((x) => x.topicId === 'tech').map((x) => x.id), ['tech-1'], 'unlisted category kept, but the 8-week-old one is dropped');
+  assert.ok(!out.some((x) => x.topicId === 'gone'), 'a removed category disappears');
+  assert.deepEqual(mergeNews(existing, { sports: [] }, ctx).filter((x) => x.topicId === 'sports').map((x) => x.id), ['sports-1'], 'an empty refresh keeps what was there');
+});
+
+test('news tool: saves valid headlines, rejects bad ones, and reports what it did', () => {
+  const root = scratch();
+  writeFileSync(path.join(root, 'data/news.json'), JSON.stringify({ generatedAt: null, items: [] }));
+  const f = path.join(root, 'n.json');
+  const good = { title: 'Wimbledon finals weekend moved after schedule change', source: 'BBC Sport', url: 'https://www.bbc.com/sport/tennis/1', publishedAt: '2026-11-27', summary: 'Organisers shifted the finals weekend by one day for broadcast reasons.' };
+  writeFileSync(f, JSON.stringify({ sports: [good, { ...good, url: 'http://bad.example/x', title: 'Insecure link story here' }, { ...good, title: 'Old story that should not be accepted', url: 'https://www.bbc.com/o', publishedAt: '2026-01-01' }], nonsense: [good] }));
+  const r = run(root, 'scripts/news.mjs', ['--findings', f, '--no-links']);
+  assert.equal(r.status, 0, r.stderr);
+  assert.match(r.stdout, /accepted 1/);
+  assert.match(r.stdout, /rejected 2/);
+  assert.match(r.stdout, /unknown category/);
+  const news = read(root, 'data/news.json');
+  assert.equal(news.items.length, 1);
+  assert.ok(news.generatedAt);
+});
+
+test('data safety: every saved headline is valid, recent in shape, and within the per-category limit', () => {
+  const { items } = JSON.parse(readFileSync('data/news.json', 'utf8'));
+  const topics = new Set(JSON.parse(readFileSync('data/topics.json', 'utf8')).topics.map((t) => t.id));
+  const counts = {};
+  const urls = new Set();
+  for (const x of items) {
+    assert.ok(topics.has(x.topicId), `unknown category ${x.topicId}`);
+    assert.match(x.url, /^https:\/\//);
+    assert.ok(isISODate(x.publishedAt), `bad date on ${x.id}`);
+    assert.ok(x.title && x.source && x.summary, `incomplete headline ${x.id}`);
+    assert.ok(!urls.has(x.url), `duplicate link ${x.url}`); urls.add(x.url);
+    counts[x.topicId] = (counts[x.topicId] || 0) + 1;
+  }
+  for (const [t, n] of Object.entries(counts)) assert.ok(n <= 5, `${t} has ${n} headlines`);
+});

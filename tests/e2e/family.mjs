@@ -12,7 +12,7 @@ p.on('pageerror', (e) => errs.push(e.message));
 const day = (n) => new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Vancouver' }).format(new Date(Date.now() + n * 864e5)); // the site's own "today" is Vancouver time
 const dow = new Date(day(0) + 'T12:00:00Z').getUTCDay();
 const toFri = dow === 0 ? -2 : dow === 6 ? -1 : (5 - dow + 7) % 7;
-const sat = day(toFri + 1); // this weekend's Saturday
+const sat = dow === 0 ? day(0) : day(toFri + 1); // this weekend's Saturday (on a Sunday, today: yesterday would already be past)
 await p.route('**/data/events.json', async (route) => {
   const doc = await (await route.fetch()).json();
   const mk = (id, title, start, extra = {}) => ({ id, topicId: 'ns-events', title, status: 'confirmed', start, end: null, expectedMonth: start.slice(0, 7), sourceUrl: 'https://x.ca', verifiedAt: 'now', ...extra });
