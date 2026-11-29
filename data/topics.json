@@ -1,25 +1,15 @@
 {
-  "updatedAt": "2026-11-29T03:40:19.841Z",
+  "updatedAt": "2026-11-29T03:54:53.902Z",
   "topics": [
-    {
-      "id": "f1",
-      "name": "F1",
-      "color": "#D55E00",
-      "icon": "race-car",
-      "enabled": true,
-      "rules": "Every Formula 1 World Championship Grand Prix. Show ONLY the Sunday race day, as a single date (add the race start time in UTC if the official schedule gives it). Do not list practice, qualifying or sprint days.",
-      "ignore": "Pre-season testing, car launches, practice/qualifying/sprint sessions as separate events, F2/F3/F1 Academy, driver or team news.",
-      "updatedAt": "2026-11-28T15:52:03.414Z"
-    },
     {
       "id": "sports",
       "name": "Sports",
       "color": "#009E73",
       "icon": "trophy",
       "enabled": true,
-      "rules": "Championship rounds only, shown as key days. North American pro: the Super Bowl (game day), the NBA Finals, Stanley Cup Final and World Series (Game 1 of each). Soccer finals: the FIFA World Cup (men's and women's), UEFA Champions League, MLS Cup, Concacaf Gold Cup and Concacaf Nations League Finals (match day). Racquet sports, finals weekend only with the full dates in the notes: badminton (BWF Super 1000 events: All England, Indonesia, China, Malaysia and Denmark Opens; the World Tour Finals; the World Championships; Thomas, Uber and Sudirman Cups; the Olympics) and tennis (the four Grand Slams, ATP and WTA Finals, Davis Cup Finals, Billie Jean King Cup Finals). Cycling: the Tour de France final stage only. Athletics: World Athletics Championships final weekend, the Diamond League Final, and the World Marathon Majors (race day).",
-      "ignore": "Regular season, earlier rounds, playoff games other than those named, all-star games, drafts, trades, other leagues. Soccer: anything before the final (groups, semi-finals). Badminton below Super 1000, ATP and WTA events below Grand Slam and Finals level, junior, para and exhibition events. All cycling except the Tour de France final stage, one-day classics, other athletics meets, player news.",
-      "updatedAt": "2026-11-29T03:40:19.798Z"
+      "rules": "Championship rounds only, shown as key days. North American pro: the Super Bowl (game day), the NBA Finals, Stanley Cup Final and World Series (Game 1 of each). Soccer finals: the FIFA World Cup (men's and women's), UEFA Champions League, MLS Cup, Concacaf Gold Cup and Concacaf Nations League Finals (match day). Racquet sports, finals weekend only with the full dates in the notes: badminton (BWF Super 1000 events: All England, Indonesia, China, Malaysia and Denmark Opens; the World Tour Finals; the World Championships; Thomas, Uber and Sudirman Cups; the Olympics) and tennis (the four Grand Slams, ATP and WTA Finals, Davis Cup Finals, Billie Jean King Cup Finals). Cycling: the Tour de France final stage only. Formula 1: every World Championship Grand Prix, shown as the Sunday race day only, as a single date (add the race start time if the official schedule gives it; not practice, qualifying or sprint days). Athletics: World Athletics Championships final weekend, the Diamond League Final, and the World Marathon Majors (race day).",
+      "ignore": "Regular season, earlier rounds, playoff games other than those named, all-star games, drafts, trades, other leagues. Soccer: anything before the final (groups, semi-finals). Badminton below Super 1000, ATP and WTA events below Grand Slam and Finals level, junior, para and exhibition events. All cycling except the Tour de France final stage, one-day classics, other athletics meets, player news. Formula 1 pre-season testing, car launches, practice/qualifying/sprint sessions as separate events, F2/F3/F1 Academy, driver or team news.",
+      "updatedAt": "2026-11-29T03:54:45.773Z"
     },
     {
       "id": "tech",

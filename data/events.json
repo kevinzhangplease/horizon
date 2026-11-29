@@ -5,12 +5,6 @@
     "end": "2027-11-28"
   },
   "topics": {
-    "f1": {
-      "lastSuccess": "2026-11-28T20:20:58.283Z",
-      "lastError": null,
-      "count": 22,
-      "lastFull": null
-    },
     "tech": {
       "lastSuccess": "2026-11-29T02:51:35.940Z",
       "lastError": null,
@@ -886,8 +880,8 @@
       "sub": "Awards"
     },
     {
-      "id": "f1--bahrain--2027",
-      "topicId": "f1",
+      "id": "sports--bahrain--2027",
+      "topicId": "sports",
       "title": "Bahrain Grand Prix",
       "status": "confirmed",
       "start": "2027-03-14",
@@ -903,7 +897,8 @@
       "verifiedAt": "2026-11-28T20:20:58.283Z",
       "firstSeen": "2026-11-28T15:52:29.609Z",
       "lastSeen": "2026-11-28T20:20:58.283Z",
-      "missedRuns": 0
+      "missedRuns": 0,
+      "sub": "Formula 1"
     },
     {
       "id": "tech--nvidia-gtc--2027",
@@ -968,8 +963,8 @@
       "sub": "Central banks"
     },
     {
-      "id": "f1--saudi-arabian--2027",
-      "topicId": "f1",
+      "id": "sports--saudi-arabian--2027",
+      "topicId": "sports",
       "title": "Saudi Arabian Grand Prix",
       "status": "confirmed",
       "start": "2027-03-21",
@@ -985,7 +980,8 @@
       "verifiedAt": "2026-11-28T20:20:58.283Z",
       "firstSeen": "2026-11-28T15:52:29.609Z",
       "lastSeen": "2026-11-28T20:20:58.283Z",
-      "missedRuns": 0
+      "missedRuns": 0,
+      "sub": "Formula 1"
     },
     {
       "id": "film--godzilla-x-kong-supernova-theatrical-release--2027",
@@ -1094,8 +1090,8 @@
       "sub": "Festivals"
     },
     {
-      "id": "f1--australian--2027",
-      "topicId": "f1",
+      "id": "sports--australian--2027",
+      "topicId": "sports",
       "title": "Australian Grand Prix",
       "status": "confirmed",
       "start": "2027-04-04",
@@ -1111,11 +1107,12 @@
       "verifiedAt": "2026-11-28T20:20:58.283Z",
       "firstSeen": "2026-11-28T15:52:29.609Z",
       "lastSeen": "2026-11-28T20:20:58.283Z",
-      "missedRuns": 0
+      "missedRuns": 0,
+      "sub": "Formula 1"
     },
     {
-      "id": "f1--japanese--2027",
-      "topicId": "f1",
+      "id": "sports--japanese--2027",
+      "topicId": "sports",
       "title": "Japanese Grand Prix",
       "status": "confirmed",
       "start": "2027-04-11",
@@ -1131,11 +1128,12 @@
       "verifiedAt": "2026-11-28T20:20:58.283Z",
       "firstSeen": "2026-11-28T15:52:29.609Z",
       "lastSeen": "2026-11-28T20:20:58.283Z",
-      "missedRuns": 0
+      "missedRuns": 0,
+      "sub": "Formula 1"
     },
     {
-      "id": "f1--chinese--2027",
-      "topicId": "f1",
+      "id": "sports--chinese--2027",
+      "topicId": "sports",
       "title": "Chinese Grand Prix",
       "status": "confirmed",
       "start": "2027-04-18",
@@ -1151,7 +1149,8 @@
       "verifiedAt": "2026-11-28T20:20:58.283Z",
       "firstSeen": "2026-11-28T15:52:29.609Z",
       "lastSeen": "2026-11-28T20:20:58.283Z",
-      "missedRuns": 0
+      "missedRuns": 0,
+      "sub": "Formula 1"
     },
     {
       "id": "elections--france-presidential-election-first-round--2027",
@@ -1319,8 +1318,8 @@
       "missedRuns": 0
     },
     {
-      "id": "f1--miami--2027",
-      "topicId": "f1",
+      "id": "sports--miami--2027",
+      "topicId": "sports",
       "title": "Miami Grand Prix",
       "status": "confirmed",
       "start": "2027-05-02",
@@ -1336,7 +1335,8 @@
       "verifiedAt": "2026-11-28T20:20:58.283Z",
       "firstSeen": "2026-11-28T15:52:29.609Z",
       "lastSeen": "2026-11-28T20:20:58.283Z",
-      "missedRuns": 0
+      "missedRuns": 0,
+      "sub": "Formula 1"
     },
     {
       "id": "film--cannes-film-festival--2027",
@@ -1381,8 +1381,8 @@
       "sub": "Athletics"
     },
     {
-      "id": "f1--canadian--2027",
-      "topicId": "f1",
+      "id": "sports--canadian--2027",
+      "topicId": "sports",
       "title": "Canadian Grand Prix",
       "status": "confirmed",
       "start": "2027-05-23",
@@ -1398,7 +1398,8 @@
       "verifiedAt": "2026-11-28T20:20:58.283Z",
       "firstSeen": "2026-11-28T15:52:29.609Z",
       "lastSeen": "2026-11-28T20:20:58.283Z",
-      "missedRuns": 0
+      "missedRuns": 0,
+      "sub": "Formula 1"
     },
     {
       "id": "film--star-wars-starfighter-theatrical-release--2027",
@@ -1638,8 +1639,8 @@
       "sub": "Soccer"
     },
     {
-      "id": "f1--monaco--2027",
-      "topicId": "f1",
+      "id": "sports--monaco--2027",
+      "topicId": "sports",
       "title": "Monaco Grand Prix",
       "status": "confirmed",
       "start": "2027-06-06",
@@ -1655,7 +1656,8 @@
       "verifiedAt": "2026-11-28T20:20:58.283Z",
       "firstSeen": "2026-11-28T15:52:29.609Z",
       "lastSeen": "2026-11-28T20:20:58.283Z",
-      "missedRuns": 0
+      "missedRuns": 0,
+      "sub": "Formula 1"
     },
     {
       "id": "economy--federal-reserve-rate-decision-june--2027",
@@ -1750,8 +1752,8 @@
       "sub": "Income tax"
     },
     {
-      "id": "f1--portuguese--2027",
-      "topicId": "f1",
+      "id": "sports--portuguese--2027",
+      "topicId": "sports",
       "title": "Portuguese Grand Prix",
       "status": "confirmed",
       "start": "2027-06-20",
@@ -1767,7 +1769,8 @@
       "verifiedAt": "2026-11-28T20:20:58.283Z",
       "firstSeen": "2026-11-28T15:52:29.609Z",
       "lastSeen": "2026-11-28T20:20:58.283Z",
-      "missedRuns": 0
+      "missedRuns": 0,
+      "sub": "Formula 1"
     },
     {
       "id": "tech--ai-engineer-world-s-fair--2027",
@@ -1964,8 +1967,8 @@
       "sub": "Music"
     },
     {
-      "id": "f1--british--2027",
-      "topicId": "f1",
+      "id": "sports--british--2027",
+      "topicId": "sports",
       "title": "British Grand Prix",
       "status": "confirmed",
       "start": "2027-07-04",
@@ -1981,7 +1984,8 @@
       "verifiedAt": "2026-11-28T20:20:58.283Z",
       "firstSeen": "2026-11-28T15:52:29.609Z",
       "lastSeen": "2026-11-28T20:20:58.283Z",
-      "missedRuns": 0
+      "missedRuns": 0,
+      "sub": "Formula 1"
     },
     {
       "id": "planning--pibc-cip-national-planning-conference-momentum--2027",
@@ -2036,8 +2040,8 @@
       "sub": "Tennis"
     },
     {
-      "id": "f1--austrian--2027",
-      "topicId": "f1",
+      "id": "sports--austrian--2027",
+      "topicId": "sports",
       "title": "Austrian Grand Prix",
       "status": "confirmed",
       "start": "2027-07-11",
@@ -2053,7 +2057,8 @@
       "verifiedAt": "2026-11-28T20:20:58.283Z",
       "firstSeen": "2026-11-28T15:52:29.609Z",
       "lastSeen": "2026-11-28T20:20:58.283Z",
-      "missedRuns": 0
+      "missedRuns": 0,
+      "sub": "Formula 1"
     },
     {
       "id": "sports--concacaf-gold-cup-final--2027",
@@ -2100,8 +2105,8 @@
       "sub": "Central banks"
     },
     {
-      "id": "f1--belgian--2027",
-      "topicId": "f1",
+      "id": "sports--belgian--2027",
+      "topicId": "sports",
       "title": "Belgian Grand Prix",
       "status": "confirmed",
       "start": "2027-07-25",
@@ -2117,7 +2122,8 @@
       "verifiedAt": "2026-11-28T20:20:58.283Z",
       "firstSeen": "2026-11-28T15:52:29.609Z",
       "lastSeen": "2026-11-28T20:20:58.283Z",
-      "missedRuns": 0
+      "missedRuns": 0,
+      "sub": "Formula 1"
     },
     {
       "id": "sports--fifa-women-s-world-cup-final--2027",
@@ -2342,8 +2348,8 @@
       "sub": "Music"
     },
     {
-      "id": "f1--hungarian--2027",
-      "topicId": "f1",
+      "id": "sports--hungarian--2027",
+      "topicId": "sports",
       "title": "Hungarian Grand Prix",
       "status": "confirmed",
       "start": "2027-08-01",
@@ -2359,7 +2365,8 @@
       "verifiedAt": "2026-11-28T20:20:58.283Z",
       "firstSeen": "2026-11-28T15:52:29.609Z",
       "lastSeen": "2026-11-28T20:20:58.283Z",
-      "missedRuns": 0
+      "missedRuns": 0,
+      "sub": "Formula 1"
     },
     {
       "id": "science--total-solar-eclipse--2027",
@@ -2516,8 +2523,8 @@
       "sub": "Festivals"
     },
     {
-      "id": "f1--italian--2027",
-      "topicId": "f1",
+      "id": "sports--italian--2027",
+      "topicId": "sports",
       "title": "Italian Grand Prix",
       "status": "confirmed",
       "start": "2027-09-05",
@@ -2533,7 +2540,8 @@
       "verifiedAt": "2026-11-28T20:20:58.283Z",
       "firstSeen": "2026-11-28T15:52:29.609Z",
       "lastSeen": "2026-11-28T20:20:58.283Z",
-      "missedRuns": 0
+      "missedRuns": 0,
+      "sub": "Formula 1"
     },
     {
       "id": "economy--bank-canada-rate-decision-september--2027",
@@ -2603,8 +2611,8 @@
       "sub": "Tennis"
     },
     {
-      "id": "f1--spanish--2027",
-      "topicId": "f1",
+      "id": "sports--spanish--2027",
+      "topicId": "sports",
       "title": "Spanish Grand Prix",
       "status": "confirmed",
       "start": "2027-09-12",
@@ -2620,7 +2628,8 @@
       "verifiedAt": "2026-11-28T20:20:58.283Z",
       "firstSeen": "2026-11-28T15:52:29.609Z",
       "lastSeen": "2026-11-28T20:20:58.283Z",
-      "missedRuns": 0
+      "missedRuns": 0,
+      "sub": "Formula 1"
     },
     {
       "id": "economy--federal-reserve-rate-decision-september--2027",
@@ -2722,8 +2731,8 @@
       "sub": "Conferences"
     },
     {
-      "id": "f1--azerbaijan--2027",
-      "topicId": "f1",
+      "id": "sports--azerbaijan--2027",
+      "topicId": "sports",
       "title": "Azerbaijan Grand Prix",
       "status": "confirmed",
       "start": "2027-09-26",
@@ -2739,7 +2748,8 @@
       "verifiedAt": "2026-11-28T20:20:58.283Z",
       "firstSeen": "2026-11-28T15:52:29.609Z",
       "lastSeen": "2026-11-28T20:20:58.283Z",
-      "missedRuns": 0
+      "missedRuns": 0,
+      "sub": "Formula 1"
     },
     {
       "id": "sports--berlin-marathon--2027",
@@ -2893,8 +2903,8 @@
       "sub": "Festivals"
     },
     {
-      "id": "f1--turkish--2027",
-      "topicId": "f1",
+      "id": "sports--turkish--2027",
+      "topicId": "sports",
       "title": "Turkish Grand Prix",
       "status": "confirmed",
       "start": "2027-10-03",
@@ -2910,7 +2920,8 @@
       "verifiedAt": "2026-11-28T20:20:58.283Z",
       "firstSeen": "2026-11-28T15:52:29.609Z",
       "lastSeen": "2026-11-28T20:20:58.283Z",
-      "missedRuns": 0
+      "missedRuns": 0,
+      "sub": "Formula 1"
     },
     {
       "id": "sports--chicago-marathon--2027",
@@ -2934,8 +2945,8 @@
       "sub": "Athletics"
     },
     {
-      "id": "f1--singapore--2027",
-      "topicId": "f1",
+      "id": "sports--singapore--2027",
+      "topicId": "sports",
       "title": "Singapore Grand Prix",
       "status": "confirmed",
       "start": "2027-10-10",
@@ -2951,7 +2962,8 @@
       "verifiedAt": "2026-11-28T20:20:58.283Z",
       "firstSeen": "2026-11-28T15:52:29.609Z",
       "lastSeen": "2026-11-28T20:20:58.283Z",
-      "missedRuns": 0
+      "missedRuns": 0,
+      "sub": "Formula 1"
     },
     {
       "id": "sports--denmark-open-super-1000--2027",
@@ -2995,8 +3007,8 @@
       "verifiedAt": null
     },
     {
-      "id": "f1--united-states--2027",
-      "topicId": "f1",
+      "id": "sports--united-states--2027",
+      "topicId": "sports",
       "title": "United States Grand Prix",
       "status": "confirmed",
       "start": "2027-10-24",
@@ -3012,7 +3024,8 @@
       "verifiedAt": "2026-11-28T20:20:58.283Z",
       "firstSeen": "2026-11-28T15:52:29.609Z",
       "lastSeen": "2026-11-28T20:20:58.283Z",
-      "missedRuns": 0
+      "missedRuns": 0,
+      "sub": "Formula 1"
     },
     {
       "id": "economy--bank-canada-rate-decision-october--2027",
@@ -3038,8 +3051,8 @@
       "sub": "Central banks"
     },
     {
-      "id": "f1--mexico-city--2027",
-      "topicId": "f1",
+      "id": "sports--mexico-city--2027",
+      "topicId": "sports",
       "title": "Mexico City Grand Prix",
       "status": "confirmed",
       "start": "2027-10-31",
@@ -3055,7 +3068,8 @@
       "verifiedAt": "2026-11-28T20:20:58.283Z",
       "firstSeen": "2026-11-28T15:52:29.609Z",
       "lastSeen": "2026-11-28T20:20:58.283Z",
-      "missedRuns": 0
+      "missedRuns": 0,
+      "sub": "Formula 1"
     },
     {
       "id": "tech--github-universe--2027",
@@ -3145,8 +3159,8 @@
       "sub": "Athletics"
     },
     {
-      "id": "f1--sao-paulo--2027",
-      "topicId": "f1",
+      "id": "sports--sao-paulo--2027",
+      "topicId": "sports",
       "title": "São Paulo Grand Prix",
       "status": "confirmed",
       "start": "2027-11-07",
@@ -3162,7 +3176,8 @@
       "verifiedAt": "2026-11-28T20:20:58.283Z",
       "firstSeen": "2026-11-28T15:52:29.609Z",
       "lastSeen": "2026-11-28T20:20:58.283Z",
-      "missedRuns": 0
+      "missedRuns": 0,
+      "sub": "Formula 1"
     },
     {
       "id": "economy--federal-reserve-rate-decision-november--2027",
@@ -3185,8 +3200,8 @@
       "sub": "Central banks"
     },
     {
-      "id": "f1--las-vegas--2027",
-      "topicId": "f1",
+      "id": "sports--las-vegas--2027",
+      "topicId": "sports",
       "title": "Las Vegas Grand Prix",
       "status": "confirmed",
       "start": "2027-11-20",
@@ -3203,7 +3218,8 @@
       "verifiedAt": "2026-11-28T20:20:58.283Z",
       "firstSeen": "2026-11-28T15:52:29.609Z",
       "lastSeen": "2026-11-28T20:20:58.283Z",
-      "missedRuns": 0
+      "missedRuns": 0,
+      "sub": "Formula 1"
     },
     {
       "id": "sports--atp-finals--2027",
