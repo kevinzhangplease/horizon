@@ -1,6 +1,172 @@
 {
-  "updatedAt": "2026-11-29T03:40:25.394Z",
+  "updatedAt": "2026-11-29T04:06:35.537Z",
   "changes": [
+    {
+      "at": "2026-11-29T04:06:35.537Z",
+      "topicId": "games",
+      "eventId": "games--fide-world-championship-match-gukesh-vs-sindarov--2026",
+      "title": "FIDE World Championship Match 2026 (Gukesh vs Sindarov)",
+      "type": "new",
+      "to": "2026-11-25 to 2026-12-15"
+    },
+    {
+      "at": "2026-11-29T04:06:35.537Z",
+      "topicId": "games",
+      "eventId": "games--tata-steel-chess-tournament--2027",
+      "title": "Tata Steel Chess Tournament 2027",
+      "type": "new",
+      "to": "2027-01-15 to 2027-01-31"
+    },
+    {
+      "at": "2026-11-29T04:06:35.537Z",
+      "topicId": "games",
+      "eventId": "games--norway-chess--2027",
+      "title": "Norway Chess 2027",
+      "type": "new",
+      "to": "TBD (2027-06)"
+    },
+    {
+      "at": "2026-11-29T04:06:35.537Z",
+      "topicId": "games",
+      "eventId": "games--chess-tour-finals--2027",
+      "title": "Grand Chess Tour Finals 2027",
+      "type": "new",
+      "to": "2027-10-04"
+    },
+    {
+      "at": "2026-11-29T04:06:35.537Z",
+      "topicId": "games",
+      "eventId": "games--fide-chess-world-cup--2027",
+      "title": "FIDE Chess World Cup 2027",
+      "type": "new",
+      "to": "TBD (2027-10)"
+    },
+    {
+      "at": "2026-11-29T04:06:35.537Z",
+      "topicId": "cars",
+      "type": "new-topic",
+      "title": "9 events added",
+      "count": 9
+    },
+    {
+      "at": "2026-11-29T04:06:35.537Z",
+      "topicId": "entertainment",
+      "eventId": "entertainment--grammy-awards-69th--2027",
+      "title": "Grammy Awards 2027 (69th)",
+      "type": "new",
+      "to": "2027-02-07"
+    },
+    {
+      "at": "2026-11-29T04:06:35.537Z",
+      "topicId": "entertainment",
+      "eventId": "entertainment--juno-awards--2027",
+      "title": "Juno Awards 2027",
+      "type": "new",
+      "to": "2027-04-04"
+    },
+    {
+      "at": "2026-11-29T04:06:35.537Z",
+      "topicId": "entertainment",
+      "eventId": "entertainment--coachella--2027",
+      "title": "Coachella 2027",
+      "type": "new",
+      "to": "2027-04-09 to 2027-04-18"
+    },
+    {
+      "at": "2026-11-29T04:06:35.537Z",
+      "topicId": "entertainment",
+      "eventId": "entertainment--metallica-bc-place--2027",
+      "title": "Metallica at BC Place",
+      "type": "new",
+      "to": "2027-05-08"
+    },
+    {
+      "at": "2026-11-29T04:06:35.537Z",
+      "topicId": "entertainment",
+      "eventId": "entertainment--stray-kids-bc-place--2027",
+      "title": "Stray Kids at BC Place",
+      "type": "new",
+      "to": "2027-05-19"
+    },
+    {
+      "at": "2026-11-29T04:06:35.537Z",
+      "topicId": "entertainment",
+      "eventId": "entertainment--calvin-harris-rogers-arena--2027",
+      "title": "Calvin Harris at Rogers Arena",
+      "type": "new",
+      "to": "2027-05-16"
+    },
+    {
+      "at": "2026-11-29T04:06:35.537Z",
+      "topicId": "entertainment",
+      "eventId": "entertainment--eurovision-song-contest-final--2027",
+      "title": "Eurovision Song Contest 2027 — Grand Final",
+      "type": "new",
+      "to": "2027-05-15"
+    },
+    {
+      "at": "2026-11-29T04:06:35.537Z",
+      "topicId": "entertainment",
+      "eventId": "entertainment--luke-combs-bc-place--2027",
+      "title": "Luke Combs at BC Place",
+      "type": "new",
+      "to": "2027-06-05"
+    },
+    {
+      "at": "2026-11-29T04:06:35.537Z",
+      "topicId": "entertainment",
+      "eventId": "entertainment--zach-bryan-bc-place--2027",
+      "title": "Zach Bryan at BC Place",
+      "type": "new",
+      "to": "2027-07-28"
+    },
+    {
+      "at": "2026-11-29T04:06:35.537Z",
+      "topicId": "ai",
+      "eventId": "ai--neurips--2026",
+      "title": "NeurIPS 2026",
+      "type": "new",
+      "to": "2026-12-06 to 2026-12-12"
+    },
+    {
+      "at": "2026-11-29T04:06:35.537Z",
+      "topicId": "ai",
+      "eventId": "ai--iclr--2027",
+      "title": "ICLR 2027",
+      "type": "new",
+      "to": "2027-04-26 to 2027-04-30"
+    },
+    {
+      "at": "2026-11-29T04:06:35.537Z",
+      "topicId": "ai",
+      "eventId": "ai--cvpr--2027",
+      "title": "CVPR 2027",
+      "type": "new",
+      "to": "2027-06-20 to 2027-06-24"
+    },
+    {
+      "at": "2026-11-29T04:06:35.537Z",
+      "topicId": "ai",
+      "eventId": "ai--icml--2027",
+      "title": "ICML 2027",
+      "type": "new",
+      "to": "TBD (2027-07)"
+    },
+    {
+      "at": "2026-11-29T04:06:35.537Z",
+      "topicId": "sports",
+      "eventId": "sports--world-aquatics-championships-swimming-finals--2027",
+      "title": "World Aquatics Championships 2027 — swimming finals",
+      "type": "new",
+      "to": "2027-07-18"
+    },
+    {
+      "at": "2026-11-29T04:06:35.537Z",
+      "topicId": "travel",
+      "type": "new-topic",
+      "title": "3 events added",
+      "count": 3
+    },
     {
       "at": "2026-11-29T03:40:25.394Z",
       "topicId": "sports",
@@ -353,8 +519,8 @@
     },
     {
       "at": "2026-11-28T19:33:14.894Z",
-      "topicId": "film",
-      "eventId": "film--vancouver-international-film-festival--2027",
+      "topicId": "entertainment",
+      "eventId": "entertainment--vancouver-international-film-festival--2027",
       "title": "Vancouver International Film Festival 2027",
       "type": "new",
       "to": "TBD (2027-09)"
@@ -368,7 +534,7 @@
     },
     {
       "at": "2026-11-28T19:33:04.482Z",
-      "topicId": "film",
+      "topicId": "entertainment",
       "type": "new-topic",
       "title": "9 events added",
       "count": 9

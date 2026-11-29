@@ -1,0 +1,52 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Horizon//Major Events//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Horizon — Games
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:games--fide-world-championship-match-gukesh-vs-sindarov--2026@horizon
+DTSTAMP:20261129T040659Z
+DTSTART;VALUE=DATE:20261125
+DTEND;VALUE=DATE:20261216
+SUMMARY:FIDE World Championship Match 2026 (Gukesh vs Sindarov) · Games - 
+ Chess
+LOCATION:Geneva\, Switzerland
+DESCRIPTION:Under way. FIDE's announcement says 25 Nov to 15 Dec\; other FI
+ DE and press pages quote 22 Nov (opening) and 12 Dec (tiebreaks)\, so the 
+ final day may be earlier if the match is decided sooner.\nSource: https://
+ www.fide.com/geneva-to-host-fide-world-championship-match-2026/
+URL:https://www.fide.com/geneva-to-host-fide-world-championship-match-2026/
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:games--tata-steel-chess-tournament--2027@horizon
+DTSTAMP:20261129T040659Z
+DTSTART;VALUE=DATE:20270115
+DTEND;VALUE=DATE:20270201
+SUMMARY:Tata Steel Chess Tournament 2027 · Games - Chess
+LOCATION:Wijk aan Zee\, Netherlands
+DESCRIPTION:89th edition\, Masters and Challengers sections.\nSource: https
+ ://tatasteelchess.com/en
+URL:https://tatasteelchess.com/en
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:games--chess-tour-finals--2027@horizon
+DTSTAMP:20261129T040659Z
+DTSTART;VALUE=DATE:20271004
+DTEND;VALUE=DATE:20271005
+SUMMARY:Grand Chess Tour Finals 2027 · Games - Chess
+LOCATION:São Paulo\, Brazil
+DESCRIPTION:Final day of the event. The Finals run 26 Sep to 4 Oct 2027 per
+  the tour's calendar\; the exact final-round day is not published yet.\nSo
+ urce: https://grandchesstour.org/
+URL:https://grandchesstour.org/
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR

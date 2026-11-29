@@ -1,0 +1,213 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Horizon//Major Events//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Horizon — Entertainment
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:entertainment--sundance-film-festival--2027@horizon
+DTSTAMP:20261129T040659Z
+DTSTART;VALUE=DATE:20270121
+DTEND;VALUE=DATE:20270201
+SUMMARY:Sundance Film Festival 2027 · Entertainment - Festivals
+LOCATION:Boulder\, Colorado
+DESCRIPTION:First edition in Boulder after decades in Park City.\nSource: h
+ ttps://www.sundance.org/blogs/2027-sundance-film-festival-to-take-place-ja
+ nuary-21-31-in-boulder-colorado/
+URL:https://www.sundance.org/blogs/2027-sundance-film-festival-to-take-plac
+ e-january-21-31-in-boulder-colorado/
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:entertainment--grammy-awards-69th--2027@horizon
+DTSTAMP:20261129T040659Z
+DTSTART;VALUE=DATE:20270207
+DTEND;VALUE=DATE:20270208
+SUMMARY:(Tentative) Grammy Awards 2027 (69th) · Entertainment - Awards
+LOCATION:Crypto.com Arena\, Los Angeles
+DESCRIPTION:Tentative: Date widely reported\; official page not opened.\nSo
+ urce: https://www.grammy.com/news/category/press-room/
+URL:https://www.grammy.com/news/category/press-room/
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:entertainment--academy-awards-99th-oscars--2027@horizon
+DTSTAMP:20261129T040659Z
+DTSTART;VALUE=DATE:20270314
+DTEND;VALUE=DATE:20270315
+SUMMARY:(Tentative) Academy Awards (99th Oscars) · Entertainment - Awards
+LOCATION:Los Angeles
+DESCRIPTION:Tentative: Date announced by the Academy\; official page not op
+ ened.\nSunday 14 March 2027. The Academy's own site could not be opened fr
+ om here.\nSource: https://au.variety.com/2026/film/global/oscars-2027-2028
+ -ceremony-dates-march-35012/
+URL:https://au.variety.com/2026/film/global/oscars-2027-2028-ceremony-dates
+ -march-35012/
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:entertainment--godzilla-x-kong-supernova-theatrical-release--2027@horiz
+ on
+DTSTAMP:20261129T040659Z
+DTSTART;VALUE=DATE:20270326
+DTEND;VALUE=DATE:20270327
+SUMMARY:(Tentative) Godzilla x Kong: Supernova (theatrical release) · Ente
+ rtainment - Releases
+DESCRIPTION:Tentative: Studio release date\; may change.\nSource: https://w
+ ww.the-numbers.com/movies/release-schedule/2027
+URL:https://www.the-numbers.com/movies/release-schedule/2027
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:entertainment--juno-awards--2027@horizon
+DTSTAMP:20261129T040659Z
+DTSTART;VALUE=DATE:20270404
+DTEND;VALUE=DATE:20270405
+SUMMARY:Juno Awards 2027 · Entertainment - Awards
+LOCATION:Canada Life Centre\, Winnipeg
+DESCRIPTION:Broadcast day\, the last day of JUNO Week (1 to 4 April 2027). 
+ Hosted by Carly Rae Jepsen\, live on CBC.\nSource: https://junoawards.ca/t
+ he-juno-awards-return-to-winnipeg-in-2027-putting-a-national-spotlight-on-
+ manitobas-creative-spirit/
+URL:https://junoawards.ca/the-juno-awards-return-to-winnipeg-in-2027-puttin
+ g-a-national-spotlight-on-manitobas-creative-spirit/
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:entertainment--coachella--2027@horizon
+DTSTAMP:20261129T040659Z
+DTSTART;VALUE=DATE:20270409
+DTEND;VALUE=DATE:20270419
+SUMMARY:(Tentative) Coachella 2027 · Entertainment - Music festivals
+LOCATION:Indio\, California
+DESCRIPTION:Tentative: Two weekends\, 9-11 and 16-18 April\, reported by pr
+ ess\; offic.\nSource: https://www.coachella.com/
+URL:https://www.coachella.com/
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:entertainment--metallica-bc-place--2027@horizon
+DTSTAMP:20261129T040659Z
+DTSTART;VALUE=DATE:20270508
+DTEND;VALUE=DATE:20270509
+SUMMARY:(Tentative) Metallica at BC Place · Entertainment - Concerts
+LOCATION:BC Place\, Vancouver
+DESCRIPTION:Tentative: Reported by press\; venue page lists no dates yet.\n
+ Tickets went on public sale on 25 Sep 2026\, so only resale remains if sol
+ d out.\nSource: https://www.ticketnews.com/2026/09/metallica-vancouver-tic
+ kets-on-sale-at-bc-place-stadium/
+URL:https://www.ticketnews.com/2026/09/metallica-vancouver-tickets-on-sale-
+ at-bc-place-stadium/
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:entertainment--cannes-film-festival--2027@horizon
+DTSTAMP:20261129T040659Z
+DTSTART;VALUE=DATE:20270511
+DTEND;VALUE=DATE:20270523
+SUMMARY:Cannes Film Festival 2027 · Entertainment - Festivals
+LOCATION:Cannes\, France
+DESCRIPTION:80th edition.\nSource: https://www.festival-cannes.com/en/2026/
+ submission-for-films-for-the-2027-official-selection-is-now-open/
+URL:https://www.festival-cannes.com/en/2026/submission-for-films-for-the-20
+ 27-official-selection-is-now-open/
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:entertainment--eurovision-song-contest-final--2027@horizon
+DTSTAMP:20261129T040659Z
+DTSTART;VALUE=DATE:20270515
+DTEND;VALUE=DATE:20270516
+SUMMARY:Eurovision Song Contest 2027 — Grand Final · Entertainment - Mus
+ ic festivals
+LOCATION:Arena Burgas\, Burgas\, Bulgaria
+DESCRIPTION:Semi-finals 11 and 13 May.\nSource: https://www.eurovision.com/
+ newsroom/frequently-asked-questions/faqs-burgas-2027/
+URL:https://www.eurovision.com/newsroom/frequently-asked-questions/faqs-bur
+ gas-2027/
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:entertainment--calvin-harris-rogers-arena--2027@horizon
+DTSTAMP:20261129T040659Z
+DTSTART;VALUE=DATE:20270516
+DTEND;VALUE=DATE:20270517
+SUMMARY:(Tentative) Calvin Harris at Rogers Arena · Entertainment - Concer
+ ts
+LOCATION:Rogers Arena\, Vancouver
+DESCRIPTION:Tentative: Reported by press\; venue page could not be opened.\
+ nTickets went on sale 22 Oct 2026.\nSource: https://dailyhive.com/vancouve
+ r/calvin-harris-matchbox-twenty-vancouver-concerts
+URL:https://dailyhive.com/vancouver/calvin-harris-matchbox-twenty-vancouver
+ -concerts
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:entertainment--stray-kids-bc-place--2027@horizon
+DTSTAMP:20261129T040659Z
+DTSTART;VALUE=DATE:20270519
+DTEND;VALUE=DATE:20270520
+SUMMARY:(Tentative) Stray Kids at BC Place · Entertainment - Concerts
+LOCATION:BC Place\, Vancouver
+DESCRIPTION:Tentative: Third-party listing\; not confirmed on the venue pag
+ e.\nListing says tickets went on sale on 18 Nov 2026.\nSource: https://www
+ .eventworld.com/stray-kids-vancouver-tickets-05-19-2027/event/606442
+URL:https://www.eventworld.com/stray-kids-vancouver-tickets-05-19-2027/even
+ t/606442
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:entertainment--star-wars-starfighter-theatrical-release--2027@horizon
+DTSTAMP:20261129T040659Z
+DTSTART;VALUE=DATE:20270528
+DTEND;VALUE=DATE:20270529
+SUMMARY:(Tentative) Star Wars: Starfighter (theatrical release) · Entertai
+ nment - Releases
+DESCRIPTION:Tentative: Studio release date\; may change.\nSource: https://w
+ ww.the-numbers.com/movies/release-schedule/2027
+URL:https://www.the-numbers.com/movies/release-schedule/2027
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:entertainment--luke-combs-bc-place--2027@horizon
+DTSTAMP:20261129T040659Z
+DTSTART;VALUE=DATE:20270605
+DTEND;VALUE=DATE:20270606
+SUMMARY:(Tentative) Luke Combs at BC Place · Entertainment - Concerts
+LOCATION:BC Place\, Vancouver
+DESCRIPTION:Tentative: Reported by press\; venue page lists no dates yet.\n
+ Public sale was 21 Aug 2026.\nSource: https://dailyhive.com/vancouver/luke
+ -combs-vancouver-concert
+URL:https://dailyhive.com/vancouver/luke-combs-vancouver-concert
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:entertainment--zach-bryan-bc-place--2027@horizon
+DTSTAMP:20261129T040659Z
+DTSTART;VALUE=DATE:20270728
+DTEND;VALUE=DATE:20270729
+SUMMARY:(Tentative) Zach Bryan at BC Place · Entertainment - Concerts
+LOCATION:BC Place\, Vancouver
+DESCRIPTION:Tentative: Date varies between listings (27 or 28 July)\; not c
+ onfirmed .\nPublic sale was 23 Oct 2026.\nSource: https://dailyhive.com/va
+ ncouver/zach-bryan-vancouver-concert-2027
+URL:https://dailyhive.com/vancouver/zach-bryan-vancouver-concert-2027
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR

@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-11-29T03:54:53.902Z",
+  "updatedAt": "2026-11-29T04:02:50.206Z",
   "topics": [
     {
       "id": "sports",
@@ -7,9 +7,9 @@
       "color": "#009E73",
       "icon": "trophy",
       "enabled": true,
-      "rules": "Championship rounds only, shown as key days. North American pro: the Super Bowl (game day), the NBA Finals, Stanley Cup Final and World Series (Game 1 of each). Soccer finals: the FIFA World Cup (men's and women's), UEFA Champions League, MLS Cup, Concacaf Gold Cup and Concacaf Nations League Finals (match day). Racquet sports, finals weekend only with the full dates in the notes: badminton (BWF Super 1000 events: All England, Indonesia, China, Malaysia and Denmark Opens; the World Tour Finals; the World Championships; Thomas, Uber and Sudirman Cups; the Olympics) and tennis (the four Grand Slams, ATP and WTA Finals, Davis Cup Finals, Billie Jean King Cup Finals). Cycling: the Tour de France final stage only. Formula 1: every World Championship Grand Prix, shown as the Sunday race day only, as a single date (add the race start time if the official schedule gives it; not practice, qualifying or sprint days). Athletics: World Athletics Championships final weekend, the Diamond League Final, and the World Marathon Majors (race day).",
-      "ignore": "Regular season, earlier rounds, playoff games other than those named, all-star games, drafts, trades, other leagues. Soccer: anything before the final (groups, semi-finals). Badminton below Super 1000, ATP and WTA events below Grand Slam and Finals level, junior, para and exhibition events. All cycling except the Tour de France final stage, one-day classics, other athletics meets, player news. Formula 1 pre-season testing, car launches, practice/qualifying/sprint sessions as separate events, F2/F3/F1 Academy, driver or team news.",
-      "updatedAt": "2026-11-29T03:54:45.773Z"
+      "rules": "Championship rounds only, shown as key days. North American pro: the Super Bowl (game day), the NBA Finals, Stanley Cup Final and World Series (Game 1 of each). Soccer finals: the FIFA World Cup (men's and women's), UEFA Champions League, MLS Cup, Concacaf Gold Cup and Concacaf Nations League Finals (match day). Racquet sports, finals weekend only with the full dates in the notes: badminton (BWF Super 1000 events: All England, Indonesia, China, Malaysia and Denmark Opens; the World Tour Finals; the World Championships; Thomas, Uber and Sudirman Cups; the Olympics) and tennis (the four Grand Slams, ATP and WTA Finals, Davis Cup Finals, Billie Jean King Cup Finals). Cycling: the Tour de France final stage only. Formula 1: every World Championship Grand Prix, shown as the Sunday race day only, as a single date (add the race start time if the official schedule gives it; not practice, qualifying or sprint days). Olympic Games (Summer and Winter): the opening ceremony day and the closing ceremony day. Swimming: the World Aquatics Championships (final day) and the Olympic swimming finals. Athletics: World Athletics Championships final weekend, the Diamond League Final, and the World Marathon Majors (race day).",
+      "ignore": "Regular season, earlier rounds, playoff games other than those named, all-star games, drafts, trades, other leagues. Soccer: anything before the final (groups, semi-finals). Badminton below Super 1000, ATP and WTA events below Grand Slam and Finals level, junior, para and exhibition events. All cycling except the Tour de France final stage, one-day classics, other athletics meets, player news. Formula 1 pre-season testing, car launches, practice/qualifying/sprint sessions as separate events, F2/F3/F1 Academy, driver or team news. Swimming and Olympic heats, qualifying rounds and trials.",
+      "updatedAt": "2026-11-29T04:02:50.155Z"
     },
     {
       "id": "tech",
@@ -17,9 +17,9 @@
       "color": "#7B3FA0",
       "icon": "chip",
       "enabled": true,
-      "rules": "Major flagship AI keynotes, frontier model launches, and developer conferences—including Google I/O, NVIDIA GTC, AI Engineer World's Fair, GitHub Universe, AWS re:Invent. Show only the headline day(s): the main keynote day where the official schedule names it, otherwise the main conference days (not pre-conference workshops, training or side events). List a frontier model launch only if an official launch event or date has been announced. Also consumer tech: major consumer-technology launch events and trade shows, including Apple's September iPhone event and WWDC, Samsung Unpacked, the Google Pixel launch, CES, Computex and Mobile World Congress. Show the keynote or launch day where announced, otherwise the main show days.",
-      "ignore": "Earnings calls, minor product releases, software updates, rumours without an announced event.",
-      "updatedAt": "2026-11-29T02:44:54.703Z"
+      "rules": "Major flagship developer conferences and keynotes—including Google I/O, Microsoft Build, GitHub Universe, AWS re:Invent (AI-specific events such as NVIDIA GTC, OpenAI DevDay and the AI Engineer World's Fair are tracked under AI). Show only the headline day(s): the main keynote day where the official schedule names it, otherwise the main conference days (not pre-conference workshops, training or side events). Also consumer tech: major consumer-technology launch events and trade shows, including Apple's September iPhone event and WWDC, Samsung Unpacked, the Google Pixel launch, CES, Computex and Mobile World Congress. Show the keynote or launch day where announced, otherwise the main show days.",
+      "ignore": "Earnings calls, minor product releases, software updates, rumours without an announced event. AI-specific events and frontier model launches (the AI category covers them).",
+      "updatedAt": "2026-11-29T04:02:50.107Z"
     },
     {
       "id": "elections",
@@ -53,14 +53,14 @@
       "updatedAt": "2026-11-28T16:17:11.400Z"
     },
     {
-      "id": "sc2",
-      "name": "SC2",
+      "id": "games",
+      "name": "Games",
       "color": "#E69F00",
       "icon": "gamepad",
       "enabled": true,
-      "rules": "Premier StarCraft II and StarCraft: Brood War tournaments, offline finals, and official franchise announcements—including GSL, GSTL, RSL, HomeStory Cup, ASL (Brood War), Blizzard Classic Cup, and BlizzCon news. Show only the finals (the offline finals day or finals weekend), not group stages or earlier rounds; for BlizzCon show the event dates.",
-      "ignore": "Qualifiers, group stages and early rounds, minor community cups, patch notes, player transfers and other news.",
-      "updatedAt": "2026-11-28T16:17:11.430Z"
+      "rules": "Premier StarCraft II and StarCraft: Brood War tournaments, offline finals and official franchise announcements, including GSL, GSTL, RSL, HomeStory Cup, ASL, Blizzard Classic Cup and BlizzCon (show only the finals day or finals weekend; for BlizzCon the event dates). Chess: the World Chess Championship match (show its start day), the Candidates Tournament, the Chess World Cup, Tata Steel Chess, Norway Chess and the Grand Chess Tour finals (show the final round day).",
+      "ignore": "Qualifiers, group stages and early rounds, minor community cups and online blitz events, patch notes, player transfers and news.",
+      "updatedAt": "2026-11-29T04:02:49.906Z"
     },
     {
       "id": "ns-events",
@@ -95,14 +95,15 @@
       "updatedAt": "2026-11-28T19:35:03.404Z"
     },
     {
-      "id": "film",
-      "name": "Film",
+      "id": "entertainment",
+      "name": "Entertainment",
       "color": "#B30000",
       "icon": "film",
       "enabled": true,
-      "rules": "Major international film festivals, local screenings and awards-season milestones: Sundance, Cannes, Venice, the Toronto International Film Festival (TIFF), the Vancouver International Film Festival (VIFF), the Golden Globes, the BAFTA Film Awards and the Academy Awards, alongside major theatrical release windows. Show the whole festival with its full official dates; for an awards show, the ceremony day; for a release, the release date.",
-      "ignore": "Minor festivals, trailers and casting news, small premieres, streaming-only releases, film-school screenings, box-office results.",
-      "updatedAt": "2026-11-28T19:29:25.890Z"
+      "attend": true,
+      "rules": "Major film festivals, local screenings, awards-season milestones and theatrical release windows: Sundance, Cannes, Venice, TIFF, VIFF, the Golden Globes, BAFTAs and the Academy Awards. Music: the Grammy Awards, Juno Awards, the Eurovision final, Coachella, and the biggest concert tours' Vancouver dates at BC Place and Rogers Arena (show the concert day and the ticket on-sale date). Show the whole festival with its full dates; for an awards show the ceremony day; for a release or concert its date.",
+      "ignore": "Minor festivals, trailers and casting news, streaming-only releases, small local gigs, box-office and chart results.",
+      "updatedAt": "2026-11-29T04:02:50.011Z"
     },
     {
       "id": "economy",
@@ -123,6 +124,36 @@
       "rules": "Canadian and BC tax and household-money deadlines: the personal income tax filing and payment deadline, the RRSP contribution deadline, tax instalment due dates, T4 and T5 slip deadlines, BC property tax due date, the BC Home Owner Grant claim deadline, and the BC speculation and vacancy tax declaration deadline. Show the deadline day only.",
       "ignore": "Monthly benefit payment dates, provincial programs outside BC, tax tips and rule changes",
       "updatedAt": "2026-11-29T02:44:54.781Z"
+    },
+    {
+      "id": "cars",
+      "name": "Cars",
+      "color": "#0072B2",
+      "icon": "flag",
+      "enabled": true,
+      "rules": "Auto shows and major car-world events: the international and local auto shows (Detroit, Paris Motor Show, Vancouver International Auto Show, LA Auto Show), Goodwood Festival of Speed, Monterey Car Week and the Pebble Beach Concours, plus major motorsport other than F1: the Indianapolis 500, Daytona 500 and 24 Hours of Le Mans. Show the race day, or the full official dates of a show.",
+      "ignore": "Formula 1 (tracked under Sports), new-model press releases, dealership events, other racing series.",
+      "updatedAt": "2026-11-29T04:02:49.959Z"
+    },
+    {
+      "id": "ai",
+      "name": "AI",
+      "color": "#D55E00",
+      "icon": "atom",
+      "enabled": true,
+      "rules": "Major artificial-intelligence events: frontier-lab developer days and model-launch events once an official date is announced (OpenAI DevDay, NVIDIA GTC, AI Engineer World's Fair, and similar events from Anthropic and Google DeepMind), AI research conferences (NeurIPS, ICML, ICLR, CVPR), global AI summits, and AI regulation milestones with fixed dates (EU AI Act application dates, Canadian and US AI rules). Show a conference's full official dates, or the milestone day.",
+      "ignore": "Product updates without an announced event, rumours, funding news, minor meetups and webinars.",
+      "updatedAt": "2026-11-29T04:02:50.066Z"
+    },
+    {
+      "id": "travel",
+      "name": "Travel",
+      "color": "#009E73",
+      "icon": "globe",
+      "enabled": true,
+      "rules": "Travel dates that affect trips from Vancouver: start dates of new border and entry rules (EU ETIAS and Entry/Exit System, US ESTA and visa changes, Canada eTA rules), ski-season opening days at Whistler Blackcomb, Grouse Mountain and Cypress, the start and end of the Vancouver cruise season, and new airline routes starting at YVR. Show the day it starts or opens.",
+      "ignore": "Airfare sales, travel advisories, hotel and tour promotions, general travel news.",
+      "updatedAt": "2026-11-29T04:02:50.205Z"
     }
   ]
 }

@@ -1,0 +1,72 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Horizon//Major Events//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Horizon — AI
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:ai--neurips--2026@horizon
+DTSTAMP:20261129T040659Z
+DTSTART;VALUE=DATE:20261206
+DTEND;VALUE=DATE:20261213
+SUMMARY:NeurIPS 2026 · AI - Research conferences
+LOCATION:ICC Sydney\, Australia
+DESCRIPTION:Main conference in Sydney\; satellite events in Atlanta and Par
+ is on 9 to 13 Dec.\nSource: https://neurips.cc/Conferences/2026/Dates
+URL:https://neurips.cc/Conferences/2026/Dates
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:ai--nvidia-gtc--2027@horizon
+DTSTAMP:20261129T040659Z
+DTSTART;VALUE=DATE:20270315
+DTEND;VALUE=DATE:20270319
+SUMMARY:NVIDIA GTC 2027 · AI - Developer conferences
+LOCATION:San Jose\, California
+DESCRIPTION:Keynote day not yet published\, so the full conference dates ar
+ e shown.\nSource: https://www.nvidia.com/gtc/
+URL:https://www.nvidia.com/gtc/
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:ai--iclr--2027@horizon
+DTSTAMP:20261129T040659Z
+DTSTART;VALUE=DATE:20270426
+DTEND;VALUE=DATE:20270501
+SUMMARY:ICLR 2027 · AI - Research conferences
+DESCRIPTION:Main conference 26 to 28 April\, workshops 29 to 30 April. Host
+  city not stated on the dates page.\nSource: https://iclr.cc/Conferences/2
+ 027/Dates
+URL:https://iclr.cc/Conferences/2027/Dates
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:ai--cvpr--2027@horizon
+DTSTAMP:20261129T040659Z
+DTSTART;VALUE=DATE:20270620
+DTEND;VALUE=DATE:20270625
+SUMMARY:CVPR 2027 · AI - Research conferences
+DESCRIPTION:Workshops and tutorials 20 to 21 June\, main conference 22 to 2
+ 4 June.\nSource: https://cvpr.thecvf.com/Conferences/2027/Dates
+URL:https://cvpr.thecvf.com/Conferences/2027/Dates
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:ai--ai-engineer-world-s-fair--2027@horizon
+DTSTAMP:20261129T040659Z
+DTSTART;VALUE=DATE:20270629
+DTEND;VALUE=DATE:20270702
+SUMMARY:AI Engineer World's Fair 2027 · AI - Developer conferences
+LOCATION:Moscone West\, San Francisco
+DESCRIPTION:Source: https://ai.engineer/worldsfair/2027
+URL:https://ai.engineer/worldsfair/2027
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR

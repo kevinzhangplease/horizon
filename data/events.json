@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-29T03:40:25.394Z",
+  "generatedAt": "2026-11-29T04:06:35.537Z",
   "window": {
     "start": "2026-11-28",
     "end": "2027-11-28"
@@ -29,16 +29,10 @@
       "count": 3,
       "lastFull": null
     },
-    "sc2": {
-      "lastSuccess": "2026-11-28T20:20:58.283Z",
-      "lastError": null,
-      "count": 2,
-      "lastFull": null
-    },
     "sports": {
-      "lastSuccess": "2026-11-29T03:40:25.394Z",
+      "lastSuccess": "2026-11-29T04:06:35.537Z",
       "lastError": null,
-      "count": 37,
+      "count": 60,
       "lastFull": "2026-11-29T03:22:17.796Z"
     },
     "ns-events": {
@@ -52,12 +46,6 @@
       "lastFull": "2026-11-28T19:33:04.482Z",
       "lastError": null,
       "count": 2
-    },
-    "film": {
-      "lastSuccess": "2026-11-28T20:20:58.283Z",
-      "lastFull": "2026-11-28T19:33:14.894Z",
-      "lastError": null,
-      "count": 10
     },
     "metro-events": {
       "lastSuccess": "2026-11-28T20:20:58.283Z",
@@ -76,6 +64,36 @@
       "lastFull": "2026-11-29T02:51:40.465Z",
       "lastError": null,
       "count": 10
+    },
+    "games": {
+      "lastSuccess": "2026-11-29T04:06:35.537Z",
+      "lastError": null,
+      "count": 7,
+      "lastFull": null
+    },
+    "entertainment": {
+      "lastSuccess": "2026-11-29T04:06:35.537Z",
+      "lastFull": "2026-11-28T19:33:14.894Z",
+      "lastError": null,
+      "count": 19
+    },
+    "cars": {
+      "lastSuccess": "2026-11-29T04:06:35.537Z",
+      "lastFull": null,
+      "lastError": null,
+      "count": 9
+    },
+    "ai": {
+      "lastSuccess": "2026-11-29T04:06:35.537Z",
+      "lastFull": null,
+      "lastError": null,
+      "count": 7
+    },
+    "travel": {
+      "lastSuccess": "2026-11-29T04:06:35.537Z",
+      "lastFull": null,
+      "lastError": null,
+      "count": 3
     }
   },
   "events": [
@@ -101,7 +119,9 @@
       "firstSeen": "2026-11-28T19:35:22.474Z",
       "lastSeen": "2026-11-28T20:20:58.283Z",
       "missedRuns": 0,
-      "sub": "Markets"
+      "sub": "Markets",
+      "linkCheckedAt": "2026-11-29T04:06:50.208Z",
+      "linkState": "ok"
     },
     {
       "id": "ns-events--canyon-lights--2026",
@@ -134,7 +154,54 @@
       "lastSeen": "2026-11-28T20:20:58.283Z",
       "missedRuns": 0,
       "verifiedAt": null,
-      "sub": "Holiday"
+      "sub": "Holiday",
+      "linkCheckedAt": "2026-11-29T04:06:50.208Z",
+      "linkState": "ok"
+    },
+    {
+      "id": "cars--los-angeles-auto-show--2026",
+      "topicId": "cars",
+      "title": "Los Angeles Auto Show 2026",
+      "status": "tentative",
+      "start": "2026-11-20",
+      "end": "2026-11-29",
+      "timeUtc": null,
+      "expectedMonth": "2026-11",
+      "windowLabel": "Official page could not be opened; dates from press coverage",
+      "location": "Los Angeles Convention Center",
+      "sourceUrl": "https://laautoshow.com/know-before-you-go/",
+      "sourceName": "LA Auto Show",
+      "notes": null,
+      "sub": "Auto shows",
+      "annual": true,
+      "firstSeen": "2026-11-29T04:06:35.537Z",
+      "lastSeen": "2026-11-29T04:06:35.537Z",
+      "missedRuns": 0,
+      "verifiedAt": null,
+      "linkCheckedAt": "2026-11-29T04:06:50.208Z",
+      "linkState": "ok"
+    },
+    {
+      "id": "games--fide-world-championship-match-gukesh-vs-sindarov--2026",
+      "topicId": "games",
+      "title": "FIDE World Championship Match 2026 (Gukesh vs Sindarov)",
+      "status": "confirmed",
+      "start": "2026-11-25",
+      "end": "2026-12-15",
+      "timeUtc": null,
+      "expectedMonth": "2026-11",
+      "windowLabel": null,
+      "location": "Geneva, Switzerland",
+      "sourceUrl": "https://www.fide.com/geneva-to-host-fide-world-championship-match-2026/",
+      "sourceName": "FIDE",
+      "notes": "Under way. FIDE's announcement says 25 Nov to 15 Dec; other FIDE and press pages quote 22 Nov (opening) and 12 Dec (tiebreaks), so the final day may be earlier if the match is decided sooner.",
+      "sub": "Chess",
+      "verifiedAt": "2026-11-29T04:06:35.537Z",
+      "firstSeen": "2026-11-29T04:06:35.537Z",
+      "lastSeen": "2026-11-29T04:06:35.537Z",
+      "missedRuns": 0,
+      "linkCheckedAt": "2026-11-29T04:06:50.208Z",
+      "linkState": "ok"
     },
     {
       "id": "metro-events--vandusen-festival-lights--2026",
@@ -166,7 +233,9 @@
       "lastSeen": "2026-11-28T20:20:58.283Z",
       "missedRuns": 0,
       "verifiedAt": null,
-      "sub": "Holiday lights"
+      "sub": "Holiday lights",
+      "linkCheckedAt": "2026-11-29T04:06:50.208Z",
+      "linkState": "ok"
     },
     {
       "id": "ns-events--spirit-season-festival--2026",
@@ -196,7 +265,9 @@
       "firstSeen": "2026-11-28T19:35:22.591Z",
       "lastSeen": "2026-11-28T20:20:58.283Z",
       "missedRuns": 0,
-      "sub": "Holiday"
+      "sub": "Holiday",
+      "linkCheckedAt": "2026-11-29T04:06:50.208Z",
+      "linkState": "ok"
     },
     {
       "id": "ns-events--lynn-valley-parade-trees-tree-lighting--2026",
@@ -222,7 +293,9 @@
       "firstSeen": "2026-11-28T19:35:22.591Z",
       "lastSeen": "2026-11-28T20:20:58.283Z",
       "missedRuns": 0,
-      "sub": "Holiday"
+      "sub": "Holiday",
+      "linkCheckedAt": "2026-11-29T04:06:50.208Z",
+      "linkState": "ok"
     },
     {
       "id": "elections--spain-general-election--2026",
@@ -241,7 +314,9 @@
       "verifiedAt": "2026-11-28T20:20:58.283Z",
       "firstSeen": "2026-11-28T15:42:07.434Z",
       "lastSeen": "2026-11-28T20:20:58.283Z",
-      "missedRuns": 0
+      "missedRuns": 0,
+      "linkCheckedAt": "2026-11-29T04:06:50.208Z",
+      "linkState": "ok"
     },
     {
       "id": "ns-events--dundarave-festival-lights--2026",
@@ -291,7 +366,32 @@
       "firstSeen": "2026-11-28T16:20:19.417Z",
       "lastSeen": "2026-11-28T20:20:58.283Z",
       "missedRuns": 0,
-      "sub": "Developer conferences"
+      "sub": "Developer conferences",
+      "linkCheckedAt": "2026-11-29T04:06:50.208Z",
+      "linkState": "ok"
+    },
+    {
+      "id": "ai--neurips--2026",
+      "topicId": "ai",
+      "title": "NeurIPS 2026",
+      "status": "confirmed",
+      "start": "2026-12-06",
+      "end": "2026-12-12",
+      "timeUtc": null,
+      "expectedMonth": "2026-12",
+      "windowLabel": null,
+      "location": "ICC Sydney, Australia",
+      "sourceUrl": "https://neurips.cc/Conferences/2026/Dates",
+      "sourceName": "NeurIPS",
+      "notes": "Main conference in Sydney; satellite events in Atlanta and Paris on 9 to 13 Dec.",
+      "sub": "Research conferences",
+      "annual": true,
+      "verifiedAt": "2026-11-29T04:06:35.537Z",
+      "firstSeen": "2026-11-29T04:06:35.537Z",
+      "lastSeen": "2026-11-29T04:06:35.537Z",
+      "missedRuns": 0,
+      "linkCheckedAt": "2026-11-29T04:06:50.208Z",
+      "linkState": "ok"
     },
     {
       "id": "economy--bank-canada-rate-decision-december--2026",
@@ -314,7 +414,9 @@
       "firstSeen": "2026-11-29T02:51:40.465Z",
       "lastSeen": "2026-11-29T02:51:40.465Z",
       "missedRuns": 0,
-      "sub": "Central banks"
+      "sub": "Central banks",
+      "linkCheckedAt": "2026-11-29T04:06:50.208Z",
+      "linkState": "ok"
     },
     {
       "id": "economy--federal-reserve-rate-decision-december--2026",
@@ -334,7 +436,9 @@
       "firstSeen": "2026-11-29T02:51:40.465Z",
       "lastSeen": "2026-11-29T02:51:40.465Z",
       "missedRuns": 0,
-      "sub": "Central banks"
+      "sub": "Central banks",
+      "linkCheckedAt": "2026-11-29T04:06:50.208Z",
+      "linkState": "ok"
     },
     {
       "id": "sports--world-tour-finals--2026",
@@ -356,7 +460,9 @@
       "firstSeen": "2026-11-28T15:52:29.609Z",
       "lastSeen": "2026-11-28T20:20:58.283Z",
       "missedRuns": 0,
-      "sub": "Badminton"
+      "sub": "Badminton",
+      "linkCheckedAt": "2026-11-29T04:06:50.208Z",
+      "linkState": "ok"
     },
     {
       "id": "money--tax-instalment-due-december--2026",
@@ -377,7 +483,32 @@
       "lastSeen": "2026-11-29T02:51:40.465Z",
       "missedRuns": 0,
       "verifiedAt": null,
-      "sub": "Income tax"
+      "sub": "Income tax",
+      "linkCheckedAt": "2026-11-29T04:06:50.208Z",
+      "linkState": "ok"
+    },
+    {
+      "id": "travel--grouse-mountain-ski-season-opens--2026",
+      "topicId": "travel",
+      "title": "Grouse Mountain ski season opens",
+      "status": "tentative",
+      "start": "2026-12-18",
+      "end": null,
+      "timeUtc": null,
+      "expectedMonth": "2026-12",
+      "windowLabel": "Projected only; depends on snowfall",
+      "location": "Grouse Mountain, North Vancouver",
+      "sourceUrl": "https://www.onthesnow.com/vancouver/projected-openings",
+      "sourceName": "OnTheSnow (projection)",
+      "notes": null,
+      "sub": "Ski",
+      "annual": true,
+      "firstSeen": "2026-11-29T04:06:35.537Z",
+      "lastSeen": "2026-11-29T04:06:35.537Z",
+      "missedRuns": 0,
+      "verifiedAt": null,
+      "linkCheckedAt": "2026-11-29T04:06:50.208Z",
+      "linkState": "ok"
     },
     {
       "id": "sports--mls-cup--2026",
@@ -398,7 +529,9 @@
       "firstSeen": "2026-11-29T03:40:25.394Z",
       "lastSeen": "2026-11-29T03:40:25.394Z",
       "missedRuns": 0,
-      "sub": "Soccer"
+      "sub": "Soccer",
+      "linkCheckedAt": "2026-11-29T04:06:50.208Z",
+      "linkState": "ok"
     },
     {
       "id": "ns-events--deep-cove-bonfire-carol-ships--2026",
@@ -444,7 +577,55 @@
       "firstSeen": "2026-11-29T02:51:35.940Z",
       "lastSeen": "2026-11-29T02:51:35.940Z",
       "missedRuns": 0,
-      "sub": "Trade shows"
+      "sub": "Trade shows",
+      "linkCheckedAt": "2026-11-29T04:06:50.208Z",
+      "linkState": "ok"
+    },
+    {
+      "id": "games--tata-steel-chess-tournament--2027",
+      "topicId": "games",
+      "title": "Tata Steel Chess Tournament 2027",
+      "status": "confirmed",
+      "start": "2027-01-15",
+      "end": "2027-01-31",
+      "timeUtc": null,
+      "expectedMonth": "2027-01",
+      "windowLabel": null,
+      "location": "Wijk aan Zee, Netherlands",
+      "sourceUrl": "https://tatasteelchess.com/en",
+      "sourceName": "Tata Steel Chess",
+      "notes": "89th edition, Masters and Challengers sections.",
+      "sub": "Chess",
+      "annual": true,
+      "verifiedAt": "2026-11-29T04:06:35.537Z",
+      "firstSeen": "2026-11-29T04:06:35.537Z",
+      "lastSeen": "2026-11-29T04:06:35.537Z",
+      "missedRuns": 0,
+      "linkCheckedAt": "2026-11-29T04:06:50.208Z",
+      "linkState": "ok"
+    },
+    {
+      "id": "cars--detroit-auto-show--2027",
+      "topicId": "cars",
+      "title": "Detroit Auto Show 2027",
+      "status": "confirmed",
+      "start": "2027-01-16",
+      "end": "2027-01-24",
+      "timeUtc": null,
+      "expectedMonth": "2027-01",
+      "windowLabel": null,
+      "location": "Huntington Place, Detroit",
+      "sourceUrl": "https://detroitautoshow.com/faq/",
+      "sourceName": "Detroit Auto Show",
+      "notes": "Public days. Media and Industry Day is 14 Jan and Charity Preview is Fri 15 Jan.",
+      "sub": "Auto shows",
+      "annual": true,
+      "verifiedAt": "2026-11-29T04:06:35.537Z",
+      "firstSeen": "2026-11-29T04:06:35.537Z",
+      "lastSeen": "2026-11-29T04:06:35.537Z",
+      "missedRuns": 0,
+      "linkCheckedAt": "2026-11-29T04:06:50.208Z",
+      "linkState": "ok"
     },
     {
       "id": "elections--nigeria-presidential-national-assembly-elections--2027",
@@ -463,11 +644,13 @@
       "verifiedAt": "2026-11-28T20:20:58.283Z",
       "firstSeen": "2026-11-28T15:42:07.434Z",
       "lastSeen": "2026-11-28T20:20:58.283Z",
-      "missedRuns": 0
+      "missedRuns": 0,
+      "linkCheckedAt": "2026-11-29T04:06:50.208Z",
+      "linkState": "ok"
     },
     {
-      "id": "film--sundance-film-festival--2027",
-      "topicId": "film",
+      "id": "entertainment--sundance-film-festival--2027",
+      "topicId": "entertainment",
       "title": "Sundance Film Festival 2027",
       "status": "confirmed",
       "start": "2027-01-21",
@@ -484,7 +667,9 @@
       "firstSeen": "2026-11-28T19:33:14.894Z",
       "lastSeen": "2026-11-28T20:20:58.283Z",
       "missedRuns": 0,
-      "sub": "Festivals"
+      "sub": "Festivals",
+      "linkCheckedAt": "2026-11-29T04:06:50.208Z",
+      "linkState": "ok"
     },
     {
       "id": "economy--bank-canada-rate-decision-january--2027",
@@ -507,7 +692,9 @@
       "firstSeen": "2026-11-29T02:51:40.465Z",
       "lastSeen": "2026-11-29T02:51:40.465Z",
       "missedRuns": 0,
-      "sub": "Central banks"
+      "sub": "Central banks",
+      "linkCheckedAt": "2026-11-29T04:06:50.208Z",
+      "linkState": "ok"
     },
     {
       "id": "economy--federal-reserve-rate-decision-january--2027",
@@ -527,7 +714,9 @@
       "firstSeen": "2026-11-29T02:51:40.465Z",
       "lastSeen": "2026-11-29T02:51:40.465Z",
       "missedRuns": 0,
-      "sub": "Central banks"
+      "sub": "Central banks",
+      "linkCheckedAt": "2026-11-29T04:06:50.208Z",
+      "linkState": "ok"
     },
     {
       "id": "sports--australian-open-finals-weekend--2027",
@@ -548,7 +737,9 @@
       "firstSeen": "2026-11-29T02:51:35.940Z",
       "lastSeen": "2026-11-29T02:51:35.940Z",
       "missedRuns": 0,
-      "sub": "Tennis"
+      "sub": "Tennis",
+      "linkCheckedAt": "2026-11-29T04:06:50.208Z",
+      "linkState": "ok"
     },
     {
       "id": "sports--malaysia-open-super-1000--2027",
@@ -570,7 +761,9 @@
       "firstSeen": "2026-11-28T15:52:29.609Z",
       "lastSeen": "2026-11-28T20:20:58.283Z",
       "missedRuns": 0,
-      "sub": "Badminton"
+      "sub": "Badminton",
+      "linkCheckedAt": "2026-11-29T04:06:50.208Z",
+      "linkState": "ok"
     },
     {
       "id": "metro-events--dine-out-vancouver--2027",
@@ -621,11 +814,13 @@
       "lastSeen": "2026-11-28T20:20:58.283Z",
       "missedRuns": 0,
       "verifiedAt": null,
-      "sub": "Space"
+      "sub": "Space",
+      "linkCheckedAt": "2026-11-29T04:06:50.208Z",
+      "linkState": "ok"
     },
     {
-      "id": "film--golden-globe-awards--2027",
-      "topicId": "film",
+      "id": "entertainment--golden-globe-awards--2027",
+      "topicId": "entertainment",
       "title": "Golden Globe Awards 2027",
       "status": "tbd",
       "start": null,
@@ -664,7 +859,32 @@
       "lastSeen": "2026-11-28T20:20:58.283Z",
       "missedRuns": 0,
       "verifiedAt": null,
-      "sub": "Parades"
+      "sub": "Parades",
+      "linkCheckedAt": "2026-11-29T04:06:50.208Z",
+      "linkState": "ok"
+    },
+    {
+      "id": "entertainment--grammy-awards-69th--2027",
+      "topicId": "entertainment",
+      "title": "Grammy Awards 2027 (69th)",
+      "status": "tentative",
+      "start": "2027-02-07",
+      "end": null,
+      "timeUtc": null,
+      "expectedMonth": "2027-02",
+      "windowLabel": "Date widely reported; official page not opened",
+      "location": "Crypto.com Arena, Los Angeles",
+      "sourceUrl": "https://www.grammy.com/news/category/press-room/",
+      "sourceName": "Recording Academy",
+      "notes": null,
+      "sub": "Awards",
+      "annual": true,
+      "firstSeen": "2026-11-29T04:06:35.537Z",
+      "lastSeen": "2026-11-29T04:06:35.537Z",
+      "missedRuns": 0,
+      "verifiedAt": null,
+      "linkCheckedAt": "2026-11-29T04:06:50.208Z",
+      "linkState": "ok"
     },
     {
       "id": "sports--super-bowl-lxi--2027",
@@ -684,11 +904,36 @@
       "firstSeen": "2026-11-29T03:22:17.796Z",
       "lastSeen": "2026-11-29T03:22:17.796Z",
       "missedRuns": 0,
-      "sub": "Football"
+      "sub": "Football",
+      "linkCheckedAt": "2026-11-29T04:06:50.208Z",
+      "linkState": "ok"
     },
     {
-      "id": "film--bafta-film-awards--2027",
-      "topicId": "film",
+      "id": "cars--daytona-500--2027",
+      "topicId": "cars",
+      "title": "Daytona 500 2027",
+      "status": "tentative",
+      "start": "2027-02-21",
+      "end": null,
+      "timeUtc": null,
+      "expectedMonth": "2027-02",
+      "windowLabel": "Date reported by the speedway and NASCAR; official page coul",
+      "location": "Daytona International Speedway, Florida",
+      "sourceUrl": "https://www.daytonainternationalspeedway.com/2025/10/22/daytona-international-speedway-announces-2027-daytona-500-date/",
+      "sourceName": "Daytona International Speedway",
+      "notes": "Moved off Presidents' Day weekend to avoid the Super Bowl on 14 Feb.",
+      "sub": "Motorsport",
+      "annual": true,
+      "firstSeen": "2026-11-29T04:06:35.537Z",
+      "lastSeen": "2026-11-29T04:06:35.537Z",
+      "missedRuns": 0,
+      "verifiedAt": null,
+      "linkCheckedAt": "2026-11-29T04:06:50.208Z",
+      "linkState": "ok"
+    },
+    {
+      "id": "entertainment--bafta-film-awards--2027",
+      "topicId": "entertainment",
       "title": "BAFTA Film Awards 2027",
       "status": "tbd",
       "start": null,
@@ -752,6 +997,30 @@
       "sub": "Product launches"
     },
     {
+      "id": "travel--vancouver-cruise-season-starts--2027",
+      "topicId": "travel",
+      "title": "Vancouver cruise season 2027 starts",
+      "status": "tbd",
+      "start": null,
+      "end": null,
+      "timeUtc": null,
+      "expectedMonth": "2027-02",
+      "windowLabel": "First ship expected in late February or March; date not anno",
+      "location": "Canada Place, Vancouver",
+      "sourceUrl": "https://www.cruisemapper.com/news/15916-vancouver-2026-cruise-season-commences-from-canada-place",
+      "sourceName": "CruiseMapper",
+      "notes": null,
+      "sub": "Cruises",
+      "annual": true,
+      "expectedBasis": "2026 season opened 26 Feb at Canada Place (CruiseMapper)",
+      "firstSeen": "2026-11-29T04:06:35.537Z",
+      "lastSeen": "2026-11-29T04:06:35.537Z",
+      "missedRuns": 0,
+      "verifiedAt": null,
+      "linkCheckedAt": "2026-11-29T04:06:50.208Z",
+      "linkState": "ok"
+    },
+    {
       "id": "tech--mwc-barcelona--2027",
       "topicId": "tech",
       "title": "MWC Barcelona 2027",
@@ -770,7 +1039,9 @@
       "lastSeen": "2026-11-29T02:51:35.940Z",
       "missedRuns": 0,
       "verifiedAt": null,
-      "sub": "Trade shows"
+      "sub": "Trade shows",
+      "linkCheckedAt": "2026-11-29T04:06:50.208Z",
+      "linkState": "ok"
     },
     {
       "id": "money--rrsp-contribution-deadline--2027",
@@ -791,7 +1062,9 @@
       "lastSeen": "2026-11-29T02:51:40.465Z",
       "missedRuns": 0,
       "verifiedAt": null,
-      "sub": "Savings"
+      "sub": "Savings",
+      "linkCheckedAt": "2026-11-29T04:06:50.208Z",
+      "linkState": "ok"
     },
     {
       "id": "economy--bank-canada-rate-decision-march--2027",
@@ -814,7 +1087,9 @@
       "firstSeen": "2026-11-29T02:51:40.465Z",
       "lastSeen": "2026-11-29T02:51:40.465Z",
       "missedRuns": 0,
-      "sub": "Central banks"
+      "sub": "Central banks",
+      "linkCheckedAt": "2026-11-29T04:06:50.208Z",
+      "linkState": "ok"
     },
     {
       "id": "sports--tokyo-marathon--2027",
@@ -835,7 +1110,9 @@
       "firstSeen": "2026-11-29T03:22:17.796Z",
       "lastSeen": "2026-11-29T03:22:17.796Z",
       "missedRuns": 0,
-      "sub": "Athletics"
+      "sub": "Athletics",
+      "linkCheckedAt": "2026-11-29T04:06:50.208Z",
+      "linkState": "ok"
     },
     {
       "id": "sports--all-england-open-super-1000--2027",
@@ -857,11 +1134,13 @@
       "firstSeen": "2026-11-28T15:52:29.609Z",
       "lastSeen": "2026-11-28T20:20:58.283Z",
       "missedRuns": 0,
-      "sub": "Badminton"
+      "sub": "Badminton",
+      "linkCheckedAt": "2026-11-29T04:06:50.208Z",
+      "linkState": "ok"
     },
     {
-      "id": "film--academy-awards-99th-oscars--2027",
-      "topicId": "film",
+      "id": "entertainment--academy-awards-99th-oscars--2027",
+      "topicId": "entertainment",
       "title": "Academy Awards (99th Oscars)",
       "status": "tentative",
       "start": "2027-03-14",
@@ -877,7 +1156,9 @@
       "lastSeen": "2026-11-28T20:20:58.283Z",
       "missedRuns": 0,
       "verifiedAt": null,
-      "sub": "Awards"
+      "sub": "Awards",
+      "linkCheckedAt": "2026-11-29T04:06:50.208Z",
+      "linkState": "ok"
     },
     {
       "id": "sports--bahrain--2027",
@@ -898,11 +1179,13 @@
       "firstSeen": "2026-11-28T15:52:29.609Z",
       "lastSeen": "2026-11-28T20:20:58.283Z",
       "missedRuns": 0,
-      "sub": "Formula 1"
+      "sub": "Formula 1",
+      "linkCheckedAt": "2026-11-29T04:06:50.208Z",
+      "linkState": "ok"
     },
     {
-      "id": "tech--nvidia-gtc--2027",
-      "topicId": "tech",
+      "id": "ai--nvidia-gtc--2027",
+      "topicId": "ai",
       "title": "NVIDIA GTC 2027",
       "status": "confirmed",
       "start": "2027-03-15",
@@ -919,7 +1202,9 @@
       "firstSeen": "2026-11-28T16:20:19.417Z",
       "lastSeen": "2026-11-28T20:20:58.283Z",
       "missedRuns": 0,
-      "sub": "Developer conferences"
+      "sub": "Developer conferences",
+      "linkCheckedAt": "2026-11-29T04:06:50.208Z",
+      "linkState": "ok"
     },
     {
       "id": "money--tax-instalment-due-march--2027",
@@ -940,7 +1225,9 @@
       "lastSeen": "2026-11-29T02:51:40.465Z",
       "missedRuns": 0,
       "verifiedAt": null,
-      "sub": "Income tax"
+      "sub": "Income tax",
+      "linkCheckedAt": "2026-11-29T04:06:50.208Z",
+      "linkState": "ok"
     },
     {
       "id": "economy--federal-reserve-rate-decision-march--2027",
@@ -960,7 +1247,9 @@
       "firstSeen": "2026-11-29T02:51:40.465Z",
       "lastSeen": "2026-11-29T02:51:40.465Z",
       "missedRuns": 0,
-      "sub": "Central banks"
+      "sub": "Central banks",
+      "linkCheckedAt": "2026-11-29T04:06:50.208Z",
+      "linkState": "ok"
     },
     {
       "id": "sports--saudi-arabian--2027",
@@ -981,11 +1270,13 @@
       "firstSeen": "2026-11-28T15:52:29.609Z",
       "lastSeen": "2026-11-28T20:20:58.283Z",
       "missedRuns": 0,
-      "sub": "Formula 1"
+      "sub": "Formula 1",
+      "linkCheckedAt": "2026-11-29T04:06:50.208Z",
+      "linkState": "ok"
     },
     {
-      "id": "film--godzilla-x-kong-supernova-theatrical-release--2027",
-      "topicId": "film",
+      "id": "entertainment--godzilla-x-kong-supernova-theatrical-release--2027",
+      "topicId": "entertainment",
       "title": "Godzilla x Kong: Supernova (theatrical release)",
       "status": "tentative",
       "start": "2027-03-26",
@@ -1001,7 +1292,9 @@
       "lastSeen": "2026-11-28T20:20:58.283Z",
       "missedRuns": 0,
       "verifiedAt": null,
-      "sub": "Releases"
+      "sub": "Releases",
+      "linkCheckedAt": "2026-11-29T04:06:50.208Z",
+      "linkState": "ok"
     },
     {
       "id": "sports--concacaf-nations-league-finals-final--2027",
@@ -1022,7 +1315,9 @@
       "firstSeen": "2026-11-29T03:22:17.796Z",
       "lastSeen": "2026-11-29T03:22:17.796Z",
       "missedRuns": 0,
-      "sub": "Soccer"
+      "sub": "Soccer",
+      "linkCheckedAt": "2026-11-29T04:06:50.208Z",
+      "linkState": "ok"
     },
     {
       "id": "money--bc-speculation-vacancy-tax-declaration--2027",
@@ -1043,7 +1338,32 @@
       "lastSeen": "2026-11-29T02:51:40.465Z",
       "missedRuns": 0,
       "verifiedAt": null,
-      "sub": "Property"
+      "sub": "Property",
+      "linkCheckedAt": "2026-11-29T04:06:50.208Z",
+      "linkState": "ok"
+    },
+    {
+      "id": "cars--vancouver-international-auto-show--2027",
+      "topicId": "cars",
+      "title": "Vancouver International Auto Show 2027",
+      "status": "confirmed",
+      "start": "2027-03-31",
+      "end": "2027-04-04",
+      "timeUtc": null,
+      "expectedMonth": "2027-03",
+      "windowLabel": null,
+      "location": "Vancouver Convention Centre",
+      "sourceUrl": "https://vancouverinternationalautoshow.com/",
+      "sourceName": "Vancouver International Auto Show",
+      "notes": null,
+      "sub": "Auto shows",
+      "annual": true,
+      "verifiedAt": "2026-11-29T04:06:35.537Z",
+      "firstSeen": "2026-11-29T04:06:35.537Z",
+      "lastSeen": "2026-11-29T04:06:35.537Z",
+      "missedRuns": 0,
+      "linkCheckedAt": "2026-11-29T04:06:50.208Z",
+      "linkState": "ok"
     },
     {
       "id": "architecture-urban-design--pritzker-architecture-prize-announcement--2027",
@@ -1108,7 +1428,56 @@
       "firstSeen": "2026-11-28T15:52:29.609Z",
       "lastSeen": "2026-11-28T20:20:58.283Z",
       "missedRuns": 0,
-      "sub": "Formula 1"
+      "sub": "Formula 1",
+      "linkCheckedAt": "2026-11-29T04:06:50.208Z",
+      "linkState": "ok"
+    },
+    {
+      "id": "entertainment--juno-awards--2027",
+      "topicId": "entertainment",
+      "title": "Juno Awards 2027",
+      "status": "confirmed",
+      "start": "2027-04-04",
+      "end": null,
+      "timeUtc": null,
+      "expectedMonth": "2027-04",
+      "windowLabel": null,
+      "location": "Canada Life Centre, Winnipeg",
+      "sourceUrl": "https://junoawards.ca/the-juno-awards-return-to-winnipeg-in-2027-putting-a-national-spotlight-on-manitobas-creative-spirit/",
+      "sourceName": "JUNO Awards",
+      "notes": "Broadcast day, the last day of JUNO Week (1 to 4 April 2027). Hosted by Carly Rae Jepsen, live on CBC.",
+      "sub": "Awards",
+      "annual": true,
+      "derived": true,
+      "verifiedAt": "2026-11-29T04:06:35.537Z",
+      "firstSeen": "2026-11-29T04:06:35.537Z",
+      "lastSeen": "2026-11-29T04:06:35.537Z",
+      "missedRuns": 0,
+      "linkCheckedAt": "2026-11-29T04:06:50.208Z",
+      "linkState": "ok"
+    },
+    {
+      "id": "entertainment--coachella--2027",
+      "topicId": "entertainment",
+      "title": "Coachella 2027",
+      "status": "tentative",
+      "start": "2027-04-09",
+      "end": "2027-04-18",
+      "timeUtc": null,
+      "expectedMonth": "2027-04",
+      "windowLabel": "Two weekends, 9-11 and 16-18 April, reported by press; offic",
+      "location": "Indio, California",
+      "sourceUrl": "https://www.coachella.com/",
+      "sourceName": "Coachella",
+      "notes": null,
+      "sub": "Music festivals",
+      "annual": true,
+      "firstSeen": "2026-11-29T04:06:35.537Z",
+      "lastSeen": "2026-11-29T04:06:35.537Z",
+      "missedRuns": 0,
+      "verifiedAt": null,
+      "linkCheckedAt": "2026-11-29T04:06:50.208Z",
+      "linkState": "ok"
     },
     {
       "id": "sports--japanese--2027",
@@ -1129,7 +1498,9 @@
       "firstSeen": "2026-11-28T15:52:29.609Z",
       "lastSeen": "2026-11-28T20:20:58.283Z",
       "missedRuns": 0,
-      "sub": "Formula 1"
+      "sub": "Formula 1",
+      "linkCheckedAt": "2026-11-29T04:06:50.208Z",
+      "linkState": "ok"
     },
     {
       "id": "sports--chinese--2027",
@@ -1150,7 +1521,9 @@
       "firstSeen": "2026-11-28T15:52:29.609Z",
       "lastSeen": "2026-11-28T20:20:58.283Z",
       "missedRuns": 0,
-      "sub": "Formula 1"
+      "sub": "Formula 1",
+      "linkCheckedAt": "2026-11-29T04:06:50.208Z",
+      "linkState": "ok"
     },
     {
       "id": "elections--france-presidential-election-first-round--2027",
@@ -1169,7 +1542,9 @@
       "verifiedAt": "2026-11-28T20:20:58.283Z",
       "firstSeen": "2026-11-28T15:42:07.434Z",
       "lastSeen": "2026-11-28T20:20:58.283Z",
-      "missedRuns": 0
+      "missedRuns": 0,
+      "linkCheckedAt": "2026-11-29T04:06:50.208Z",
+      "linkState": "ok"
     },
     {
       "id": "sports--boston-marathon--2027",
@@ -1190,7 +1565,9 @@
       "firstSeen": "2026-11-29T03:22:17.796Z",
       "lastSeen": "2026-11-29T03:22:17.796Z",
       "missedRuns": 0,
-      "sub": "Athletics"
+      "sub": "Athletics",
+      "linkCheckedAt": "2026-11-29T04:06:50.208Z",
+      "linkState": "ok"
     },
     {
       "id": "sports--london-marathon--2027",
@@ -1211,7 +1588,32 @@
       "firstSeen": "2026-11-29T03:22:17.796Z",
       "lastSeen": "2026-11-29T03:22:17.796Z",
       "missedRuns": 0,
-      "sub": "Athletics"
+      "sub": "Athletics",
+      "linkCheckedAt": "2026-11-29T04:06:50.208Z",
+      "linkState": "ok"
+    },
+    {
+      "id": "ai--iclr--2027",
+      "topicId": "ai",
+      "title": "ICLR 2027",
+      "status": "confirmed",
+      "start": "2027-04-26",
+      "end": "2027-04-30",
+      "timeUtc": null,
+      "expectedMonth": "2027-04",
+      "windowLabel": null,
+      "location": null,
+      "sourceUrl": "https://iclr.cc/Conferences/2027/Dates",
+      "sourceName": "ICLR",
+      "notes": "Main conference 26 to 28 April, workshops 29 to 30 April. Host city not stated on the dates page.",
+      "sub": "Research conferences",
+      "annual": true,
+      "verifiedAt": "2026-11-29T04:06:35.537Z",
+      "firstSeen": "2026-11-29T04:06:35.537Z",
+      "lastSeen": "2026-11-29T04:06:35.537Z",
+      "missedRuns": 0,
+      "linkCheckedAt": "2026-11-29T04:06:50.208Z",
+      "linkState": "ok"
     },
     {
       "id": "economy--bank-canada-rate-decision-april--2027",
@@ -1234,7 +1636,9 @@
       "firstSeen": "2026-11-29T02:51:40.465Z",
       "lastSeen": "2026-11-29T02:51:40.465Z",
       "missedRuns": 0,
-      "sub": "Central banks"
+      "sub": "Central banks",
+      "linkCheckedAt": "2026-11-29T04:06:50.208Z",
+      "linkState": "ok"
     },
     {
       "id": "economy--federal-reserve-rate-decision-april--2027",
@@ -1254,7 +1658,9 @@
       "firstSeen": "2026-11-29T02:51:40.465Z",
       "lastSeen": "2026-11-29T02:51:40.465Z",
       "missedRuns": 0,
-      "sub": "Central banks"
+      "sub": "Central banks",
+      "linkCheckedAt": "2026-11-29T04:06:50.208Z",
+      "linkState": "ok"
     },
     {
       "id": "money--income-tax-filing-payment-deadline--2027",
@@ -1275,7 +1681,9 @@
       "lastSeen": "2026-11-29T02:51:40.465Z",
       "missedRuns": 0,
       "verifiedAt": null,
-      "sub": "Income tax"
+      "sub": "Income tax",
+      "linkCheckedAt": "2026-11-29T04:06:50.208Z",
+      "linkState": "ok"
     },
     {
       "id": "sports--sudirman-cup--2027",
@@ -1296,7 +1704,9 @@
       "firstSeen": "2026-11-28T15:52:29.609Z",
       "lastSeen": "2026-11-28T20:20:58.283Z",
       "missedRuns": 0,
-      "sub": "Badminton"
+      "sub": "Badminton",
+      "linkCheckedAt": "2026-11-29T04:06:50.208Z",
+      "linkState": "ok"
     },
     {
       "id": "elections--france-presidential-election-runoff--2027",
@@ -1315,7 +1725,9 @@
       "verifiedAt": "2026-11-28T20:20:58.283Z",
       "firstSeen": "2026-11-28T15:42:07.434Z",
       "lastSeen": "2026-11-28T20:20:58.283Z",
-      "missedRuns": 0
+      "missedRuns": 0,
+      "linkCheckedAt": "2026-11-29T04:06:50.208Z",
+      "linkState": "ok"
     },
     {
       "id": "sports--miami--2027",
@@ -1336,11 +1748,35 @@
       "firstSeen": "2026-11-28T15:52:29.609Z",
       "lastSeen": "2026-11-28T20:20:58.283Z",
       "missedRuns": 0,
-      "sub": "Formula 1"
+      "sub": "Formula 1",
+      "linkCheckedAt": "2026-11-29T04:06:50.208Z",
+      "linkState": "ok"
     },
     {
-      "id": "film--cannes-film-festival--2027",
-      "topicId": "film",
+      "id": "entertainment--metallica-bc-place--2027",
+      "topicId": "entertainment",
+      "title": "Metallica at BC Place",
+      "status": "tentative",
+      "start": "2027-05-08",
+      "end": null,
+      "timeUtc": null,
+      "expectedMonth": "2027-05",
+      "windowLabel": "Reported by press; venue page lists no dates yet",
+      "location": "BC Place, Vancouver",
+      "sourceUrl": "https://www.ticketnews.com/2026/09/metallica-vancouver-tickets-on-sale-at-bc-place-stadium/",
+      "sourceName": "TicketNews",
+      "notes": "Tickets went on public sale on 25 Sep 2026, so only resale remains if sold out.",
+      "sub": "Concerts",
+      "firstSeen": "2026-11-29T04:06:35.537Z",
+      "lastSeen": "2026-11-29T04:06:35.537Z",
+      "missedRuns": 0,
+      "verifiedAt": null,
+      "linkCheckedAt": "2026-11-29T04:06:50.208Z",
+      "linkState": "ok"
+    },
+    {
+      "id": "entertainment--cannes-film-festival--2027",
+      "topicId": "entertainment",
       "title": "Cannes Film Festival 2027",
       "status": "confirmed",
       "start": "2027-05-11",
@@ -1357,7 +1793,76 @@
       "firstSeen": "2026-11-28T19:33:14.894Z",
       "lastSeen": "2026-11-28T20:20:58.283Z",
       "missedRuns": 0,
-      "sub": "Festivals"
+      "sub": "Festivals",
+      "linkCheckedAt": "2026-11-29T04:06:50.208Z",
+      "linkState": "ok"
+    },
+    {
+      "id": "entertainment--eurovision-song-contest-final--2027",
+      "topicId": "entertainment",
+      "title": "Eurovision Song Contest 2027 — Grand Final",
+      "status": "confirmed",
+      "start": "2027-05-15",
+      "end": null,
+      "timeUtc": null,
+      "expectedMonth": "2027-05",
+      "windowLabel": null,
+      "location": "Arena Burgas, Burgas, Bulgaria",
+      "sourceUrl": "https://www.eurovision.com/newsroom/frequently-asked-questions/faqs-burgas-2027/",
+      "sourceName": "Eurovision",
+      "notes": "Semi-finals 11 and 13 May.",
+      "sub": "Music festivals",
+      "annual": true,
+      "verifiedAt": "2026-11-29T04:06:35.537Z",
+      "firstSeen": "2026-11-29T04:06:35.537Z",
+      "lastSeen": "2026-11-29T04:06:35.537Z",
+      "missedRuns": 0,
+      "linkCheckedAt": "2026-11-29T04:06:50.208Z",
+      "linkState": "ok"
+    },
+    {
+      "id": "entertainment--calvin-harris-rogers-arena--2027",
+      "topicId": "entertainment",
+      "title": "Calvin Harris at Rogers Arena",
+      "status": "tentative",
+      "start": "2027-05-16",
+      "end": null,
+      "timeUtc": null,
+      "expectedMonth": "2027-05",
+      "windowLabel": "Reported by press; venue page could not be opened",
+      "location": "Rogers Arena, Vancouver",
+      "sourceUrl": "https://dailyhive.com/vancouver/calvin-harris-matchbox-twenty-vancouver-concerts",
+      "sourceName": "Daily Hive",
+      "notes": "Tickets went on sale 22 Oct 2026.",
+      "sub": "Concerts",
+      "firstSeen": "2026-11-29T04:06:35.537Z",
+      "lastSeen": "2026-11-29T04:06:35.537Z",
+      "missedRuns": 0,
+      "verifiedAt": null,
+      "linkCheckedAt": "2026-11-29T04:06:50.208Z",
+      "linkState": "ok"
+    },
+    {
+      "id": "entertainment--stray-kids-bc-place--2027",
+      "topicId": "entertainment",
+      "title": "Stray Kids at BC Place",
+      "status": "tentative",
+      "start": "2027-05-19",
+      "end": null,
+      "timeUtc": null,
+      "expectedMonth": "2027-05",
+      "windowLabel": "Third-party listing; not confirmed on the venue page",
+      "location": "BC Place, Vancouver",
+      "sourceUrl": "https://www.eventworld.com/stray-kids-vancouver-tickets-05-19-2027/event/606442",
+      "sourceName": "EventWorld (listing)",
+      "notes": "Listing says tickets went on sale on 18 Nov 2026.",
+      "sub": "Concerts",
+      "firstSeen": "2026-11-29T04:06:35.537Z",
+      "lastSeen": "2026-11-29T04:06:35.537Z",
+      "missedRuns": 0,
+      "verifiedAt": null,
+      "linkCheckedAt": "2026-11-29T04:06:50.208Z",
+      "linkState": "ok"
     },
     {
       "id": "sports--cape-town-marathon--2027",
@@ -1378,7 +1883,9 @@
       "firstSeen": "2026-11-29T03:22:17.796Z",
       "lastSeen": "2026-11-29T03:22:17.796Z",
       "missedRuns": 0,
-      "sub": "Athletics"
+      "sub": "Athletics",
+      "linkCheckedAt": "2026-11-29T04:06:50.208Z",
+      "linkState": "ok"
     },
     {
       "id": "sports--canadian--2027",
@@ -1399,11 +1906,13 @@
       "firstSeen": "2026-11-28T15:52:29.609Z",
       "lastSeen": "2026-11-28T20:20:58.283Z",
       "missedRuns": 0,
-      "sub": "Formula 1"
+      "sub": "Formula 1",
+      "linkCheckedAt": "2026-11-29T04:06:50.208Z",
+      "linkState": "ok"
     },
     {
-      "id": "film--star-wars-starfighter-theatrical-release--2027",
-      "topicId": "film",
+      "id": "entertainment--star-wars-starfighter-theatrical-release--2027",
+      "topicId": "entertainment",
       "title": "Star Wars: Starfighter (theatrical release)",
       "status": "tentative",
       "start": "2027-05-28",
@@ -1419,11 +1928,36 @@
       "lastSeen": "2026-11-28T20:20:58.283Z",
       "missedRuns": 0,
       "verifiedAt": null,
-      "sub": "Releases"
+      "sub": "Releases",
+      "linkCheckedAt": "2026-11-29T04:06:50.208Z",
+      "linkState": "ok"
     },
     {
-      "id": "sc2--asl-season-23-finals-starcraft-brood-war--2027",
-      "topicId": "sc2",
+      "id": "cars--indianapolis-500--2027",
+      "topicId": "cars",
+      "title": "Indianapolis 500 2027",
+      "status": "confirmed",
+      "start": "2027-05-30",
+      "end": null,
+      "timeUtc": null,
+      "expectedMonth": "2027-05",
+      "windowLabel": null,
+      "location": "Indianapolis Motor Speedway",
+      "sourceUrl": "https://www.indycar.com/news/2026/10/10-28-monthmay-tickets",
+      "sourceName": "IndyCar",
+      "notes": "111th running.",
+      "sub": "Motorsport",
+      "annual": true,
+      "verifiedAt": "2026-11-29T04:06:35.537Z",
+      "firstSeen": "2026-11-29T04:06:35.537Z",
+      "lastSeen": "2026-11-29T04:06:35.537Z",
+      "missedRuns": 0,
+      "linkCheckedAt": "2026-11-29T04:06:50.208Z",
+      "linkState": "ok"
+    },
+    {
+      "id": "games--asl-season-23-finals-starcraft-brood-war--2027",
+      "topicId": "games",
       "title": "ASL Season 23 finals (StarCraft: Brood War)",
       "status": "tbd",
       "start": null,
@@ -1440,7 +1974,9 @@
       "lastSeen": "2026-11-28T20:20:58.283Z",
       "missedRuns": 0,
       "verifiedAt": null,
-      "sub": "StarCraft"
+      "sub": "StarCraft",
+      "linkCheckedAt": "2026-11-29T04:06:50.208Z",
+      "linkState": "ok"
     },
     {
       "id": "tech--google-i-o--2027",
@@ -1465,8 +2001,8 @@
       "sub": "Developer conferences"
     },
     {
-      "id": "sc2--gsl-code-s-season-finals--2027",
-      "topicId": "sc2",
+      "id": "games--gsl-code-s-season-finals--2027",
+      "topicId": "games",
       "title": "GSL Code S Season 1 finals (2027)",
       "status": "tbd",
       "start": null,
@@ -1483,7 +2019,9 @@
       "lastSeen": "2026-11-28T20:20:58.283Z",
       "missedRuns": 0,
       "verifiedAt": null,
-      "sub": "StarCraft"
+      "sub": "StarCraft",
+      "linkCheckedAt": "2026-11-29T04:06:50.208Z",
+      "linkState": "ok"
     },
     {
       "id": "sports--mls-cup--2027",
@@ -1505,7 +2043,9 @@
       "lastSeen": "2026-11-29T03:40:25.394Z",
       "missedRuns": 0,
       "verifiedAt": null,
-      "sub": "Soccer"
+      "sub": "Soccer",
+      "linkCheckedAt": "2026-11-29T04:06:50.208Z",
+      "linkState": "ok"
     },
     {
       "id": "ns-events--shipyards-night-market--2027",
@@ -1548,7 +2088,9 @@
       "lastSeen": "2026-11-29T02:51:35.940Z",
       "missedRuns": 0,
       "verifiedAt": null,
-      "sub": "Trade shows"
+      "sub": "Trade shows",
+      "linkCheckedAt": "2026-11-29T04:06:50.208Z",
+      "linkState": "ok"
     },
     {
       "id": "economy--bank-canada-rate-decision-june--2027",
@@ -1571,7 +2113,9 @@
       "firstSeen": "2026-11-29T02:51:40.465Z",
       "lastSeen": "2026-11-29T02:51:40.465Z",
       "missedRuns": 0,
-      "sub": "Central banks"
+      "sub": "Central banks",
+      "linkCheckedAt": "2026-11-29T04:06:50.208Z",
+      "linkState": "ok"
     },
     {
       "id": "sports--french-open-finals-weekend--2027",
@@ -1593,7 +2137,9 @@
       "firstSeen": "2026-11-29T02:51:35.940Z",
       "lastSeen": "2026-11-29T02:51:35.940Z",
       "missedRuns": 0,
-      "sub": "Tennis"
+      "sub": "Tennis",
+      "linkCheckedAt": "2026-11-29T04:06:50.208Z",
+      "linkState": "ok"
     },
     {
       "id": "sports--indonesia-open-super-1000--2027",
@@ -1615,7 +2161,31 @@
       "firstSeen": "2026-11-28T15:52:29.609Z",
       "lastSeen": "2026-11-28T20:20:58.283Z",
       "missedRuns": 0,
-      "sub": "Badminton"
+      "sub": "Badminton",
+      "linkCheckedAt": "2026-11-29T04:06:50.208Z",
+      "linkState": "ok"
+    },
+    {
+      "id": "entertainment--luke-combs-bc-place--2027",
+      "topicId": "entertainment",
+      "title": "Luke Combs at BC Place",
+      "status": "tentative",
+      "start": "2027-06-05",
+      "end": null,
+      "timeUtc": null,
+      "expectedMonth": "2027-06",
+      "windowLabel": "Reported by press; venue page lists no dates yet",
+      "location": "BC Place, Vancouver",
+      "sourceUrl": "https://dailyhive.com/vancouver/luke-combs-vancouver-concert",
+      "sourceName": "Daily Hive",
+      "notes": "Public sale was 21 Aug 2026.",
+      "sub": "Concerts",
+      "firstSeen": "2026-11-29T04:06:35.537Z",
+      "lastSeen": "2026-11-29T04:06:35.537Z",
+      "missedRuns": 0,
+      "verifiedAt": null,
+      "linkCheckedAt": "2026-11-29T04:06:50.208Z",
+      "linkState": "ok"
     },
     {
       "id": "sports--uefa-champions-league-final--2027",
@@ -1636,7 +2206,9 @@
       "lastSeen": "2026-11-29T03:22:17.796Z",
       "missedRuns": 0,
       "verifiedAt": null,
-      "sub": "Soccer"
+      "sub": "Soccer",
+      "linkCheckedAt": "2026-11-29T04:06:50.208Z",
+      "linkState": "ok"
     },
     {
       "id": "sports--monaco--2027",
@@ -1657,7 +2229,9 @@
       "firstSeen": "2026-11-28T15:52:29.609Z",
       "lastSeen": "2026-11-28T20:20:58.283Z",
       "missedRuns": 0,
-      "sub": "Formula 1"
+      "sub": "Formula 1",
+      "linkCheckedAt": "2026-11-29T04:06:50.208Z",
+      "linkState": "ok"
     },
     {
       "id": "economy--federal-reserve-rate-decision-june--2027",
@@ -1677,7 +2251,33 @@
       "firstSeen": "2026-11-29T02:51:40.465Z",
       "lastSeen": "2026-11-29T02:51:40.465Z",
       "missedRuns": 0,
-      "sub": "Central banks"
+      "sub": "Central banks",
+      "linkCheckedAt": "2026-11-29T04:06:50.208Z",
+      "linkState": "ok"
+    },
+    {
+      "id": "cars--24-hours-le-mans--2027",
+      "topicId": "cars",
+      "title": "24 Hours of Le Mans 2027",
+      "status": "confirmed",
+      "start": "2027-06-12",
+      "end": "2027-06-13",
+      "timeUtc": null,
+      "expectedMonth": "2027-06",
+      "windowLabel": null,
+      "location": "Circuit de la Sarthe, France",
+      "sourceUrl": "https://www.24h-lemans.com/en/news/95th-24-hours-of-le-mans-see-you-on-9-13-june-2027-60819",
+      "sourceName": "24 Hours of Le Mans",
+      "notes": "Race Saturday to Sunday. The official event week runs 9 to 13 June 2027.",
+      "sub": "Motorsport",
+      "annual": true,
+      "derived": true,
+      "verifiedAt": "2026-11-29T04:06:35.537Z",
+      "firstSeen": "2026-11-29T04:06:35.537Z",
+      "lastSeen": "2026-11-29T04:06:35.537Z",
+      "missedRuns": 0,
+      "linkCheckedAt": "2026-11-29T04:06:50.208Z",
+      "linkState": "ok"
     },
     {
       "id": "planning--lgma-conference--2027",
@@ -1707,7 +2307,9 @@
       "firstSeen": "2026-11-28T16:20:19.417Z",
       "lastSeen": "2026-11-28T20:20:58.283Z",
       "missedRuns": 0,
-      "sub": "Conferences"
+      "sub": "Conferences",
+      "linkCheckedAt": "2026-11-29T04:06:50.208Z",
+      "linkState": "ok"
     },
     {
       "id": "money--tax-filing-deadline-self-employed--2027",
@@ -1728,7 +2330,9 @@
       "lastSeen": "2026-11-29T02:51:40.465Z",
       "missedRuns": 0,
       "verifiedAt": null,
-      "sub": "Income tax"
+      "sub": "Income tax",
+      "linkCheckedAt": "2026-11-29T04:06:50.208Z",
+      "linkState": "ok"
     },
     {
       "id": "money--tax-instalment-due-june--2027",
@@ -1749,7 +2353,32 @@
       "lastSeen": "2026-11-29T02:51:40.465Z",
       "missedRuns": 0,
       "verifiedAt": null,
-      "sub": "Income tax"
+      "sub": "Income tax",
+      "linkCheckedAt": "2026-11-29T04:06:50.208Z",
+      "linkState": "ok"
+    },
+    {
+      "id": "ai--cvpr--2027",
+      "topicId": "ai",
+      "title": "CVPR 2027",
+      "status": "confirmed",
+      "start": "2027-06-20",
+      "end": "2027-06-24",
+      "timeUtc": null,
+      "expectedMonth": "2027-06",
+      "windowLabel": null,
+      "location": null,
+      "sourceUrl": "https://cvpr.thecvf.com/Conferences/2027/Dates",
+      "sourceName": "CVPR",
+      "notes": "Workshops and tutorials 20 to 21 June, main conference 22 to 24 June.",
+      "sub": "Research conferences",
+      "annual": true,
+      "verifiedAt": "2026-11-29T04:06:35.537Z",
+      "firstSeen": "2026-11-29T04:06:35.537Z",
+      "lastSeen": "2026-11-29T04:06:35.537Z",
+      "missedRuns": 0,
+      "linkCheckedAt": "2026-11-29T04:06:50.208Z",
+      "linkState": "ok"
     },
     {
       "id": "sports--portuguese--2027",
@@ -1770,11 +2399,13 @@
       "firstSeen": "2026-11-28T15:52:29.609Z",
       "lastSeen": "2026-11-28T20:20:58.283Z",
       "missedRuns": 0,
-      "sub": "Formula 1"
+      "sub": "Formula 1",
+      "linkCheckedAt": "2026-11-29T04:06:50.208Z",
+      "linkState": "ok"
     },
     {
-      "id": "tech--ai-engineer-world-s-fair--2027",
-      "topicId": "tech",
+      "id": "ai--ai-engineer-world-s-fair--2027",
+      "topicId": "ai",
       "title": "AI Engineer World's Fair 2027",
       "status": "confirmed",
       "start": "2027-06-29",
@@ -1791,7 +2422,9 @@
       "firstSeen": "2026-11-28T16:20:19.417Z",
       "lastSeen": "2026-11-28T20:20:58.283Z",
       "missedRuns": 0,
-      "sub": "Developer conferences"
+      "sub": "Developer conferences",
+      "linkCheckedAt": "2026-11-29T04:06:50.208Z",
+      "linkState": "ok"
     },
     {
       "id": "tech--apple-wwdc--2027",
@@ -1876,7 +2509,9 @@
       "lastSeen": "2026-11-28T20:20:58.283Z",
       "missedRuns": 0,
       "verifiedAt": null,
-      "sub": "Festivals"
+      "sub": "Festivals",
+      "linkCheckedAt": "2026-11-29T04:06:50.208Z",
+      "linkState": "ok"
     },
     {
       "id": "tech--microsoft-build--2027",
@@ -1920,7 +2555,33 @@
       "lastSeen": "2026-11-29T03:22:17.796Z",
       "missedRuns": 0,
       "verifiedAt": null,
-      "sub": "Basketball"
+      "sub": "Basketball",
+      "linkCheckedAt": "2026-11-29T04:06:50.208Z",
+      "linkState": "ok"
+    },
+    {
+      "id": "games--norway-chess--2027",
+      "topicId": "games",
+      "title": "Norway Chess 2027",
+      "status": "tbd",
+      "start": null,
+      "end": null,
+      "timeUtc": null,
+      "expectedMonth": "2027-06",
+      "windowLabel": "Date not announced; the 2026 edition ran 25 May to 5 June",
+      "location": "Oslo, Norway",
+      "sourceUrl": "https://norwaychess.no/en/schedule-2026/",
+      "sourceName": "Norway Chess",
+      "notes": null,
+      "sub": "Chess",
+      "annual": true,
+      "expectedBasis": "2026 edition: 25 May to 5 June, Oslo",
+      "firstSeen": "2026-11-29T04:06:35.537Z",
+      "lastSeen": "2026-11-29T04:06:35.537Z",
+      "missedRuns": 0,
+      "verifiedAt": null,
+      "linkCheckedAt": "2026-11-29T04:06:50.208Z",
+      "linkState": "ok"
     },
     {
       "id": "sports--stanley-cup-final-game--2027",
@@ -1942,7 +2603,9 @@
       "lastSeen": "2026-11-29T03:22:17.796Z",
       "missedRuns": 0,
       "verifiedAt": null,
-      "sub": "Hockey"
+      "sub": "Hockey",
+      "linkCheckedAt": "2026-11-29T04:06:50.208Z",
+      "linkState": "ok"
     },
     {
       "id": "metro-events--vancouver-international-jazz-festival--2027",
@@ -1985,7 +2648,9 @@
       "firstSeen": "2026-11-28T15:52:29.609Z",
       "lastSeen": "2026-11-28T20:20:58.283Z",
       "missedRuns": 0,
-      "sub": "Formula 1"
+      "sub": "Formula 1",
+      "linkCheckedAt": "2026-11-29T04:06:50.208Z",
+      "linkState": "ok"
     },
     {
       "id": "planning--pibc-cip-national-planning-conference-momentum--2027",
@@ -2015,7 +2680,9 @@
       "firstSeen": "2026-11-28T16:20:19.417Z",
       "lastSeen": "2026-11-28T20:20:58.283Z",
       "missedRuns": 0,
-      "sub": "Conferences"
+      "sub": "Conferences",
+      "linkCheckedAt": "2026-11-29T04:06:50.208Z",
+      "linkState": "ok"
     },
     {
       "id": "sports--wimbledon-finals-weekend--2027",
@@ -2037,7 +2704,9 @@
       "lastSeen": "2026-11-29T02:51:35.940Z",
       "missedRuns": 0,
       "verifiedAt": null,
-      "sub": "Tennis"
+      "sub": "Tennis",
+      "linkCheckedAt": "2026-11-29T04:06:50.208Z",
+      "linkState": "ok"
     },
     {
       "id": "sports--austrian--2027",
@@ -2058,7 +2727,9 @@
       "firstSeen": "2026-11-28T15:52:29.609Z",
       "lastSeen": "2026-11-28T20:20:58.283Z",
       "missedRuns": 0,
-      "sub": "Formula 1"
+      "sub": "Formula 1",
+      "linkCheckedAt": "2026-11-29T04:06:50.208Z",
+      "linkState": "ok"
     },
     {
       "id": "sports--concacaf-gold-cup-final--2027",
@@ -2079,7 +2750,55 @@
       "firstSeen": "2026-11-29T03:22:17.796Z",
       "lastSeen": "2026-11-29T03:22:17.796Z",
       "missedRuns": 0,
-      "sub": "Soccer"
+      "sub": "Soccer",
+      "linkCheckedAt": "2026-11-29T04:06:50.208Z",
+      "linkState": "ok"
+    },
+    {
+      "id": "cars--goodwood-festival-speed--2027",
+      "topicId": "cars",
+      "title": "Goodwood Festival of Speed 2027",
+      "status": "tentative",
+      "start": "2027-07-15",
+      "end": "2027-07-18",
+      "timeUtc": null,
+      "expectedMonth": "2027-07",
+      "windowLabel": "Dates announced by Goodwood; official page could not be open",
+      "location": "Goodwood, West Sussex, England",
+      "sourceUrl": "https://www.goodwood.com/grr/event-coverage/festival-of-speed/2027-fos-dates-revealed/",
+      "sourceName": "Goodwood",
+      "notes": null,
+      "sub": "Car festivals",
+      "annual": true,
+      "firstSeen": "2026-11-29T04:06:35.537Z",
+      "lastSeen": "2026-11-29T04:06:35.537Z",
+      "missedRuns": 0,
+      "verifiedAt": null,
+      "linkCheckedAt": "2026-11-29T04:06:50.208Z",
+      "linkState": "ok"
+    },
+    {
+      "id": "sports--world-aquatics-championships-swimming-finals--2027",
+      "topicId": "sports",
+      "title": "World Aquatics Championships 2027 — swimming finals",
+      "status": "tentative",
+      "start": "2027-07-18",
+      "end": null,
+      "timeUtc": null,
+      "expectedMonth": "2027-07",
+      "windowLabel": "Final day of the championships; official page gives the span",
+      "location": "Budapest, Hungary",
+      "sourceUrl": "https://www.worldaquatics.com/news/4441229/world-aquatics-announces-competition-schedule-for-the-world-aquatics-championships-and-world-aquatics-masters-championships-budapest-2027",
+      "sourceName": "World Aquatics",
+      "notes": "Championships run 26 June to 18 July 2027 with pool finals in mid-July. The exact swimming final day is not on the official page.",
+      "sub": "Swimming",
+      "derived": true,
+      "firstSeen": "2026-11-29T04:06:35.537Z",
+      "lastSeen": "2026-11-29T04:06:35.537Z",
+      "missedRuns": 0,
+      "verifiedAt": null,
+      "linkCheckedAt": "2026-11-29T04:06:50.208Z",
+      "linkState": "ok"
     },
     {
       "id": "economy--bank-canada-rate-decision-july--2027",
@@ -2102,7 +2821,9 @@
       "firstSeen": "2026-11-29T02:51:40.465Z",
       "lastSeen": "2026-11-29T02:51:40.465Z",
       "missedRuns": 0,
-      "sub": "Central banks"
+      "sub": "Central banks",
+      "linkCheckedAt": "2026-11-29T04:06:50.208Z",
+      "linkState": "ok"
     },
     {
       "id": "sports--belgian--2027",
@@ -2123,7 +2844,9 @@
       "firstSeen": "2026-11-28T15:52:29.609Z",
       "lastSeen": "2026-11-28T20:20:58.283Z",
       "missedRuns": 0,
-      "sub": "Formula 1"
+      "sub": "Formula 1",
+      "linkCheckedAt": "2026-11-29T04:06:50.208Z",
+      "linkState": "ok"
     },
     {
       "id": "sports--fifa-women-s-world-cup-final--2027",
@@ -2144,7 +2867,9 @@
       "firstSeen": "2026-11-29T03:22:17.796Z",
       "lastSeen": "2026-11-29T03:22:17.796Z",
       "missedRuns": 0,
-      "sub": "Soccer"
+      "sub": "Soccer",
+      "linkCheckedAt": "2026-11-29T04:06:50.208Z",
+      "linkState": "ok"
     },
     {
       "id": "sports--tour-de-france-final-stage--2027",
@@ -2166,7 +2891,9 @@
       "firstSeen": "2026-11-29T03:22:17.796Z",
       "lastSeen": "2026-11-29T03:22:17.796Z",
       "missedRuns": 0,
-      "sub": "Cycling"
+      "sub": "Cycling",
+      "linkCheckedAt": "2026-11-29T04:06:50.208Z",
+      "linkState": "ok"
     },
     {
       "id": "economy--federal-reserve-rate-decision-july--2027",
@@ -2186,7 +2913,31 @@
       "firstSeen": "2026-11-29T02:51:40.465Z",
       "lastSeen": "2026-11-29T02:51:40.465Z",
       "missedRuns": 0,
-      "sub": "Central banks"
+      "sub": "Central banks",
+      "linkCheckedAt": "2026-11-29T04:06:50.208Z",
+      "linkState": "ok"
+    },
+    {
+      "id": "entertainment--zach-bryan-bc-place--2027",
+      "topicId": "entertainment",
+      "title": "Zach Bryan at BC Place",
+      "status": "tentative",
+      "start": "2027-07-28",
+      "end": null,
+      "timeUtc": null,
+      "expectedMonth": "2027-07",
+      "windowLabel": "Date varies between listings (27 or 28 July); not confirmed ",
+      "location": "BC Place, Vancouver",
+      "sourceUrl": "https://dailyhive.com/vancouver/zach-bryan-vancouver-concert-2027",
+      "sourceName": "Daily Hive",
+      "notes": "Public sale was 23 Oct 2026.",
+      "sub": "Concerts",
+      "firstSeen": "2026-11-29T04:06:35.537Z",
+      "lastSeen": "2026-11-29T04:06:35.537Z",
+      "missedRuns": 0,
+      "verifiedAt": null,
+      "linkCheckedAt": "2026-11-29T04:06:50.208Z",
+      "linkState": "ok"
     },
     {
       "id": "science--artemis-iii-launch--2027",
@@ -2207,7 +2958,9 @@
       "lastSeen": "2026-11-28T20:20:58.283Z",
       "missedRuns": 0,
       "verifiedAt": null,
-      "sub": "Space"
+      "sub": "Space",
+      "linkCheckedAt": "2026-11-29T04:06:50.208Z",
+      "linkState": "ok"
     },
     {
       "id": "money--bc-home-owner-grant-claim-deadline--2027",
@@ -2254,7 +3007,32 @@
       "lastSeen": "2026-11-28T20:20:58.283Z",
       "missedRuns": 0,
       "verifiedAt": null,
-      "sub": "Arts"
+      "sub": "Arts",
+      "linkCheckedAt": "2026-11-29T04:06:50.208Z",
+      "linkState": "ok"
+    },
+    {
+      "id": "ai--icml--2027",
+      "topicId": "ai",
+      "title": "ICML 2027",
+      "status": "tbd",
+      "start": null,
+      "end": null,
+      "timeUtc": null,
+      "expectedMonth": "2027-07",
+      "windowLabel": "Date not announced on icml.cc; ICML is normally held in July",
+      "location": null,
+      "sourceUrl": "https://icml.cc/Conferences/2027/Dates",
+      "sourceName": "ICML",
+      "notes": null,
+      "sub": "Research conferences",
+      "annual": true,
+      "firstSeen": "2026-11-29T04:06:35.537Z",
+      "lastSeen": "2026-11-29T04:06:35.537Z",
+      "missedRuns": 0,
+      "verifiedAt": null,
+      "linkCheckedAt": "2026-11-29T04:06:50.208Z",
+      "linkState": "ok"
     },
     {
       "id": "money--property-tax-due-date--2027",
@@ -2366,7 +3144,9 @@
       "firstSeen": "2026-11-28T15:52:29.609Z",
       "lastSeen": "2026-11-28T20:20:58.283Z",
       "missedRuns": 0,
-      "sub": "Formula 1"
+      "sub": "Formula 1",
+      "linkCheckedAt": "2026-11-29T04:06:50.208Z",
+      "linkState": "ok"
     },
     {
       "id": "science--total-solar-eclipse--2027",
@@ -2389,7 +3169,32 @@
       "firstSeen": "2026-11-28T15:42:07.434Z",
       "lastSeen": "2026-11-28T20:20:58.283Z",
       "missedRuns": 0,
-      "sub": "Space"
+      "sub": "Space",
+      "linkCheckedAt": "2026-11-29T04:06:50.208Z",
+      "linkState": "ok"
+    },
+    {
+      "id": "cars--pebble-beach-concours-d-elegance--2027",
+      "topicId": "cars",
+      "title": "Pebble Beach Concours d'Elegance 2027",
+      "status": "confirmed",
+      "start": "2027-08-15",
+      "end": null,
+      "timeUtc": null,
+      "expectedMonth": "2027-08",
+      "windowLabel": null,
+      "location": "Pebble Beach, California",
+      "sourceUrl": "https://www.pebblebeachconcours.net/media-press/pebble-beach-concours-delegance-to-shift-dates-beginning-in-2028/",
+      "sourceName": "Pebble Beach Concours",
+      "notes": "Concours Sunday of Monterey Car Week (about 6 to 15 Aug). Moves one week earlier from 2028.",
+      "sub": "Car festivals",
+      "annual": true,
+      "verifiedAt": "2026-11-29T04:06:35.537Z",
+      "firstSeen": "2026-11-29T04:06:35.537Z",
+      "lastSeen": "2026-11-29T04:06:35.537Z",
+      "missedRuns": 0,
+      "linkCheckedAt": "2026-11-29T04:06:50.208Z",
+      "linkState": "ok"
     },
     {
       "id": "sports--diamond-league-final--2027",
@@ -2410,7 +3215,9 @@
       "firstSeen": "2026-11-29T03:22:17.796Z",
       "lastSeen": "2026-11-29T03:22:17.796Z",
       "missedRuns": 0,
-      "sub": "Athletics"
+      "sub": "Athletics",
+      "linkCheckedAt": "2026-11-29T04:06:50.208Z",
+      "linkState": "ok"
     },
     {
       "id": "sports--sydney-marathon--2027",
@@ -2431,7 +3238,9 @@
       "lastSeen": "2026-11-29T03:22:17.796Z",
       "missedRuns": 0,
       "verifiedAt": null,
-      "sub": "Athletics"
+      "sub": "Athletics",
+      "linkCheckedAt": "2026-11-29T04:06:50.208Z",
+      "linkState": "ok"
     },
     {
       "id": "sports--world-championships--2027",
@@ -2452,7 +3261,9 @@
       "lastSeen": "2026-11-28T20:20:58.283Z",
       "missedRuns": 0,
       "verifiedAt": null,
-      "sub": "Badminton"
+      "sub": "Badminton",
+      "linkCheckedAt": "2026-11-29T04:06:50.208Z",
+      "linkState": "ok"
     },
     {
       "id": "tech--made-by-google-pixel-launch--2027",
@@ -2541,7 +3352,9 @@
       "firstSeen": "2026-11-28T15:52:29.609Z",
       "lastSeen": "2026-11-28T20:20:58.283Z",
       "missedRuns": 0,
-      "sub": "Formula 1"
+      "sub": "Formula 1",
+      "linkCheckedAt": "2026-11-29T04:06:50.208Z",
+      "linkState": "ok"
     },
     {
       "id": "economy--bank-canada-rate-decision-september--2027",
@@ -2564,7 +3377,9 @@
       "firstSeen": "2026-11-29T02:51:40.465Z",
       "lastSeen": "2026-11-29T02:51:40.465Z",
       "missedRuns": 0,
-      "sub": "Central banks"
+      "sub": "Central banks",
+      "linkCheckedAt": "2026-11-29T04:06:50.208Z",
+      "linkState": "ok"
     },
     {
       "id": "sports--china-open-super-1000--2027",
@@ -2586,7 +3401,9 @@
       "firstSeen": "2026-11-28T15:52:29.609Z",
       "lastSeen": "2026-11-28T20:20:58.283Z",
       "missedRuns": 0,
-      "sub": "Badminton"
+      "sub": "Badminton",
+      "linkCheckedAt": "2026-11-29T04:06:50.208Z",
+      "linkState": "ok"
     },
     {
       "id": "sports--us-open-finals-weekend--2027",
@@ -2608,7 +3425,9 @@
       "lastSeen": "2026-11-29T02:51:35.940Z",
       "missedRuns": 0,
       "verifiedAt": null,
-      "sub": "Tennis"
+      "sub": "Tennis",
+      "linkCheckedAt": "2026-11-29T04:06:50.208Z",
+      "linkState": "ok"
     },
     {
       "id": "sports--spanish--2027",
@@ -2629,7 +3448,9 @@
       "firstSeen": "2026-11-28T15:52:29.609Z",
       "lastSeen": "2026-11-28T20:20:58.283Z",
       "missedRuns": 0,
-      "sub": "Formula 1"
+      "sub": "Formula 1",
+      "linkCheckedAt": "2026-11-29T04:06:50.208Z",
+      "linkState": "ok"
     },
     {
       "id": "economy--federal-reserve-rate-decision-september--2027",
@@ -2649,7 +3470,9 @@
       "firstSeen": "2026-11-29T02:51:40.465Z",
       "lastSeen": "2026-11-29T02:51:40.465Z",
       "missedRuns": 0,
-      "sub": "Central banks"
+      "sub": "Central banks",
+      "linkCheckedAt": "2026-11-29T04:06:50.208Z",
+      "linkState": "ok"
     },
     {
       "id": "money--tax-instalment-due-september--2027",
@@ -2670,7 +3493,9 @@
       "lastSeen": "2026-11-29T02:51:40.465Z",
       "missedRuns": 0,
       "verifiedAt": null,
-      "sub": "Income tax"
+      "sub": "Income tax",
+      "linkCheckedAt": "2026-11-29T04:06:50.208Z",
+      "linkState": "ok"
     },
     {
       "id": "sports--world-athletics-championships-final-weekend--2027",
@@ -2691,7 +3516,9 @@
       "firstSeen": "2026-11-29T03:22:17.796Z",
       "lastSeen": "2026-11-29T03:22:17.796Z",
       "missedRuns": 0,
-      "sub": "Athletics"
+      "sub": "Athletics",
+      "linkCheckedAt": "2026-11-29T04:06:50.208Z",
+      "linkState": "ok"
     },
     {
       "id": "planning--ubcm-convention--2027",
@@ -2728,7 +3555,9 @@
       "lastSeen": "2026-11-28T20:20:58.283Z",
       "missedRuns": 0,
       "verifiedAt": null,
-      "sub": "Conferences"
+      "sub": "Conferences",
+      "linkCheckedAt": "2026-11-29T04:06:50.208Z",
+      "linkState": "ok"
     },
     {
       "id": "sports--azerbaijan--2027",
@@ -2749,7 +3578,9 @@
       "firstSeen": "2026-11-28T15:52:29.609Z",
       "lastSeen": "2026-11-28T20:20:58.283Z",
       "missedRuns": 0,
-      "sub": "Formula 1"
+      "sub": "Formula 1",
+      "linkCheckedAt": "2026-11-29T04:06:50.208Z",
+      "linkState": "ok"
     },
     {
       "id": "sports--berlin-marathon--2027",
@@ -2770,7 +3601,9 @@
       "firstSeen": "2026-11-29T03:22:17.796Z",
       "lastSeen": "2026-11-29T03:22:17.796Z",
       "missedRuns": 0,
-      "sub": "Athletics"
+      "sub": "Athletics",
+      "linkCheckedAt": "2026-11-29T04:06:50.208Z",
+      "linkState": "ok"
     },
     {
       "id": "tech--apple-september-iphone--2027",
@@ -2816,8 +3649,8 @@
       "sub": "Tennis"
     },
     {
-      "id": "tech--openai-devday--2027",
-      "topicId": "tech",
+      "id": "ai--openai-devday--2027",
+      "topicId": "ai",
       "title": "OpenAI DevDay 2027",
       "status": "tbd",
       "start": null,
@@ -2838,8 +3671,8 @@
       "sub": "Developer conferences"
     },
     {
-      "id": "film--toronto-international-film-festival--2027",
-      "topicId": "film",
+      "id": "entertainment--toronto-international-film-festival--2027",
+      "topicId": "entertainment",
       "title": "Toronto International Film Festival 2027",
       "status": "tbd",
       "start": null,
@@ -2860,8 +3693,8 @@
       "sub": "Festivals"
     },
     {
-      "id": "film--vancouver-international-film-festival--2027",
-      "topicId": "film",
+      "id": "entertainment--vancouver-international-film-festival--2027",
+      "topicId": "entertainment",
       "title": "Vancouver International Film Festival 2027",
       "status": "tbd",
       "start": null,
@@ -2881,8 +3714,8 @@
       "sub": "Festivals"
     },
     {
-      "id": "film--venice-film-festival--2027",
-      "topicId": "film",
+      "id": "entertainment--venice-film-festival--2027",
+      "topicId": "entertainment",
       "title": "Venice Film Festival 2027",
       "status": "tbd",
       "start": null,
@@ -2921,7 +3754,33 @@
       "firstSeen": "2026-11-28T15:52:29.609Z",
       "lastSeen": "2026-11-28T20:20:58.283Z",
       "missedRuns": 0,
-      "sub": "Formula 1"
+      "sub": "Formula 1",
+      "linkCheckedAt": "2026-11-29T04:06:50.208Z",
+      "linkState": "ok"
+    },
+    {
+      "id": "games--chess-tour-finals--2027",
+      "topicId": "games",
+      "title": "Grand Chess Tour Finals 2027",
+      "status": "confirmed",
+      "start": "2027-10-04",
+      "end": null,
+      "timeUtc": null,
+      "expectedMonth": "2027-10",
+      "windowLabel": null,
+      "location": "São Paulo, Brazil",
+      "sourceUrl": "https://grandchesstour.org/",
+      "sourceName": "Grand Chess Tour",
+      "notes": "Final day of the event. The Finals run 26 Sep to 4 Oct 2027 per the tour's calendar; the exact final-round day is not published yet.",
+      "sub": "Chess",
+      "annual": true,
+      "derived": true,
+      "verifiedAt": "2026-11-29T04:06:35.537Z",
+      "firstSeen": "2026-11-29T04:06:35.537Z",
+      "lastSeen": "2026-11-29T04:06:35.537Z",
+      "missedRuns": 0,
+      "linkCheckedAt": "2026-11-29T04:06:50.208Z",
+      "linkState": "ok"
     },
     {
       "id": "sports--chicago-marathon--2027",
@@ -2942,7 +3801,9 @@
       "firstSeen": "2026-11-29T03:22:17.796Z",
       "lastSeen": "2026-11-29T03:22:17.796Z",
       "missedRuns": 0,
-      "sub": "Athletics"
+      "sub": "Athletics",
+      "linkCheckedAt": "2026-11-29T04:06:50.208Z",
+      "linkState": "ok"
     },
     {
       "id": "sports--singapore--2027",
@@ -2963,7 +3824,9 @@
       "firstSeen": "2026-11-28T15:52:29.609Z",
       "lastSeen": "2026-11-28T20:20:58.283Z",
       "missedRuns": 0,
-      "sub": "Formula 1"
+      "sub": "Formula 1",
+      "linkCheckedAt": "2026-11-29T04:06:50.208Z",
+      "linkState": "ok"
     },
     {
       "id": "sports--denmark-open-super-1000--2027",
@@ -2985,7 +3848,9 @@
       "firstSeen": "2026-11-28T15:52:29.609Z",
       "lastSeen": "2026-11-28T20:20:58.283Z",
       "missedRuns": 0,
-      "sub": "Badminton"
+      "sub": "Badminton",
+      "linkCheckedAt": "2026-11-29T04:06:50.208Z",
+      "linkState": "ok"
     },
     {
       "id": "elections--argentina-general-election--2027",
@@ -3025,7 +3890,9 @@
       "firstSeen": "2026-11-28T15:52:29.609Z",
       "lastSeen": "2026-11-28T20:20:58.283Z",
       "missedRuns": 0,
-      "sub": "Formula 1"
+      "sub": "Formula 1",
+      "linkCheckedAt": "2026-11-29T04:06:50.208Z",
+      "linkState": "ok"
     },
     {
       "id": "economy--bank-canada-rate-decision-october--2027",
@@ -3048,7 +3915,9 @@
       "firstSeen": "2026-11-29T02:51:40.465Z",
       "lastSeen": "2026-11-29T02:51:40.465Z",
       "missedRuns": 0,
-      "sub": "Central banks"
+      "sub": "Central banks",
+      "linkCheckedAt": "2026-11-29T04:06:50.208Z",
+      "linkState": "ok"
     },
     {
       "id": "sports--mexico-city--2027",
@@ -3069,7 +3938,32 @@
       "firstSeen": "2026-11-28T15:52:29.609Z",
       "lastSeen": "2026-11-28T20:20:58.283Z",
       "missedRuns": 0,
-      "sub": "Formula 1"
+      "sub": "Formula 1",
+      "linkCheckedAt": "2026-11-29T04:06:50.208Z",
+      "linkState": "ok"
+    },
+    {
+      "id": "games--fide-chess-world-cup--2027",
+      "topicId": "games",
+      "title": "FIDE Chess World Cup 2027",
+      "status": "tbd",
+      "start": null,
+      "end": null,
+      "timeUtc": null,
+      "expectedMonth": "2027-10",
+      "windowLabel": "Fourth quarter 2027 per FIDE regulations; host and dates not",
+      "location": null,
+      "sourceUrl": "https://www.fide.com/fide-council-approves-new-format-for-2027-world-cup-and-womens-world-cup/",
+      "sourceName": "FIDE",
+      "notes": null,
+      "sub": "Chess",
+      "expectedBasis": "FIDE regulations: organised in the fourth quarter of 2027",
+      "firstSeen": "2026-11-29T04:06:35.537Z",
+      "lastSeen": "2026-11-29T04:06:35.537Z",
+      "missedRuns": 0,
+      "verifiedAt": null,
+      "linkCheckedAt": "2026-11-29T04:06:50.208Z",
+      "linkState": "ok"
     },
     {
       "id": "tech--github-universe--2027",
@@ -3113,7 +4007,33 @@
       "lastSeen": "2026-11-28T20:20:58.283Z",
       "missedRuns": 0,
       "verifiedAt": null,
-      "sub": "Awards"
+      "sub": "Awards",
+      "linkCheckedAt": "2026-11-29T04:06:50.208Z",
+      "linkState": "ok"
+    },
+    {
+      "id": "travel--vancouver-cruise-season-ends--2027",
+      "topicId": "travel",
+      "title": "Vancouver cruise season 2027 ends",
+      "status": "tbd",
+      "start": null,
+      "end": null,
+      "timeUtc": null,
+      "expectedMonth": "2027-10",
+      "windowLabel": "Last sailing expected in October; date not announced",
+      "location": "Canada Place, Vancouver",
+      "sourceUrl": "https://www.cruisemapper.com/news/15916-vancouver-2026-cruise-season-commences-from-canada-place",
+      "sourceName": "CruiseMapper",
+      "notes": null,
+      "sub": "Cruises",
+      "annual": true,
+      "expectedBasis": "2026 season's final ship departs 13 Oct",
+      "firstSeen": "2026-11-29T04:06:35.537Z",
+      "lastSeen": "2026-11-29T04:06:35.537Z",
+      "missedRuns": 0,
+      "verifiedAt": null,
+      "linkCheckedAt": "2026-11-29T04:06:50.208Z",
+      "linkState": "ok"
     },
     {
       "id": "sports--world-series-game--2027",
@@ -3135,7 +4055,9 @@
       "lastSeen": "2026-11-29T03:22:17.796Z",
       "missedRuns": 0,
       "verifiedAt": null,
-      "sub": "Baseball"
+      "sub": "Baseball",
+      "linkCheckedAt": "2026-11-29T04:06:50.208Z",
+      "linkState": "ok"
     },
     {
       "id": "sports--new-york-city-marathon--2027",
@@ -3156,7 +4078,9 @@
       "lastSeen": "2026-11-29T03:22:17.796Z",
       "missedRuns": 0,
       "verifiedAt": null,
-      "sub": "Athletics"
+      "sub": "Athletics",
+      "linkCheckedAt": "2026-11-29T04:06:50.208Z",
+      "linkState": "ok"
     },
     {
       "id": "sports--sao-paulo--2027",
@@ -3177,7 +4101,9 @@
       "firstSeen": "2026-11-28T15:52:29.609Z",
       "lastSeen": "2026-11-28T20:20:58.283Z",
       "missedRuns": 0,
-      "sub": "Formula 1"
+      "sub": "Formula 1",
+      "linkCheckedAt": "2026-11-29T04:06:50.208Z",
+      "linkState": "ok"
     },
     {
       "id": "economy--federal-reserve-rate-decision-november--2027",
@@ -3197,7 +4123,9 @@
       "firstSeen": "2026-11-29T02:51:40.465Z",
       "lastSeen": "2026-11-29T02:51:40.465Z",
       "missedRuns": 0,
-      "sub": "Central banks"
+      "sub": "Central banks",
+      "linkCheckedAt": "2026-11-29T04:06:50.208Z",
+      "linkState": "ok"
     },
     {
       "id": "sports--las-vegas--2027",
@@ -3219,7 +4147,9 @@
       "firstSeen": "2026-11-28T15:52:29.609Z",
       "lastSeen": "2026-11-28T20:20:58.283Z",
       "missedRuns": 0,
-      "sub": "Formula 1"
+      "sub": "Formula 1",
+      "linkCheckedAt": "2026-11-29T04:06:50.208Z",
+      "linkState": "ok"
     },
     {
       "id": "sports--atp-finals--2027",
@@ -3288,6 +4218,30 @@
       "sub": "Budgets"
     },
     {
+      "id": "cars--los-angeles-auto-show--2027",
+      "topicId": "cars",
+      "title": "Los Angeles Auto Show 2027",
+      "status": "tbd",
+      "start": null,
+      "end": null,
+      "timeUtc": null,
+      "expectedMonth": "2027-11",
+      "windowLabel": "Expected November 2027; dates not announced",
+      "location": "Los Angeles Convention Center",
+      "sourceUrl": "https://laautoshow.com/know-before-you-go/",
+      "sourceName": "LA Auto Show",
+      "notes": null,
+      "sub": "Auto shows",
+      "annual": true,
+      "expectedBasis": "2026 edition: 20-29 Nov",
+      "firstSeen": "2026-11-29T04:06:35.537Z",
+      "lastSeen": "2026-11-29T04:06:35.537Z",
+      "missedRuns": 0,
+      "verifiedAt": null,
+      "linkCheckedAt": "2026-11-29T04:06:50.208Z",
+      "linkState": "ok"
+    },
+    {
       "id": "architecture-urban-design--world-architecture-festival--2027",
       "topicId": "architecture-urban-design",
       "title": "World Architecture Festival 2027",
@@ -3331,5 +4285,6 @@
       "verifiedAt": null,
       "sub": "Tennis"
     }
-  ]
+  ],
+  "linksCheckedAt": "2026-11-29T04:06:50.208Z"
 }
