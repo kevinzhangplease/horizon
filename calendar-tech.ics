@@ -8,10 +8,10 @@ REFRESH-INTERVAL;VALUE=DURATION:PT12H
 X-PUBLISHED-TTL:PT12H
 BEGIN:VEVENT
 UID:tech--aws-re-invent-ceo-keynote--2026@horizon
-DTSTAMP:20261129T034025Z
+DTSTAMP:20261129T035032Z
 DTSTART:20261201T163000Z
 DTEND:20261201T184500Z
-SUMMARY:AWS re:Invent 2026 — CEO keynote · Tech
+SUMMARY:AWS re:Invent 2026 — CEO keynote · Tech - Developer conferences
 LOCATION:Las Vegas
 DESCRIPTION:Tuesday 8:30–10:45 AM PT with Matt Garman. The full conferenc
  e runs 30 Nov–4 Dec.\nSource: https://aws.amazon.com/events/reinvent/ses
@@ -22,10 +22,10 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:tech--ces--2027@horizon
-DTSTAMP:20261129T034025Z
+DTSTAMP:20261129T035032Z
 DTSTART;VALUE=DATE:20270106
 DTEND;VALUE=DATE:20270110
-SUMMARY:CES 2027 · Tech
+SUMMARY:CES 2027 · Tech - Trade shows
 LOCATION:Las Vegas
 DESCRIPTION:Show days 6–9 January\; media days 4–5 January.\nSource: ht
  tps://www.ces.tech/plan-your-visit/dates-and-hours/
@@ -35,10 +35,10 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:tech--mwc-barcelona--2027@horizon
-DTSTAMP:20261129T034025Z
+DTSTAMP:20261129T035032Z
 DTSTART;VALUE=DATE:20270301
 DTEND;VALUE=DATE:20270305
-SUMMARY:(Tentative) MWC Barcelona 2027 · Tech
+SUMMARY:(Tentative) MWC Barcelona 2027 · Tech - Trade shows
 LOCATION:Fira Gran Via\, Barcelona
 DESCRIPTION:Tentative: GSMA's page could not be opened to double-check.\nSo
  urce: https://www.gsma.com/get-involved/gsma-membership/gsma_events/gsma-m
@@ -50,10 +50,10 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:tech--nvidia-gtc--2027@horizon
-DTSTAMP:20261129T034025Z
+DTSTAMP:20261129T035032Z
 DTSTART;VALUE=DATE:20270315
 DTEND;VALUE=DATE:20270319
-SUMMARY:NVIDIA GTC 2027 · Tech
+SUMMARY:NVIDIA GTC 2027 · Tech - Developer conferences
 LOCATION:San Jose\, California
 DESCRIPTION:Keynote day not yet published\, so the full conference dates ar
  e shown.\nSource: https://www.nvidia.com/gtc/
@@ -63,10 +63,10 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:tech--computex--2027@horizon
-DTSTAMP:20261129T034025Z
+DTSTAMP:20261129T035032Z
 DTSTART;VALUE=DATE:20270601
 DTEND;VALUE=DATE:20270605
-SUMMARY:(Tentative) Computex 2027 · Tech
+SUMMARY:(Tentative) Computex 2027 · Tech - Trade shows
 LOCATION:Taipei Nangang Exhibition Center\, Taipei
 DESCRIPTION:Tentative: From Taiwan press reports\; organiser page not opene
  d.\nSource: https://cna.com.tw/news/afe/202609220199.aspx
@@ -76,10 +76,10 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:tech--ai-engineer-world-s-fair--2027@horizon
-DTSTAMP:20261129T034025Z
+DTSTAMP:20261129T035032Z
 DTSTART;VALUE=DATE:20270629
 DTEND;VALUE=DATE:20270702
-SUMMARY:AI Engineer World's Fair 2027 · Tech
+SUMMARY:AI Engineer World's Fair 2027 · Tech - Developer conferences
 LOCATION:Moscone West\, San Francisco
 DESCRIPTION:Source: https://ai.engineer/worldsfair/2027
 URL:https://ai.engineer/worldsfair/2027

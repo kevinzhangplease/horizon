@@ -8,10 +8,10 @@ REFRESH-INTERVAL;VALUE=DURATION:PT12H
 X-PUBLISHED-TTL:PT12H
 BEGIN:VEVENT
 UID:sports--world-tour-finals--2026@horizon
-DTSTAMP:20261129T034025Z
+DTSTAMP:20261129T035032Z
 DTSTART;VALUE=DATE:20261212
 DTEND;VALUE=DATE:20261214
-SUMMARY:BWF World Tour Finals 2026 · Sports
+SUMMARY:BWF World Tour Finals 2026 · Sports - Badminton
 LOCATION:Hangzhou\, China
 DESCRIPTION:Finals weekend (Sat–Sun). Full event runs 9–13 December 202
  6.\nSource: https://bwfworldtourfinals.bwfbadminton.com/info/
@@ -21,10 +21,10 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:sports--mls-cup--2026@horizon
-DTSTAMP:20261129T034025Z
+DTSTAMP:20261129T035032Z
 DTSTART;VALUE=DATE:20261218
 DTEND;VALUE=DATE:20261219
-SUMMARY:MLS Cup 2026 · Sports
+SUMMARY:MLS Cup 2026 · Sports - Soccer
 LOCATION:Hosted by the finalist with the better regular-season record
 DESCRIPTION:Friday primetime final. The last MLS Cup in December before the
   league moves to a summer-spring calendar.\nSource: https://www.mlssoccer.
@@ -36,10 +36,10 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:sports--australian-open-finals-weekend--2027@horizon
-DTSTAMP:20261129T034025Z
+DTSTAMP:20261129T035032Z
 DTSTART;VALUE=DATE:20270130
 DTEND;VALUE=DATE:20270201
-SUMMARY:Australian Open 2027 — finals weekend · Sports
+SUMMARY:Australian Open 2027 — finals weekend · Sports - Tennis
 LOCATION:Melbourne Park\, Melbourne
 DESCRIPTION:Finals weekend (Sat–Sun). Tournament runs 10/11–31 January 
  2027\, main draw from 17 January.\nSource: https://www.melbournepark.com.a
@@ -50,10 +50,10 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:sports--malaysia-open-super-1000--2027@horizon
-DTSTAMP:20261129T034025Z
+DTSTAMP:20261129T035032Z
 DTSTART;VALUE=DATE:20270130
 DTEND;VALUE=DATE:20270201
-SUMMARY:Malaysia Open (Super 1000) · Sports
+SUMMARY:Malaysia Open (Super 1000) · Sports - Badminton
 LOCATION:Kuala Lumpur\, Malaysia
 DESCRIPTION:Finals weekend (Sat–Sun). Full event runs 21–31 January 202
  7.\nSource: https://res.cloudinary.com/badminton/images/v1782784055/wordpr
@@ -67,10 +67,10 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:sports--super-bowl-lxi--2027@horizon
-DTSTAMP:20261129T034025Z
+DTSTAMP:20261129T035032Z
 DTSTART;VALUE=DATE:20270214
 DTEND;VALUE=DATE:20270215
-SUMMARY:Super Bowl LXI · Sports
+SUMMARY:Super Bowl LXI · Sports - Football
 LOCATION:SoFi Stadium\, Inglewood\, California
 DESCRIPTION:Source: https://www.nfl.com/news/2026-27-national-football-leag
  ue-important-dates
@@ -81,10 +81,10 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:sports--tokyo-marathon--2027@horizon
-DTSTAMP:20261129T034025Z
+DTSTAMP:20261129T035032Z
 DTSTART;VALUE=DATE:20270307
 DTEND;VALUE=DATE:20270308
-SUMMARY:Tokyo Marathon 2027 · Sports
+SUMMARY:Tokyo Marathon 2027 · Sports - Athletics
 LOCATION:Tokyo
 DESCRIPTION:Source: https://www.marathon.tokyo/en/
 URL:https://www.marathon.tokyo/en/
@@ -93,10 +93,10 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:sports--all-england-open-super-1000--2027@horizon
-DTSTAMP:20261129T034025Z
+DTSTAMP:20261129T035032Z
 DTSTART;VALUE=DATE:20270313
 DTEND;VALUE=DATE:20270315
-SUMMARY:All England Open (Super 1000) · Sports
+SUMMARY:All England Open (Super 1000) · Sports - Badminton
 LOCATION:Birmingham\, England
 DESCRIPTION:Finals weekend (Sat–Sun). Full event runs 4–14 March 2027.\
  nSource: https://res.cloudinary.com/badminton/images/v1782784055/wordpress
@@ -110,10 +110,10 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:sports--concacaf-nations-league-finals-final--2027@horizon
-DTSTAMP:20261129T034025Z
+DTSTAMP:20261129T035032Z
 DTSTART;VALUE=DATE:20270328
 DTEND;VALUE=DATE:20270329
-SUMMARY:Concacaf Nations League Finals: final · Sports
+SUMMARY:Concacaf Nations League Finals: final · Sports - Soccer
 LOCATION:SoFi Stadium\, Los Angeles
 DESCRIPTION:Final on Sunday 28 March 2027 (USA v Mexico and Canada v Panama
   semi-finals are on 25 March).\nSource: https://www.concacaf.com/competiti
@@ -126,10 +126,10 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:sports--boston-marathon--2027@horizon
-DTSTAMP:20261129T034025Z
+DTSTAMP:20261129T035032Z
 DTSTART;VALUE=DATE:20270419
 DTEND;VALUE=DATE:20270420
-SUMMARY:Boston Marathon 2027 · Sports
+SUMMARY:Boston Marathon 2027 · Sports - Athletics
 LOCATION:Boston
 DESCRIPTION:Source: https://www.baa.org/races/boston-marathon/
 URL:https://www.baa.org/races/boston-marathon/
@@ -138,10 +138,10 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:sports--london-marathon--2027@horizon
-DTSTAMP:20261129T034025Z
+DTSTAMP:20261129T035032Z
 DTSTART;VALUE=DATE:20270424
 DTEND;VALUE=DATE:20270426
-SUMMARY:London Marathon 2027 · Sports
+SUMMARY:London Marathon 2027 · Sports - Athletics
 LOCATION:London
 DESCRIPTION:For one year only the marathon runs across two days\, Saturday 
  24 and Sunday 25 April.\nSource: https://www.londonmarathonevents.co.uk/lo
@@ -152,10 +152,10 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:sports--sudirman-cup--2027@horizon
-DTSTAMP:20261129T034025Z
+DTSTAMP:20261129T035032Z
 DTSTART;VALUE=DATE:20270501
 DTEND;VALUE=DATE:20270503
-SUMMARY:Sudirman Cup · Sports
+SUMMARY:Sudirman Cup · Sports - Badminton
 LOCATION:Beijing\, China
 DESCRIPTION:Finals weekend (Sat–Sun). Full event runs 21 April–2 May 20
  27.\nSource: https://bwfbadminton.com/news-single/2026/10/14/beijing-to-ho
@@ -167,10 +167,10 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:sports--cape-town-marathon--2027@horizon
-DTSTAMP:20261129T034025Z
+DTSTAMP:20261129T035032Z
 DTSTART;VALUE=DATE:20270522
 DTEND;VALUE=DATE:20270524
-SUMMARY:Cape Town Marathon 2027 · Sports
+SUMMARY:Cape Town Marathon 2027 · Sports - Athletics
 LOCATION:Cape Town
 DESCRIPTION:Joins the World Marathon Majors in 2027 as the eighth Major.\nS
  ource: https://capetownmarathon.com/
@@ -180,10 +180,10 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:sports--french-open-finals-weekend--2027@horizon
-DTSTAMP:20261129T034025Z
+DTSTAMP:20261129T035032Z
 DTSTART;VALUE=DATE:20270605
 DTEND;VALUE=DATE:20270607
-SUMMARY:French Open 2027 — finals weekend · Sports
+SUMMARY:French Open 2027 — finals weekend · Sports - Tennis
 LOCATION:Roland-Garros\, Paris
 DESCRIPTION:Finals weekend (Sat–Sun) worked out from the official end dat
  e. Tournament runs 17 May–6 June 2027.\nSource: https://www.rolandgarros
@@ -194,10 +194,10 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:sports--indonesia-open-super-1000--2027@horizon
-DTSTAMP:20261129T034025Z
+DTSTAMP:20261129T035032Z
 DTSTART;VALUE=DATE:20270605
 DTEND;VALUE=DATE:20270607
-SUMMARY:Indonesia Open (Super 1000) · Sports
+SUMMARY:Indonesia Open (Super 1000) · Sports - Badminton
 LOCATION:Jakarta\, Indonesia
 DESCRIPTION:Finals weekend (Sat–Sun). Full event runs 27 May–6 June 202
  7.\nSource: https://res.cloudinary.com/badminton/images/v1782784055/wordpr
@@ -211,10 +211,10 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:sports--uefa-champions-league-final--2027@horizon
-DTSTAMP:20261129T034025Z
+DTSTAMP:20261129T035032Z
 DTSTART;VALUE=DATE:20270605
 DTEND;VALUE=DATE:20270606
-SUMMARY:(Tentative) UEFA Champions League final · Sports
+SUMMARY:(Tentative) UEFA Champions League final · Sports - Soccer
 LOCATION:Estadio Metropolitano\, Madrid
 DESCRIPTION:Tentative: Date reported by UEFA coverage\; kick-off time not a
  nnounced.\nSaturday 5 June 2027. UEFA's own page could not be opened from 
@@ -227,10 +227,10 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:sports--wimbledon-finals-weekend--2027@horizon
-DTSTAMP:20261129T034025Z
+DTSTAMP:20261129T035032Z
 DTSTART;VALUE=DATE:20270710
 DTEND;VALUE=DATE:20270712
-SUMMARY:(Tentative) Wimbledon 2027 — finals weekend · Sports
+SUMMARY:(Tentative) Wimbledon 2027 — finals weekend · Sports - Tennis
 LOCATION:All England Club\, London
 DESCRIPTION:Tentative: Dates from tennis calendars\; official page could no
  t be read.\nTournament runs 28 June–11 July 2027\; finals weekend is the
@@ -242,10 +242,10 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:sports--concacaf-gold-cup-final--2027@horizon
-DTSTAMP:20261129T034025Z
+DTSTAMP:20261129T035032Z
 DTSTART;VALUE=DATE:20270711
 DTEND;VALUE=DATE:20270712
-SUMMARY:Concacaf Gold Cup final · Sports
+SUMMARY:Concacaf Gold Cup final · Sports - Soccer
 LOCATION:United States (venue not announced)
 DESCRIPTION:Final on Sunday 11 July 2027\; the tournament runs 17 June to 1
  1 July.\nSource: https://www.concacaf.com/competitions/gold-cup/news/conca
@@ -257,10 +257,10 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:sports--fifa-women-s-world-cup-final--2027@horizon
-DTSTAMP:20261129T034025Z
+DTSTAMP:20261129T035032Z
 DTSTART;VALUE=DATE:20270725
 DTEND;VALUE=DATE:20270726
-SUMMARY:FIFA Women's World Cup final · Sports
+SUMMARY:FIFA Women's World Cup final · Sports - Soccer
 LOCATION:Maracanã\, Rio de Janeiro\, Brazil
 DESCRIPTION:Final on Sunday 25 July 2027\; the tournament runs 24 June to 2
  5 July.\nSource: https://inside.fifa.com/organisation/media-releases/women
@@ -272,10 +272,10 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:sports--tour-de-france-final-stage--2027@horizon
-DTSTAMP:20261129T034025Z
+DTSTAMP:20261129T035032Z
 DTSTART;VALUE=DATE:20270725
 DTEND;VALUE=DATE:20270726
-SUMMARY:Tour de France 2027 — final stage · Sports
+SUMMARY:Tour de France 2027 — final stage · Sports - Cycling
 LOCATION:Paris\, Champs-Élysées
 DESCRIPTION:Race runs 2–25 July 2027\, starting in Edinburgh\; the final 
  stage is the last day.\nSource: https://www.letour.fr/en/
@@ -285,10 +285,10 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:sports--diamond-league-final--2027@horizon
-DTSTAMP:20261129T034025Z
+DTSTAMP:20261129T035032Z
 DTSTART;VALUE=DATE:20270825
 DTEND;VALUE=DATE:20270827
-SUMMARY:Diamond League Final 2027 · Sports
+SUMMARY:Diamond League Final 2027 · Sports - Athletics
 LOCATION:Zurich
 DESCRIPTION:Two-day final.\nSource: https://worldathletics.org/news/press-r
  eleases/wanda-diamond-league-2027-calendar
@@ -299,10 +299,10 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:sports--sydney-marathon--2027@horizon
-DTSTAMP:20261129T034025Z
+DTSTAMP:20261129T035032Z
 DTSTART;VALUE=DATE:20270829
 DTEND;VALUE=DATE:20270830
-SUMMARY:(Tentative) Sydney Marathon 2027 · Sports
+SUMMARY:(Tentative) Sydney Marathon 2027 · Sports - Athletics
 LOCATION:Sydney
 DESCRIPTION:Tentative: Date from marathon calendars\; official page did not
   state it.\nSource: https://therunningchannel.com/world-marathon-majors-20
@@ -313,10 +313,10 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:sports--china-open-super-1000--2027@horizon
-DTSTAMP:20261129T034025Z
+DTSTAMP:20261129T035032Z
 DTSTART;VALUE=DATE:20270911
 DTEND;VALUE=DATE:20270913
-SUMMARY:China Open (Super 1000) · Sports
+SUMMARY:China Open (Super 1000) · Sports - Badminton
 LOCATION:Chengdu\, China
 DESCRIPTION:Finals weekend (Sat–Sun). Full event runs 2–12 September 20
  27.\nSource: https://res.cloudinary.com/badminton/images/v1782784055/wordp
@@ -330,10 +330,10 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:sports--us-open-finals-weekend--2027@horizon
-DTSTAMP:20261129T034025Z
+DTSTAMP:20261129T035032Z
 DTSTART;VALUE=DATE:20270911
 DTEND;VALUE=DATE:20270913
-SUMMARY:(Tentative) US Open 2027 — finals weekend · Sports
+SUMMARY:(Tentative) US Open 2027 — finals weekend · Sports - Tennis
 LOCATION:Flushing Meadows\, New York
 DESCRIPTION:Tentative: Dates from tennis calendars\; official page could no
  t be read.\nTournament runs 30 August–12 September 2027\; one listing sh
@@ -345,10 +345,11 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:sports--world-athletics-championships-final-weekend--2027@horizon
-DTSTAMP:20261129T034025Z
+DTSTAMP:20261129T035032Z
 DTSTART;VALUE=DATE:20270918
 DTEND;VALUE=DATE:20270920
-SUMMARY:World Athletics Championships 2027 — final weekend · Sports
+SUMMARY:World Athletics Championships 2027 — final weekend · Sports - At
+ hletics
 LOCATION:Beijing National Stadium
 DESCRIPTION:Championships run 10–19 September 2027\; the final weekend wo
  rked out from the official dates.\nSource: https://worldathletics.org/comp
@@ -361,10 +362,10 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:sports--berlin-marathon--2027@horizon
-DTSTAMP:20261129T034025Z
+DTSTAMP:20261129T035032Z
 DTSTART;VALUE=DATE:20270926
 DTEND;VALUE=DATE:20270927
-SUMMARY:Berlin Marathon 2027 · Sports
+SUMMARY:Berlin Marathon 2027 · Sports - Athletics
 LOCATION:Berlin
 DESCRIPTION:Source: https://www.bmw-berlin-marathon.com/en/
 URL:https://www.bmw-berlin-marathon.com/en/
@@ -373,10 +374,10 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:sports--chicago-marathon--2027@horizon
-DTSTAMP:20261129T034025Z
+DTSTAMP:20261129T035032Z
 DTSTART;VALUE=DATE:20271010
 DTEND;VALUE=DATE:20271011
-SUMMARY:Chicago Marathon 2027 · Sports
+SUMMARY:Chicago Marathon 2027 · Sports - Athletics
 LOCATION:Chicago
 DESCRIPTION:Source: https://www.chicagomarathon.com/
 URL:https://www.chicagomarathon.com/
@@ -385,10 +386,10 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:sports--denmark-open-super-1000--2027@horizon
-DTSTAMP:20261129T034025Z
+DTSTAMP:20261129T035032Z
 DTSTART;VALUE=DATE:20271023
 DTEND;VALUE=DATE:20271025
-SUMMARY:Denmark Open (Super 1000) · Sports
+SUMMARY:Denmark Open (Super 1000) · Sports - Badminton
 LOCATION:Odense\, Denmark
 DESCRIPTION:Finals weekend (Sat–Sun). Full event runs 14–24 October 202
  7.\nSource: https://res.cloudinary.com/badminton/images/v1782784055/wordpr
@@ -402,10 +403,10 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:sports--new-york-city-marathon--2027@horizon
-DTSTAMP:20261129T034025Z
+DTSTAMP:20261129T035032Z
 DTSTART;VALUE=DATE:20271107
 DTEND;VALUE=DATE:20271108
-SUMMARY:(Tentative) New York City Marathon 2027 · Sports
+SUMMARY:(Tentative) New York City Marathon 2027 · Sports - Athletics
 LOCATION:New York City
 DESCRIPTION:Tentative: Date from marathon calendars\; official site could n
  ot be ope.\nSource: https://therunningchannel.com/world-marathon-majors-20

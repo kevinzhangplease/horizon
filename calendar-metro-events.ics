@@ -8,10 +8,10 @@ REFRESH-INTERVAL;VALUE=DURATION:PT12H
 X-PUBLISHED-TTL:PT12H
 BEGIN:VEVENT
 UID:metro-events--vancouver-christmas-market--2026@horizon
-DTSTAMP:20261129T034025Z
+DTSTAMP:20261129T035032Z
 DTSTART;VALUE=DATE:20261116
 DTEND;VALUE=DATE:20261225
-SUMMARY:Vancouver Christmas Market · Metro Events
+SUMMARY:Vancouver Christmas Market · Metro Events - Markets
 LOCATION:Jack Poole Plaza\, Vancouver
 DESCRIPTION:Source: https://www.vancouverchristmasmarket.com/
 URL:https://www.vancouverchristmasmarket.com/
@@ -20,10 +20,11 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:metro-events--vandusen-festival-lights--2026@horizon
-DTSTAMP:20261129T034025Z
+DTSTAMP:20261129T035032Z
 DTSTART;VALUE=DATE:20261127
 DTEND;VALUE=DATE:20270104
-SUMMARY:(Tentative) VanDusen Festival of Lights · Metro Events
+SUMMARY:(Tentative) VanDusen Festival of Lights · Metro Events - Holiday l
+ ights
 LOCATION:VanDusen Botanical Garden\, Vancouver
 DESCRIPTION:Tentative: City of Vancouver release\; official page not opened
  .\nDaily 4–10 p.m. except 25 December\; timed-entry tickets. The City pa
@@ -36,10 +37,11 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:metro-events--chinatown-lunar-new-year-parade--2027@horizon
-DTSTAMP:20261129T034025Z
+DTSTAMP:20261129T035032Z
 DTSTART;VALUE=DATE:20270207
 DTEND;VALUE=DATE:20270208
-SUMMARY:(Tentative) Chinatown Lunar New Year Parade · Metro Events
+SUMMARY:(Tentative) Chinatown Lunar New Year Parade · Metro Events - Parad
+ es
 LOCATION:Chinatown\, Vancouver
 DESCRIPTION:Tentative: Usually the Sunday after Lunar New Year (6 Feb 2027)
  \; not an.\nTypically starts about 11 a.m. The organizers have not announc

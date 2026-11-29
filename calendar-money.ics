@@ -8,10 +8,10 @@ REFRESH-INTERVAL;VALUE=DURATION:PT12H
 X-PUBLISHED-TTL:PT12H
 BEGIN:VEVENT
 UID:money--tax-instalment-due-december--2026@horizon
-DTSTAMP:20261129T034025Z
+DTSTAMP:20261129T035032Z
 DTSTART;VALUE=DATE:20261215
 DTEND;VALUE=DATE:20261216
-SUMMARY:(Tentative) Tax instalment due — December · Money
+SUMMARY:(Tentative) Tax instalment due — December · Money - Income tax
 DESCRIPTION:Tentative: CRA's instalment page could not be opened to double-
  check.\nQuarterly instalments are due 15 March\, 15 June\, 15 September an
  d 15 December.\nSource: https://www.canada.ca/en/revenue-agency/services/p
@@ -24,10 +24,10 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:money--rrsp-contribution-deadline--2027@horizon
-DTSTAMP:20261129T034025Z
+DTSTAMP:20261129T035032Z
 DTSTART;VALUE=DATE:20270301
 DTEND;VALUE=DATE:20270302
-SUMMARY:(Tentative) RRSP contribution deadline · Money
+SUMMARY:(Tentative) RRSP contribution deadline · Money - Savings
 DESCRIPTION:Tentative: Tax-adviser listings\; CRA page could not be opened.
  \nLast day to contribute and deduct on your 2026 return (first 60 days of 
  the year).\nSource: https://www.sterncohen.com/insights/canadian-tax-deadl
@@ -38,10 +38,10 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:money--tax-instalment-due-march--2027@horizon
-DTSTAMP:20261129T034025Z
+DTSTAMP:20261129T035032Z
 DTSTART;VALUE=DATE:20270315
 DTEND;VALUE=DATE:20270316
-SUMMARY:(Tentative) Tax instalment due — March · Money
+SUMMARY:(Tentative) Tax instalment due — March · Money - Income tax
 DESCRIPTION:Tentative: CRA's instalment page could not be opened to double-
  check.\nSource: https://www.canada.ca/en/revenue-agency/services/payments/
  payments-cra/individual-payments/income-tax-instalments/due-dates.html
@@ -52,10 +52,11 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:money--bc-speculation-vacancy-tax-declaration--2027@horizon
-DTSTAMP:20261129T034025Z
+DTSTAMP:20261129T035032Z
 DTSTART;VALUE=DATE:20270331
 DTEND;VALUE=DATE:20270401
-SUMMARY:(Tentative) BC speculation and vacancy tax declaration · Money
+SUMMARY:(Tentative) BC speculation and vacancy tax declaration · Money - P
+ roperty
 DESCRIPTION:Tentative: Declare before 31 March each year (BC government FAQ
  )\; 2027 .\nSource: https://www2.gov.bc.ca/gov/content/taxes/property-taxe
  s/speculation-and-vacancy-tax/faq-speculation-and-vacancy-tax
@@ -66,10 +67,11 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:money--income-tax-filing-payment-deadline--2027@horizon
-DTSTAMP:20261129T034025Z
+DTSTAMP:20261129T035032Z
 DTSTART;VALUE=DATE:20270430
 DTEND;VALUE=DATE:20270501
-SUMMARY:(Tentative) Income tax filing and payment deadline · Money
+SUMMARY:(Tentative) Income tax filing and payment deadline · Money - Incom
+ e tax
 DESCRIPTION:Tentative: Tax-adviser listings\; CRA page could not be opened.
  \nFile your 2026 return and pay any balance owing by this date.\nSource: h
  ttps://lifemoney.ca/blog/tax-deadline-2027-canada
@@ -79,10 +81,11 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:money--tax-filing-deadline-self-employed--2027@horizon
-DTSTAMP:20261129T034025Z
+DTSTAMP:20261129T035032Z
 DTSTART;VALUE=DATE:20270615
 DTEND;VALUE=DATE:20270616
-SUMMARY:(Tentative) Tax filing deadline for self-employed · Money
+SUMMARY:(Tentative) Tax filing deadline for self-employed · Money - Income
+  tax
 DESCRIPTION:Tentative: Tax-adviser listings\; CRA page could not be opened.
  \nFiling is due 15 June\, but any balance owing is still due 30 April.\nSo
  urce: https://www.sterncohen.com/insights/canadian-tax-deadlines/
@@ -92,10 +95,10 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:money--tax-instalment-due-june--2027@horizon
-DTSTAMP:20261129T034025Z
+DTSTAMP:20261129T035032Z
 DTSTART;VALUE=DATE:20270615
 DTEND;VALUE=DATE:20270616
-SUMMARY:(Tentative) Tax instalment due — June · Money
+SUMMARY:(Tentative) Tax instalment due — June · Money - Income tax
 DESCRIPTION:Tentative: CRA's instalment page could not be opened to double-
  check.\nSource: https://www.canada.ca/en/revenue-agency/services/payments/
  payments-cra/individual-payments/income-tax-instalments/due-dates.html
@@ -106,10 +109,10 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:money--tax-instalment-due-september--2027@horizon
-DTSTAMP:20261129T034025Z
+DTSTAMP:20261129T035032Z
 DTSTART;VALUE=DATE:20270915
 DTEND;VALUE=DATE:20270916
-SUMMARY:(Tentative) Tax instalment due — September · Money
+SUMMARY:(Tentative) Tax instalment due — September · Money - Income tax
 DESCRIPTION:Tentative: CRA's instalment page could not be opened to double-
  check.\nSource: https://www.canada.ca/en/revenue-agency/services/payments/
  payments-cra/individual-payments/income-tax-instalments/due-dates.html

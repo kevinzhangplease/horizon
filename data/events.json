@@ -106,7 +106,8 @@
       "verifiedAt": "2026-11-28T20:20:58.283Z",
       "firstSeen": "2026-11-28T19:35:22.474Z",
       "lastSeen": "2026-11-28T20:20:58.283Z",
-      "missedRuns": 0
+      "missedRuns": 0,
+      "sub": "Markets"
     },
     {
       "id": "ns-events--canyon-lights--2026",
@@ -138,7 +139,8 @@
       "firstSeen": "2026-11-28T19:35:22.591Z",
       "lastSeen": "2026-11-28T20:20:58.283Z",
       "missedRuns": 0,
-      "verifiedAt": null
+      "verifiedAt": null,
+      "sub": "Holiday"
     },
     {
       "id": "metro-events--vandusen-festival-lights--2026",
@@ -169,7 +171,8 @@
       "firstSeen": "2026-11-28T19:35:22.474Z",
       "lastSeen": "2026-11-28T20:20:58.283Z",
       "missedRuns": 0,
-      "verifiedAt": null
+      "verifiedAt": null,
+      "sub": "Holiday lights"
     },
     {
       "id": "ns-events--spirit-season-festival--2026",
@@ -198,7 +201,8 @@
       "verifiedAt": "2026-11-28T20:20:58.283Z",
       "firstSeen": "2026-11-28T19:35:22.591Z",
       "lastSeen": "2026-11-28T20:20:58.283Z",
-      "missedRuns": 0
+      "missedRuns": 0,
+      "sub": "Holiday"
     },
     {
       "id": "ns-events--lynn-valley-parade-trees-tree-lighting--2026",
@@ -223,7 +227,8 @@
       "verifiedAt": "2026-11-28T20:20:58.283Z",
       "firstSeen": "2026-11-28T19:35:22.591Z",
       "lastSeen": "2026-11-28T20:20:58.283Z",
-      "missedRuns": 0
+      "missedRuns": 0,
+      "sub": "Holiday"
     },
     {
       "id": "elections--spain-general-election--2026",
@@ -266,7 +271,8 @@
       "firstSeen": "2026-11-28T19:35:22.591Z",
       "lastSeen": "2026-11-28T20:20:58.283Z",
       "missedRuns": 0,
-      "verifiedAt": null
+      "verifiedAt": null,
+      "sub": "Holiday"
     },
     {
       "id": "tech--aws-re-invent-ceo-keynote--2026",
@@ -290,7 +296,8 @@
       "verifiedAt": "2026-11-28T20:20:58.283Z",
       "firstSeen": "2026-11-28T16:20:19.417Z",
       "lastSeen": "2026-11-28T20:20:58.283Z",
-      "missedRuns": 0
+      "missedRuns": 0,
+      "sub": "Developer conferences"
     },
     {
       "id": "economy--bank-canada-rate-decision-december--2026",
@@ -312,7 +319,8 @@
       "verifiedAt": "2026-11-29T02:51:40.465Z",
       "firstSeen": "2026-11-29T02:51:40.465Z",
       "lastSeen": "2026-11-29T02:51:40.465Z",
-      "missedRuns": 0
+      "missedRuns": 0,
+      "sub": "Central banks"
     },
     {
       "id": "economy--federal-reserve-rate-decision-december--2026",
@@ -331,7 +339,8 @@
       "verifiedAt": "2026-11-29T02:51:40.465Z",
       "firstSeen": "2026-11-29T02:51:40.465Z",
       "lastSeen": "2026-11-29T02:51:40.465Z",
-      "missedRuns": 0
+      "missedRuns": 0,
+      "sub": "Central banks"
     },
     {
       "id": "sports--world-tour-finals--2026",
@@ -352,7 +361,8 @@
       "verifiedAt": "2026-11-28T20:20:58.283Z",
       "firstSeen": "2026-11-28T15:52:29.609Z",
       "lastSeen": "2026-11-28T20:20:58.283Z",
-      "missedRuns": 0
+      "missedRuns": 0,
+      "sub": "Badminton"
     },
     {
       "id": "money--tax-instalment-due-december--2026",
@@ -372,7 +382,8 @@
       "firstSeen": "2026-11-29T02:51:40.465Z",
       "lastSeen": "2026-11-29T02:51:40.465Z",
       "missedRuns": 0,
-      "verifiedAt": null
+      "verifiedAt": null,
+      "sub": "Income tax"
     },
     {
       "id": "sports--mls-cup--2026",
@@ -392,7 +403,8 @@
       "verifiedAt": "2026-11-29T03:40:25.394Z",
       "firstSeen": "2026-11-29T03:40:25.394Z",
       "lastSeen": "2026-11-29T03:40:25.394Z",
-      "missedRuns": 0
+      "missedRuns": 0,
+      "sub": "Soccer"
     },
     {
       "id": "ns-events--deep-cove-bonfire-carol-ships--2026",
@@ -416,7 +428,8 @@
       "firstSeen": "2026-11-28T19:35:22.591Z",
       "lastSeen": "2026-11-28T20:20:58.283Z",
       "missedRuns": 0,
-      "verifiedAt": null
+      "verifiedAt": null,
+      "sub": "Holiday"
     },
     {
       "id": "tech--ces--2027",
@@ -436,7 +449,8 @@
       "verifiedAt": "2026-11-29T02:51:35.940Z",
       "firstSeen": "2026-11-29T02:51:35.940Z",
       "lastSeen": "2026-11-29T02:51:35.940Z",
-      "missedRuns": 0
+      "missedRuns": 0,
+      "sub": "Trade shows"
     },
     {
       "id": "elections--nigeria-presidential-national-assembly-elections--2027",
@@ -475,7 +489,8 @@
       "verifiedAt": "2026-11-28T20:20:58.283Z",
       "firstSeen": "2026-11-28T19:33:14.894Z",
       "lastSeen": "2026-11-28T20:20:58.283Z",
-      "missedRuns": 0
+      "missedRuns": 0,
+      "sub": "Festivals"
     },
     {
       "id": "economy--bank-canada-rate-decision-january--2027",
@@ -497,7 +512,8 @@
       "verifiedAt": "2026-11-29T02:51:40.465Z",
       "firstSeen": "2026-11-29T02:51:40.465Z",
       "lastSeen": "2026-11-29T02:51:40.465Z",
-      "missedRuns": 0
+      "missedRuns": 0,
+      "sub": "Central banks"
     },
     {
       "id": "economy--federal-reserve-rate-decision-january--2027",
@@ -516,7 +532,8 @@
       "verifiedAt": "2026-11-29T02:51:40.465Z",
       "firstSeen": "2026-11-29T02:51:40.465Z",
       "lastSeen": "2026-11-29T02:51:40.465Z",
-      "missedRuns": 0
+      "missedRuns": 0,
+      "sub": "Central banks"
     },
     {
       "id": "sports--australian-open-finals-weekend--2027",
@@ -536,7 +553,8 @@
       "verifiedAt": "2026-11-29T02:51:35.940Z",
       "firstSeen": "2026-11-29T02:51:35.940Z",
       "lastSeen": "2026-11-29T02:51:35.940Z",
-      "missedRuns": 0
+      "missedRuns": 0,
+      "sub": "Tennis"
     },
     {
       "id": "sports--malaysia-open-super-1000--2027",
@@ -557,7 +575,8 @@
       "verifiedAt": "2026-11-28T20:20:58.283Z",
       "firstSeen": "2026-11-28T15:52:29.609Z",
       "lastSeen": "2026-11-28T20:20:58.283Z",
-      "missedRuns": 0
+      "missedRuns": 0,
+      "sub": "Badminton"
     },
     {
       "id": "metro-events--dine-out-vancouver--2027",
@@ -587,7 +606,8 @@
       "firstSeen": "2026-11-28T19:35:22.474Z",
       "lastSeen": "2026-11-28T20:20:58.283Z",
       "missedRuns": 0,
-      "verifiedAt": null
+      "verifiedAt": null,
+      "sub": "Food"
     },
     {
       "id": "science--esa-plato-exoplanet-telescope-launch--2027",
@@ -606,7 +626,8 @@
       "firstSeen": "2026-11-28T15:42:07.434Z",
       "lastSeen": "2026-11-28T20:20:58.283Z",
       "missedRuns": 0,
-      "verifiedAt": null
+      "verifiedAt": null,
+      "sub": "Space"
     },
     {
       "id": "film--golden-globe-awards--2027",
@@ -627,7 +648,8 @@
       "firstSeen": "2026-11-28T19:33:14.894Z",
       "lastSeen": "2026-11-28T20:20:58.283Z",
       "missedRuns": 0,
-      "verifiedAt": null
+      "verifiedAt": null,
+      "sub": "Awards"
     },
     {
       "id": "metro-events--chinatown-lunar-new-year-parade--2027",
@@ -647,7 +669,8 @@
       "firstSeen": "2026-11-28T19:35:22.474Z",
       "lastSeen": "2026-11-28T20:20:58.283Z",
       "missedRuns": 0,
-      "verifiedAt": null
+      "verifiedAt": null,
+      "sub": "Parades"
     },
     {
       "id": "sports--super-bowl-lxi--2027",
@@ -666,7 +689,8 @@
       "verifiedAt": "2026-11-28T20:20:58.283Z",
       "firstSeen": "2026-11-29T03:22:17.796Z",
       "lastSeen": "2026-11-29T03:22:17.796Z",
-      "missedRuns": 0
+      "missedRuns": 0,
+      "sub": "Football"
     },
     {
       "id": "film--bafta-film-awards--2027",
@@ -687,7 +711,8 @@
       "firstSeen": "2026-11-28T19:33:14.894Z",
       "lastSeen": "2026-11-28T20:20:58.283Z",
       "missedRuns": 0,
-      "verifiedAt": null
+      "verifiedAt": null,
+      "sub": "Awards"
     },
     {
       "id": "economy--bc-budget--2027",
@@ -708,7 +733,8 @@
       "firstSeen": "2026-11-29T02:51:40.465Z",
       "lastSeen": "2026-11-29T02:51:40.465Z",
       "missedRuns": 0,
-      "verifiedAt": null
+      "verifiedAt": null,
+      "sub": "Budgets"
     },
     {
       "id": "tech--samsung-galaxy-unpacked-winter-launch--2027",
@@ -728,7 +754,8 @@
       "firstSeen": "2026-11-29T02:51:35.940Z",
       "lastSeen": "2026-11-29T02:51:35.940Z",
       "missedRuns": 0,
-      "verifiedAt": null
+      "verifiedAt": null,
+      "sub": "Product launches"
     },
     {
       "id": "tech--mwc-barcelona--2027",
@@ -748,7 +775,8 @@
       "firstSeen": "2026-11-29T02:51:35.940Z",
       "lastSeen": "2026-11-29T02:51:35.940Z",
       "missedRuns": 0,
-      "verifiedAt": null
+      "verifiedAt": null,
+      "sub": "Trade shows"
     },
     {
       "id": "money--rrsp-contribution-deadline--2027",
@@ -768,7 +796,8 @@
       "firstSeen": "2026-11-29T02:51:40.465Z",
       "lastSeen": "2026-11-29T02:51:40.465Z",
       "missedRuns": 0,
-      "verifiedAt": null
+      "verifiedAt": null,
+      "sub": "Savings"
     },
     {
       "id": "economy--bank-canada-rate-decision-march--2027",
@@ -790,7 +819,8 @@
       "verifiedAt": "2026-11-29T02:51:40.465Z",
       "firstSeen": "2026-11-29T02:51:40.465Z",
       "lastSeen": "2026-11-29T02:51:40.465Z",
-      "missedRuns": 0
+      "missedRuns": 0,
+      "sub": "Central banks"
     },
     {
       "id": "sports--tokyo-marathon--2027",
@@ -810,7 +840,8 @@
       "verifiedAt": "2026-11-29T02:52:03.701Z",
       "firstSeen": "2026-11-29T03:22:17.796Z",
       "lastSeen": "2026-11-29T03:22:17.796Z",
-      "missedRuns": 0
+      "missedRuns": 0,
+      "sub": "Athletics"
     },
     {
       "id": "sports--all-england-open-super-1000--2027",
@@ -831,7 +862,8 @@
       "verifiedAt": "2026-11-28T20:20:58.283Z",
       "firstSeen": "2026-11-28T15:52:29.609Z",
       "lastSeen": "2026-11-28T20:20:58.283Z",
-      "missedRuns": 0
+      "missedRuns": 0,
+      "sub": "Badminton"
     },
     {
       "id": "film--academy-awards-99th-oscars--2027",
@@ -850,7 +882,8 @@
       "firstSeen": "2026-11-28T19:33:14.894Z",
       "lastSeen": "2026-11-28T20:20:58.283Z",
       "missedRuns": 0,
-      "verifiedAt": null
+      "verifiedAt": null,
+      "sub": "Awards"
     },
     {
       "id": "f1--bahrain--2027",
@@ -890,7 +923,8 @@
       "verifiedAt": "2026-11-28T20:20:58.283Z",
       "firstSeen": "2026-11-28T16:20:19.417Z",
       "lastSeen": "2026-11-28T20:20:58.283Z",
-      "missedRuns": 0
+      "missedRuns": 0,
+      "sub": "Developer conferences"
     },
     {
       "id": "money--tax-instalment-due-march--2027",
@@ -910,7 +944,8 @@
       "firstSeen": "2026-11-29T02:51:40.465Z",
       "lastSeen": "2026-11-29T02:51:40.465Z",
       "missedRuns": 0,
-      "verifiedAt": null
+      "verifiedAt": null,
+      "sub": "Income tax"
     },
     {
       "id": "economy--federal-reserve-rate-decision-march--2027",
@@ -929,7 +964,8 @@
       "verifiedAt": "2026-11-29T02:51:40.465Z",
       "firstSeen": "2026-11-29T02:51:40.465Z",
       "lastSeen": "2026-11-29T02:51:40.465Z",
-      "missedRuns": 0
+      "missedRuns": 0,
+      "sub": "Central banks"
     },
     {
       "id": "f1--saudi-arabian--2027",
@@ -968,7 +1004,8 @@
       "firstSeen": "2026-11-28T19:33:14.894Z",
       "lastSeen": "2026-11-28T20:20:58.283Z",
       "missedRuns": 0,
-      "verifiedAt": null
+      "verifiedAt": null,
+      "sub": "Releases"
     },
     {
       "id": "sports--concacaf-nations-league-finals-final--2027",
@@ -988,7 +1025,8 @@
       "verifiedAt": "2026-11-28T20:20:58.283Z",
       "firstSeen": "2026-11-29T03:22:17.796Z",
       "lastSeen": "2026-11-29T03:22:17.796Z",
-      "missedRuns": 0
+      "missedRuns": 0,
+      "sub": "Soccer"
     },
     {
       "id": "money--bc-speculation-vacancy-tax-declaration--2027",
@@ -1008,7 +1046,8 @@
       "firstSeen": "2026-11-29T02:51:40.465Z",
       "lastSeen": "2026-11-29T02:51:40.465Z",
       "missedRuns": 0,
-      "verifiedAt": null
+      "verifiedAt": null,
+      "sub": "Property"
     },
     {
       "id": "architecture-urban-design--pritzker-architecture-prize-announcement--2027",
@@ -1029,7 +1068,8 @@
       "firstSeen": "2026-11-28T19:33:04.482Z",
       "lastSeen": "2026-11-28T20:20:58.283Z",
       "missedRuns": 0,
-      "verifiedAt": null
+      "verifiedAt": null,
+      "sub": "Awards"
     },
     {
       "id": "metro-events--vancouver-cherry-blossom-festival--2027",
@@ -1050,7 +1090,8 @@
       "firstSeen": "2026-11-28T19:35:22.474Z",
       "lastSeen": "2026-11-28T20:20:58.283Z",
       "missedRuns": 0,
-      "verifiedAt": null
+      "verifiedAt": null,
+      "sub": "Festivals"
     },
     {
       "id": "f1--australian--2027",
@@ -1149,7 +1190,8 @@
       "verifiedAt": "2026-11-29T02:52:03.701Z",
       "firstSeen": "2026-11-29T03:22:17.796Z",
       "lastSeen": "2026-11-29T03:22:17.796Z",
-      "missedRuns": 0
+      "missedRuns": 0,
+      "sub": "Athletics"
     },
     {
       "id": "sports--london-marathon--2027",
@@ -1169,7 +1211,8 @@
       "verifiedAt": "2026-11-29T02:52:03.701Z",
       "firstSeen": "2026-11-29T03:22:17.796Z",
       "lastSeen": "2026-11-29T03:22:17.796Z",
-      "missedRuns": 0
+      "missedRuns": 0,
+      "sub": "Athletics"
     },
     {
       "id": "economy--bank-canada-rate-decision-april--2027",
@@ -1191,7 +1234,8 @@
       "verifiedAt": "2026-11-29T02:51:40.465Z",
       "firstSeen": "2026-11-29T02:51:40.465Z",
       "lastSeen": "2026-11-29T02:51:40.465Z",
-      "missedRuns": 0
+      "missedRuns": 0,
+      "sub": "Central banks"
     },
     {
       "id": "economy--federal-reserve-rate-decision-april--2027",
@@ -1210,7 +1254,8 @@
       "verifiedAt": "2026-11-29T02:51:40.465Z",
       "firstSeen": "2026-11-29T02:51:40.465Z",
       "lastSeen": "2026-11-29T02:51:40.465Z",
-      "missedRuns": 0
+      "missedRuns": 0,
+      "sub": "Central banks"
     },
     {
       "id": "money--income-tax-filing-payment-deadline--2027",
@@ -1230,7 +1275,8 @@
       "firstSeen": "2026-11-29T02:51:40.465Z",
       "lastSeen": "2026-11-29T02:51:40.465Z",
       "missedRuns": 0,
-      "verifiedAt": null
+      "verifiedAt": null,
+      "sub": "Income tax"
     },
     {
       "id": "sports--sudirman-cup--2027",
@@ -1250,7 +1296,8 @@
       "verifiedAt": "2026-11-28T20:20:58.283Z",
       "firstSeen": "2026-11-28T15:52:29.609Z",
       "lastSeen": "2026-11-28T20:20:58.283Z",
-      "missedRuns": 0
+      "missedRuns": 0,
+      "sub": "Badminton"
     },
     {
       "id": "elections--france-presidential-election-runoff--2027",
@@ -1309,7 +1356,8 @@
       "verifiedAt": "2026-11-28T20:20:58.283Z",
       "firstSeen": "2026-11-28T19:33:14.894Z",
       "lastSeen": "2026-11-28T20:20:58.283Z",
-      "missedRuns": 0
+      "missedRuns": 0,
+      "sub": "Festivals"
     },
     {
       "id": "sports--cape-town-marathon--2027",
@@ -1329,7 +1377,8 @@
       "verifiedAt": "2026-11-29T02:52:03.701Z",
       "firstSeen": "2026-11-29T03:22:17.796Z",
       "lastSeen": "2026-11-29T03:22:17.796Z",
-      "missedRuns": 0
+      "missedRuns": 0,
+      "sub": "Athletics"
     },
     {
       "id": "f1--canadian--2027",
@@ -1368,7 +1417,8 @@
       "firstSeen": "2026-11-28T19:33:14.894Z",
       "lastSeen": "2026-11-28T20:20:58.283Z",
       "missedRuns": 0,
-      "verifiedAt": null
+      "verifiedAt": null,
+      "sub": "Releases"
     },
     {
       "id": "sc2--asl-season-23-finals-starcraft-brood-war--2027",
@@ -1388,7 +1438,8 @@
       "firstSeen": "2026-11-28T16:20:19.417Z",
       "lastSeen": "2026-11-28T20:20:58.283Z",
       "missedRuns": 0,
-      "verifiedAt": null
+      "verifiedAt": null,
+      "sub": "StarCraft"
     },
     {
       "id": "tech--google-i-o--2027",
@@ -1409,7 +1460,8 @@
       "firstSeen": "2026-11-28T16:20:19.417Z",
       "lastSeen": "2026-11-28T20:20:58.283Z",
       "missedRuns": 0,
-      "verifiedAt": null
+      "verifiedAt": null,
+      "sub": "Developer conferences"
     },
     {
       "id": "sc2--gsl-code-s-season-finals--2027",
@@ -1429,7 +1481,8 @@
       "firstSeen": "2026-11-28T16:20:19.417Z",
       "lastSeen": "2026-11-28T20:20:58.283Z",
       "missedRuns": 0,
-      "verifiedAt": null
+      "verifiedAt": null,
+      "sub": "StarCraft"
     },
     {
       "id": "sports--mls-cup--2027",
@@ -1450,7 +1503,8 @@
       "firstSeen": "2026-11-29T03:40:25.394Z",
       "lastSeen": "2026-11-29T03:40:25.394Z",
       "missedRuns": 0,
-      "verifiedAt": null
+      "verifiedAt": null,
+      "sub": "Soccer"
     },
     {
       "id": "ns-events--shipyards-night-market--2027",
@@ -1471,7 +1525,8 @@
       "firstSeen": "2026-11-28T19:35:22.591Z",
       "lastSeen": "2026-11-28T20:20:58.283Z",
       "missedRuns": 0,
-      "verifiedAt": null
+      "verifiedAt": null,
+      "sub": "Markets"
     },
     {
       "id": "tech--computex--2027",
@@ -1491,7 +1546,8 @@
       "firstSeen": "2026-11-29T02:51:35.940Z",
       "lastSeen": "2026-11-29T02:51:35.940Z",
       "missedRuns": 0,
-      "verifiedAt": null
+      "verifiedAt": null,
+      "sub": "Trade shows"
     },
     {
       "id": "economy--bank-canada-rate-decision-june--2027",
@@ -1513,7 +1569,8 @@
       "verifiedAt": "2026-11-29T02:51:40.465Z",
       "firstSeen": "2026-11-29T02:51:40.465Z",
       "lastSeen": "2026-11-29T02:51:40.465Z",
-      "missedRuns": 0
+      "missedRuns": 0,
+      "sub": "Central banks"
     },
     {
       "id": "sports--french-open-finals-weekend--2027",
@@ -1534,7 +1591,8 @@
       "verifiedAt": "2026-11-29T02:51:35.940Z",
       "firstSeen": "2026-11-29T02:51:35.940Z",
       "lastSeen": "2026-11-29T02:51:35.940Z",
-      "missedRuns": 0
+      "missedRuns": 0,
+      "sub": "Tennis"
     },
     {
       "id": "sports--indonesia-open-super-1000--2027",
@@ -1555,7 +1613,8 @@
       "verifiedAt": "2026-11-28T20:20:58.283Z",
       "firstSeen": "2026-11-28T15:52:29.609Z",
       "lastSeen": "2026-11-28T20:20:58.283Z",
-      "missedRuns": 0
+      "missedRuns": 0,
+      "sub": "Badminton"
     },
     {
       "id": "sports--uefa-champions-league-final--2027",
@@ -1575,7 +1634,8 @@
       "firstSeen": "2026-11-29T03:22:17.796Z",
       "lastSeen": "2026-11-29T03:22:17.796Z",
       "missedRuns": 0,
-      "verifiedAt": null
+      "verifiedAt": null,
+      "sub": "Soccer"
     },
     {
       "id": "f1--monaco--2027",
@@ -1614,7 +1674,8 @@
       "verifiedAt": "2026-11-29T02:51:40.465Z",
       "firstSeen": "2026-11-29T02:51:40.465Z",
       "lastSeen": "2026-11-29T02:51:40.465Z",
-      "missedRuns": 0
+      "missedRuns": 0,
+      "sub": "Central banks"
     },
     {
       "id": "planning--lgma-conference--2027",
@@ -1643,7 +1704,8 @@
       "verifiedAt": "2026-11-28T20:20:58.283Z",
       "firstSeen": "2026-11-28T16:20:19.417Z",
       "lastSeen": "2026-11-28T20:20:58.283Z",
-      "missedRuns": 0
+      "missedRuns": 0,
+      "sub": "Conferences"
     },
     {
       "id": "money--tax-filing-deadline-self-employed--2027",
@@ -1663,7 +1725,8 @@
       "firstSeen": "2026-11-29T02:51:40.465Z",
       "lastSeen": "2026-11-29T02:51:40.465Z",
       "missedRuns": 0,
-      "verifiedAt": null
+      "verifiedAt": null,
+      "sub": "Income tax"
     },
     {
       "id": "money--tax-instalment-due-june--2027",
@@ -1683,7 +1746,8 @@
       "firstSeen": "2026-11-29T02:51:40.465Z",
       "lastSeen": "2026-11-29T02:51:40.465Z",
       "missedRuns": 0,
-      "verifiedAt": null
+      "verifiedAt": null,
+      "sub": "Income tax"
     },
     {
       "id": "f1--portuguese--2027",
@@ -1723,7 +1787,8 @@
       "verifiedAt": "2026-11-28T20:20:58.283Z",
       "firstSeen": "2026-11-28T16:20:19.417Z",
       "lastSeen": "2026-11-28T20:20:58.283Z",
-      "missedRuns": 0
+      "missedRuns": 0,
+      "sub": "Developer conferences"
     },
     {
       "id": "tech--apple-wwdc--2027",
@@ -1744,7 +1809,8 @@
       "firstSeen": "2026-11-28T16:20:19.417Z",
       "lastSeen": "2026-11-28T20:20:58.283Z",
       "missedRuns": 0,
-      "verifiedAt": null
+      "verifiedAt": null,
+      "sub": "Developer conferences"
     },
     {
       "id": "metro-events--bard-beach--2027",
@@ -1781,7 +1847,8 @@
       "firstSeen": "2026-11-28T19:35:22.474Z",
       "lastSeen": "2026-11-28T20:20:58.283Z",
       "missedRuns": 0,
-      "verifiedAt": null
+      "verifiedAt": null,
+      "sub": "Theatre"
     },
     {
       "id": "ns-events--lynn-valley-days--2027",
@@ -1805,7 +1872,8 @@
       "firstSeen": "2026-11-28T19:35:22.591Z",
       "lastSeen": "2026-11-28T20:20:58.283Z",
       "missedRuns": 0,
-      "verifiedAt": null
+      "verifiedAt": null,
+      "sub": "Festivals"
     },
     {
       "id": "tech--microsoft-build--2027",
@@ -1826,7 +1894,8 @@
       "firstSeen": "2026-11-28T16:20:19.417Z",
       "lastSeen": "2026-11-28T20:20:58.283Z",
       "missedRuns": 0,
-      "verifiedAt": null
+      "verifiedAt": null,
+      "sub": "Developer conferences"
     },
     {
       "id": "sports--nba-finals-game--2027",
@@ -1847,7 +1916,8 @@
       "firstSeen": "2026-11-29T03:22:17.796Z",
       "lastSeen": "2026-11-29T03:22:17.796Z",
       "missedRuns": 0,
-      "verifiedAt": null
+      "verifiedAt": null,
+      "sub": "Basketball"
     },
     {
       "id": "sports--stanley-cup-final-game--2027",
@@ -1868,7 +1938,8 @@
       "firstSeen": "2026-11-29T03:22:17.796Z",
       "lastSeen": "2026-11-29T03:22:17.796Z",
       "missedRuns": 0,
-      "verifiedAt": null
+      "verifiedAt": null,
+      "sub": "Hockey"
     },
     {
       "id": "metro-events--vancouver-international-jazz-festival--2027",
@@ -1889,7 +1960,8 @@
       "firstSeen": "2026-11-28T19:35:22.474Z",
       "lastSeen": "2026-11-28T20:20:58.283Z",
       "missedRuns": 0,
-      "verifiedAt": null
+      "verifiedAt": null,
+      "sub": "Music"
     },
     {
       "id": "f1--british--2027",
@@ -1938,7 +2010,8 @@
       "verifiedAt": "2026-11-28T20:20:58.283Z",
       "firstSeen": "2026-11-28T16:20:19.417Z",
       "lastSeen": "2026-11-28T20:20:58.283Z",
-      "missedRuns": 0
+      "missedRuns": 0,
+      "sub": "Conferences"
     },
     {
       "id": "sports--wimbledon-finals-weekend--2027",
@@ -1959,7 +2032,8 @@
       "firstSeen": "2026-11-29T02:51:35.940Z",
       "lastSeen": "2026-11-29T02:51:35.940Z",
       "missedRuns": 0,
-      "verifiedAt": null
+      "verifiedAt": null,
+      "sub": "Tennis"
     },
     {
       "id": "f1--austrian--2027",
@@ -1999,7 +2073,8 @@
       "verifiedAt": "2026-11-28T20:20:58.283Z",
       "firstSeen": "2026-11-29T03:22:17.796Z",
       "lastSeen": "2026-11-29T03:22:17.796Z",
-      "missedRuns": 0
+      "missedRuns": 0,
+      "sub": "Soccer"
     },
     {
       "id": "economy--bank-canada-rate-decision-july--2027",
@@ -2021,7 +2096,8 @@
       "verifiedAt": "2026-11-29T02:51:40.465Z",
       "firstSeen": "2026-11-29T02:51:40.465Z",
       "lastSeen": "2026-11-29T02:51:40.465Z",
-      "missedRuns": 0
+      "missedRuns": 0,
+      "sub": "Central banks"
     },
     {
       "id": "f1--belgian--2027",
@@ -2061,7 +2137,8 @@
       "verifiedAt": "2026-11-28T20:20:58.283Z",
       "firstSeen": "2026-11-29T03:22:17.796Z",
       "lastSeen": "2026-11-29T03:22:17.796Z",
-      "missedRuns": 0
+      "missedRuns": 0,
+      "sub": "Soccer"
     },
     {
       "id": "sports--tour-de-france-final-stage--2027",
@@ -2082,7 +2159,8 @@
       "verifiedAt": "2026-11-29T02:52:03.701Z",
       "firstSeen": "2026-11-29T03:22:17.796Z",
       "lastSeen": "2026-11-29T03:22:17.796Z",
-      "missedRuns": 0
+      "missedRuns": 0,
+      "sub": "Cycling"
     },
     {
       "id": "economy--federal-reserve-rate-decision-july--2027",
@@ -2101,7 +2179,8 @@
       "verifiedAt": "2026-11-29T02:51:40.465Z",
       "firstSeen": "2026-11-29T02:51:40.465Z",
       "lastSeen": "2026-11-29T02:51:40.465Z",
-      "missedRuns": 0
+      "missedRuns": 0,
+      "sub": "Central banks"
     },
     {
       "id": "science--artemis-iii-launch--2027",
@@ -2121,7 +2200,8 @@
       "firstSeen": "2026-11-28T15:42:07.434Z",
       "lastSeen": "2026-11-28T20:20:58.283Z",
       "missedRuns": 0,
-      "verifiedAt": null
+      "verifiedAt": null,
+      "sub": "Space"
     },
     {
       "id": "money--bc-home-owner-grant-claim-deadline--2027",
@@ -2142,7 +2222,8 @@
       "firstSeen": "2026-11-29T02:51:40.465Z",
       "lastSeen": "2026-11-29T02:51:40.465Z",
       "missedRuns": 0,
-      "verifiedAt": null
+      "verifiedAt": null,
+      "sub": "Property"
     },
     {
       "id": "ns-events--harmony-arts-festival--2027",
@@ -2166,7 +2247,8 @@
       "firstSeen": "2026-11-28T19:35:22.591Z",
       "lastSeen": "2026-11-28T20:20:58.283Z",
       "missedRuns": 0,
-      "verifiedAt": null
+      "verifiedAt": null,
+      "sub": "Arts"
     },
     {
       "id": "money--property-tax-due-date--2027",
@@ -2187,7 +2269,8 @@
       "firstSeen": "2026-11-29T02:51:40.465Z",
       "lastSeen": "2026-11-29T02:51:40.465Z",
       "missedRuns": 0,
-      "verifiedAt": null
+      "verifiedAt": null,
+      "sub": "Property"
     },
     {
       "id": "metro-events--steveston-salmon-festival--2027",
@@ -2208,7 +2291,8 @@
       "firstSeen": "2026-11-28T19:35:22.474Z",
       "lastSeen": "2026-11-28T20:20:58.283Z",
       "missedRuns": 0,
-      "verifiedAt": null
+      "verifiedAt": null,
+      "sub": "Festivals"
     },
     {
       "id": "metro-events--surrey-fusion-festival--2027",
@@ -2232,7 +2316,8 @@
       "firstSeen": "2026-11-28T19:35:22.474Z",
       "lastSeen": "2026-11-28T20:20:58.283Z",
       "missedRuns": 0,
-      "verifiedAt": null
+      "verifiedAt": null,
+      "sub": "Festivals"
     },
     {
       "id": "metro-events--vancouver-folk-music-festival--2027",
@@ -2253,7 +2338,8 @@
       "firstSeen": "2026-11-28T19:35:22.474Z",
       "lastSeen": "2026-11-28T20:20:58.283Z",
       "missedRuns": 0,
-      "verifiedAt": null
+      "verifiedAt": null,
+      "sub": "Music"
     },
     {
       "id": "f1--hungarian--2027",
@@ -2295,7 +2381,8 @@
       "verifiedAt": "2026-11-28T20:20:58.283Z",
       "firstSeen": "2026-11-28T15:42:07.434Z",
       "lastSeen": "2026-11-28T20:20:58.283Z",
-      "missedRuns": 0
+      "missedRuns": 0,
+      "sub": "Space"
     },
     {
       "id": "sports--diamond-league-final--2027",
@@ -2315,7 +2402,8 @@
       "verifiedAt": "2026-11-29T02:52:03.701Z",
       "firstSeen": "2026-11-29T03:22:17.796Z",
       "lastSeen": "2026-11-29T03:22:17.796Z",
-      "missedRuns": 0
+      "missedRuns": 0,
+      "sub": "Athletics"
     },
     {
       "id": "sports--sydney-marathon--2027",
@@ -2335,7 +2423,8 @@
       "firstSeen": "2026-11-29T03:22:17.796Z",
       "lastSeen": "2026-11-29T03:22:17.796Z",
       "missedRuns": 0,
-      "verifiedAt": null
+      "verifiedAt": null,
+      "sub": "Athletics"
     },
     {
       "id": "sports--world-championships--2027",
@@ -2355,7 +2444,8 @@
       "firstSeen": "2026-11-28T15:52:29.609Z",
       "lastSeen": "2026-11-28T20:20:58.283Z",
       "missedRuns": 0,
-      "verifiedAt": null
+      "verifiedAt": null,
+      "sub": "Badminton"
     },
     {
       "id": "tech--made-by-google-pixel-launch--2027",
@@ -2376,7 +2466,8 @@
       "firstSeen": "2026-11-29T02:51:35.940Z",
       "lastSeen": "2026-11-29T02:51:35.940Z",
       "missedRuns": 0,
-      "verifiedAt": null
+      "verifiedAt": null,
+      "sub": "Product launches"
     },
     {
       "id": "metro-events--pne-fair--2027",
@@ -2397,7 +2488,8 @@
       "firstSeen": "2026-11-28T19:35:22.474Z",
       "lastSeen": "2026-11-28T20:20:58.283Z",
       "missedRuns": 0,
-      "verifiedAt": null
+      "verifiedAt": null,
+      "sub": "Fairs"
     },
     {
       "id": "metro-events--richmond-maritime-festival--2027",
@@ -2420,7 +2512,8 @@
       "firstSeen": "2026-11-28T19:35:22.474Z",
       "lastSeen": "2026-11-28T20:20:58.283Z",
       "missedRuns": 0,
-      "verifiedAt": null
+      "verifiedAt": null,
+      "sub": "Festivals"
     },
     {
       "id": "f1--italian--2027",
@@ -2462,7 +2555,8 @@
       "verifiedAt": "2026-11-29T02:51:40.465Z",
       "firstSeen": "2026-11-29T02:51:40.465Z",
       "lastSeen": "2026-11-29T02:51:40.465Z",
-      "missedRuns": 0
+      "missedRuns": 0,
+      "sub": "Central banks"
     },
     {
       "id": "sports--china-open-super-1000--2027",
@@ -2483,7 +2577,8 @@
       "verifiedAt": "2026-11-28T20:20:58.283Z",
       "firstSeen": "2026-11-28T15:52:29.609Z",
       "lastSeen": "2026-11-28T20:20:58.283Z",
-      "missedRuns": 0
+      "missedRuns": 0,
+      "sub": "Badminton"
     },
     {
       "id": "sports--us-open-finals-weekend--2027",
@@ -2504,7 +2599,8 @@
       "firstSeen": "2026-11-29T02:51:35.940Z",
       "lastSeen": "2026-11-29T02:51:35.940Z",
       "missedRuns": 0,
-      "verifiedAt": null
+      "verifiedAt": null,
+      "sub": "Tennis"
     },
     {
       "id": "f1--spanish--2027",
@@ -2543,7 +2639,8 @@
       "verifiedAt": "2026-11-29T02:51:40.465Z",
       "firstSeen": "2026-11-29T02:51:40.465Z",
       "lastSeen": "2026-11-29T02:51:40.465Z",
-      "missedRuns": 0
+      "missedRuns": 0,
+      "sub": "Central banks"
     },
     {
       "id": "money--tax-instalment-due-september--2027",
@@ -2563,7 +2660,8 @@
       "firstSeen": "2026-11-29T02:51:40.465Z",
       "lastSeen": "2026-11-29T02:51:40.465Z",
       "missedRuns": 0,
-      "verifiedAt": null
+      "verifiedAt": null,
+      "sub": "Income tax"
     },
     {
       "id": "sports--world-athletics-championships-final-weekend--2027",
@@ -2583,7 +2681,8 @@
       "verifiedAt": "2026-11-29T02:52:03.701Z",
       "firstSeen": "2026-11-29T03:22:17.796Z",
       "lastSeen": "2026-11-29T03:22:17.796Z",
-      "missedRuns": 0
+      "missedRuns": 0,
+      "sub": "Athletics"
     },
     {
       "id": "planning--ubcm-convention--2027",
@@ -2619,7 +2718,8 @@
       "firstSeen": "2026-11-28T16:20:19.417Z",
       "lastSeen": "2026-11-28T20:20:58.283Z",
       "missedRuns": 0,
-      "verifiedAt": null
+      "verifiedAt": null,
+      "sub": "Conferences"
     },
     {
       "id": "f1--azerbaijan--2027",
@@ -2659,7 +2759,8 @@
       "verifiedAt": "2026-11-29T02:52:03.701Z",
       "firstSeen": "2026-11-29T03:22:17.796Z",
       "lastSeen": "2026-11-29T03:22:17.796Z",
-      "missedRuns": 0
+      "missedRuns": 0,
+      "sub": "Athletics"
     },
     {
       "id": "tech--apple-september-iphone--2027",
@@ -2679,7 +2780,8 @@
       "firstSeen": "2026-11-29T02:51:35.940Z",
       "lastSeen": "2026-11-29T02:51:35.940Z",
       "missedRuns": 0,
-      "verifiedAt": null
+      "verifiedAt": null,
+      "sub": "Product launches"
     },
     {
       "id": "sports--billie-jean-king-cup-finals--2027",
@@ -2700,7 +2802,8 @@
       "firstSeen": "2026-11-29T02:51:35.940Z",
       "lastSeen": "2026-11-29T02:51:35.940Z",
       "missedRuns": 0,
-      "verifiedAt": null
+      "verifiedAt": null,
+      "sub": "Tennis"
     },
     {
       "id": "tech--openai-devday--2027",
@@ -2721,7 +2824,8 @@
       "firstSeen": "2026-11-28T16:20:19.417Z",
       "lastSeen": "2026-11-28T20:20:58.283Z",
       "missedRuns": 0,
-      "verifiedAt": null
+      "verifiedAt": null,
+      "sub": "Developer conferences"
     },
     {
       "id": "film--toronto-international-film-festival--2027",
@@ -2742,7 +2846,8 @@
       "firstSeen": "2026-11-28T19:33:14.894Z",
       "lastSeen": "2026-11-28T20:20:58.283Z",
       "missedRuns": 0,
-      "verifiedAt": null
+      "verifiedAt": null,
+      "sub": "Festivals"
     },
     {
       "id": "film--vancouver-international-film-festival--2027",
@@ -2762,7 +2867,8 @@
       "firstSeen": "2026-11-28T19:33:14.894Z",
       "lastSeen": "2026-11-28T20:20:58.283Z",
       "missedRuns": 0,
-      "verifiedAt": null
+      "verifiedAt": null,
+      "sub": "Festivals"
     },
     {
       "id": "film--venice-film-festival--2027",
@@ -2783,7 +2889,8 @@
       "firstSeen": "2026-11-28T19:33:14.894Z",
       "lastSeen": "2026-11-28T20:20:58.283Z",
       "missedRuns": 0,
-      "verifiedAt": null
+      "verifiedAt": null,
+      "sub": "Festivals"
     },
     {
       "id": "f1--turkish--2027",
@@ -2823,7 +2930,8 @@
       "verifiedAt": "2026-11-29T02:52:03.701Z",
       "firstSeen": "2026-11-29T03:22:17.796Z",
       "lastSeen": "2026-11-29T03:22:17.796Z",
-      "missedRuns": 0
+      "missedRuns": 0,
+      "sub": "Athletics"
     },
     {
       "id": "f1--singapore--2027",
@@ -2864,7 +2972,8 @@
       "verifiedAt": "2026-11-28T20:20:58.283Z",
       "firstSeen": "2026-11-28T15:52:29.609Z",
       "lastSeen": "2026-11-28T20:20:58.283Z",
-      "missedRuns": 0
+      "missedRuns": 0,
+      "sub": "Badminton"
     },
     {
       "id": "elections--argentina-general-election--2027",
@@ -2925,7 +3034,8 @@
       "verifiedAt": "2026-11-29T02:51:40.465Z",
       "firstSeen": "2026-11-29T02:51:40.465Z",
       "lastSeen": "2026-11-29T02:51:40.465Z",
-      "missedRuns": 0
+      "missedRuns": 0,
+      "sub": "Central banks"
     },
     {
       "id": "f1--mexico-city--2027",
@@ -2966,7 +3076,8 @@
       "firstSeen": "2026-11-28T16:20:19.417Z",
       "lastSeen": "2026-11-28T20:20:58.283Z",
       "missedRuns": 0,
-      "verifiedAt": null
+      "verifiedAt": null,
+      "sub": "Developer conferences"
     },
     {
       "id": "science--nobel-prize-announcements--2027",
@@ -2987,7 +3098,8 @@
       "firstSeen": "2026-11-28T15:42:07.434Z",
       "lastSeen": "2026-11-28T20:20:58.283Z",
       "missedRuns": 0,
-      "verifiedAt": null
+      "verifiedAt": null,
+      "sub": "Awards"
     },
     {
       "id": "sports--world-series-game--2027",
@@ -3008,7 +3120,8 @@
       "firstSeen": "2026-11-29T03:22:17.796Z",
       "lastSeen": "2026-11-29T03:22:17.796Z",
       "missedRuns": 0,
-      "verifiedAt": null
+      "verifiedAt": null,
+      "sub": "Baseball"
     },
     {
       "id": "sports--new-york-city-marathon--2027",
@@ -3028,7 +3141,8 @@
       "firstSeen": "2026-11-29T03:22:17.796Z",
       "lastSeen": "2026-11-29T03:22:17.796Z",
       "missedRuns": 0,
-      "verifiedAt": null
+      "verifiedAt": null,
+      "sub": "Athletics"
     },
     {
       "id": "f1--sao-paulo--2027",
@@ -3067,7 +3181,8 @@
       "verifiedAt": "2026-11-29T02:51:40.465Z",
       "firstSeen": "2026-11-29T02:51:40.465Z",
       "lastSeen": "2026-11-29T02:51:40.465Z",
-      "missedRuns": 0
+      "missedRuns": 0,
+      "sub": "Central banks"
     },
     {
       "id": "f1--las-vegas--2027",
@@ -3109,7 +3224,8 @@
       "firstSeen": "2026-11-29T02:51:35.940Z",
       "lastSeen": "2026-11-29T02:51:35.940Z",
       "missedRuns": 0,
-      "verifiedAt": null
+      "verifiedAt": null,
+      "sub": "Tennis"
     },
     {
       "id": "sports--davis-cup-finals--2027",
@@ -3130,7 +3246,8 @@
       "firstSeen": "2026-11-29T02:51:35.940Z",
       "lastSeen": "2026-11-29T02:51:35.940Z",
       "missedRuns": 0,
-      "verifiedAt": null
+      "verifiedAt": null,
+      "sub": "Tennis"
     },
     {
       "id": "economy--federal-budget--2027",
@@ -3151,7 +3268,8 @@
       "firstSeen": "2026-11-29T02:51:40.465Z",
       "lastSeen": "2026-11-29T02:51:40.465Z",
       "missedRuns": 0,
-      "verifiedAt": null
+      "verifiedAt": null,
+      "sub": "Budgets"
     },
     {
       "id": "architecture-urban-design--world-architecture-festival--2027",
@@ -3172,7 +3290,8 @@
       "firstSeen": "2026-11-28T19:33:04.482Z",
       "lastSeen": "2026-11-28T20:20:58.283Z",
       "missedRuns": 0,
-      "verifiedAt": null
+      "verifiedAt": null,
+      "sub": "Festivals"
     },
     {
       "id": "sports--wta-finals--2027",
@@ -3193,7 +3312,8 @@
       "firstSeen": "2026-11-29T02:51:35.940Z",
       "lastSeen": "2026-11-29T02:51:35.940Z",
       "missedRuns": 0,
-      "verifiedAt": null
+      "verifiedAt": null,
+      "sub": "Tennis"
     }
   ]
 }

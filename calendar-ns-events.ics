@@ -8,10 +8,10 @@ REFRESH-INTERVAL;VALUE=DURATION:PT12H
 X-PUBLISHED-TTL:PT12H
 BEGIN:VEVENT
 UID:ns-events--canyon-lights--2026@horizon
-DTSTAMP:20261129T034025Z
+DTSTAMP:20261129T035032Z
 DTSTART;VALUE=DATE:20261120
 DTEND;VALUE=DATE:20270111
-SUMMARY:(Tentative) Canyon Lights · NS events
+SUMMARY:(Tentative) Canyon Lights · NS events - Holiday
 LOCATION:Capilano Suspension Bridge Park\, North Vancouver
 DESCRIPTION:Tentative: End date on Capilano's page\; start date from listin
  gs.\nDaily 11 a.m.–10 p.m.\, last entry 9 p.m.\, closed 25 December.\nSo
@@ -22,10 +22,10 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:ns-events--spirit-season-festival--2026@horizon
-DTSTAMP:20261129T034025Z
+DTSTAMP:20261129T035032Z
 DTSTART:20261128T230000Z
 DTEND:20261129T040000Z
-SUMMARY:Spirit of the Season Festival · NS events
+SUMMARY:Spirit of the Season Festival · NS events - Holiday
 LOCATION:The Shipyards\, foot of Lonsdale Ave\, North Vancouver
 DESCRIPTION:4–9 p.m. Free family festival: tree lighting\, Santa and Mrs.
   Claus arrive 5 p.m. by fire truck\, outdoor skating\, live music.\nSource
@@ -36,10 +36,10 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:ns-events--lynn-valley-parade-trees-tree-lighting--2026@horizon
-DTSTAMP:20261129T034025Z
+DTSTAMP:20261129T035032Z
 DTSTART:20261130T000000Z
 DTEND:20261130T020000Z
-SUMMARY:Lynn Valley Parade of Trees: tree lighting · NS events
+SUMMARY:Lynn Valley Parade of Trees: tree lighting · NS events - Holiday
 LOCATION:Lynn Valley Village\, North Vancouver
 DESCRIPTION:Lighting ceremony 5 p.m. with face painting and children's craf
  ts\; the decorated trees stay up through the holiday season (end date not 

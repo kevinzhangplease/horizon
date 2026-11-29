@@ -8,10 +8,11 @@ REFRESH-INTERVAL;VALUE=DURATION:PT12H
 X-PUBLISHED-TTL:PT12H
 BEGIN:VEVENT
 UID:economy--bank-canada-rate-decision-december--2026@horizon
-DTSTAMP:20261129T034025Z
+DTSTAMP:20261129T035032Z
 DTSTART:20261209T144500Z
 DTEND:20261209T164500Z
-SUMMARY:Bank of Canada rate decision — December · Economy
+SUMMARY:Bank of Canada rate decision — December · Economy - Central bank
+ s
 LOCATION:Ottawa
 DESCRIPTION:Source: https://www.bankofcanada.ca/2025/08/bank-canada-publish
  es-2026-schedule-policy-interest-rate-announcements-other-major-publicatio
@@ -23,10 +24,11 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:economy--federal-reserve-rate-decision-december--2026@horizon
-DTSTAMP:20261129T034025Z
+DTSTAMP:20261129T035032Z
 DTSTART;VALUE=DATE:20261209
 DTEND;VALUE=DATE:20261210
-SUMMARY:Federal Reserve rate decision — December · Economy
+SUMMARY:Federal Reserve rate decision — December · Economy - Central ban
+ ks
 LOCATION:Washington\, D.C.
 DESCRIPTION:Two-day meeting 8–9 December\; the decision is announced on t
  he second day.\nSource: https://www.federalreserve.gov/monetarypolicy/fomc
@@ -37,10 +39,10 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:economy--bank-canada-rate-decision-january--2027@horizon
-DTSTAMP:20261129T034025Z
+DTSTAMP:20261129T035032Z
 DTSTART:20270127T144500Z
 DTEND:20270127T164500Z
-SUMMARY:Bank of Canada rate decision — January · Economy
+SUMMARY:Bank of Canada rate decision — January · Economy - Central banks
 LOCATION:Ottawa
 DESCRIPTION:Includes the Monetary Policy Report.\nSource: https://www.banko
  fcanada.ca/2026/07/bank-canada-publishes-2027-schedule-policy-interest-rat
@@ -52,10 +54,11 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:economy--federal-reserve-rate-decision-january--2027@horizon
-DTSTAMP:20261129T034025Z
+DTSTAMP:20261129T035032Z
 DTSTART;VALUE=DATE:20270127
 DTEND;VALUE=DATE:20270128
-SUMMARY:Federal Reserve rate decision — January · Economy
+SUMMARY:Federal Reserve rate decision — January · Economy - Central bank
+ s
 LOCATION:Washington\, D.C.
 DESCRIPTION:Meeting 26–27 January\; decision on the second day.\nSource: 
  https://www.federalreserve.gov/newsevents/pressreleases/monetary20261112a.
@@ -67,10 +70,10 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:economy--bank-canada-rate-decision-march--2027@horizon
-DTSTAMP:20261129T034025Z
+DTSTAMP:20261129T035032Z
 DTSTART:20270303T144500Z
 DTEND:20270303T164500Z
-SUMMARY:Bank of Canada rate decision — March · Economy
+SUMMARY:Bank of Canada rate decision — March · Economy - Central banks
 LOCATION:Ottawa
 DESCRIPTION:Source: https://www.bankofcanada.ca/2026/07/bank-canada-publish
  es-2027-schedule-policy-interest-rate-announcements-other-major-publicatio
@@ -82,10 +85,10 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:economy--federal-reserve-rate-decision-march--2027@horizon
-DTSTAMP:20261129T034025Z
+DTSTAMP:20261129T035032Z
 DTSTART;VALUE=DATE:20270317
 DTEND;VALUE=DATE:20270318
-SUMMARY:Federal Reserve rate decision — March · Economy
+SUMMARY:Federal Reserve rate decision — March · Economy - Central banks
 LOCATION:Washington\, D.C.
 DESCRIPTION:Meeting 16–17 March\; decision on the second day.\nSource: ht
  tps://www.federalreserve.gov/newsevents/pressreleases/monetary20261112a.ht
@@ -97,10 +100,10 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:economy--bank-canada-rate-decision-april--2027@horizon
-DTSTAMP:20261129T034025Z
+DTSTAMP:20261129T035032Z
 DTSTART:20270428T134500Z
 DTEND:20270428T154500Z
-SUMMARY:Bank of Canada rate decision — April · Economy
+SUMMARY:Bank of Canada rate decision — April · Economy - Central banks
 LOCATION:Ottawa
 DESCRIPTION:Includes the Monetary Policy Report.\nSource: https://www.banko
  fcanada.ca/2026/07/bank-canada-publishes-2027-schedule-policy-interest-rat
@@ -112,10 +115,10 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:economy--federal-reserve-rate-decision-april--2027@horizon
-DTSTAMP:20261129T034025Z
+DTSTAMP:20261129T035032Z
 DTSTART;VALUE=DATE:20270428
 DTEND;VALUE=DATE:20270429
-SUMMARY:Federal Reserve rate decision — April · Economy
+SUMMARY:Federal Reserve rate decision — April · Economy - Central banks
 LOCATION:Washington\, D.C.
 DESCRIPTION:Meeting 27–28 April\; decision on the second day.\nSource: ht
  tps://www.federalreserve.gov/newsevents/pressreleases/monetary20261112a.ht
@@ -127,10 +130,10 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:economy--bank-canada-rate-decision-june--2027@horizon
-DTSTAMP:20261129T034025Z
+DTSTAMP:20261129T035032Z
 DTSTART:20270602T134500Z
 DTEND:20270602T154500Z
-SUMMARY:Bank of Canada rate decision — June · Economy
+SUMMARY:Bank of Canada rate decision — June · Economy - Central banks
 LOCATION:Ottawa
 DESCRIPTION:Source: https://www.bankofcanada.ca/2026/07/bank-canada-publish
  es-2027-schedule-policy-interest-rate-announcements-other-major-publicatio
@@ -142,10 +145,10 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:economy--federal-reserve-rate-decision-june--2027@horizon
-DTSTAMP:20261129T034025Z
+DTSTAMP:20261129T035032Z
 DTSTART;VALUE=DATE:20270609
 DTEND;VALUE=DATE:20270610
-SUMMARY:Federal Reserve rate decision — June · Economy
+SUMMARY:Federal Reserve rate decision — June · Economy - Central banks
 LOCATION:Washington\, D.C.
 DESCRIPTION:Meeting 8–9 June\; decision on the second day.\nSource: https
  ://www.federalreserve.gov/newsevents/pressreleases/monetary20261112a.htm
@@ -156,10 +159,10 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:economy--bank-canada-rate-decision-july--2027@horizon
-DTSTAMP:20261129T034025Z
+DTSTAMP:20261129T035032Z
 DTSTART:20270721T134500Z
 DTEND:20270721T154500Z
-SUMMARY:Bank of Canada rate decision — July · Economy
+SUMMARY:Bank of Canada rate decision — July · Economy - Central banks
 LOCATION:Ottawa
 DESCRIPTION:Includes the Monetary Policy Report.\nSource: https://www.banko
  fcanada.ca/2026/07/bank-canada-publishes-2027-schedule-policy-interest-rat
@@ -171,10 +174,10 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:economy--federal-reserve-rate-decision-july--2027@horizon
-DTSTAMP:20261129T034025Z
+DTSTAMP:20261129T035032Z
 DTSTART;VALUE=DATE:20270728
 DTEND;VALUE=DATE:20270729
-SUMMARY:Federal Reserve rate decision — July · Economy
+SUMMARY:Federal Reserve rate decision — July · Economy - Central banks
 LOCATION:Washington\, D.C.
 DESCRIPTION:Meeting 27–28 July\; decision on the second day.\nSource: htt
  ps://www.federalreserve.gov/newsevents/pressreleases/monetary20261112a.htm
@@ -185,10 +188,11 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:economy--bank-canada-rate-decision-september--2027@horizon
-DTSTAMP:20261129T034025Z
+DTSTAMP:20261129T035032Z
 DTSTART:20270908T134500Z
 DTEND:20270908T154500Z
-SUMMARY:Bank of Canada rate decision — September · Economy
+SUMMARY:Bank of Canada rate decision — September · Economy - Central ban
+ ks
 LOCATION:Ottawa
 DESCRIPTION:Source: https://www.bankofcanada.ca/2026/07/bank-canada-publish
  es-2027-schedule-policy-interest-rate-announcements-other-major-publicatio
@@ -200,10 +204,11 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:economy--federal-reserve-rate-decision-september--2027@horizon
-DTSTAMP:20261129T034025Z
+DTSTAMP:20261129T035032Z
 DTSTART;VALUE=DATE:20270915
 DTEND;VALUE=DATE:20270916
-SUMMARY:Federal Reserve rate decision — September · Economy
+SUMMARY:Federal Reserve rate decision — September · Economy - Central ba
+ nks
 LOCATION:Washington\, D.C.
 DESCRIPTION:Meeting 14–15 September\; decision on the second day. The 26
  –27 October 2027 meeting is strategy-only\, with no rate decision.\nSour
@@ -216,10 +221,10 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:economy--bank-canada-rate-decision-october--2027@horizon
-DTSTAMP:20261129T034025Z
+DTSTAMP:20261129T035032Z
 DTSTART:20271027T134500Z
 DTEND:20271027T154500Z
-SUMMARY:Bank of Canada rate decision — October · Economy
+SUMMARY:Bank of Canada rate decision — October · Economy - Central banks
 LOCATION:Ottawa
 DESCRIPTION:Includes the Monetary Policy Report.\nSource: https://www.banko
  fcanada.ca/2026/07/bank-canada-publishes-2027-schedule-policy-interest-rat
@@ -231,10 +236,11 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:economy--federal-reserve-rate-decision-november--2027@horizon
-DTSTAMP:20261129T034025Z
+DTSTAMP:20261129T035032Z
 DTSTART;VALUE=DATE:20271117
 DTEND;VALUE=DATE:20271118
-SUMMARY:Federal Reserve rate decision — November · Economy
+SUMMARY:Federal Reserve rate decision — November · Economy - Central ban
+ ks
 LOCATION:Washington\, D.C.
 DESCRIPTION:Meeting 16–17 November\; decision on the second day. This rep
  laced the usual December meeting.\nSource: https://www.federalreserve.gov/

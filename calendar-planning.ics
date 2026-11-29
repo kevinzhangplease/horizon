@@ -8,10 +8,10 @@ REFRESH-INTERVAL;VALUE=DURATION:PT12H
 X-PUBLISHED-TTL:PT12H
 BEGIN:VEVENT
 UID:planning--lgma-conference--2027@horizon
-DTSTAMP:20261129T034025Z
+DTSTAMP:20261129T035032Z
 DTSTART;VALUE=DATE:20270615
 DTEND;VALUE=DATE:20270618
-SUMMARY:LGMA Annual Conference 2027 · Planning
+SUMMARY:LGMA Annual Conference 2027 · Planning - Conferences
 LOCATION:Vancouver Island Conference Centre\, Nanaimo
 DESCRIPTION:Trade show runs 15–16 June.\nSource: https://www.lgma.ca/lgma
  -annual-conference
@@ -21,10 +21,11 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:planning--pibc-cip-national-planning-conference-momentum--2027@horizon
-DTSTAMP:20261129T034025Z
+DTSTAMP:20261129T035032Z
 DTSTART;VALUE=DATE:20270706
 DTEND;VALUE=DATE:20270709
-SUMMARY:PIBC & CIP National Planning Conference (MOMENTUM) · Planning
+SUMMARY:PIBC & CIP National Planning Conference (MOMENTUM) · Planning - Co
+ nferences
 LOCATION:Victoria\, BC
 DESCRIPTION:In 2027 the PIBC Annual Conference is held jointly with CIP's n
  ational conference\; PIBC's own annual conference returns in 2028.\nSource
@@ -35,10 +36,10 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:planning--ubcm-convention--2027@horizon
-DTSTAMP:20261129T034025Z
+DTSTAMP:20261129T035032Z
 DTSTART;VALUE=DATE:20270920
 DTEND;VALUE=DATE:20270925
-SUMMARY:(Tentative) UBCM Convention 2027 · Planning
+SUMMARY:(Tentative) UBCM Convention 2027 · Planning - Conferences
 LOCATION:Whistler Conference Centre\, Whistler
 DESCRIPTION:Tentative: UBCM's pages list 20–24 September\; their date tab
  le loads dy.\nHotel room blocks open 18 Nov 2026.\nSource: https://www.ubc
