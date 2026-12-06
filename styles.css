@@ -881,3 +881,17 @@ html.mobile .nw-page { padding-bottom: 90px; }
 #chips.reordering, #chips.reordering .chip { cursor: grabbing; }
 #chips.reordering .chip:not(.dragging) { transition: transform .12s; }
 .opt-note { margin: -2px 0 8px; font-size: 12.5px; }
+
+/* one-time (single-day) events stand out; events that run over several days are one of a series and fade slightly */
+.row.is-once:not(.is-today) { box-shadow: inset 4px 0 0 color-mix(in srgb, var(--c, var(--accent)) 85%, transparent); }
+.row.is-once .row-title, .events tr.is-once .c-title, .dp-row.is-once .dp-title, .wk-ev.is-once .wk-title { font-weight: 750; }
+.events tr.is-once:not(.is-today) td:first-child { box-shadow: inset 4px 0 0 color-mix(in srgb, var(--c, var(--accent)) 85%, transparent); }
+.wk-ev.is-once:not(.is-today) { background: color-mix(in srgb, var(--c) 11%, var(--surface)); border-color: color-mix(in srgb, var(--c) 45%, var(--border)); }
+.dp-row.is-once:not(.is-today) { background: color-mix(in srgb, var(--c) 8%, transparent); }
+.pill.is-once { font-weight: 700; box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--c) 75%, transparent); }
+.row.is-series:not(.is-past), .events tr.is-series:not(.is-past), .dp-row.is-series:not(.is-past), .wk-ev.is-series:not(.is-past), .pill.is-series { opacity: .72; }
+.row.is-series:not(.is-past):hover, .events tr.is-series:not(.is-past):hover, .dp-row.is-series:not(.is-past):hover, .wk-ev.is-series:not(.is-past):hover, .pill.is-series:hover { opacity: 1; }
+.wk-col { overflow: hidden; }
+.wk-more { flex: none; font-size: 11.5px; font-weight: 600; color: var(--muted); padding: 2px 4px; }
+
+#wkScroller { overflow-anchor: none; }

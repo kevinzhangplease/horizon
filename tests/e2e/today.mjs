@@ -30,7 +30,7 @@ for (const [label, ctxOpts] of [['desktop', { viewport: { width: 1440, height: 9
   check(`${label}: a finished card is greyed out`, (await cls('Test Finished Fair')).includes('is-past'));
   check(`${label}: a future card is plain`, !/is-(today|past)/.test(await cls('Test Tomorrow Fair')));
   check(`${label}: a long-running event is not highlighted as today`, !(await cls('Test Long Market')).includes('is-today'));
-  check(`${label}: a running event that started earlier is not treated as past`, !/is-(past|ongoing|today)/.test(await cls('Test Long Market')) && await p.$eval(`.row:has(.row-title:text-is("Test Long Market"))`, (r) => getComputedStyle(r).opacity === '1' && !getComputedStyle(r.querySelector('.datebox')).filter.includes('grayscale')));
+  check(`${label}: a running event that started earlier is not treated as past`, !/is-(past|ongoing|today)/.test(await cls('Test Long Market')) && await p.$eval(`.row:has(.row-title:text-is("Test Long Market"))`, (r) => Number(getComputedStyle(r).opacity) > 0.6 && !getComputedStyle(r.querySelector('.datebox')).filter.includes('grayscale')));
   const style = await p.$eval('.row.is-past', (r) => ({ o: getComputedStyle(r).opacity, f: getComputedStyle(r).filter }));
   check(`${label}: past styling is applied`, Number(style.o) < 0.7 && style.f.includes('grayscale'));
   const tint = await p.evaluate(() => {

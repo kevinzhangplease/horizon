@@ -165,9 +165,10 @@ function filtered({ ignoreTopicFilter = false } = {}) {
 }
 
 const sortKey = (e) => e.start || (e.expectedMonth ? `${e.expectedMonth}-32` : '9999-99-99');
-const byDate = (a, b) => sortKey(a).localeCompare(sortKey(b)) || topicRank(a.topicId) - topicRank(b.topicId) || a.title.localeCompare(b.title);
-/** Events on one particular day: category priority first (the order of the category buttons), then the usual order. */
-const byDay = (a, b) => topicRank(a.topicId) - topicRank(b.topicId) || byDate(a, b);
+const isSeries = (e) => (e.end && e.end !== e.start && e.kind !== 'deadline' ? 1 : 0);
+const byDate = (a, b) => sortKey(a).localeCompare(sortKey(b)) || isSeries(a) - isSeries(b) || topicRank(a.topicId) - topicRank(b.topicId) || a.title.localeCompare(b.title);
+/** Events on one particular day: one-time events first, then runs of days; inside each, category priority (the order of the category buttons), then the usual order. */
+const byDay = (a, b) => isSeries(a) - isSeries(b) || topicRank(a.topicId) - topicRank(b.topicId) || byDate(a, b);
 const monthOf = (e) => (e.start ? e.start.slice(0, 7) : e.expectedMonth || 'later');
 
 // ---------------------------------------------------------------- trust helpers
@@ -175,6 +176,11 @@ const daysAgo = (iso) => Math.max(0, Math.floor((Date.now() - Date.parse(iso)) /
 const ago = (iso) => { const n = daysAgo(iso); return n === 0 ? 'today' : n === 1 ? 'yesterday' : `${n} days ago`; };
 const lastDayOf = (e) => e.end || e.start;
 /** 'today' for a short event happening today (long runs like a six-week market are only tagged Live), 'past' once it is over. */
+/** A one-day event stands out; an event that runs over several days is one of a series of days and fades slightly. */
+function runClass(e) {
+  if (e.kind === 'deadline' || !e.start) return '';
+  return e.end && e.end !== e.start ? 'is-series' : 'is-once';
+}
 function dayState(e) {
   if (!e.start) return '';
   const last = lastDayOf(e);
@@ -439,7 +445,7 @@ function row(e, { showRelative = true } = {}) {
   if (e.kids) end.push('<span class="badge badge-kids" title="Aimed at kids and families">Kids</span>');
   for (const x of extras.filter((y) => y.phone && y.cls !== 'cost-meta')) end.push(`<span class="${x.cls} mob-only">${x.html}</span>`);
   if (showRelative && rel && e.status !== 'tbd' && rel.unit !== 'now') end.push(`<span class="rel num">${esc(rel.label)}</span>`);
-  return `<button class="row ${dayState(e) ? `is-${dayState(e)}` : ''}" data-event="${esc(evId(e))}">
+  return `<button class="row ${dayState(e) ? `is-${dayState(e)}` : ''} ${runClass(e)}" style="--c:${esc(t.color)}" data-event="${esc(evId(e))}">
     <span class="datebox">${box}</span>
     <span class="row-main"><span class="row-title">${esc(e.title)}</span>
       <span class="row-meta">${meta.join('')}</span></span>
@@ -503,7 +509,7 @@ function renderDashboard(list) {
     const t = topicOf(e);
     const lt = localTime(e);
     const sub = [e.result && e.start && lastDayOf(e) < today ? `Result: ${e.result.text}` : null, e.cost, e.location, e.status !== 'confirmed' ? e.windowLabel : null].filter(Boolean).join(' · ');
-    return `${divider}<tr class="${dayState(e) ? `is-${dayState(e)}` : ''}" data-event="${esc(evId(e))}" tabindex="0">
+    return `${divider}<tr class="${dayState(e) ? `is-${dayState(e)}` : ''} ${runClass(e)}" style="--c:${esc(t.color)}" data-event="${esc(evId(e))}" tabindex="0">
       <td class="c-date">${esc(dateRange(e))}${lt ? `<span class="muted"> · ${esc(lt.time.replace(/ (PST|PDT)$/, ''))}</span>` : ''}</td>
       <td class="c-title">${esc(e.title)}${sub ? `<span class="sub">${esc(sub)}</span>` : ''}</td>
       <td class="c-topic"><span class="inline">${ticon(t)}${esc(catLabel(t.name, e.sub))}</span></td>
@@ -665,7 +671,7 @@ function weekEventHtml(e, d, compact = false) {
   const meta = (compact ? [lt ? lt.time : null, dayOf] : [lt ? lt.time : null, dayOf, catLabel(t.name, e.sub), e.location]).filter(Boolean).map(esc).join(' · ');
   const mark = rsvpOf(e) ? `<span class="rsvp-mark rsvp-${rsvpOf(e)}" aria-label="${RSVP_MARK[rsvpOf(e)][1]}">${RSVP_MARK[rsvpOf(e)][0]}</span>` : '';
   const dl = e.kind === 'deadline' ? ' wk-deadline' : '';
-  return `<button type="button" class="wk-ev${dl} ${dayState(e) ? `is-${dayState(e)}` : ''}" data-event="${esc(evId(e))}" style="--c:${esc(t.color)}">
+  return `<button type="button" class="wk-ev${dl} ${dayState(e) ? `is-${dayState(e)}` : ''} ${runClass(e)}" data-event="${esc(evId(e))}" style="--c:${esc(t.color)}">
     <span class="wk-ic">${iconSvg(t.icon)}</span>
     <span class="wk-main"><span class="wk-title">${esc(e.title)}</span><span class="wk-meta">${meta}</span></span>
     <span class="wk-tags">${mark}${statusBadge(e)}</span></button>`;
@@ -775,7 +781,11 @@ function initWeek() {
   const sc = $('#wkScroller');
   if (!sc) return;
   const weeks = weekList();
-  sc.scrollTop = weeks.indexOf(state.weekStart) * sc.clientHeight;
+  const place = () => { sc.scrollTop = weeks.indexOf(state.weekStart) * sc.clientHeight; };
+  place();
+  fitWeekCols();
+  place();
+  requestAnimationFrame(place); // after the browser has finished laying out (fonts, scrollbars)
   const colOf = (el) => el?.closest?.('.wk-col[data-day]');
   sc.addEventListener('mouseover', (ev) => { const c = colOf(ev.target); if (c) setHoverDay(c.dataset.day); });
   sc.addEventListener('mouseleave', clearHoverSoon);
@@ -796,6 +806,28 @@ function initWeek() {
       syncUrl();
     });
   }, { passive: true });
+}
+
+/** A day column shows as many event cards as fit; the rest become "+N more" (click the day to see them all in the side pane), so scrolling always moves between weeks. */
+function fitWeekCols() {
+  document.querySelectorAll('.wk-col .wk-evs').forEach((box) => {
+    box.querySelectorAll('.wk-ev').forEach((c) => { c.style.display = ''; });
+    box.querySelectorAll('.wk-more').forEach((m) => m.remove());
+    const col = box.closest('.wk-col');
+    const cards = [...box.querySelectorAll('.wk-ev')];
+    if (!cards.length || col.scrollHeight <= col.clientHeight + 1) return;
+    const more = document.createElement('div');
+    more.className = 'wk-more';
+    box.appendChild(more);
+    let hidden = 0;
+    while (hidden < cards.length - 1 && col.scrollHeight > col.clientHeight + 1) {
+      cards[cards.length - 1 - hidden].style.display = 'none';
+      hidden++;
+      more.textContent = `+${hidden} more`;
+    }
+    if (!hidden) more.remove();
+    else more.textContent = `+${hidden} more`;
+  });
 }
 
 /** Update the title, arrows, selected day and side pane without redrawing the weeks. */
@@ -859,7 +891,7 @@ function monthPage(list, ym) {
     const lk = lay.find((x) => x.kind !== 'note')?.kind;
     const cls = ['cal-cell', d === today ? 'today' : '', d < today ? 'past' : '', d === state.calDay ? 'selected' : '', lk ? `lay-${lk}` : ''].join(' ');
     const shown = evs.length > MAX_BLOCKS ? evs.slice(0, MAX_BLOCKS - 1) : evs;
-    const blocks = shown.map((e) => `<span class="pill ${e.status}" role="button" data-event="${esc(evId(e))}" style="--c:${esc(topicOf(e).color)}" title="${esc(e.title)}">${ticon(topicOf(e))}<span class="pt">${esc(e.title)}</span></span>`).join('');
+    const blocks = shown.map((e) => `<span class="pill ${e.status} ${runClass(e)}" role="button" data-event="${esc(evId(e))}" style="--c:${esc(topicOf(e).color)}" title="${esc(e.title)}">${ticon(topicOf(e))}<span class="pt">${esc(e.title)}</span></span>`).join('');
     const more = evs.length > MAX_BLOCKS ? `<span class="more">+${evs.length - shown.length} more</span>` : '';
     const dots = evs.length ? `<span class="cal-dots">${evs.slice(0, 4).map((e) => ticon(topicOf(e))).join('')}</span>` : '';
     cells += `<div class="${cls}" data-day="${d}" role="button" tabindex="0" aria-label="${esc(fmt(d, { weekday: 'long', month: 'long', day: 'numeric' }))}${evs.length ? `, ${evs.length} event${evs.length > 1 ? 's' : ''}` : ''}">
@@ -1339,7 +1371,7 @@ function dayCardHtml(d, mode = 'pop', pinned = false) {
     const meta = [catLabel(t.name, e.sub), lt ? lt.time : null, e.location, dayOf].filter(Boolean).map(esc).join(' · ');
     const note = e.status !== 'confirmed' && e.windowLabel ? `<span class="dp-note">${esc(e.windowLabel)}</span>` : '';
     const attrs = pane ? ` data-event="${esc(evId(e))}" role="button" tabindex="0"` : '';
-    return `<div class="dp-row ${dayState(e) ? `is-${dayState(e)}` : ''}"${attrs} style="--c:${esc(t.color)}">
+    return `<div class="dp-row ${dayState(e) ? `is-${dayState(e)}` : ''} ${runClass(e)}"${attrs} style="--c:${esc(t.color)}">
       <span class="dp-ic">${iconSvg(t.icon)}</span>
       <span class="dp-main"><span class="dp-title">${esc(e.title)}</span><span class="dp-meta">${meta}</span>${note}</span>
       ${rsvpOf(e) ? `<span class="rsvp-mark rsvp-${rsvpOf(e)}" aria-label="${RSVP_MARK[rsvpOf(e)][1]}">${RSVP_MARK[rsvpOf(e)][0]}</span>` : ''}${statusBadge(e)}
