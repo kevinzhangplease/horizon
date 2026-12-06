@@ -32,6 +32,8 @@ Leads not read yet: Centennial Theatre, Mollie Nye House (Lynn Valley), Deep Cov
 
 ## Metro Events (the rest of Metro Vancouver, kids and families first)
 
+**Geography (set by the user, 7 Dec 2026): stay close to North Vancouver.** Priority places: Vancouver, Burnaby, Port Moody, Coquitlam (and Port Coquitlam, New Westminster). The family is unlikely to go to Richmond, Surrey, Langley, Delta, White Rock or Abbotsford, so do not add events there (a very large regional event is the only exception). Read the sources for the priority places first; the Surrey and Richmond sources below are only there to spot the rare regional headline event.
+
 Organiser and official (opens):
 - **Metro Vancouver Regional Parks, nature programs** https://metrovancouver.org/services/regional-parks/nature-programs-for-everyone (programs and visitor centres at Lynn Headwaters, Capilano River, Seymour, Pacific Spirit and others; mostly registration-based programs, so use only the named seasonal events).
 - **City of Burnaby** https://www.burnaby.ca/recreation-and-arts/events. **City of Surrey** https://www.surrey.ca/news-events/events (Noel Surrey, Surrey Fusion, tree lighting). **City of Coquitlam** https://www.coquitlam.ca/calendar.aspx.
