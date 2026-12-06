@@ -7,6 +7,7 @@ Every date must be traceable to a source. Never guess a date.
 - Use the topic's `rules` (what counts) and `ignore` (what to skip) exactly as written. When in doubt, leave it out; a short list is the goal.
 - Window: from **today** to **today + 12 months**. Include events already under way today. Skip anything outside the window.
 - First look at the events already saved for the topic (`data/events.json`) and re-check them: dates move, events get cancelled.
+- **Then read the topic's standing sources in `.claude/horizon/sources.md`** (organiser calendars, municipal and recreation-commission pages, community sites) and add any event listed there that matches the definition. Searching only for events already on the list misses most local events. Add useful new sources you find to that file.
 
 ## Which days to show (keep the list uncluttered)
 List only the **headline day(s)** of an event, not its whole span, whenever the topic's definition says which they are:
