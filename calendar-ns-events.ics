@@ -8,7 +8,7 @@ REFRESH-INTERVAL;VALUE=DURATION:PT12H
 X-PUBLISHED-TTL:PT12H
 BEGIN:VEVENT
 UID:ns-events--canyon-lights--2026@horizon
-DTSTAMP:20261206T045934Z
+DTSTAMP:20261206T051419Z
 DTSTART;VALUE=DATE:20261120
 DTEND;VALUE=DATE:20270111
 SUMMARY:Canyon Lights · NS events - Holiday
@@ -22,7 +22,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:ns-events--spirit-season-festival--2026@horizon
-DTSTAMP:20261206T045934Z
+DTSTAMP:20261206T051419Z
 DTSTART:20261128T230000Z
 DTEND:20261129T040000Z
 SUMMARY:Spirit of the Season Festival · NS events - Holiday
@@ -36,7 +36,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:ns-events--lynn-valley-parade-trees-tree-lighting--2026@horizon
-DTSTAMP:20261206T045934Z
+DTSTAMP:20261206T051419Z
 DTSTART:20261130T000000Z
 DTEND:20261130T020000Z
 SUMMARY:Lynn Valley Parade of Trees: tree lighting · NS events - Holiday
@@ -50,8 +50,23 @@ STATUS:CONFIRMED
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
+UID:ns-events--deep-cove-holiday-bonfire-santa-ships--2026@horizon
+DTSTAMP:20261206T051419Z
+DTSTART:20261206T020000Z
+DTEND:20261206T040000Z
+SUMMARY:Deep Cove Holiday Bonfire & Santa Ships · NS events - Holiday
+LOCATION:Panorama Park\, Deep Cove
+DESCRIPTION:Live music\, bonfire\, food and coffee trucks. Run by the North
+  Vancouver Recreation and Culture Commission.\nSource: https://www.nvrc.ca
+ /notices-events-blog/whats-new/nvrc-holiday-events-activities-2026
+URL:https://www.nvrc.ca/notices-events-blog/whats-new/nvrc-holiday-events-a
+ ctivities-2026
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
 UID:ns-events--dundarave-festival-nativity-paddle-songs--2026@horizon
-DTSTAMP:20261206T045934Z
+DTSTAMP:20261206T051419Z
 DTSTART:20261205T190000Z
 DTEND:20261205T210000Z
 SUMMARY:Dundarave Festival: Nativity & Paddle Songs · NS events - Holiday
@@ -65,7 +80,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:ns-events--dundarave-festival-world-christmas--2026@horizon
-DTSTAMP:20261206T045934Z
+DTSTAMP:20261206T051419Z
 DTSTART:20261212T190000Z
 DTEND:20261212T210000Z
 SUMMARY:Dundarave Festival: The World Christmas · NS events - Holiday
@@ -78,9 +93,41 @@ STATUS:CONFIRMED
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
+UID:ns-events--holiday-cheer-lynn-valley-village--2026@horizon
+DTSTAMP:20261206T051419Z
+DTSTART:20261212T200000Z
+DTEND:20261212T220000Z
+SUMMARY:Holiday Cheer at Lynn Valley Village · NS events - Holiday
+LOCATION:Lynn Valley Village\, North Vancouver
+DESCRIPTION:Holiday crafts and cards in the Community Room (mobile printing
+  press from the Burnaby Art Gallery)\, plus roaming carolers.\nSource: htt
+ ps://www.nvrc.ca/notices-events-blog/whats-new/nvrc-holiday-events-activit
+ ies-2026
+URL:https://www.nvrc.ca/notices-events-blog/whats-new/nvrc-holiday-events-a
+ ctivities-2026
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:ns-events--north-pole-family-fest--2026@horizon
+DTSTAMP:20261206T051419Z
+DTSTART:20261213T180000Z
+DTEND:20261213T210000Z
+SUMMARY:North Pole Family Fest · NS events - Holiday
+LOCATION:Lynn Creek Community Recreation Centre
+DESCRIPTION:Photos with Santa\, holiday crafts\, hot chocolate and snacks f
+ or purchase. Registration is required for every person attending\, parents
+  included\; limited drop-in spaces.\nSource: https://www.nvrc.ca/notices-e
+ vents-blog/whats-new/nvrc-holiday-events-activities-2026
+URL:https://www.nvrc.ca/notices-events-blog/whats-new/nvrc-holiday-events-a
+ ctivities-2026
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
 UID:ns-events--dundarave-festival-christmas-wassail-bonfire-night--2026@hor
  izon
-DTSTAMP:20261206T045934Z
+DTSTAMP:20261206T051419Z
 DTSTART:20261219T220000Z
 DTEND:20261220T040000Z
 SUMMARY:Dundarave Festival: Christmas Wassail & Bonfire Night · NS events 
@@ -90,6 +137,52 @@ DESCRIPTION:3 PM to 9 PM. Part of the Dundarave Festival\, four themed Satu
  rdays before Christmas (28 Nov\, 5\, 12 and 19 Dec). Free and fully access
  ible.\nSource: https://www.dundaravefestival.ca/
 URL:https://www.dundaravefestival.ca/
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:ns-events--ron-andrews-family-winterfest--2026@horizon
+DTSTAMP:20261206T051419Z
+DTSTART:20261219T170000Z
+DTEND:20261219T183000Z
+SUMMARY:Ron Andrews Family Winterfest · NS events - Holiday
+LOCATION:Ron Andrews Community Recreation Centre
+DESCRIPTION:Cards\, ornaments\, slime and games from 10 to 11:30\, then a s
+ wim at 11:30.\nSource: https://www.nvrc.ca/notices-events-blog/whats-new/n
+ vrc-holiday-events-activities-2026
+URL:https://www.nvrc.ca/notices-events-blog/whats-new/nvrc-holiday-events-a
+ ctivities-2026
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:ns-events--skate-with-santa--2026@horizon
+DTSTAMP:20261206T051419Z
+DTSTART:20261219T180000Z
+DTEND:20261219T200000Z
+SUMMARY:Skate with Santa · NS events - Holiday
+LOCATION:Harry Jerome Community Recreation Centre (arena)
+DESCRIPTION:Full as of 6 Dec: join the waitlist. Cost includes admission\, 
+ skate and helmet rentals\, a holiday craft and hot chocolate. Register eve
+ ry family member.\nSource: https://www.nvrc.ca/notices-events-blog/whats-n
+ ew/nvrc-holiday-events-activities-2026
+URL:https://www.nvrc.ca/notices-events-blog/whats-new/nvrc-holiday-events-a
+ ctivities-2026
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:ns-events--enchanted-delbrook-family-holiday--2026@horizon
+DTSTAMP:20261206T051419Z
+DTSTART:20261219T170000Z
+DTEND:20261219T210000Z
+SUMMARY:The Enchanted Delbrook Family Holiday Event · NS events - Holiday
+LOCATION:Delbrook Community Recreation Centre
+DESCRIPTION:Full as of 6 Dec: join the waitlist. Cookies\, ornaments and a 
+ snowball fight 10 to 12\, then a swim at noon.\nSource: https://www.nvrc.c
+ a/notices-events-blog/whats-new/nvrc-holiday-events-activities-2026
+URL:https://www.nvrc.ca/notices-events-blog/whats-new/nvrc-holiday-events-a
+ ctivities-2026
 STATUS:CONFIRMED
 TRANSP:TRANSPARENT
 END:VEVENT

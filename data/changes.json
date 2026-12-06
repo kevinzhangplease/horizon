@@ -1,6 +1,54 @@
 {
-  "updatedAt": "2026-12-06T04:58:41.285Z",
+  "updatedAt": "2026-12-06T05:13:31.900Z",
   "changes": [
+    {
+      "at": "2026-12-06T05:13:31.900Z",
+      "topicId": "ns-events",
+      "eventId": "ns-events--deep-cove-holiday-bonfire-santa-ships--2026",
+      "title": "Deep Cove Holiday Bonfire & Santa Ships",
+      "type": "new",
+      "to": "2026-12-05"
+    },
+    {
+      "at": "2026-12-06T05:13:31.900Z",
+      "topicId": "ns-events",
+      "eventId": "ns-events--holiday-cheer-lynn-valley-village--2026",
+      "title": "Holiday Cheer at Lynn Valley Village",
+      "type": "new",
+      "to": "2026-12-12"
+    },
+    {
+      "at": "2026-12-06T05:13:31.900Z",
+      "topicId": "ns-events",
+      "eventId": "ns-events--north-pole-family-fest--2026",
+      "title": "North Pole Family Fest",
+      "type": "new",
+      "to": "2026-12-13"
+    },
+    {
+      "at": "2026-12-06T05:13:31.900Z",
+      "topicId": "ns-events",
+      "eventId": "ns-events--ron-andrews-family-winterfest--2026",
+      "title": "Ron Andrews Family Winterfest",
+      "type": "new",
+      "to": "2026-12-19"
+    },
+    {
+      "at": "2026-12-06T05:13:31.900Z",
+      "topicId": "ns-events",
+      "eventId": "ns-events--enchanted-delbrook-family-holiday--2026",
+      "title": "The Enchanted Delbrook Family Holiday Event",
+      "type": "new",
+      "to": "2026-12-19"
+    },
+    {
+      "at": "2026-12-06T05:13:31.900Z",
+      "topicId": "ns-events",
+      "eventId": "ns-events--skate-with-santa--2026",
+      "title": "Skate with Santa",
+      "type": "new",
+      "to": "2026-12-19"
+    },
     {
       "at": "2026-12-06T04:58:41.285Z",
       "topicId": "sports",

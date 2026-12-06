@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-06T04:58:41.285Z",
+  "generatedAt": "2026-12-06T05:13:31.900Z",
   "window": {
     "start": "2026-12-05",
     "end": "2027-12-05"
@@ -36,10 +36,10 @@
       "lastFull": "2026-12-06T04:58:41.285Z"
     },
     "ns-events": {
-      "lastSuccess": "2026-12-06T04:58:41.285Z",
+      "lastSuccess": "2026-12-06T05:13:31.900Z",
       "lastFull": "2026-12-06T04:58:41.285Z",
       "lastError": null,
-      "count": 11
+      "count": 16
     },
     "architecture-urban-design": {
       "lastSuccess": "2026-12-06T04:58:41.285Z",
@@ -130,7 +130,7 @@
       "firstSeen": "2026-11-28T19:35:22.474Z",
       "lastSeen": "2026-12-06T04:58:41.285Z",
       "missedRuns": 0,
-      "linkCheckedAt": "2026-12-06T04:59:23.911Z",
+      "linkCheckedAt": "2026-12-06T05:14:05.246Z",
       "linkState": "ok"
     },
     {
@@ -169,7 +169,7 @@
       "firstSeen": "2026-11-28T19:35:22.591Z",
       "lastSeen": "2026-12-06T04:58:41.285Z",
       "missedRuns": 0,
-      "linkCheckedAt": "2026-12-06T04:59:23.911Z",
+      "linkCheckedAt": "2026-12-06T05:14:05.246Z",
       "linkState": "ok"
     },
     {
@@ -192,7 +192,7 @@
       "lastSeen": "2026-11-29T04:06:35.537Z",
       "missedRuns": 1,
       "verifiedAt": null,
-      "linkCheckedAt": "2026-12-06T04:59:23.911Z",
+      "linkCheckedAt": "2026-12-06T05:14:05.246Z",
       "linkState": "ok"
     },
     {
@@ -230,7 +230,7 @@
       "lastSeen": "2026-12-06T04:58:41.285Z",
       "missedRuns": 0,
       "verifiedAt": null,
-      "linkCheckedAt": "2026-12-06T04:59:23.911Z",
+      "linkCheckedAt": "2026-12-06T05:14:05.246Z",
       "linkState": "ok"
     },
     {
@@ -262,7 +262,7 @@
       "lastSeen": "2026-11-28T20:20:58.283Z",
       "missedRuns": 1,
       "sub": "Holiday",
-      "linkCheckedAt": "2026-12-06T04:59:23.911Z",
+      "linkCheckedAt": "2026-12-06T05:14:05.246Z",
       "linkState": "ok"
     },
     {
@@ -290,7 +290,7 @@
       "lastSeen": "2026-11-28T20:20:58.283Z",
       "missedRuns": 1,
       "sub": "Holiday",
-      "linkCheckedAt": "2026-12-06T04:59:23.911Z",
+      "linkCheckedAt": "2026-12-06T05:14:05.246Z",
       "linkState": "ok"
     },
     {
@@ -311,7 +311,7 @@
       "firstSeen": "2026-11-28T15:42:07.434Z",
       "lastSeen": "2026-11-28T20:20:58.283Z",
       "missedRuns": 1,
-      "linkCheckedAt": "2026-12-06T04:59:23.911Z",
+      "linkCheckedAt": "2026-12-06T05:14:05.246Z",
       "linkState": "ok",
       "result": {
         "text": "People’s Party first with about 134 of 350 seats, PSOE 116, Vox 52 (press report); Sánchez conceded.",
@@ -342,7 +342,37 @@
       "lastSeen": "2026-11-28T20:20:58.283Z",
       "missedRuns": 1,
       "sub": "Developer conferences",
-      "linkCheckedAt": "2026-12-06T04:59:23.911Z",
+      "linkCheckedAt": "2026-12-06T05:14:05.246Z",
+      "linkState": "ok"
+    },
+    {
+      "id": "ns-events--deep-cove-holiday-bonfire-santa-ships--2026",
+      "topicId": "ns-events",
+      "title": "Deep Cove Holiday Bonfire & Santa Ships",
+      "status": "confirmed",
+      "start": "2026-12-05",
+      "end": null,
+      "timeUtc": "02:00",
+      "startsAt": "2026-12-06T02:00:00Z",
+      "endsAt": "2026-12-06T04:00:00Z",
+      "startTime": "19:00",
+      "timeZone": "America/Vancouver",
+      "endTime": "21:00",
+      "expectedMonth": "2026-12",
+      "windowLabel": null,
+      "location": "Panorama Park, Deep Cove",
+      "sourceUrl": "https://www.nvrc.ca/notices-events-blog/whats-new/nvrc-holiday-events-activities-2026",
+      "sourceName": "NVRC",
+      "notes": "Live music, bonfire, food and coffee trucks. Run by the North Vancouver Recreation and Culture Commission.",
+      "sub": "Holiday",
+      "kids": true,
+      "annual": true,
+      "cost": "Free",
+      "verifiedAt": "2026-12-06T05:13:31.900Z",
+      "firstSeen": "2026-12-06T05:13:31.900Z",
+      "lastSeen": "2026-12-06T05:13:31.900Z",
+      "missedRuns": 0,
+      "linkCheckedAt": "2026-12-06T05:14:05.246Z",
       "linkState": "ok"
     },
     {
@@ -370,7 +400,7 @@
       "firstSeen": "2026-12-06T04:58:41.285Z",
       "lastSeen": "2026-12-06T04:58:41.285Z",
       "missedRuns": 0,
-      "linkCheckedAt": "2026-12-06T04:59:23.911Z",
+      "linkCheckedAt": "2026-12-06T05:14:05.246Z",
       "linkState": "ok"
     },
     {
@@ -393,7 +423,7 @@
       "firstSeen": "2026-11-29T04:06:35.537Z",
       "lastSeen": "2026-12-06T04:58:41.285Z",
       "missedRuns": 0,
-      "linkCheckedAt": "2026-12-06T04:59:23.911Z",
+      "linkCheckedAt": "2026-12-06T05:14:05.246Z",
       "linkState": "ok"
     },
     {
@@ -418,7 +448,7 @@
       "firstSeen": "2026-11-29T02:51:40.465Z",
       "lastSeen": "2026-12-06T04:58:41.285Z",
       "missedRuns": 0,
-      "linkCheckedAt": "2026-12-06T04:59:23.911Z",
+      "linkCheckedAt": "2026-12-06T05:14:05.246Z",
       "linkState": "ok"
     },
     {
@@ -440,7 +470,7 @@
       "firstSeen": "2026-11-29T02:51:40.465Z",
       "lastSeen": "2026-12-06T04:58:41.285Z",
       "missedRuns": 0,
-      "linkCheckedAt": "2026-12-06T04:59:23.911Z",
+      "linkCheckedAt": "2026-12-06T05:14:05.246Z",
       "linkState": "ok"
     },
     {
@@ -462,7 +492,7 @@
       "firstSeen": "2026-11-29T04:06:35.537Z",
       "lastSeen": "2026-12-06T04:58:41.285Z",
       "missedRuns": 0,
-      "linkCheckedAt": "2026-12-06T04:59:23.911Z",
+      "linkCheckedAt": "2026-12-06T05:14:05.246Z",
       "linkState": "ok"
     },
     {
@@ -486,7 +516,7 @@
       "lastSeen": "2026-12-06T04:58:41.285Z",
       "missedRuns": 0,
       "verifiedAt": "2026-11-28T20:20:58.283Z",
-      "linkCheckedAt": "2026-12-06T04:59:23.911Z",
+      "linkCheckedAt": "2026-12-06T05:14:05.246Z",
       "linkState": "ok"
     },
     {
@@ -514,7 +544,77 @@
       "firstSeen": "2026-12-06T04:58:41.285Z",
       "lastSeen": "2026-12-06T04:58:41.285Z",
       "missedRuns": 0,
-      "linkCheckedAt": "2026-12-06T04:59:23.911Z",
+      "linkCheckedAt": "2026-12-06T05:14:05.246Z",
+      "linkState": "ok"
+    },
+    {
+      "id": "ns-events--holiday-cheer-lynn-valley-village--2026",
+      "topicId": "ns-events",
+      "title": "Holiday Cheer at Lynn Valley Village",
+      "status": "confirmed",
+      "start": "2026-12-12",
+      "end": null,
+      "timeUtc": "20:00",
+      "startsAt": "2026-12-12T20:00:00Z",
+      "endsAt": "2026-12-12T22:00:00Z",
+      "startTime": "13:00",
+      "timeZone": "America/Vancouver",
+      "endTime": "15:00",
+      "expectedMonth": "2026-12",
+      "windowLabel": null,
+      "location": "Lynn Valley Village, North Vancouver",
+      "sourceUrl": "https://www.nvrc.ca/notices-events-blog/whats-new/nvrc-holiday-events-activities-2026",
+      "sourceName": "NVRC",
+      "notes": "Holiday crafts and cards in the Community Room (mobile printing press from the Burnaby Art Gallery), plus roaming carolers.",
+      "sub": "Holiday",
+      "kids": true,
+      "annual": true,
+      "cost": "Free",
+      "verifiedAt": "2026-12-06T05:13:31.900Z",
+      "firstSeen": "2026-12-06T05:13:31.900Z",
+      "lastSeen": "2026-12-06T05:13:31.900Z",
+      "missedRuns": 0,
+      "linkCheckedAt": "2026-12-06T05:14:05.246Z",
+      "linkState": "ok"
+    },
+    {
+      "id": "ns-events--north-pole-family-fest--2026",
+      "topicId": "ns-events",
+      "title": "North Pole Family Fest",
+      "status": "confirmed",
+      "start": "2026-12-13",
+      "end": null,
+      "timeUtc": "18:00",
+      "startsAt": "2026-12-13T18:00:00Z",
+      "endsAt": "2026-12-13T21:00:00Z",
+      "startTime": "11:00",
+      "timeZone": "America/Vancouver",
+      "endTime": "14:00",
+      "expectedMonth": "2026-12",
+      "windowLabel": null,
+      "location": "Lynn Creek Community Recreation Centre",
+      "sourceUrl": "https://www.nvrc.ca/notices-events-blog/whats-new/nvrc-holiday-events-activities-2026",
+      "sourceName": "NVRC",
+      "notes": "Photos with Santa, holiday crafts, hot chocolate and snacks for purchase. Registration is required for every person attending, parents included; limited drop-in spaces.",
+      "sub": "Holiday",
+      "kids": true,
+      "annual": true,
+      "cost": "$3",
+      "setting": "indoor",
+      "related": [
+        {
+          "label": "Registration required for everyone attending",
+          "date": null,
+          "when": "Open now on the NVRC page (limited drop-in spaces on the day)",
+          "sourceUrl": "https://www.nvrc.ca/notices-events-blog/whats-new/nvrc-holiday-events-activities-2026",
+          "checked": true
+        }
+      ],
+      "verifiedAt": "2026-12-06T05:13:31.900Z",
+      "firstSeen": "2026-12-06T05:13:31.900Z",
+      "lastSeen": "2026-12-06T05:13:31.900Z",
+      "missedRuns": 0,
+      "linkCheckedAt": "2026-12-06T05:14:05.246Z",
       "linkState": "ok"
     },
     {
@@ -537,7 +637,7 @@
       "firstSeen": "2026-11-29T02:51:40.465Z",
       "lastSeen": "2026-12-06T04:58:41.285Z",
       "missedRuns": 0,
-      "linkCheckedAt": "2026-12-06T04:59:23.911Z",
+      "linkCheckedAt": "2026-12-06T05:14:05.246Z",
       "linkState": "ok"
     },
     {
@@ -560,7 +660,7 @@
       "lastSeen": "2026-12-06T04:58:41.285Z",
       "missedRuns": 0,
       "verifiedAt": null,
-      "linkCheckedAt": "2026-12-06T04:59:23.911Z",
+      "linkCheckedAt": "2026-12-06T05:14:05.246Z",
       "linkState": "ok"
     },
     {
@@ -587,7 +687,7 @@
       "firstSeen": "2026-11-29T03:40:25.394Z",
       "lastSeen": "2026-12-06T04:58:41.285Z",
       "missedRuns": 0,
-      "linkCheckedAt": "2026-12-06T04:59:23.911Z",
+      "linkCheckedAt": "2026-12-06T05:14:05.246Z",
       "linkState": "ok"
     },
     {
@@ -617,33 +717,128 @@
       "firstSeen": "2026-12-06T04:58:41.285Z",
       "lastSeen": "2026-12-06T04:58:41.285Z",
       "missedRuns": 0,
-      "linkCheckedAt": "2026-12-06T04:59:23.911Z",
+      "linkCheckedAt": "2026-12-06T05:14:05.246Z",
       "linkState": "ok"
     },
     {
-      "id": "ns-events--deep-cove-bonfire-carol-ships--2026",
+      "id": "ns-events--ron-andrews-family-winterfest--2026",
       "topicId": "ns-events",
-      "title": "Deep Cove Bonfire and Carol Ships",
-      "status": "tbd",
-      "start": null,
+      "title": "Ron Andrews Family Winterfest",
+      "status": "confirmed",
+      "start": "2026-12-19",
       "end": null,
-      "timeUtc": null,
+      "timeUtc": "17:00",
+      "startsAt": "2026-12-19T17:00:00Z",
+      "endsAt": "2026-12-19T18:30:00Z",
+      "startTime": "10:00",
+      "timeZone": "America/Vancouver",
+      "endTime": "11:30",
       "expectedMonth": "2026-12",
-      "windowLabel": "Usually first Saturday evening of Dec; 2026 date not found o",
-      "location": "Panorama Park, Deep Cove",
-      "sourceUrl": null,
-      "sourceName": null,
-      "notes": "Community bonfire, lanterns and live music while the carol ships pass by.",
+      "windowLabel": null,
+      "location": "Ron Andrews Community Recreation Centre",
+      "sourceUrl": "https://www.nvrc.ca/notices-events-blog/whats-new/nvrc-holiday-events-activities-2026",
+      "sourceName": "NVRC",
+      "notes": "Cards, ornaments, slime and games from 10 to 11:30, then a swim at 11:30.",
       "sub": "Holiday",
       "kids": true,
       "annual": true,
-      "cost": "Free",
-      "setting": "outdoor",
-      "expectedBasis": "2025 edition: Sat 6 Dec at Panorama Park (event listing, not opened)",
-      "firstSeen": "2026-11-28T19:35:22.591Z",
-      "lastSeen": "2026-12-06T04:58:41.285Z",
+      "cost": "$3",
+      "setting": "indoor",
+      "related": [
+        {
+          "label": "Registration",
+          "date": null,
+          "when": "Open now on the NVRC page",
+          "sourceUrl": "https://www.nvrc.ca/notices-events-blog/whats-new/nvrc-holiday-events-activities-2026",
+          "checked": true
+        }
+      ],
+      "verifiedAt": "2026-12-06T05:13:31.900Z",
+      "firstSeen": "2026-12-06T05:13:31.900Z",
+      "lastSeen": "2026-12-06T05:13:31.900Z",
       "missedRuns": 0,
-      "verifiedAt": null
+      "linkCheckedAt": "2026-12-06T05:14:05.246Z",
+      "linkState": "ok"
+    },
+    {
+      "id": "ns-events--skate-with-santa--2026",
+      "topicId": "ns-events",
+      "title": "Skate with Santa",
+      "status": "confirmed",
+      "start": "2026-12-19",
+      "end": null,
+      "timeUtc": "18:00",
+      "startsAt": "2026-12-19T18:00:00Z",
+      "endsAt": "2026-12-19T20:00:00Z",
+      "startTime": "11:00",
+      "timeZone": "America/Vancouver",
+      "endTime": "13:00",
+      "expectedMonth": "2026-12",
+      "windowLabel": null,
+      "location": "Harry Jerome Community Recreation Centre (arena)",
+      "sourceUrl": "https://www.nvrc.ca/notices-events-blog/whats-new/nvrc-holiday-events-activities-2026",
+      "sourceName": "NVRC",
+      "notes": "Full as of 6 Dec: join the waitlist. Cost includes admission, skate and helmet rentals, a holiday craft and hot chocolate. Register every family member.",
+      "sub": "Holiday",
+      "kids": true,
+      "annual": true,
+      "cost": "$5",
+      "setting": "indoor",
+      "related": [
+        {
+          "label": "Registration (full, waitlist only)",
+          "date": null,
+          "when": "Full as of 6 Dec 2026; join the waitlist on the NVRC page",
+          "sourceUrl": "https://www.nvrc.ca/notices-events-blog/whats-new/nvrc-holiday-events-activities-2026",
+          "checked": true
+        }
+      ],
+      "verifiedAt": "2026-12-06T05:13:31.900Z",
+      "firstSeen": "2026-12-06T05:13:31.900Z",
+      "lastSeen": "2026-12-06T05:13:31.900Z",
+      "missedRuns": 0,
+      "linkCheckedAt": "2026-12-06T05:14:05.246Z",
+      "linkState": "ok"
+    },
+    {
+      "id": "ns-events--enchanted-delbrook-family-holiday--2026",
+      "topicId": "ns-events",
+      "title": "The Enchanted Delbrook Family Holiday Event",
+      "status": "confirmed",
+      "start": "2026-12-19",
+      "end": null,
+      "timeUtc": "17:00",
+      "startsAt": "2026-12-19T17:00:00Z",
+      "endsAt": "2026-12-19T21:00:00Z",
+      "startTime": "10:00",
+      "timeZone": "America/Vancouver",
+      "endTime": "14:00",
+      "expectedMonth": "2026-12",
+      "windowLabel": null,
+      "location": "Delbrook Community Recreation Centre",
+      "sourceUrl": "https://www.nvrc.ca/notices-events-blog/whats-new/nvrc-holiday-events-activities-2026",
+      "sourceName": "NVRC",
+      "notes": "Full as of 6 Dec: join the waitlist. Cookies, ornaments and a snowball fight 10 to 12, then a swim at noon.",
+      "sub": "Holiday",
+      "kids": true,
+      "annual": true,
+      "cost": "$5",
+      "setting": "indoor",
+      "related": [
+        {
+          "label": "Registration (full, waitlist only)",
+          "date": null,
+          "when": "Full as of 6 Dec 2026; join the waitlist on the NVRC page",
+          "sourceUrl": "https://www.nvrc.ca/notices-events-blog/whats-new/nvrc-holiday-events-activities-2026",
+          "checked": true
+        }
+      ],
+      "verifiedAt": "2026-12-06T05:13:31.900Z",
+      "firstSeen": "2026-12-06T05:13:31.900Z",
+      "lastSeen": "2026-12-06T05:13:31.900Z",
+      "missedRuns": 0,
+      "linkCheckedAt": "2026-12-06T05:14:05.246Z",
+      "linkState": "ok"
     },
     {
       "id": "tech--ces--2027",
@@ -668,7 +863,7 @@
       "firstSeen": "2026-11-29T02:51:35.940Z",
       "lastSeen": "2026-12-06T04:58:41.285Z",
       "missedRuns": 0,
-      "linkCheckedAt": "2026-12-06T04:59:23.911Z",
+      "linkCheckedAt": "2026-12-06T05:14:05.246Z",
       "linkState": "ok"
     },
     {
@@ -694,7 +889,7 @@
       "firstSeen": "2026-11-28T19:33:14.894Z",
       "lastSeen": "2026-12-06T04:58:41.285Z",
       "missedRuns": 0,
-      "linkCheckedAt": "2026-12-06T04:59:23.911Z",
+      "linkCheckedAt": "2026-12-06T05:14:05.246Z",
       "linkState": "ok"
     },
     {
@@ -717,7 +912,7 @@
       "firstSeen": "2026-11-29T04:06:35.537Z",
       "lastSeen": "2026-12-06T04:58:41.285Z",
       "missedRuns": 0,
-      "linkCheckedAt": "2026-12-06T04:59:23.911Z",
+      "linkCheckedAt": "2026-12-06T05:14:05.246Z",
       "linkState": "ok"
     },
     {
@@ -738,7 +933,7 @@
       "firstSeen": "2026-11-28T15:42:07.434Z",
       "lastSeen": "2026-12-06T04:58:41.285Z",
       "missedRuns": 0,
-      "linkCheckedAt": "2026-12-06T04:59:23.911Z",
+      "linkCheckedAt": "2026-12-06T05:14:05.246Z",
       "linkState": "ok"
     },
     {
@@ -761,7 +956,7 @@
       "firstSeen": "2026-11-28T19:33:14.894Z",
       "lastSeen": "2026-12-06T04:58:41.285Z",
       "missedRuns": 0,
-      "linkCheckedAt": "2026-12-06T04:59:23.911Z",
+      "linkCheckedAt": "2026-12-06T05:14:05.246Z",
       "linkState": "ok"
     },
     {
@@ -786,7 +981,7 @@
       "firstSeen": "2026-11-29T02:51:40.465Z",
       "lastSeen": "2026-12-06T04:58:41.285Z",
       "missedRuns": 0,
-      "linkCheckedAt": "2026-12-06T04:59:23.911Z",
+      "linkCheckedAt": "2026-12-06T05:14:05.246Z",
       "linkState": "ok"
     },
     {
@@ -808,7 +1003,7 @@
       "firstSeen": "2026-11-29T02:51:40.465Z",
       "lastSeen": "2026-12-06T04:58:41.285Z",
       "missedRuns": 0,
-      "linkCheckedAt": "2026-12-06T04:59:23.911Z",
+      "linkCheckedAt": "2026-12-06T05:14:05.246Z",
       "linkState": "ok"
     },
     {
@@ -831,7 +1026,7 @@
       "firstSeen": "2026-11-29T02:51:35.940Z",
       "lastSeen": "2026-12-06T04:58:41.285Z",
       "missedRuns": 0,
-      "linkCheckedAt": "2026-12-06T04:59:23.911Z",
+      "linkCheckedAt": "2026-12-06T05:14:05.246Z",
       "linkState": "ok"
     },
     {
@@ -855,7 +1050,7 @@
       "firstSeen": "2026-11-28T15:52:29.609Z",
       "lastSeen": "2026-12-06T04:58:41.285Z",
       "missedRuns": 0,
-      "linkCheckedAt": "2026-12-06T04:59:23.911Z",
+      "linkCheckedAt": "2026-12-06T05:14:05.246Z",
       "linkState": "ok"
     },
     {
@@ -879,7 +1074,7 @@
       "lastSeen": "2026-12-06T04:58:41.285Z",
       "missedRuns": 0,
       "verifiedAt": "2026-11-29T04:06:35.537Z",
-      "linkCheckedAt": "2026-12-06T04:59:23.911Z",
+      "linkCheckedAt": "2026-12-06T05:14:05.246Z",
       "linkState": "unknown"
     },
     {
@@ -912,7 +1107,7 @@
       "lastSeen": "2026-12-06T04:58:41.285Z",
       "missedRuns": 0,
       "verifiedAt": null,
-      "linkCheckedAt": "2026-12-06T04:59:23.911Z",
+      "linkCheckedAt": "2026-12-06T05:14:05.246Z",
       "linkState": "ok"
     },
     {
@@ -934,7 +1129,7 @@
       "lastSeen": "2026-12-06T04:58:41.285Z",
       "missedRuns": 0,
       "verifiedAt": null,
-      "linkCheckedAt": "2026-12-06T04:59:23.911Z",
+      "linkCheckedAt": "2026-12-06T05:14:05.246Z",
       "linkState": "ok"
     },
     {
@@ -957,7 +1152,7 @@
       "lastSeen": "2026-12-06T04:58:41.285Z",
       "missedRuns": 0,
       "verifiedAt": null,
-      "linkCheckedAt": "2026-12-06T04:59:23.911Z",
+      "linkCheckedAt": "2026-12-06T05:14:05.246Z",
       "linkState": "ok"
     },
     {
@@ -983,7 +1178,7 @@
       "firstSeen": "2026-11-29T04:06:35.537Z",
       "lastSeen": "2026-12-06T04:58:41.285Z",
       "missedRuns": 0,
-      "linkCheckedAt": "2026-12-06T04:59:23.911Z",
+      "linkCheckedAt": "2026-12-06T05:14:05.246Z",
       "linkState": "ok"
     },
     {
@@ -1005,7 +1200,7 @@
       "firstSeen": "2026-11-29T03:22:17.796Z",
       "lastSeen": "2026-12-06T04:58:41.285Z",
       "missedRuns": 0,
-      "linkCheckedAt": "2026-12-06T04:59:23.911Z",
+      "linkCheckedAt": "2026-12-06T05:14:05.246Z",
       "linkState": "ok"
     },
     {
@@ -1037,7 +1232,7 @@
       "lastSeen": "2026-12-06T04:58:41.285Z",
       "missedRuns": 0,
       "verifiedAt": null,
-      "linkCheckedAt": "2026-12-06T04:59:23.911Z",
+      "linkCheckedAt": "2026-12-06T05:14:05.246Z",
       "linkState": "ok"
     },
     {
@@ -1060,7 +1255,7 @@
       "lastSeen": "2026-12-06T04:58:41.285Z",
       "missedRuns": 0,
       "verifiedAt": null,
-      "linkCheckedAt": "2026-12-06T04:59:23.911Z",
+      "linkCheckedAt": "2026-12-06T05:14:05.246Z",
       "linkState": "ok"
     },
     {
@@ -1127,7 +1322,7 @@
       "lastSeen": "2026-12-06T04:58:41.285Z",
       "missedRuns": 0,
       "verifiedAt": null,
-      "linkCheckedAt": "2026-12-06T04:59:23.911Z",
+      "linkCheckedAt": "2026-12-06T05:14:05.246Z",
       "linkState": "ok"
     },
     {
@@ -1150,7 +1345,7 @@
       "firstSeen": "2026-11-29T02:51:35.940Z",
       "lastSeen": "2026-12-06T04:58:41.285Z",
       "missedRuns": 0,
-      "linkCheckedAt": "2026-12-06T04:59:23.911Z",
+      "linkCheckedAt": "2026-12-06T05:14:05.246Z",
       "linkState": "ok"
     },
     {
@@ -1173,7 +1368,7 @@
       "lastSeen": "2026-12-06T04:58:41.285Z",
       "missedRuns": 0,
       "verifiedAt": null,
-      "linkCheckedAt": "2026-12-06T04:59:23.911Z",
+      "linkCheckedAt": "2026-12-06T05:14:05.246Z",
       "linkState": "ok"
     },
     {
@@ -1198,7 +1393,7 @@
       "firstSeen": "2026-11-29T02:51:40.465Z",
       "lastSeen": "2026-12-06T04:58:41.285Z",
       "missedRuns": 0,
-      "linkCheckedAt": "2026-12-06T04:59:23.911Z",
+      "linkCheckedAt": "2026-12-06T05:14:05.246Z",
       "linkState": "ok"
     },
     {
@@ -1221,7 +1416,7 @@
       "firstSeen": "2026-11-29T03:22:17.796Z",
       "lastSeen": "2026-12-06T04:58:41.285Z",
       "missedRuns": 0,
-      "linkCheckedAt": "2026-12-06T04:59:23.911Z",
+      "linkCheckedAt": "2026-12-06T05:14:05.246Z",
       "linkState": "ok"
     },
     {
@@ -1245,7 +1440,7 @@
       "firstSeen": "2026-11-28T15:52:29.609Z",
       "lastSeen": "2026-12-06T04:58:41.285Z",
       "missedRuns": 0,
-      "linkCheckedAt": "2026-12-06T04:59:23.911Z",
+      "linkCheckedAt": "2026-12-06T05:14:05.246Z",
       "linkState": "ok"
     },
     {
@@ -1270,7 +1465,7 @@
       "firstSeen": "2026-11-28T19:33:14.894Z",
       "lastSeen": "2026-12-06T04:58:41.285Z",
       "missedRuns": 0,
-      "linkCheckedAt": "2026-12-06T04:59:23.911Z",
+      "linkCheckedAt": "2026-12-06T05:14:05.246Z",
       "linkState": "ok"
     },
     {
@@ -1294,7 +1489,7 @@
       "firstSeen": "2026-11-28T15:52:29.609Z",
       "lastSeen": "2026-12-06T04:58:41.285Z",
       "missedRuns": 0,
-      "linkCheckedAt": "2026-12-06T04:59:23.911Z",
+      "linkCheckedAt": "2026-12-06T05:14:05.246Z",
       "linkState": "ok"
     },
     {
@@ -1317,7 +1512,7 @@
       "firstSeen": "2026-11-28T16:20:19.417Z",
       "lastSeen": "2026-12-06T04:58:41.285Z",
       "missedRuns": 0,
-      "linkCheckedAt": "2026-12-06T04:59:23.911Z",
+      "linkCheckedAt": "2026-12-06T05:14:05.246Z",
       "linkState": "ok"
     },
     {
@@ -1340,7 +1535,7 @@
       "lastSeen": "2026-12-06T04:58:41.285Z",
       "missedRuns": 0,
       "verifiedAt": null,
-      "linkCheckedAt": "2026-12-06T04:59:23.911Z",
+      "linkCheckedAt": "2026-12-06T05:14:05.246Z",
       "linkState": "ok"
     },
     {
@@ -1362,7 +1557,7 @@
       "firstSeen": "2026-11-29T02:51:40.465Z",
       "lastSeen": "2026-12-06T04:58:41.285Z",
       "missedRuns": 0,
-      "linkCheckedAt": "2026-12-06T04:59:23.911Z",
+      "linkCheckedAt": "2026-12-06T05:14:05.246Z",
       "linkState": "ok"
     },
     {
@@ -1386,7 +1581,7 @@
       "firstSeen": "2026-11-28T15:52:29.609Z",
       "lastSeen": "2026-12-06T04:58:41.285Z",
       "missedRuns": 0,
-      "linkCheckedAt": "2026-12-06T04:59:23.911Z",
+      "linkCheckedAt": "2026-12-06T05:14:05.246Z",
       "linkState": "ok"
     },
     {
@@ -1408,7 +1603,7 @@
       "lastSeen": "2026-12-06T04:58:41.285Z",
       "missedRuns": 0,
       "verifiedAt": null,
-      "linkCheckedAt": "2026-12-06T04:59:23.911Z",
+      "linkCheckedAt": "2026-12-06T05:14:05.246Z",
       "linkState": "ok"
     },
     {
@@ -1434,7 +1629,7 @@
       "firstSeen": "2026-11-29T03:22:17.796Z",
       "lastSeen": "2026-12-06T04:58:41.285Z",
       "missedRuns": 0,
-      "linkCheckedAt": "2026-12-06T04:59:23.911Z",
+      "linkCheckedAt": "2026-12-06T05:14:05.246Z",
       "linkState": "ok"
     },
     {
@@ -1457,7 +1652,7 @@
       "firstSeen": "2026-11-29T02:51:40.465Z",
       "lastSeen": "2026-12-06T04:58:41.285Z",
       "missedRuns": 0,
-      "linkCheckedAt": "2026-12-06T04:59:23.911Z",
+      "linkCheckedAt": "2026-12-06T05:14:05.246Z",
       "linkState": "ok"
     },
     {
@@ -1480,7 +1675,7 @@
       "firstSeen": "2026-11-29T04:06:35.537Z",
       "lastSeen": "2026-12-06T04:58:41.285Z",
       "missedRuns": 0,
-      "linkCheckedAt": "2026-12-06T04:59:23.911Z",
+      "linkCheckedAt": "2026-12-06T05:14:05.246Z",
       "linkState": "ok"
     },
     {
@@ -1504,7 +1699,7 @@
       "lastSeen": "2026-12-06T04:58:41.285Z",
       "missedRuns": 0,
       "verifiedAt": null,
-      "linkCheckedAt": "2026-12-06T04:59:23.911Z",
+      "linkCheckedAt": "2026-12-06T05:14:05.246Z",
       "linkState": "ok"
     },
     {
@@ -1550,7 +1745,7 @@
       "firstSeen": "2026-11-28T15:52:29.609Z",
       "lastSeen": "2026-12-06T04:58:41.285Z",
       "missedRuns": 0,
-      "linkCheckedAt": "2026-12-06T04:59:23.911Z",
+      "linkCheckedAt": "2026-12-06T05:14:05.246Z",
       "linkState": "ok"
     },
     {
@@ -1583,7 +1778,7 @@
       "firstSeen": "2026-11-29T04:06:35.537Z",
       "lastSeen": "2026-12-06T04:58:41.285Z",
       "missedRuns": 0,
-      "linkCheckedAt": "2026-12-06T04:59:23.911Z",
+      "linkCheckedAt": "2026-12-06T05:14:05.246Z",
       "linkState": "ok"
     },
     {
@@ -1615,7 +1810,7 @@
       "firstSeen": "2026-11-29T04:06:35.537Z",
       "lastSeen": "2026-12-06T04:58:41.285Z",
       "missedRuns": 0,
-      "linkCheckedAt": "2026-12-06T04:59:23.911Z",
+      "linkCheckedAt": "2026-12-06T05:14:05.246Z",
       "linkState": "ok"
     },
     {
@@ -1639,7 +1834,7 @@
       "firstSeen": "2026-11-28T15:52:29.609Z",
       "lastSeen": "2026-12-06T04:58:41.285Z",
       "missedRuns": 0,
-      "linkCheckedAt": "2026-12-06T04:59:23.911Z",
+      "linkCheckedAt": "2026-12-06T05:14:05.246Z",
       "linkState": "ok"
     },
     {
@@ -1663,7 +1858,7 @@
       "firstSeen": "2026-11-28T15:52:29.609Z",
       "lastSeen": "2026-12-06T04:58:41.285Z",
       "missedRuns": 0,
-      "linkCheckedAt": "2026-12-06T04:59:23.911Z",
+      "linkCheckedAt": "2026-12-06T05:14:05.246Z",
       "linkState": "ok"
     },
     {
@@ -1684,7 +1879,7 @@
       "firstSeen": "2026-11-28T15:42:07.434Z",
       "lastSeen": "2026-12-06T04:58:41.285Z",
       "missedRuns": 0,
-      "linkCheckedAt": "2026-12-06T04:59:23.911Z",
+      "linkCheckedAt": "2026-12-06T05:14:05.246Z",
       "linkState": "ok"
     },
     {
@@ -1707,7 +1902,7 @@
       "firstSeen": "2026-11-29T03:22:17.796Z",
       "lastSeen": "2026-12-06T04:58:41.285Z",
       "missedRuns": 0,
-      "linkCheckedAt": "2026-12-06T04:59:23.911Z",
+      "linkCheckedAt": "2026-12-06T05:14:05.246Z",
       "linkState": "ok"
     },
     {
@@ -1730,7 +1925,7 @@
       "firstSeen": "2026-11-29T03:22:17.796Z",
       "lastSeen": "2026-12-06T04:58:41.285Z",
       "missedRuns": 0,
-      "linkCheckedAt": "2026-12-06T04:59:23.911Z",
+      "linkCheckedAt": "2026-12-06T05:14:05.246Z",
       "linkState": "ok"
     },
     {
@@ -1753,7 +1948,7 @@
       "firstSeen": "2026-11-29T04:06:35.537Z",
       "lastSeen": "2026-12-06T04:58:41.285Z",
       "missedRuns": 0,
-      "linkCheckedAt": "2026-12-06T04:59:23.911Z",
+      "linkCheckedAt": "2026-12-06T05:14:05.246Z",
       "linkState": "ok"
     },
     {
@@ -1778,7 +1973,7 @@
       "firstSeen": "2026-11-29T02:51:40.465Z",
       "lastSeen": "2026-12-06T04:58:41.285Z",
       "missedRuns": 0,
-      "linkCheckedAt": "2026-12-06T04:59:23.911Z",
+      "linkCheckedAt": "2026-12-06T05:14:05.246Z",
       "linkState": "ok"
     },
     {
@@ -1800,7 +1995,7 @@
       "firstSeen": "2026-11-29T02:51:40.465Z",
       "lastSeen": "2026-12-06T04:58:41.285Z",
       "missedRuns": 0,
-      "linkCheckedAt": "2026-12-06T04:59:23.911Z",
+      "linkCheckedAt": "2026-12-06T05:14:05.246Z",
       "linkState": "ok"
     },
     {
@@ -1823,7 +2018,7 @@
       "lastSeen": "2026-12-06T04:58:41.285Z",
       "missedRuns": 0,
       "verifiedAt": null,
-      "linkCheckedAt": "2026-12-06T04:59:23.911Z",
+      "linkCheckedAt": "2026-12-06T05:14:05.246Z",
       "linkState": "ok"
     },
     {
@@ -1846,7 +2041,7 @@
       "lastSeen": "2026-12-06T04:58:41.285Z",
       "missedRuns": 0,
       "verifiedAt": "2026-11-28T20:20:58.283Z",
-      "linkCheckedAt": "2026-12-06T04:59:23.911Z",
+      "linkCheckedAt": "2026-12-06T05:14:05.246Z",
       "linkState": "ok"
     },
     {
@@ -1867,7 +2062,7 @@
       "firstSeen": "2026-11-28T15:42:07.434Z",
       "lastSeen": "2026-12-06T04:58:41.285Z",
       "missedRuns": 0,
-      "linkCheckedAt": "2026-12-06T04:59:23.911Z",
+      "linkCheckedAt": "2026-12-06T05:14:05.246Z",
       "linkState": "ok"
     },
     {
@@ -1891,7 +2086,7 @@
       "firstSeen": "2026-11-28T15:52:29.609Z",
       "lastSeen": "2026-12-06T04:58:41.285Z",
       "missedRuns": 0,
-      "linkCheckedAt": "2026-12-06T04:59:23.911Z",
+      "linkCheckedAt": "2026-12-06T05:14:05.246Z",
       "linkState": "ok"
     },
     {
@@ -1916,7 +2111,7 @@
       "firstSeen": "2026-11-29T04:06:35.537Z",
       "lastSeen": "2026-12-06T04:58:41.285Z",
       "missedRuns": 0,
-      "linkCheckedAt": "2026-12-06T04:59:23.911Z",
+      "linkCheckedAt": "2026-12-06T05:14:05.246Z",
       "linkState": "ok"
     },
     {
@@ -1939,7 +2134,7 @@
       "firstSeen": "2026-11-28T19:33:14.894Z",
       "lastSeen": "2026-12-06T04:58:41.285Z",
       "missedRuns": 0,
-      "linkCheckedAt": "2026-12-06T04:59:23.911Z",
+      "linkCheckedAt": "2026-12-06T05:14:05.246Z",
       "linkState": "ok"
     },
     {
@@ -1971,7 +2166,7 @@
       "firstSeen": "2026-11-29T04:06:35.537Z",
       "lastSeen": "2026-12-06T04:58:41.285Z",
       "missedRuns": 0,
-      "linkCheckedAt": "2026-12-06T04:59:23.911Z",
+      "linkCheckedAt": "2026-12-06T05:14:05.246Z",
       "linkState": "ok"
     },
     {
@@ -1997,7 +2192,7 @@
       "lastSeen": "2026-12-06T04:58:41.285Z",
       "missedRuns": 0,
       "previousStart": "2027-05-16",
-      "linkCheckedAt": "2026-12-06T04:59:23.911Z",
+      "linkCheckedAt": "2026-12-06T05:14:05.246Z",
       "linkState": "ok"
     },
     {
@@ -2022,7 +2217,7 @@
       "firstSeen": "2026-11-29T04:06:35.537Z",
       "lastSeen": "2026-12-06T04:58:41.285Z",
       "missedRuns": 0,
-      "linkCheckedAt": "2026-12-06T04:59:23.911Z",
+      "linkCheckedAt": "2026-12-06T05:14:05.246Z",
       "linkState": "ok"
     },
     {
@@ -2046,7 +2241,7 @@
       "firstSeen": "2026-11-28T15:52:29.609Z",
       "lastSeen": "2026-12-06T04:58:41.285Z",
       "missedRuns": 0,
-      "linkCheckedAt": "2026-12-06T04:59:23.911Z",
+      "linkCheckedAt": "2026-12-06T05:14:05.246Z",
       "linkState": "ok"
     },
     {
@@ -2069,7 +2264,7 @@
       "firstSeen": "2026-11-29T03:22:17.796Z",
       "lastSeen": "2026-12-06T04:58:41.285Z",
       "missedRuns": 0,
-      "linkCheckedAt": "2026-12-06T04:59:23.911Z",
+      "linkCheckedAt": "2026-12-06T05:14:05.246Z",
       "linkState": "ok"
     },
     {
@@ -2091,7 +2286,7 @@
       "lastSeen": "2026-12-06T04:58:41.285Z",
       "missedRuns": 0,
       "verifiedAt": null,
-      "linkCheckedAt": "2026-12-06T04:59:23.911Z",
+      "linkCheckedAt": "2026-12-06T05:14:05.246Z",
       "linkState": "ok"
     },
     {
@@ -2123,7 +2318,7 @@
       "firstSeen": "2026-11-29T04:06:35.537Z",
       "lastSeen": "2026-12-06T04:58:41.285Z",
       "missedRuns": 0,
-      "linkCheckedAt": "2026-12-06T04:59:23.911Z",
+      "linkCheckedAt": "2026-12-06T05:14:05.246Z",
       "linkState": "ok"
     },
     {
@@ -2146,7 +2341,7 @@
       "lastSeen": "2026-12-06T04:58:41.285Z",
       "missedRuns": 0,
       "verifiedAt": null,
-      "linkCheckedAt": "2026-12-06T04:59:23.911Z",
+      "linkCheckedAt": "2026-12-06T05:14:05.246Z",
       "linkState": "ok"
     },
     {
@@ -2191,7 +2386,7 @@
       "lastSeen": "2026-12-06T04:58:41.285Z",
       "missedRuns": 0,
       "verifiedAt": null,
-      "linkCheckedAt": "2026-12-06T04:59:23.911Z",
+      "linkCheckedAt": "2026-12-06T05:14:05.246Z",
       "linkState": "ok"
     },
     {
@@ -2215,7 +2410,7 @@
       "lastSeen": "2026-12-06T04:58:41.285Z",
       "missedRuns": 0,
       "verifiedAt": null,
-      "linkCheckedAt": "2026-12-06T04:59:23.911Z",
+      "linkCheckedAt": "2026-12-06T05:14:05.246Z",
       "linkState": "ok"
     },
     {
@@ -2260,7 +2455,7 @@
       "firstSeen": "2026-11-29T02:51:35.940Z",
       "lastSeen": "2026-12-06T04:58:41.285Z",
       "missedRuns": 0,
-      "linkCheckedAt": "2026-12-06T04:59:23.911Z",
+      "linkCheckedAt": "2026-12-06T05:14:05.246Z",
       "linkState": "ok"
     },
     {
@@ -2285,7 +2480,7 @@
       "firstSeen": "2026-11-29T02:51:40.465Z",
       "lastSeen": "2026-12-06T04:58:41.285Z",
       "missedRuns": 0,
-      "linkCheckedAt": "2026-12-06T04:59:23.911Z",
+      "linkCheckedAt": "2026-12-06T05:14:05.246Z",
       "linkState": "ok"
     },
     {
@@ -2309,7 +2504,7 @@
       "firstSeen": "2026-11-29T02:51:35.940Z",
       "lastSeen": "2026-12-06T04:58:41.285Z",
       "missedRuns": 0,
-      "linkCheckedAt": "2026-12-06T04:59:23.911Z",
+      "linkCheckedAt": "2026-12-06T05:14:05.246Z",
       "linkState": "ok"
     },
     {
@@ -2333,7 +2528,7 @@
       "firstSeen": "2026-11-28T15:52:29.609Z",
       "lastSeen": "2026-12-06T04:58:41.285Z",
       "missedRuns": 0,
-      "linkCheckedAt": "2026-12-06T04:59:23.911Z",
+      "linkCheckedAt": "2026-12-06T05:14:05.246Z",
       "linkState": "ok"
     },
     {
@@ -2358,7 +2553,7 @@
       "firstSeen": "2026-11-29T04:06:35.537Z",
       "lastSeen": "2026-12-06T04:58:41.285Z",
       "missedRuns": 0,
-      "linkCheckedAt": "2026-12-06T04:59:23.911Z",
+      "linkCheckedAt": "2026-12-06T05:14:05.246Z",
       "linkState": "ok"
     },
     {
@@ -2381,7 +2576,7 @@
       "lastSeen": "2026-12-06T04:58:41.285Z",
       "missedRuns": 0,
       "verifiedAt": null,
-      "linkCheckedAt": "2026-12-06T04:59:23.911Z",
+      "linkCheckedAt": "2026-12-06T05:14:05.246Z",
       "linkState": "ok"
     },
     {
@@ -2405,7 +2600,7 @@
       "firstSeen": "2026-11-28T15:52:29.609Z",
       "lastSeen": "2026-12-06T04:58:41.285Z",
       "missedRuns": 0,
-      "linkCheckedAt": "2026-12-06T04:59:23.911Z",
+      "linkCheckedAt": "2026-12-06T05:14:05.246Z",
       "linkState": "ok"
     },
     {
@@ -2427,7 +2622,7 @@
       "firstSeen": "2026-11-29T02:51:40.465Z",
       "lastSeen": "2026-12-06T04:58:41.285Z",
       "missedRuns": 0,
-      "linkCheckedAt": "2026-12-06T04:59:23.911Z",
+      "linkCheckedAt": "2026-12-06T05:14:05.246Z",
       "linkState": "ok"
     },
     {
@@ -2450,7 +2645,7 @@
       "lastSeen": "2026-12-06T04:58:41.285Z",
       "missedRuns": 0,
       "verifiedAt": null,
-      "linkCheckedAt": "2026-12-06T04:59:23.911Z",
+      "linkCheckedAt": "2026-12-06T05:14:05.246Z",
       "linkState": "ok"
     },
     {
@@ -2474,7 +2669,7 @@
       "firstSeen": "2026-11-29T04:06:35.537Z",
       "lastSeen": "2026-12-06T04:58:41.285Z",
       "missedRuns": 0,
-      "linkCheckedAt": "2026-12-06T04:59:23.911Z",
+      "linkCheckedAt": "2026-12-06T05:14:05.246Z",
       "linkState": "ok"
     },
     {
@@ -2506,7 +2701,7 @@
       "firstSeen": "2026-11-28T16:20:19.417Z",
       "lastSeen": "2026-12-06T04:58:41.285Z",
       "missedRuns": 0,
-      "linkCheckedAt": "2026-12-06T04:59:23.911Z",
+      "linkCheckedAt": "2026-12-06T05:14:05.246Z",
       "linkState": "ok"
     },
     {
@@ -2529,7 +2724,7 @@
       "lastSeen": "2026-12-06T04:58:41.285Z",
       "missedRuns": 0,
       "verifiedAt": null,
-      "linkCheckedAt": "2026-12-06T04:59:23.911Z",
+      "linkCheckedAt": "2026-12-06T05:14:05.246Z",
       "linkState": "ok"
     },
     {
@@ -2552,7 +2747,7 @@
       "lastSeen": "2026-12-06T04:58:41.285Z",
       "missedRuns": 0,
       "verifiedAt": null,
-      "linkCheckedAt": "2026-12-06T04:59:23.911Z",
+      "linkCheckedAt": "2026-12-06T05:14:05.246Z",
       "linkState": "ok"
     },
     {
@@ -2575,7 +2770,7 @@
       "firstSeen": "2026-11-29T04:06:35.537Z",
       "lastSeen": "2026-12-06T04:58:41.285Z",
       "missedRuns": 0,
-      "linkCheckedAt": "2026-12-06T04:59:23.911Z",
+      "linkCheckedAt": "2026-12-06T05:14:05.246Z",
       "linkState": "ok"
     },
     {
@@ -2599,7 +2794,7 @@
       "firstSeen": "2026-11-28T15:52:29.609Z",
       "lastSeen": "2026-12-06T04:58:41.285Z",
       "missedRuns": 0,
-      "linkCheckedAt": "2026-12-06T04:59:23.911Z",
+      "linkCheckedAt": "2026-12-06T05:14:05.246Z",
       "linkState": "ok"
     },
     {
@@ -2621,7 +2816,7 @@
       "firstSeen": "2026-12-06T04:58:41.285Z",
       "lastSeen": "2026-12-06T04:58:41.285Z",
       "missedRuns": 0,
-      "linkCheckedAt": "2026-12-06T04:59:23.911Z",
+      "linkCheckedAt": "2026-12-06T05:14:05.246Z",
       "linkState": "ok"
     },
     {
@@ -2644,7 +2839,7 @@
       "firstSeen": "2026-11-28T16:20:19.417Z",
       "lastSeen": "2026-12-06T04:58:41.285Z",
       "missedRuns": 0,
-      "linkCheckedAt": "2026-12-06T04:59:23.911Z",
+      "linkCheckedAt": "2026-12-06T05:14:05.246Z",
       "linkState": "ok"
     },
     {
@@ -2706,7 +2901,7 @@
       "lastSeen": "2026-12-06T04:58:41.285Z",
       "missedRuns": 0,
       "verifiedAt": null,
-      "linkCheckedAt": "2026-12-06T04:59:23.911Z",
+      "linkCheckedAt": "2026-12-06T05:14:05.246Z",
       "linkState": "ok"
     },
     {
@@ -2733,7 +2928,7 @@
       "lastSeen": "2026-12-06T04:58:41.285Z",
       "missedRuns": 0,
       "verifiedAt": null,
-      "linkCheckedAt": "2026-12-06T04:59:23.911Z",
+      "linkCheckedAt": "2026-12-06T05:14:05.246Z",
       "linkState": "ok"
     },
     {
@@ -2757,7 +2952,7 @@
       "lastSeen": "2026-12-06T04:58:41.285Z",
       "missedRuns": 0,
       "verifiedAt": null,
-      "linkCheckedAt": "2026-12-06T04:59:23.911Z",
+      "linkCheckedAt": "2026-12-06T05:14:05.246Z",
       "linkState": "ok"
     },
     {
@@ -2781,7 +2976,7 @@
       "lastSeen": "2026-12-06T04:58:41.285Z",
       "missedRuns": 0,
       "verifiedAt": null,
-      "linkCheckedAt": "2026-12-06T04:59:23.911Z",
+      "linkCheckedAt": "2026-12-06T05:14:05.246Z",
       "linkState": "ok"
     },
     {
@@ -2809,7 +3004,7 @@
       "lastSeen": "2026-12-06T04:58:41.285Z",
       "missedRuns": 0,
       "verifiedAt": null,
-      "linkCheckedAt": "2026-12-06T04:59:23.911Z",
+      "linkCheckedAt": "2026-12-06T05:14:05.246Z",
       "linkState": "ok"
     },
     {
@@ -2855,7 +3050,7 @@
       "firstSeen": "2026-11-28T15:52:29.609Z",
       "lastSeen": "2026-12-06T04:58:41.285Z",
       "missedRuns": 0,
-      "linkCheckedAt": "2026-12-06T04:59:23.911Z",
+      "linkCheckedAt": "2026-12-06T05:14:05.246Z",
       "linkState": "ok"
     },
     {
@@ -2887,7 +3082,7 @@
       "firstSeen": "2026-11-28T16:20:19.417Z",
       "lastSeen": "2026-12-06T04:58:41.285Z",
       "missedRuns": 0,
-      "linkCheckedAt": "2026-12-06T04:59:23.911Z",
+      "linkCheckedAt": "2026-12-06T05:14:05.246Z",
       "linkState": "ok"
     },
     {
@@ -2911,7 +3106,7 @@
       "firstSeen": "2026-11-29T02:51:35.940Z",
       "lastSeen": "2026-12-06T04:58:41.285Z",
       "missedRuns": 0,
-      "linkCheckedAt": "2026-12-06T04:59:23.911Z",
+      "linkCheckedAt": "2026-12-06T05:14:05.246Z",
       "linkState": "ok"
     },
     {
@@ -2935,7 +3130,7 @@
       "firstSeen": "2026-11-28T15:52:29.609Z",
       "lastSeen": "2026-12-06T04:58:41.285Z",
       "missedRuns": 0,
-      "linkCheckedAt": "2026-12-06T04:59:23.911Z",
+      "linkCheckedAt": "2026-12-06T05:14:05.246Z",
       "linkState": "ok"
     },
     {
@@ -2958,7 +3153,7 @@
       "firstSeen": "2026-11-29T03:22:17.796Z",
       "lastSeen": "2026-12-06T04:58:41.285Z",
       "missedRuns": 0,
-      "linkCheckedAt": "2026-12-06T04:59:23.911Z",
+      "linkCheckedAt": "2026-12-06T05:14:05.246Z",
       "linkState": "ok"
     },
     {
@@ -2981,7 +3176,7 @@
       "firstSeen": "2026-11-29T04:06:35.537Z",
       "lastSeen": "2026-12-06T04:58:41.285Z",
       "missedRuns": 0,
-      "linkCheckedAt": "2026-12-06T04:59:23.911Z",
+      "linkCheckedAt": "2026-12-06T05:14:05.246Z",
       "linkState": "ok"
     },
     {
@@ -3015,7 +3210,7 @@
       "firstSeen": "2026-11-28T19:35:22.474Z",
       "lastSeen": "2026-12-06T04:58:41.285Z",
       "missedRuns": 0,
-      "linkCheckedAt": "2026-12-06T04:59:23.911Z",
+      "linkCheckedAt": "2026-12-06T05:14:05.246Z",
       "linkState": "ok"
     },
     {
@@ -3038,7 +3233,7 @@
       "lastSeen": "2026-12-06T04:58:41.285Z",
       "missedRuns": 0,
       "verifiedAt": null,
-      "linkCheckedAt": "2026-12-06T04:59:23.911Z",
+      "linkCheckedAt": "2026-12-06T05:14:05.246Z",
       "linkState": "ok"
     },
     {
@@ -3063,7 +3258,7 @@
       "firstSeen": "2026-11-29T02:51:40.465Z",
       "lastSeen": "2026-12-06T04:58:41.285Z",
       "missedRuns": 0,
-      "linkCheckedAt": "2026-12-06T04:59:23.911Z",
+      "linkCheckedAt": "2026-12-06T05:14:05.246Z",
       "linkState": "ok"
     },
     {
@@ -3086,7 +3281,7 @@
       "lastSeen": "2026-12-06T04:58:41.285Z",
       "missedRuns": 0,
       "verifiedAt": null,
-      "linkCheckedAt": "2026-12-06T04:59:23.911Z",
+      "linkCheckedAt": "2026-12-06T05:14:05.246Z",
       "linkState": "ok"
     },
     {
@@ -3110,7 +3305,7 @@
       "firstSeen": "2026-11-28T15:52:29.609Z",
       "lastSeen": "2026-12-06T04:58:41.285Z",
       "missedRuns": 0,
-      "linkCheckedAt": "2026-12-06T04:59:23.911Z",
+      "linkCheckedAt": "2026-12-06T05:14:05.246Z",
       "linkState": "ok"
     },
     {
@@ -3133,7 +3328,7 @@
       "firstSeen": "2026-11-29T03:22:17.796Z",
       "lastSeen": "2026-12-06T04:58:41.285Z",
       "missedRuns": 0,
-      "linkCheckedAt": "2026-12-06T04:59:23.911Z",
+      "linkCheckedAt": "2026-12-06T05:14:05.246Z",
       "linkState": "ok"
     },
     {
@@ -3157,7 +3352,7 @@
       "firstSeen": "2026-11-29T03:22:17.796Z",
       "lastSeen": "2026-12-06T04:58:41.285Z",
       "missedRuns": 0,
-      "linkCheckedAt": "2026-12-06T04:59:23.911Z",
+      "linkCheckedAt": "2026-12-06T05:14:05.246Z",
       "linkState": "ok"
     },
     {
@@ -3180,7 +3375,7 @@
       "lastSeen": "2026-12-06T04:58:41.285Z",
       "missedRuns": 0,
       "previousStart": "2027-07-28",
-      "linkCheckedAt": "2026-12-06T04:59:23.911Z",
+      "linkCheckedAt": "2026-12-06T05:14:05.246Z",
       "linkState": "ok"
     },
     {
@@ -3202,7 +3397,7 @@
       "firstSeen": "2026-11-29T02:51:40.465Z",
       "lastSeen": "2026-12-06T04:58:41.285Z",
       "missedRuns": 0,
-      "linkCheckedAt": "2026-12-06T04:59:23.911Z",
+      "linkCheckedAt": "2026-12-06T05:14:05.246Z",
       "linkState": "ok"
     },
     {
@@ -3225,7 +3420,7 @@
       "firstSeen": "2026-11-29T04:06:35.537Z",
       "lastSeen": "2026-12-06T04:58:41.285Z",
       "missedRuns": 0,
-      "linkCheckedAt": "2026-12-06T04:59:23.911Z",
+      "linkCheckedAt": "2026-12-06T05:14:05.246Z",
       "linkState": "ok"
     },
     {
@@ -3248,7 +3443,7 @@
       "lastSeen": "2026-12-06T04:58:41.285Z",
       "missedRuns": 0,
       "verifiedAt": null,
-      "linkCheckedAt": "2026-12-06T04:59:23.911Z",
+      "linkCheckedAt": "2026-12-06T05:14:05.246Z",
       "linkState": "ok"
     },
     {
@@ -3297,7 +3492,7 @@
       "lastSeen": "2026-12-06T04:58:41.285Z",
       "missedRuns": 0,
       "verifiedAt": null,
-      "linkCheckedAt": "2026-12-06T04:59:23.911Z",
+      "linkCheckedAt": "2026-12-06T05:14:05.246Z",
       "linkState": "ok"
     },
     {
@@ -3390,7 +3585,7 @@
       "firstSeen": "2026-11-28T15:52:29.609Z",
       "lastSeen": "2026-12-06T04:58:41.285Z",
       "missedRuns": 0,
-      "linkCheckedAt": "2026-12-06T04:59:23.911Z",
+      "linkCheckedAt": "2026-12-06T05:14:05.246Z",
       "linkState": "ok"
     },
     {
@@ -3415,7 +3610,7 @@
       "firstSeen": "2026-11-28T15:42:07.434Z",
       "lastSeen": "2026-12-06T04:58:41.285Z",
       "missedRuns": 0,
-      "linkCheckedAt": "2026-12-06T04:59:23.911Z",
+      "linkCheckedAt": "2026-12-06T05:14:05.246Z",
       "linkState": "ok"
     },
     {
@@ -3438,7 +3633,7 @@
       "firstSeen": "2026-11-29T04:06:35.537Z",
       "lastSeen": "2026-12-06T04:58:41.285Z",
       "missedRuns": 0,
-      "linkCheckedAt": "2026-12-06T04:59:23.911Z",
+      "linkCheckedAt": "2026-12-06T05:14:05.246Z",
       "linkState": "ok"
     },
     {
@@ -3461,7 +3656,7 @@
       "firstSeen": "2026-11-29T03:22:17.796Z",
       "lastSeen": "2026-12-06T04:58:41.285Z",
       "missedRuns": 0,
-      "linkCheckedAt": "2026-12-06T04:59:23.911Z",
+      "linkCheckedAt": "2026-12-06T05:14:05.246Z",
       "linkState": "ok"
     },
     {
@@ -3484,7 +3679,7 @@
       "lastSeen": "2026-12-06T04:58:41.285Z",
       "missedRuns": 0,
       "verifiedAt": null,
-      "linkCheckedAt": "2026-12-06T04:59:23.911Z",
+      "linkCheckedAt": "2026-12-06T05:14:05.246Z",
       "linkState": "ok"
     },
     {
@@ -3531,7 +3726,7 @@
       "lastSeen": "2026-12-06T04:58:41.285Z",
       "missedRuns": 0,
       "verifiedAt": null,
-      "linkCheckedAt": "2026-12-06T04:59:23.911Z",
+      "linkCheckedAt": "2026-12-06T05:14:05.246Z",
       "linkState": "ok"
     },
     {
@@ -3579,7 +3774,7 @@
       "firstSeen": "2026-11-28T15:52:29.609Z",
       "lastSeen": "2026-12-06T04:58:41.285Z",
       "missedRuns": 0,
-      "linkCheckedAt": "2026-12-06T04:59:23.911Z",
+      "linkCheckedAt": "2026-12-06T05:14:05.246Z",
       "linkState": "ok"
     },
     {
@@ -3604,7 +3799,7 @@
       "firstSeen": "2026-11-29T02:51:40.465Z",
       "lastSeen": "2026-12-06T04:58:41.285Z",
       "missedRuns": 0,
-      "linkCheckedAt": "2026-12-06T04:59:23.911Z",
+      "linkCheckedAt": "2026-12-06T05:14:05.246Z",
       "linkState": "ok"
     },
     {
@@ -3628,7 +3823,7 @@
       "firstSeen": "2026-11-28T15:52:29.609Z",
       "lastSeen": "2026-12-06T04:58:41.285Z",
       "missedRuns": 0,
-      "linkCheckedAt": "2026-12-06T04:59:23.911Z",
+      "linkCheckedAt": "2026-12-06T05:14:05.246Z",
       "linkState": "ok"
     },
     {
@@ -3652,7 +3847,7 @@
       "lastSeen": "2026-12-06T04:58:41.285Z",
       "missedRuns": 0,
       "verifiedAt": null,
-      "linkCheckedAt": "2026-12-06T04:59:23.911Z",
+      "linkCheckedAt": "2026-12-06T05:14:05.246Z",
       "linkState": "ok"
     },
     {
@@ -3676,7 +3871,7 @@
       "firstSeen": "2026-11-28T15:52:29.609Z",
       "lastSeen": "2026-12-06T04:58:41.285Z",
       "missedRuns": 0,
-      "linkCheckedAt": "2026-12-06T04:59:23.911Z",
+      "linkCheckedAt": "2026-12-06T05:14:05.246Z",
       "linkState": "ok"
     },
     {
@@ -3698,7 +3893,7 @@
       "firstSeen": "2026-11-29T02:51:40.465Z",
       "lastSeen": "2026-12-06T04:58:41.285Z",
       "missedRuns": 0,
-      "linkCheckedAt": "2026-12-06T04:59:23.911Z",
+      "linkCheckedAt": "2026-12-06T05:14:05.246Z",
       "linkState": "ok"
     },
     {
@@ -3721,7 +3916,7 @@
       "lastSeen": "2026-12-06T04:58:41.285Z",
       "missedRuns": 0,
       "verifiedAt": null,
-      "linkCheckedAt": "2026-12-06T04:59:23.911Z",
+      "linkCheckedAt": "2026-12-06T05:14:05.246Z",
       "linkState": "ok"
     },
     {
@@ -3744,7 +3939,7 @@
       "firstSeen": "2026-11-29T03:22:17.796Z",
       "lastSeen": "2026-12-06T04:58:41.285Z",
       "missedRuns": 0,
-      "linkCheckedAt": "2026-12-06T04:59:23.911Z",
+      "linkCheckedAt": "2026-12-06T05:14:05.246Z",
       "linkState": "ok"
     },
     {
@@ -3783,7 +3978,7 @@
       "firstSeen": "2026-11-28T16:20:19.417Z",
       "lastSeen": "2026-12-06T04:58:41.285Z",
       "missedRuns": 0,
-      "linkCheckedAt": "2026-12-06T04:59:23.911Z",
+      "linkCheckedAt": "2026-12-06T05:14:05.246Z",
       "linkState": "ok"
     },
     {
@@ -3807,7 +4002,7 @@
       "firstSeen": "2026-11-28T15:52:29.609Z",
       "lastSeen": "2026-12-06T04:58:41.285Z",
       "missedRuns": 0,
-      "linkCheckedAt": "2026-12-06T04:59:23.911Z",
+      "linkCheckedAt": "2026-12-06T05:14:05.246Z",
       "linkState": "ok"
     },
     {
@@ -3830,7 +4025,7 @@
       "firstSeen": "2026-11-29T03:22:17.796Z",
       "lastSeen": "2026-12-06T04:58:41.285Z",
       "missedRuns": 0,
-      "linkCheckedAt": "2026-12-06T04:59:23.911Z",
+      "linkCheckedAt": "2026-12-06T05:14:05.246Z",
       "linkState": "ok"
     },
     {
@@ -3941,7 +4136,7 @@
       "lastSeen": "2026-12-06T04:58:41.285Z",
       "missedRuns": 0,
       "verifiedAt": null,
-      "linkCheckedAt": "2026-12-06T04:59:23.911Z",
+      "linkCheckedAt": "2026-12-06T05:14:05.246Z",
       "linkState": "ok"
     },
     {
@@ -3987,7 +4182,7 @@
       "firstSeen": "2026-11-28T15:52:29.609Z",
       "lastSeen": "2026-12-06T04:58:41.285Z",
       "missedRuns": 0,
-      "linkCheckedAt": "2026-12-06T04:59:23.911Z",
+      "linkCheckedAt": "2026-12-06T05:14:05.246Z",
       "linkState": "ok"
     },
     {
@@ -4011,7 +4206,7 @@
       "firstSeen": "2026-11-29T04:06:35.537Z",
       "lastSeen": "2026-12-06T04:58:41.285Z",
       "missedRuns": 0,
-      "linkCheckedAt": "2026-12-06T04:59:23.911Z",
+      "linkCheckedAt": "2026-12-06T05:14:05.246Z",
       "linkState": "ok"
     },
     {
@@ -4034,7 +4229,7 @@
       "firstSeen": "2026-11-29T03:22:17.796Z",
       "lastSeen": "2026-12-06T04:58:41.285Z",
       "missedRuns": 0,
-      "linkCheckedAt": "2026-12-06T04:59:23.911Z",
+      "linkCheckedAt": "2026-12-06T05:14:05.246Z",
       "linkState": "ok"
     },
     {
@@ -4058,7 +4253,7 @@
       "firstSeen": "2026-11-28T15:52:29.609Z",
       "lastSeen": "2026-12-06T04:58:41.285Z",
       "missedRuns": 0,
-      "linkCheckedAt": "2026-12-06T04:59:23.911Z",
+      "linkCheckedAt": "2026-12-06T05:14:05.246Z",
       "linkState": "ok"
     },
     {
@@ -4082,7 +4277,7 @@
       "firstSeen": "2026-11-28T15:52:29.609Z",
       "lastSeen": "2026-12-06T04:58:41.285Z",
       "missedRuns": 0,
-      "linkCheckedAt": "2026-12-06T04:59:23.911Z",
+      "linkCheckedAt": "2026-12-06T05:14:05.246Z",
       "linkState": "ok"
     },
     {
@@ -4125,7 +4320,7 @@
       "firstSeen": "2026-11-28T15:52:29.609Z",
       "lastSeen": "2026-12-06T04:58:41.285Z",
       "missedRuns": 0,
-      "linkCheckedAt": "2026-12-06T04:59:23.911Z",
+      "linkCheckedAt": "2026-12-06T05:14:05.246Z",
       "linkState": "ok"
     },
     {
@@ -4150,7 +4345,7 @@
       "firstSeen": "2026-11-29T02:51:40.465Z",
       "lastSeen": "2026-12-06T04:58:41.285Z",
       "missedRuns": 0,
-      "linkCheckedAt": "2026-12-06T04:59:23.911Z",
+      "linkCheckedAt": "2026-12-06T05:14:05.246Z",
       "linkState": "ok"
     },
     {
@@ -4174,7 +4369,7 @@
       "firstSeen": "2026-11-28T15:52:29.609Z",
       "lastSeen": "2026-12-06T04:58:41.285Z",
       "missedRuns": 0,
-      "linkCheckedAt": "2026-12-06T04:59:23.911Z",
+      "linkCheckedAt": "2026-12-06T05:14:05.246Z",
       "linkState": "ok"
     },
     {
@@ -4197,7 +4392,7 @@
       "lastSeen": "2026-12-06T04:58:41.285Z",
       "missedRuns": 0,
       "verifiedAt": null,
-      "linkCheckedAt": "2026-12-06T04:59:23.911Z",
+      "linkCheckedAt": "2026-12-06T05:14:05.246Z",
       "linkState": "ok"
     },
     {
@@ -4243,7 +4438,7 @@
       "lastSeen": "2026-12-06T04:58:41.285Z",
       "missedRuns": 0,
       "verifiedAt": null,
-      "linkCheckedAt": "2026-12-06T04:59:23.911Z",
+      "linkCheckedAt": "2026-12-06T05:14:05.246Z",
       "linkState": "ok"
     },
     {
@@ -4267,7 +4462,7 @@
       "lastSeen": "2026-12-06T04:58:41.285Z",
       "missedRuns": 0,
       "verifiedAt": null,
-      "linkCheckedAt": "2026-12-06T04:59:23.911Z",
+      "linkCheckedAt": "2026-12-06T05:14:05.246Z",
       "linkState": "ok"
     },
     {
@@ -4291,7 +4486,7 @@
       "lastSeen": "2026-12-06T04:58:41.285Z",
       "missedRuns": 0,
       "verifiedAt": null,
-      "linkCheckedAt": "2026-12-06T04:59:23.911Z",
+      "linkCheckedAt": "2026-12-06T05:14:05.246Z",
       "linkState": "ok"
     },
     {
@@ -4314,7 +4509,7 @@
       "lastSeen": "2026-12-06T04:58:41.285Z",
       "missedRuns": 0,
       "verifiedAt": null,
-      "linkCheckedAt": "2026-12-06T04:59:23.911Z",
+      "linkCheckedAt": "2026-12-06T05:14:05.246Z",
       "linkState": "ok"
     },
     {
@@ -4338,7 +4533,7 @@
       "firstSeen": "2026-11-28T15:52:29.609Z",
       "lastSeen": "2026-12-06T04:58:41.285Z",
       "missedRuns": 0,
-      "linkCheckedAt": "2026-12-06T04:59:23.911Z",
+      "linkCheckedAt": "2026-12-06T05:14:05.246Z",
       "linkState": "ok"
     },
     {
@@ -4362,7 +4557,7 @@
       "lastSeen": "2026-12-06T04:58:41.285Z",
       "missedRuns": 0,
       "verifiedAt": null,
-      "linkCheckedAt": "2026-12-06T04:59:23.911Z",
+      "linkCheckedAt": "2026-12-06T05:14:05.246Z",
       "linkState": "ok"
     },
     {
@@ -4384,7 +4579,7 @@
       "firstSeen": "2026-11-29T02:51:40.465Z",
       "lastSeen": "2026-12-06T04:58:41.285Z",
       "missedRuns": 0,
-      "linkCheckedAt": "2026-12-06T04:59:23.911Z",
+      "linkCheckedAt": "2026-12-06T05:14:05.246Z",
       "linkState": "ok"
     },
     {
@@ -4408,7 +4603,7 @@
       "firstSeen": "2026-11-28T15:52:29.609Z",
       "lastSeen": "2026-12-06T04:58:41.285Z",
       "missedRuns": 0,
-      "linkCheckedAt": "2026-12-06T04:59:23.911Z",
+      "linkCheckedAt": "2026-12-06T05:14:05.246Z",
       "linkState": "ok"
     },
     {
@@ -4498,7 +4693,7 @@
       "lastSeen": "2026-12-06T04:58:41.285Z",
       "missedRuns": 0,
       "verifiedAt": null,
-      "linkCheckedAt": "2026-12-06T04:59:23.911Z",
+      "linkCheckedAt": "2026-12-06T05:14:05.246Z",
       "linkState": "ok"
     },
     {
@@ -4522,7 +4717,7 @@
       "lastSeen": "2026-12-06T04:58:41.285Z",
       "missedRuns": 0,
       "verifiedAt": null,
-      "linkCheckedAt": "2026-12-06T04:59:23.911Z",
+      "linkCheckedAt": "2026-12-06T05:14:05.246Z",
       "linkState": "ok"
     },
     {
@@ -4544,7 +4739,7 @@
       "lastSeen": "2026-12-06T04:58:41.285Z",
       "missedRuns": 0,
       "verifiedAt": null,
-      "linkCheckedAt": "2026-12-06T04:59:23.911Z",
+      "linkCheckedAt": "2026-12-06T05:14:05.246Z",
       "linkState": "ok"
     },
     {
@@ -4568,9 +4763,9 @@
       "firstSeen": "2026-12-06T04:58:41.285Z",
       "lastSeen": "2026-12-06T04:58:41.285Z",
       "missedRuns": 0,
-      "linkCheckedAt": "2026-12-06T04:59:23.911Z",
+      "linkCheckedAt": "2026-12-06T05:14:05.246Z",
       "linkState": "ok"
     }
   ],
-  "linksCheckedAt": "2026-12-06T04:59:23.911Z"
+  "linksCheckedAt": "2026-12-06T05:14:05.246Z"
 }
