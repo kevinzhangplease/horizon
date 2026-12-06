@@ -4,7 +4,7 @@
 import { isISODate, isISOMonth, daysBetween, isValidZone, zonedToUtcMs } from '../../lib/dates.mjs';
 
 export const STATUSES = ['confirmed', 'tentative', 'tbd'];
-const MAX_EVENT_DAYS = 60; // e.g. Olympics ~17 days; anything longer is suspicious
+const MAX_EVENT_DAYS = 140; // long seasonal runs (a 4-month lights walk) are real; anything longer is suspicious
 const STOPWORDS = new Set([
   'the', 'of', 'and', 'a', 'an', 'in', 'at', 'for', 'to', 'on',
   'formula', '1', 'f1', 'grand', 'prix', 'gp', 'bwf', 'event', 'edition', 'annual',
