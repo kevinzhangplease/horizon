@@ -35,6 +35,7 @@ const state = {
   calMonth: today.slice(0, 7),
   calDay: null,
   weekStart: null,
+  topicOrder: store.get('topicOrder', []), // category priority: set by dragging the category buttons
   news: [],
   newsAt: null,
   hoverDay: null,
@@ -139,7 +140,12 @@ async function loadData() {
   for (const id of [...state.selected]) if (!state.topics.some((tp) => tp.id === id)) state.selected.delete(id);
 }
 
-const enabledTopics = () => state.topics.filter((t) => t.enabled !== false);
+/** Position of a category in the user's priority order (categories not placed yet follow in their usual order). */
+const topicRank = (id) => {
+  const i = state.topicOrder.indexOf(id);
+  return i >= 0 ? i : 1000 + state.topics.findIndex((t) => t.id === id);
+};
+const enabledTopics = () => state.topics.filter((t) => t.enabled !== false).sort((a, b) => topicRank(a.id) - topicRank(b.id));
 
 function filtered({ ignoreTopicFilter = false } = {}) {
   const enabled = new Set(enabledTopics().map((t) => t.id));
@@ -159,7 +165,9 @@ function filtered({ ignoreTopicFilter = false } = {}) {
 }
 
 const sortKey = (e) => e.start || (e.expectedMonth ? `${e.expectedMonth}-32` : '9999-99-99');
-const byDate = (a, b) => sortKey(a).localeCompare(sortKey(b)) || a.title.localeCompare(b.title);
+const byDate = (a, b) => sortKey(a).localeCompare(sortKey(b)) || topicRank(a.topicId) - topicRank(b.topicId) || a.title.localeCompare(b.title);
+/** Events on one particular day: category priority first (the order of the category buttons), then the usual order. */
+const byDay = (a, b) => topicRank(a.topicId) - topicRank(b.topicId) || byDate(a, b);
 const monthOf = (e) => (e.start ? e.start.slice(0, 7) : e.expectedMonth || 'later');
 
 // ---------------------------------------------------------------- trust helpers
@@ -342,7 +350,7 @@ function renderChips() {
     '<div class="chips-scroll">',
     ...enabledTopics().map((t) => {
       const f = freshness(t);
-      const tip = f.at ? `Checked ${ago(f.at)}${f.stale ? ' — overdue for a re-check' : ''}` : (t.manual ? 'Your own dates' : 'Not researched yet');
+      const tip = `${f.at ? `Checked ${ago(f.at)}${f.stale ? ' — overdue for a re-check' : ''}` : (t.manual ? 'Your own dates' : 'Not researched yet')}. Drag to reorder: the order is the priority within a day.`;
       return `<button class="chip${f.stale ? ' stale' : ''}" data-topic="${esc(t.id)}" aria-pressed="${state.selected.has(t.id)}" title="${esc(tip)}">
       ${ticon(t)}${esc(t.name)} <span class="count">${count(t.id)}</span></button>`;
     }),
@@ -672,7 +680,7 @@ function renderWeekStacked(list) {
   let total = 0;
   const cols = Array.from({ length: 7 }, (_, i) => {
     const d = addDays(first, i);
-    const evs = eventsOnDay(list, d).sort(byDate).sort((a, b) => (b.kind === 'deadline') - (a.kind === 'deadline'));
+    const evs = eventsOnDay(list, d).sort(byDay).sort((a, b) => (b.kind === 'deadline') - (a.kind === 'deadline'));
     total += evs.length;
     const lay = layerOn(d);
     const lk = lay.find((x) => x.kind !== 'note')?.kind;
@@ -713,7 +721,7 @@ const weekLabelHtml = (ws) => `${esc(weekTitle(ws))}${ws === weekStartOf(today) 
 function weekPageHtml(list, ws) {
   const cols = Array.from({ length: 7 }, (_, i) => {
     const d = addDays(ws, i);
-    const evs = eventsOnDay(list, d).sort(byDate).sort((a, b) => (b.kind === 'deadline') - (a.kind === 'deadline'));
+    const evs = eventsOnDay(list, d).sort(byDay).sort((a, b) => (b.kind === 'deadline') - (a.kind === 'deadline'));
     const lay = layerOn(d);
     const lk = lay.find((x) => x.kind !== 'note')?.kind;
     const cls = ['wk-col', d === today ? 'today' : '', d < today ? 'past' : '', d === state.calDay ? 'selected' : '', lk ? `wk-lay-${lk}` : ''].join(' ');
@@ -846,7 +854,7 @@ function monthPage(list, ym) {
   for (let i = 0; i < weeks * 7; i++) {
     const d = addDays(addDays(first, -startDow), i);
     if (d.slice(0, 7) !== ym) { cells += '<div class="cal-cell out" aria-hidden="true"></div>'; continue; }
-    const evs = eventsOnDay(list, d).sort(byDate).sort((a, b) => (b.kind === 'deadline') - (a.kind === 'deadline')); // deadlines first: they need action, so they must not hide under "+N more"
+    const evs = eventsOnDay(list, d).sort(byDay).sort((a, b) => (b.kind === 'deadline') - (a.kind === 'deadline')); // deadlines first: they need action, so they must not hide under "+N more"
     const lay = layerOn(d);
     const lk = lay.find((x) => x.kind !== 'note')?.kind;
     const cls = ['cal-cell', d === today ? 'today' : '', d < today ? 'past' : '', d === state.calDay ? 'selected' : '', lk ? `lay-${lk}` : ''].join(' ');
@@ -1258,7 +1266,7 @@ function printMonth(ym) {
     if (d.slice(0, 7) !== ym) { cells += '<div class="ps-cell ps-out"></div>'; continue; }
     const lay = layerOn(d);
     const lk = lay.find((x) => x.kind !== 'note')?.kind;
-    const evs = eventsOnDay(list, d).sort(byDate);
+    const evs = eventsOnDay(list, d).sort(byDay);
     const items = evs.slice(0, 5).map((e) => {
       const t = e.start === d ? localTime(e) : null;
       const mark = rsvpOf(e) === 'going' ? '✓ ' : rsvpOf(e) === 'maybe' ? '? ' : '';
@@ -1318,7 +1326,7 @@ function openSkills() {
 
 // ---------------------------------------------------------------- day details
 function dayCardHtml(d, mode = 'pop', pinned = false) {
-  const evs = eventsOnDay(withDeadlines(filtered()), d).sort(byDate);
+  const evs = eventsOnDay(withDeadlines(filtered()), d).sort(byDay);
   const pane = mode === 'pane';
   if (!evs.length && !pane) return null;
   const colors = [...new Set(evs.map((e) => topicOf(e).color))];
@@ -1370,6 +1378,88 @@ function announceDay() {
   if (sr) sr.textContent = d ? `${fmt(d, { weekday: 'long', month: 'long', day: 'numeric' })} pinned: ${n} event${n === 1 ? '' : 's'}.` : 'Day released.';
 }
 
+
+// ---------------------------------------------------------------- reorder categories
+// Drag a category button to a new place. Mouse: drag straight away. Touch: press and hold briefly, then drag.
+// Keyboard: focus a category and press Alt + Left or Alt + Right.
+function saveTopicOrder(visibleIds) {
+  const rest = state.topics.map((t) => t.id).filter((id) => !visibleIds.includes(id)); // hidden categories keep their place after the shown ones
+  state.topicOrder = [...visibleIds, ...rest];
+  store.set('topicOrder', state.topicOrder);
+}
+(function initChipDrag() {
+  const host = $('#chips');
+  if (!host) return;
+  let drag = null;
+  let swallowClick = false;
+  const chipsOnly = () => [...host.querySelectorAll('.chip[data-topic]')].filter((c) => c.dataset.topic);
+  const begin = () => {
+    if (!drag || drag.active) return;
+    drag.active = true;
+    drag.chip.classList.add('dragging');
+    host.classList.add('reordering');
+    try { host.setPointerCapture(drag.pid); } catch { /* the pointer is already gone */ }
+    if (navigator.vibrate) try { navigator.vibrate(12); } catch { /* not supported */ }
+  };
+  const finish = (commit) => {
+    if (!drag) return;
+    clearTimeout(drag.timer);
+    const was = drag.active;
+    if (was) {
+      drag.chip.classList.remove('dragging');
+      host.classList.remove('reordering');
+      try { host.releasePointerCapture(drag.pid); } catch { /* ignore */ }
+      if (commit) { saveTopicOrder(chipsOnly().map((c) => c.dataset.topic)); swallowClick = true; setTimeout(() => { swallowClick = false; }, 350); }
+    }
+    drag = null;
+    if (was) render();
+  };
+  host.addEventListener('pointerdown', (ev) => {
+    const chip = ev.target.closest('.chip[data-topic]');
+    if (!chip || !chip.dataset.topic || (ev.pointerType === 'mouse' && ev.button !== 0)) return;
+    drag = { chip, pid: ev.pointerId, x0: ev.clientX, y0: ev.clientY, active: false, touch: ev.pointerType !== 'mouse', timer: null };
+    if (drag.touch) drag.timer = setTimeout(begin, 380);
+  });
+  host.addEventListener('pointermove', (ev) => {
+    if (!drag || ev.pointerId !== drag.pid) return;
+    if (!drag.active) {
+      const moved = Math.hypot(ev.clientX - drag.x0, ev.clientY - drag.y0);
+      if (drag.touch) { if (moved > 8) { clearTimeout(drag.timer); drag = null; } return; } // the person is scrolling, not dragging
+      if (moved > 5) begin(); else return;
+    }
+    const over = document.elementFromPoint(ev.clientX, ev.clientY)?.closest?.('.chip[data-topic]');
+    if (over && over !== drag.chip && over.dataset.topic) {
+      const r = over.getBoundingClientRect();
+      const before = ev.clientY < r.top || (ev.clientY <= r.bottom && ev.clientX < r.left + r.width / 2);
+      over.parentNode.insertBefore(drag.chip, before ? over : over.nextSibling);
+    }
+    const strip = host.querySelector('.chips-scroll');
+    if (strip && strip.scrollWidth > strip.clientWidth) { // phone: keep the strip moving while the chip is near its edge
+      const sr = strip.getBoundingClientRect();
+      if (ev.clientX > sr.right - 36) strip.scrollLeft += 12; else if (ev.clientX < sr.left + 36) strip.scrollLeft -= 12;
+    }
+  });
+  host.addEventListener('pointerup', (ev) => { if (drag && ev.pointerId === drag.pid) finish(true); });
+  host.addEventListener('pointercancel', () => finish(false));
+  host.addEventListener('touchmove', (ev) => { if (drag?.active) ev.preventDefault(); }, { passive: false });
+  host.addEventListener('contextmenu', (ev) => { if (drag?.touch) ev.preventDefault(); }); // no menu after a long press
+  host.addEventListener('dragstart', (ev) => ev.preventDefault());
+  host.addEventListener('click', (ev) => { if (swallowClick) { ev.stopPropagation(); ev.preventDefault(); } }, true); // a drop is not a click
+  host.addEventListener('keydown', (ev) => {
+    const chip = ev.target.closest?.('.chip[data-topic]');
+    if (!chip || !chip.dataset.topic || !ev.altKey || !['ArrowLeft', 'ArrowRight'].includes(ev.key)) return;
+    ev.preventDefault();
+    const ids = chipsOnly().map((c) => c.dataset.topic);
+    const i = ids.indexOf(chip.dataset.topic);
+    const j = i + (ev.key === 'ArrowLeft' ? -1 : 1);
+    if (j < 0 || j >= ids.length) return;
+    [ids[i], ids[j]] = [ids[j], ids[i]];
+    saveTopicOrder(ids);
+    render();
+    host.querySelector(`.chip[data-topic="${chip.dataset.topic}"]`)?.focus();
+  });
+})();
+
 document.addEventListener('click', async (ev) => {
   if (!optsPanel.hidden && !ev.target.closest('#optionsPanel') && !ev.target.closest('#optionsBtn')) { closeOptions(); return; } // an outside click only closes the panel
   const el = ev.target.closest('button, [data-event], [data-day], a, tr[data-event]');
@@ -1379,6 +1469,7 @@ document.addEventListener('click', async (ev) => {
   if (el.dataset.prefReset !== undefined) { prefs = { ...PREF_DEFAULTS }; savePrefs(); renderOptions(); return render(); }
 
   if (el.dataset.openGuide !== undefined) { closeOptions(); return el.dataset.openGuide === 'skills' ? openSkills() : openCategories(); }
+  if (el.dataset.resetOrder !== undefined) { state.topicOrder = []; store.set('topicOrder', []); closeOptions(); return render(); }
   if (el.dataset.view) return setView(el.dataset.view);
   if (el.dataset.week !== undefined) {
     const base = weekStartOf(today);
@@ -1563,6 +1654,8 @@ function renderOptions() {
       <div class="switch-row"><span>Reduce animations</span><input type="checkbox" class="toggle" data-pref-toggle="reduceMotion" aria-label="Reduce animations" ${prefs.reduceMotion ? 'checked' : ''}></div>
     </div>
     <div class="opt opt-pair"><button type="button" class="btn" data-open-guide="categories">Categories</button><button type="button" class="btn" data-open-guide="skills">Skills</button></div>
+    <div class="opt"><span class="opt-label">Category order</span><button type="button" class="btn btn-sm" data-reset-order>Reset order</button></div>
+    <p class="muted opt-note">Drag the category buttons to put your priorities first. Events on the same day are listed in that order.</p>
     <div class="opt"><button type="button" class="btn btn-sm reset" data-pref-reset>Reset to defaults</button></div>`;
 }
 

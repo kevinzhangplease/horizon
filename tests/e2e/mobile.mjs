@@ -54,7 +54,8 @@ await p.evaluate(() => { document.querySelector('.chips-scroll').scrollLeft = 0;
 await p.tap('[data-view="calendar"]');
 await p.waitForTimeout(350);
 check('month grid is compact', (await p.$eval('#calScroller', (e) => e.clientHeight)) < 420);
-await p.tap('.cal-cell[data-day="2026-11-29"]');
+const todayVan = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Vancouver' }).format(new Date()); // a day that always has events (Christmas market runs to 24 Dec); the site's "today" is Vancouver time
+await p.tap(`.cal-cell[data-day="${todayVan}"]`);
 await p.waitForTimeout(300);
 const sheet = await p.evaluate(() => { const c = document.querySelector('.daycard'); const cs = c && getComputedStyle(c); return c && cs.position; });
 check('tapped day opens a bottom sheet', sheet === 'fixed', `(${sheet})`);
@@ -64,7 +65,9 @@ check('Unpin closes the sheet', (await p.$('.dp-pinned')) === null);
 // next month via button
 await p.tap('[data-cal="1"]');
 await p.waitForTimeout(600);
-check('next month button works', (await p.textContent('#calTitle')).includes('December'));
+const [ty, tm] = todayVan.split('-').map(Number);
+const nextMonthName = new Intl.DateTimeFormat('en-CA', { month: 'long', timeZone: 'UTC' }).format(new Date(Date.UTC(ty, tm, 1))); // the month after the site's "today" month
+check('next month button works', (await p.textContent('#calTitle')).includes(nextMonthName), `(${nextMonthName})`);
 // drawer is a bottom sheet
 await p.tap('[data-view="dashboard"]');
 await p.tap('.np >> nth=0');

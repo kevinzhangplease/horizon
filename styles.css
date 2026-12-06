@@ -874,3 +874,10 @@ html.mobile .wk-lays, html.mobile .wk-evs { flex: 1 1 100%; }
 .nw-ev:hover, .nw-ev:focus-visible { background: var(--surface-2); }
 html.mobile .nw-grid { grid-template-columns: minmax(0, 1fr); }
 html.mobile .nw-page { padding-bottom: 90px; }
+
+/* category buttons can be dragged into a new order (the order is the priority within a day) */
+.chip[data-topic]:not([data-topic=""]) { cursor: grab; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+.chip.dragging { opacity: .7; box-shadow: 0 6px 18px rgba(16, 24, 40, .22); transform: scale(1.04); cursor: grabbing; z-index: 2; position: relative; }
+#chips.reordering, #chips.reordering .chip { cursor: grabbing; }
+#chips.reordering .chip:not(.dragging) { transition: transform .12s; }
+.opt-note { margin: -2px 0 8px; font-size: 12.5px; }
