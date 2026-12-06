@@ -8,13 +8,13 @@ REFRESH-INTERVAL;VALUE=DURATION:PT12H
 X-PUBLISHED-TTL:PT12H
 BEGIN:VEVENT
 UID:travel--grouse-mountain-ski-season-opens--2026@horizon
-DTSTAMP:20261129T042141Z
+DTSTAMP:20261206T045934Z
 DTSTART;VALUE=DATE:20261218
 DTEND;VALUE=DATE:20261219
 SUMMARY:(Tentative) Grouse Mountain ski season opens · Travel - Ski
 LOCATION:Grouse Mountain\, North Vancouver
-DESCRIPTION:Tentative: Projected only\; depends on snowfall.\nSource: https
- ://www.onthesnow.com/vancouver/projected-openings
+DESCRIPTION:Tentative: Projected only\; Grouse's own site still showed skii
+ ng closed.\nSource: https://www.onthesnow.com/vancouver/projected-openings
 URL:https://www.onthesnow.com/vancouver/projected-openings
 STATUS:TENTATIVE
 TRANSP:TRANSPARENT

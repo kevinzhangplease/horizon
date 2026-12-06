@@ -8,28 +8,31 @@ REFRESH-INTERVAL;VALUE=DURATION:PT12H
 X-PUBLISHED-TTL:PT12H
 BEGIN:VEVENT
 UID:metro-events--vancouver-christmas-market--2026@horizon
-DTSTAMP:20261129T042141Z
+DTSTAMP:20261206T045934Z
 DTSTART;VALUE=DATE:20261116
 DTEND;VALUE=DATE:20261225
 SUMMARY:Vancouver Christmas Market · Metro Events - Markets
 LOCATION:Jack Poole Plaza\, Vancouver
-DESCRIPTION:Source: https://www.vancouverchristmasmarket.com/
+DESCRIPTION:Hours vary: 11:30 a.m.-9:30 p.m. Sun-Thu and to 10 p.m. Fri-Sat
+  (5-18 Dec)\; 10 a.m.-10 p.m. 19-23 Dec\; 10 a.m.-6 p.m. 24 Dec (final day
+ ).\nSource: https://www.vancouverchristmasmarket.com/
 URL:https://www.vancouverchristmasmarket.com/
 STATUS:CONFIRMED
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:metro-events--vandusen-festival-lights--2026@horizon
-DTSTAMP:20261129T042141Z
+DTSTAMP:20261206T045934Z
 DTSTART;VALUE=DATE:20261127
 DTEND;VALUE=DATE:20270104
 SUMMARY:(Tentative) VanDusen Festival of Lights · Metro Events - Holiday l
  ights
 LOCATION:VanDusen Botanical Garden\, Vancouver
-DESCRIPTION:Tentative: City of Vancouver release\; official page not opened
- .\nDaily 4–10 p.m. except 25 December\; timed-entry tickets. The City pa
- ge blocked automated reading.\nSource: https://vancouver.ca/news-calendar/
- vandusen-festival-of-lights-returns-nov-2026.aspx
+DESCRIPTION:Tentative: date not yet confirmed.\nDaily 4-10 p.m. except 25 D
+ ecember\; timed-entry tickets only\, no walk-ups. Dates seen on the Destin
+ ation Vancouver listing\; the City page blocks automated reading.\nSource:
+  https://vancouver.ca/news-calendar/vandusen-festival-of-lights-returns-no
+ v-2026.aspx
 URL:https://vancouver.ca/news-calendar/vandusen-festival-of-lights-returns-
  nov-2026.aspx
 STATUS:TENTATIVE
@@ -37,17 +40,30 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:metro-events--chinatown-lunar-new-year-parade--2027@horizon
-DTSTAMP:20261129T042141Z
+DTSTAMP:20261206T045934Z
 DTSTART;VALUE=DATE:20270207
 DTEND;VALUE=DATE:20270208
 SUMMARY:(Tentative) Chinatown Lunar New Year Parade · Metro Events - Parad
  es
 LOCATION:Chinatown\, Vancouver
-DESCRIPTION:Tentative: Usually the Sunday after Lunar New Year (6 Feb 2027)
- \; not an.\nTypically starts about 11 a.m. The organizers have not announc
- ed 2027.\nSource: https://fanvancouver.com/vancouver/lunar-new-year/
+DESCRIPTION:Tentative: Provisional (Sunday after Lunar New Year\, 6 Feb 202
+ 7)\; no of.\nTypically starts about 11 a.m. The organizers have not announ
+ ced 2027.\nSource: https://fanvancouver.com/vancouver/lunar-new-year/
 URL:https://fanvancouver.com/vancouver/lunar-new-year/
 STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:metro-events--vancouver-folk-music-festival--2027@horizon
+DTSTAMP:20261206T045934Z
+DTSTART;VALUE=DATE:20270716
+DTEND;VALUE=DATE:20270719
+SUMMARY:Vancouver Folk Music Festival · Metro Events - Music
+LOCATION:Jericho Beach Park\, Vancouver
+DESCRIPTION:50th annual festival. Children 12 and under free with an adult.
+ \nSource: https://www.thefestival.bc.ca/
+URL:https://www.thefestival.bc.ca/
+STATUS:CONFIRMED
 TRANSP:TRANSPARENT
 END:VEVENT
 END:VCALENDAR

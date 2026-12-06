@@ -8,20 +8,21 @@ REFRESH-INTERVAL;VALUE=DURATION:PT12H
 X-PUBLISHED-TTL:PT12H
 BEGIN:VEVENT
 UID:ai--neurips--2026@horizon
-DTSTAMP:20261129T042141Z
+DTSTAMP:20261206T045934Z
 DTSTART;VALUE=DATE:20261206
 DTEND;VALUE=DATE:20261213
 SUMMARY:NeurIPS 2026 · AI - Research conferences
-LOCATION:ICC Sydney\, Australia
-DESCRIPTION:Main conference in Sydney\; satellite events in Atlanta and Par
- is on 9 to 13 Dec.\nSource: https://neurips.cc/Conferences/2026/Dates
+LOCATION:ICC Sydney\, Australia (plus Atlanta and Paris)
+DESCRIPTION:Sydney: expo 6 Dec\, tutorials 7 Dec\, main conference 8–10 D
+ ec\, workshops 11–12 Dec. Satellite sites in Atlanta (9–13 Dec) and Pa
+ ris (9–13 Dec).\nSource: https://neurips.cc/Conferences/2026/Dates
 URL:https://neurips.cc/Conferences/2026/Dates
 STATUS:CONFIRMED
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:ai--nvidia-gtc--2027@horizon
-DTSTAMP:20261129T042141Z
+DTSTAMP:20261206T045934Z
 DTSTART;VALUE=DATE:20270315
 DTEND;VALUE=DATE:20270319
 SUMMARY:NVIDIA GTC 2027 · AI - Developer conferences
@@ -34,7 +35,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:ai--iclr--2027@horizon
-DTSTAMP:20261129T042141Z
+DTSTAMP:20261206T045934Z
 DTSTART;VALUE=DATE:20270426
 DTEND;VALUE=DATE:20270501
 SUMMARY:ICLR 2027 · AI - Research conferences
@@ -47,7 +48,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:ai--cvpr--2027@horizon
-DTSTAMP:20261129T042141Z
+DTSTAMP:20261206T045934Z
 DTSTART;VALUE=DATE:20270620
 DTEND;VALUE=DATE:20270625
 SUMMARY:CVPR 2027 · AI - Research conferences
@@ -58,8 +59,23 @@ STATUS:CONFIRMED
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
+UID:ai--geneva-ai-summit--2027@horizon
+DTSTAMP:20261206T045934Z
+DTSTART;VALUE=DATE:20270621
+DTEND;VALUE=DATE:20270623
+SUMMARY:Geneva AI Summit 2027 · AI - AI summits
+LOCATION:Palexpo\, Geneva\, Switzerland
+DESCRIPTION:Fifth international summit on AI governance\, following the Feb
+ ruary 2026 summit in India.\nSource: https://www.bakom.admin.ch/en/geneva-
+ ai-summit-2027-international-summit-on-artificial-intelligence-in-geneva
+URL:https://www.bakom.admin.ch/en/geneva-ai-summit-2027-international-summi
+ t-on-artificial-intelligence-in-geneva
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
 UID:ai--ai-engineer-world-s-fair--2027@horizon
-DTSTAMP:20261129T042141Z
+DTSTAMP:20261206T045934Z
 DTSTART;VALUE=DATE:20270629
 DTEND;VALUE=DATE:20270702
 SUMMARY:AI Engineer World's Fair 2027 · AI - Developer conferences
@@ -67,6 +83,34 @@ LOCATION:Moscone West\, San Francisco
 DESCRIPTION:Source: https://ai.engineer/worldsfair/2027
 URL:https://ai.engineer/worldsfair/2027
 STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:ai--icml--2027@horizon
+DTSTAMP:20261206T045934Z
+DTSTART;VALUE=DATE:20270731
+DTEND;VALUE=DATE:20270807
+SUMMARY:ICML 2027 · AI - Research conferences
+DESCRIPTION:Expo day 31 Jul\, tutorials 1 Aug\, main conference 2–4 Aug\,
+  workshops 5–6 Aug. Host city not stated on the dates page.\nSource: htt
+ ps://icml.cc/Conferences/2027/Dates
+URL:https://icml.cc/Conferences/2027/Dates
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:ai--eu-ai-act-high-risk-annex-iii-obligations-apply--2027@horizon
+DTSTAMP:20261206T045934Z
+DTSTART;VALUE=DATE:20271202
+DTEND;VALUE=DATE:20271203
+SUMMARY:(Tentative) EU AI Act: high-risk (Annex III) obligations apply · A
+ I - Regulation
+LOCATION:European Union
+DESCRIPTION:Tentative: Fixed date from the provisional Digital Omnibus deal
+  (7 May .\nSource: https://artificialintelligenceact.eu/implementation-tim
+ eline/
+URL:https://artificialintelligenceact.eu/implementation-timeline/
+STATUS:TENTATIVE
 TRANSP:TRANSPARENT
 END:VEVENT
 END:VCALENDAR

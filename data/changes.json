@@ -1,6 +1,288 @@
 {
-  "updatedAt": "2026-11-29T04:06:35.537Z",
+  "updatedAt": "2026-12-06T04:58:41.285Z",
   "changes": [
+    {
+      "at": "2026-12-06T04:58:41.285Z",
+      "topicId": "sports",
+      "eventId": "sports--qatar--2027",
+      "title": "Qatar Grand Prix",
+      "type": "new",
+      "to": "2027-12-05"
+    },
+    {
+      "at": "2026-12-06T04:58:41.285Z",
+      "topicId": "sports",
+      "eventId": "sports--world-tour-finals--2026",
+      "title": "BWF World Tour Finals 2026",
+      "type": "status",
+      "from": "confirmed",
+      "to": "tentative"
+    },
+    {
+      "at": "2026-12-06T04:58:41.285Z",
+      "topicId": "sports",
+      "eventId": "sports--sudirman-cup--2027",
+      "title": "Sudirman Cup",
+      "type": "status",
+      "from": "confirmed",
+      "to": "tentative"
+    },
+    {
+      "at": "2026-12-06T04:58:41.285Z",
+      "topicId": "sports",
+      "eventId": "sports--wimbledon-finals-weekend--2027",
+      "title": "Wimbledon 2027 — finals weekend",
+      "type": "status",
+      "from": "tentative",
+      "to": "confirmed"
+    },
+    {
+      "at": "2026-12-06T04:58:41.285Z",
+      "topicId": "sports",
+      "eventId": "sports--wta-finals--2027",
+      "title": "WTA Finals 2027",
+      "type": "moved",
+      "from": "TBD (2027-11)",
+      "to": "2027-11-13 to 2027-11-14"
+    },
+    {
+      "at": "2026-12-06T04:58:41.285Z",
+      "topicId": "sports",
+      "eventId": "sports--world-championships--2027",
+      "title": "BWF World Championships",
+      "type": "moved",
+      "from": "TBD (2027-08)",
+      "to": "2027-07-24 to 2027-07-25"
+    },
+    {
+      "at": "2026-12-06T04:58:41.285Z",
+      "topicId": "tech",
+      "eventId": "tech--mwc-barcelona--2027",
+      "title": "MWC Barcelona 2027",
+      "type": "status",
+      "from": "tentative",
+      "to": "confirmed"
+    },
+    {
+      "at": "2026-12-06T04:58:41.285Z",
+      "topicId": "tech",
+      "eventId": "tech--computex--2027",
+      "title": "Computex 2027",
+      "type": "status",
+      "from": "tentative",
+      "to": "confirmed"
+    },
+    {
+      "at": "2026-12-06T04:58:41.285Z",
+      "topicId": "tech",
+      "eventId": "tech--microsoft-build--2027",
+      "title": "Microsoft Build 2027",
+      "type": "moved",
+      "from": "TBD (2027-06)",
+      "to": "2027-06-09 to 2027-06-10"
+    },
+    {
+      "at": "2026-12-06T04:58:41.285Z",
+      "topicId": "ai",
+      "eventId": "ai--icml--2027",
+      "title": "ICML 2027",
+      "type": "moved",
+      "from": "TBD (2027-07)",
+      "to": "2027-07-31 to 2027-08-06"
+    },
+    {
+      "at": "2026-12-06T04:58:41.285Z",
+      "topicId": "ai",
+      "eventId": "ai--geneva-ai-summit--2027",
+      "title": "Geneva AI Summit 2027",
+      "type": "new",
+      "to": "2027-06-21 to 2027-06-22"
+    },
+    {
+      "at": "2026-12-06T04:58:41.285Z",
+      "topicId": "ai",
+      "eventId": "ai--eu-ai-act-high-risk-annex-iii-obligations-apply--2027",
+      "title": "EU AI Act: high-risk (Annex III) obligations apply",
+      "type": "new",
+      "to": "2027-12-02"
+    },
+    {
+      "at": "2026-12-06T04:58:41.285Z",
+      "topicId": "games",
+      "eventId": "games--tata-steel-chess-tournament--2027",
+      "title": "Tata Steel Chess Tournament 2027",
+      "type": "status",
+      "from": "confirmed",
+      "to": "tentative"
+    },
+    {
+      "at": "2026-12-06T04:58:41.285Z",
+      "topicId": "cars",
+      "eventId": "cars--goodwood-festival-speed--2027",
+      "title": "Goodwood Festival of Speed 2027",
+      "type": "status",
+      "from": "tentative",
+      "to": "confirmed"
+    },
+    {
+      "at": "2026-12-06T04:58:41.285Z",
+      "topicId": "entertainment",
+      "eventId": "entertainment--golden-globe-awards--2027",
+      "title": "Golden Globe Awards 2027",
+      "type": "moved",
+      "from": "TBD (2027-01)",
+      "to": "2027-01-10"
+    },
+    {
+      "at": "2026-12-06T04:58:41.285Z",
+      "topicId": "entertainment",
+      "eventId": "entertainment--grammy-awards-69th--2027",
+      "title": "Grammy Awards 2027 (69th)",
+      "type": "status",
+      "from": "tentative",
+      "to": "confirmed"
+    },
+    {
+      "at": "2026-12-06T04:58:41.285Z",
+      "topicId": "entertainment",
+      "eventId": "entertainment--bafta-film-awards--2027",
+      "title": "BAFTA Film Awards 2027",
+      "type": "moved",
+      "from": "TBD (2027-02)",
+      "to": "2027-02-21"
+    },
+    {
+      "at": "2026-12-06T04:58:41.285Z",
+      "topicId": "entertainment",
+      "eventId": "entertainment--academy-awards-99th-oscars--2027",
+      "title": "Academy Awards (99th Oscars)",
+      "type": "status",
+      "from": "tentative",
+      "to": "confirmed"
+    },
+    {
+      "at": "2026-12-06T04:58:41.285Z",
+      "topicId": "entertainment",
+      "eventId": "entertainment--coachella--2027",
+      "title": "Coachella 2027",
+      "type": "status",
+      "from": "tentative",
+      "to": "confirmed"
+    },
+    {
+      "at": "2026-12-06T04:58:41.285Z",
+      "topicId": "entertainment",
+      "eventId": "entertainment--metallica-bc-place--2027",
+      "title": "Metallica at BC Place",
+      "type": "status",
+      "from": "tentative",
+      "to": "confirmed"
+    },
+    {
+      "at": "2026-12-06T04:58:41.285Z",
+      "topicId": "entertainment",
+      "eventId": "entertainment--calvin-harris-rogers-arena--2027",
+      "title": "Calvin Harris at Rogers Arena",
+      "type": "moved",
+      "from": "2027-05-16",
+      "to": "2027-05-16 to 2027-05-17"
+    },
+    {
+      "at": "2026-12-06T04:58:41.285Z",
+      "topicId": "entertainment",
+      "eventId": "entertainment--stray-kids-bc-place--2027",
+      "title": "Stray Kids at BC Place",
+      "type": "status",
+      "from": "tentative",
+      "to": "confirmed"
+    },
+    {
+      "at": "2026-12-06T04:58:41.285Z",
+      "topicId": "entertainment",
+      "eventId": "entertainment--luke-combs-bc-place--2027",
+      "title": "Luke Combs at BC Place",
+      "type": "status",
+      "from": "tentative",
+      "to": "confirmed"
+    },
+    {
+      "at": "2026-12-06T04:58:41.285Z",
+      "topicId": "entertainment",
+      "eventId": "entertainment--zach-bryan-bc-place--2027",
+      "title": "Zach Bryan at BC Place",
+      "type": "moved",
+      "from": "2027-07-28",
+      "to": "2027-07-27 to 2027-07-28"
+    },
+    {
+      "at": "2026-12-06T04:58:41.285Z",
+      "topicId": "money",
+      "eventId": "money--tax-instalment-due-december--2026",
+      "title": "Tax instalment due — December",
+      "type": "status",
+      "from": "tentative",
+      "to": "confirmed"
+    },
+    {
+      "at": "2026-12-06T04:58:41.285Z",
+      "topicId": "money",
+      "eventId": "money--bc-speculation-vacancy-tax-declaration--2027",
+      "title": "BC speculation and vacancy tax declaration",
+      "type": "status",
+      "from": "tentative",
+      "to": "confirmed"
+    },
+    {
+      "at": "2026-12-06T04:58:41.285Z",
+      "topicId": "planning",
+      "eventId": "planning--ubcm-convention--2027",
+      "title": "UBCM Convention 2027",
+      "type": "status",
+      "from": "tentative",
+      "to": "confirmed"
+    },
+    {
+      "at": "2026-12-06T04:58:41.285Z",
+      "topicId": "ns-events",
+      "eventId": "ns-events--canyon-lights--2026",
+      "title": "Canyon Lights",
+      "type": "status",
+      "from": "tentative",
+      "to": "confirmed"
+    },
+    {
+      "at": "2026-12-06T04:58:41.285Z",
+      "topicId": "ns-events",
+      "eventId": "ns-events--dundarave-festival-nativity-paddle-songs--2026",
+      "title": "Dundarave Festival: Nativity & Paddle Songs",
+      "type": "new",
+      "to": "2026-12-05"
+    },
+    {
+      "at": "2026-12-06T04:58:41.285Z",
+      "topicId": "ns-events",
+      "eventId": "ns-events--dundarave-festival-world-christmas--2026",
+      "title": "Dundarave Festival: The World Christmas",
+      "type": "new",
+      "to": "2026-12-12"
+    },
+    {
+      "at": "2026-12-06T04:58:41.285Z",
+      "topicId": "ns-events",
+      "eventId": "ns-events--dundarave-festival-christmas-wassail-bonfire-night--2026",
+      "title": "Dundarave Festival: Christmas Wassail & Bonfire Night",
+      "type": "new",
+      "to": "2026-12-19"
+    },
+    {
+      "at": "2026-12-06T04:58:41.285Z",
+      "topicId": "metro-events",
+      "eventId": "metro-events--vancouver-folk-music-festival--2027",
+      "title": "Vancouver Folk Music Festival",
+      "type": "moved",
+      "from": "TBD (2027-07)",
+      "to": "2027-07-16 to 2027-07-18"
+    },
     {
       "at": "2026-11-29T04:06:35.537Z",
       "topicId": "games",

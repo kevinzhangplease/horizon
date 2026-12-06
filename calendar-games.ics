@@ -8,16 +8,17 @@ REFRESH-INTERVAL;VALUE=DURATION:PT12H
 X-PUBLISHED-TTL:PT12H
 BEGIN:VEVENT
 UID:games--fide-world-championship-match-gukesh-vs-sindarov--2026@horizon
-DTSTAMP:20261129T042141Z
+DTSTAMP:20261206T045934Z
 DTSTART;VALUE=DATE:20261211
 DTEND;VALUE=DATE:20261213
 SUMMARY:FIDE World Championship Match 2026 (Gukesh vs Sindarov) · Games - 
  Chess
 LOCATION:Geneva\, Switzerland
-DESCRIPTION:Final scheduled game on 11 Dec\; tiebreaks on 12 Dec if the mat
- ch is level. The match runs 22 Nov to 12 Dec 2026 (opening ceremony 22 Nov
- \, first game 24 Nov).\nSource: https://www.fide.com/salesforce-fide-world
- -championship-match-2026-schedule-format-and-prize-fund-confirmed/
+DESCRIPTION:Final scheduled game (game 14) on 11 Dec\; tiebreaks on 12 Dec 
+ if level at 7–7. Match runs 22 Nov to 12 Dec 2026 at Fondation Martin Bo
+ dmer\, Cologny\, Geneva. Not yet decided as of 6 Dec\; Sindarov reportedly
+  led after game 8.\nSource: https://www.fide.com/salesforce-fide-world-cha
+ mpionship-match-2026-schedule-format-and-prize-fund-confirmed/
 URL:https://www.fide.com/salesforce-fide-world-championship-match-2026-sche
  dule-format-and-prize-fund-confirmed/
 STATUS:CONFIRMED
@@ -25,28 +26,28 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:games--tata-steel-chess-tournament--2027@horizon
-DTSTAMP:20261129T042141Z
+DTSTAMP:20261206T045934Z
 DTSTART;VALUE=DATE:20270131
 DTEND;VALUE=DATE:20270201
-SUMMARY:Tata Steel Chess Tournament 2027 · Games - Chess
+SUMMARY:(Tentative) Tata Steel Chess Tournament 2027 · Games - Chess
 LOCATION:Wijk aan Zee\, Netherlands
-DESCRIPTION:Final day of the tournament. The 89th edition runs 15 to 31 Jan
+DESCRIPTION:Tentative: Tournament site could not be opened on 6 Dec 2026 (c
+ ertifica.\nFinal day of the tournament. The 89th edition runs 15 to 31 Jan
   2027 (Masters and Challengers sections).\nSource: https://tatasteelchess.
  com/en
 URL:https://tatasteelchess.com/en
-STATUS:CONFIRMED
+STATUS:TENTATIVE
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:games--chess-tour-finals--2027@horizon
-DTSTAMP:20261129T042141Z
+DTSTAMP:20261206T045934Z
 DTSTART;VALUE=DATE:20271004
 DTEND;VALUE=DATE:20271005
 SUMMARY:Grand Chess Tour Finals 2027 · Games - Chess
-LOCATION:São Paulo\, Brazil
 DESCRIPTION:Final day of the event. The Finals run 26 Sep to 4 Oct 2027 per
-  the tour's calendar\; the exact final-round day is not published yet.\nSo
- urce: https://grandchesstour.org/
+  the tour site\; host city listed as TBA (São Paulo hosted 2025). Exact f
+ inal-round day not published.\nSource: https://grandchesstour.org/
 URL:https://grandchesstour.org/
 STATUS:CONFIRMED
 TRANSP:TRANSPARENT

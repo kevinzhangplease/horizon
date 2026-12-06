@@ -8,33 +8,35 @@ REFRESH-INTERVAL;VALUE=DURATION:PT12H
 X-PUBLISHED-TTL:PT12H
 BEGIN:VEVENT
 UID:metro-events--vancouver-christmas-market--2026@horizon
-DTSTAMP:20261129T042141Z
+DTSTAMP:20261206T045934Z
 DTSTART;VALUE=DATE:20261116
 DTEND;VALUE=DATE:20261225
 SUMMARY:Vancouver Christmas Market · Metro Events - Markets
 LOCATION:Jack Poole Plaza\, Vancouver
-DESCRIPTION:Source: https://www.vancouverchristmasmarket.com/
+DESCRIPTION:Hours vary: 11:30 a.m.-9:30 p.m. Sun-Thu and to 10 p.m. Fri-Sat
+  (5-18 Dec)\; 10 a.m.-10 p.m. 19-23 Dec\; 10 a.m.-6 p.m. 24 Dec (final day
+ ).\nSource: https://www.vancouverchristmasmarket.com/
 URL:https://www.vancouverchristmasmarket.com/
 STATUS:CONFIRMED
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:ns-events--canyon-lights--2026@horizon
-DTSTAMP:20261129T042141Z
+DTSTAMP:20261206T045934Z
 DTSTART;VALUE=DATE:20261120
 DTEND;VALUE=DATE:20270111
-SUMMARY:(Tentative) Canyon Lights · NS events - Holiday
+SUMMARY:Canyon Lights · NS events - Holiday
 LOCATION:Capilano Suspension Bridge Park\, North Vancouver
-DESCRIPTION:Tentative: End date on Capilano's page\; start date from listin
- gs.\nDaily 11 a.m.–10 p.m.\, last entry 9 p.m.\, closed 25 December.\nSo
- urce: https://www.capbridge.com/events/canyon-lights/
-URL:https://www.capbridge.com/events/canyon-lights/
-STATUS:TENTATIVE
+DESCRIPTION:Daily 11 a.m.-10 p.m.\, last entry 9 p.m.\, closed 25 December.
+  Hours subject to change\; children 0-5 free.\nSource: https://www.capbrid
+ ge.com/tickets-and-hours/
+URL:https://www.capbridge.com/tickets-and-hours/
+STATUS:CONFIRMED
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:cars--los-angeles-auto-show--2026@horizon
-DTSTAMP:20261129T042141Z
+DTSTAMP:20261206T045934Z
 DTSTART;VALUE=DATE:20261120
 DTEND;VALUE=DATE:20261130
 SUMMARY:(Tentative) Los Angeles Auto Show 2026 · Cars - Auto shows
@@ -47,16 +49,17 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:metro-events--vandusen-festival-lights--2026@horizon
-DTSTAMP:20261129T042141Z
+DTSTAMP:20261206T045934Z
 DTSTART;VALUE=DATE:20261127
 DTEND;VALUE=DATE:20270104
 SUMMARY:(Tentative) VanDusen Festival of Lights · Metro Events - Holiday l
  ights
 LOCATION:VanDusen Botanical Garden\, Vancouver
-DESCRIPTION:Tentative: City of Vancouver release\; official page not opened
- .\nDaily 4–10 p.m. except 25 December\; timed-entry tickets. The City pa
- ge blocked automated reading.\nSource: https://vancouver.ca/news-calendar/
- vandusen-festival-of-lights-returns-nov-2026.aspx
+DESCRIPTION:Tentative: date not yet confirmed.\nDaily 4-10 p.m. except 25 D
+ ecember\; timed-entry tickets only\, no walk-ups. Dates seen on the Destin
+ ation Vancouver listing\; the City page blocks automated reading.\nSource:
+  https://vancouver.ca/news-calendar/vandusen-festival-of-lights-returns-no
+ v-2026.aspx
 URL:https://vancouver.ca/news-calendar/vandusen-festival-of-lights-returns-
  nov-2026.aspx
 STATUS:TENTATIVE
@@ -64,7 +67,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:ns-events--spirit-season-festival--2026@horizon
-DTSTAMP:20261129T042141Z
+DTSTAMP:20261206T045934Z
 DTSTART:20261128T230000Z
 DTEND:20261129T040000Z
 SUMMARY:Spirit of the Season Festival · NS events - Holiday
@@ -78,7 +81,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:ns-events--lynn-valley-parade-trees-tree-lighting--2026@horizon
-DTSTAMP:20261129T042141Z
+DTSTAMP:20261206T045934Z
 DTSTART:20261130T000000Z
 DTEND:20261130T020000Z
 SUMMARY:Lynn Valley Parade of Trees: tree lighting · NS events - Holiday
@@ -93,7 +96,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:elections--spain-general-election--2026@horizon
-DTSTAMP:20261129T042141Z
+DTSTAMP:20261206T045934Z
 DTSTART;VALUE=DATE:20261129
 DTEND;VALUE=DATE:20261130
 SUMMARY:Spain general election · Elections
@@ -108,7 +111,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:tech--aws-re-invent-ceo-keynote--2026@horizon
-DTSTAMP:20261129T042141Z
+DTSTAMP:20261206T045934Z
 DTSTART:20261201T163000Z
 DTEND:20261201T184500Z
 SUMMARY:AWS re:Invent 2026 — CEO keynote · Tech - Developer conferences
@@ -121,37 +124,52 @@ STATUS:CONFIRMED
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
+UID:ns-events--dundarave-festival-nativity-paddle-songs--2026@horizon
+DTSTAMP:20261206T045934Z
+DTSTART:20261205T190000Z
+DTEND:20261205T210000Z
+SUMMARY:Dundarave Festival: Nativity & Paddle Songs · NS events - Holiday
+LOCATION:Festival Longhouse\, Dundarave Beach\, West Vancouver
+DESCRIPTION:Noon to dusk. Part of the Dundarave Festival\, four themed Satu
+ rdays before Christmas (28 Nov\, 5\, 12 and 19 Dec). Free and fully access
+ ible.\nSource: https://www.dundaravefestival.ca/
+URL:https://www.dundaravefestival.ca/
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
 UID:ai--neurips--2026@horizon
-DTSTAMP:20261129T042141Z
+DTSTAMP:20261206T045934Z
 DTSTART;VALUE=DATE:20261206
 DTEND;VALUE=DATE:20261213
 SUMMARY:NeurIPS 2026 · AI - Research conferences
-LOCATION:ICC Sydney\, Australia
-DESCRIPTION:Main conference in Sydney\; satellite events in Atlanta and Par
- is on 9 to 13 Dec.\nSource: https://neurips.cc/Conferences/2026/Dates
+LOCATION:ICC Sydney\, Australia (plus Atlanta and Paris)
+DESCRIPTION:Sydney: expo 6 Dec\, tutorials 7 Dec\, main conference 8–10 D
+ ec\, workshops 11–12 Dec. Satellite sites in Atlanta (9–13 Dec) and Pa
+ ris (9–13 Dec).\nSource: https://neurips.cc/Conferences/2026/Dates
 URL:https://neurips.cc/Conferences/2026/Dates
 STATUS:CONFIRMED
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:economy--bank-canada-rate-decision-december--2026@horizon
-DTSTAMP:20261129T042141Z
+DTSTAMP:20261206T045934Z
 DTSTART:20261209T144500Z
 DTEND:20261209T164500Z
 SUMMARY:Bank of Canada rate decision — December · Economy - Central bank
  s
 LOCATION:Ottawa
-DESCRIPTION:Source: https://www.bankofcanada.ca/2025/08/bank-canada-publish
- es-2026-schedule-policy-interest-rate-announcements-other-major-publicatio
+DESCRIPTION:Source: https://www.bankofcanada.ca/2026/07/bank-canada-publish
+ es-2027-schedule-policy-interest-rate-announcements-other-major-publicatio
  ns/
-URL:https://www.bankofcanada.ca/2025/08/bank-canada-publishes-2026-schedule
+URL:https://www.bankofcanada.ca/2026/07/bank-canada-publishes-2027-schedule
  -policy-interest-rate-announcements-other-major-publications/
 STATUS:CONFIRMED
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:economy--federal-reserve-rate-decision-december--2026@horizon
-DTSTAMP:20261129T042141Z
+DTSTAMP:20261206T045934Z
 DTSTART;VALUE=DATE:20261209
 DTEND;VALUE=DATE:20261210
 SUMMARY:Federal Reserve rate decision — December · Economy - Central ban
@@ -166,16 +184,17 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:games--fide-world-championship-match-gukesh-vs-sindarov--2026@horizon
-DTSTAMP:20261129T042141Z
+DTSTAMP:20261206T045934Z
 DTSTART;VALUE=DATE:20261211
 DTEND;VALUE=DATE:20261213
 SUMMARY:FIDE World Championship Match 2026 (Gukesh vs Sindarov) · Games - 
  Chess
 LOCATION:Geneva\, Switzerland
-DESCRIPTION:Final scheduled game on 11 Dec\; tiebreaks on 12 Dec if the mat
- ch is level. The match runs 22 Nov to 12 Dec 2026 (opening ceremony 22 Nov
- \, first game 24 Nov).\nSource: https://www.fide.com/salesforce-fide-world
- -championship-match-2026-schedule-format-and-prize-fund-confirmed/
+DESCRIPTION:Final scheduled game (game 14) on 11 Dec\; tiebreaks on 12 Dec 
+ if level at 7–7. Match runs 22 Nov to 12 Dec 2026 at Fondation Martin Bo
+ dmer\, Cologny\, Geneva. Not yet decided as of 6 Dec\; Sindarov reportedly
+  led after game 8.\nSource: https://www.fide.com/salesforce-fide-world-cha
+ mpionship-match-2026-schedule-format-and-prize-fund-confirmed/
 URL:https://www.fide.com/salesforce-fide-world-championship-match-2026-sche
  dule-format-and-prize-fund-confirmed/
 STATUS:CONFIRMED
@@ -183,49 +202,62 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:sports--world-tour-finals--2026@horizon
-DTSTAMP:20261129T042141Z
+DTSTAMP:20261206T045934Z
 DTSTART;VALUE=DATE:20261212
 DTEND;VALUE=DATE:20261214
-SUMMARY:BWF World Tour Finals 2026 · Sports - Badminton
+SUMMARY:(Tentative) BWF World Tour Finals 2026 · Sports - Badminton
 LOCATION:Hangzhou\, China
-DESCRIPTION:Finals weekend (Sat–Sun). Full event runs 9–13 December 202
- 6.\nSource: https://bwfworldtourfinals.bwfbadminton.com/info/
+DESCRIPTION:Tentative: Official BWF page blocked automated reading\; 9–13
+  December 2.\nFinals weekend (Sat–Sun). Full event runs 9–13 December 
+ 2026.\nSource: https://bwfworldtourfinals.bwfbadminton.com/info/
 URL:https://bwfworldtourfinals.bwfbadminton.com/info/
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:ns-events--dundarave-festival-world-christmas--2026@horizon
+DTSTAMP:20261206T045934Z
+DTSTART:20261212T190000Z
+DTEND:20261212T210000Z
+SUMMARY:Dundarave Festival: The World Christmas · NS events - Holiday
+LOCATION:Festival Longhouse\, Dundarave Beach\, West Vancouver
+DESCRIPTION:Noon to dusk. Part of the Dundarave Festival\, four themed Satu
+ rdays before Christmas (28 Nov\, 5\, 12 and 19 Dec). Free and fully access
+ ible.\nSource: https://www.dundaravefestival.ca/
+URL:https://www.dundaravefestival.ca/
 STATUS:CONFIRMED
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:money--tax-instalment-due-december--2026@horizon
-DTSTAMP:20261129T042141Z
+DTSTAMP:20261206T045934Z
 DTSTART;VALUE=DATE:20261215
 DTEND;VALUE=DATE:20261216
-SUMMARY:(Tentative) Tax instalment due — December · Money - Income tax
-DESCRIPTION:Tentative: CRA's instalment page could not be opened to double-
- check.\nQuarterly instalments are due 15 March\, 15 June\, 15 September an
- d 15 December.\nSource: https://www.canada.ca/en/revenue-agency/services/p
- ayments/payments-cra/individual-payments/income-tax-instalments/due-dates.
- html
+SUMMARY:Tax instalment due — December · Money - Income tax
+DESCRIPTION:CRA lists 15 Dec for 2026 instalments.\nSource: https://www.can
+ ada.ca/en/revenue-agency/services/payments/payments-cra/individual-payment
+ s/income-tax-instalments/due-dates.html
 URL:https://www.canada.ca/en/revenue-agency/services/payments/payments-cra/
  individual-payments/income-tax-instalments/due-dates.html
-STATUS:TENTATIVE
+STATUS:CONFIRMED
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:travel--grouse-mountain-ski-season-opens--2026@horizon
-DTSTAMP:20261129T042141Z
+DTSTAMP:20261206T045934Z
 DTSTART;VALUE=DATE:20261218
 DTEND;VALUE=DATE:20261219
 SUMMARY:(Tentative) Grouse Mountain ski season opens · Travel - Ski
 LOCATION:Grouse Mountain\, North Vancouver
-DESCRIPTION:Tentative: Projected only\; depends on snowfall.\nSource: https
- ://www.onthesnow.com/vancouver/projected-openings
+DESCRIPTION:Tentative: Projected only\; Grouse's own site still showed skii
+ ng closed.\nSource: https://www.onthesnow.com/vancouver/projected-openings
 URL:https://www.onthesnow.com/vancouver/projected-openings
 STATUS:TENTATIVE
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:sports--mls-cup--2026@horizon
-DTSTAMP:20261129T042141Z
+DTSTAMP:20261206T045934Z
 DTSTART;VALUE=DATE:20261218
 DTEND;VALUE=DATE:20261219
 SUMMARY:MLS Cup 2026 · Sports - Soccer
@@ -239,21 +271,54 @@ STATUS:CONFIRMED
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
+UID:ns-events--dundarave-festival-christmas-wassail-bonfire-night--2026@hor
+ izon
+DTSTAMP:20261206T045934Z
+DTSTART:20261219T220000Z
+DTEND:20261220T040000Z
+SUMMARY:Dundarave Festival: Christmas Wassail & Bonfire Night · NS events 
+ - Holiday
+LOCATION:Festival Longhouse\, Dundarave Beach\, West Vancouver
+DESCRIPTION:3 PM to 9 PM. Part of the Dundarave Festival\, four themed Satu
+ rdays before Christmas (28 Nov\, 5\, 12 and 19 Dec). Free and fully access
+ ible.\nSource: https://www.dundaravefestival.ca/
+URL:https://www.dundaravefestival.ca/
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
 UID:tech--ces--2027@horizon
-DTSTAMP:20261129T042141Z
+DTSTAMP:20261206T045934Z
 DTSTART;VALUE=DATE:20270106
 DTEND;VALUE=DATE:20270110
 SUMMARY:CES 2027 · Tech - Trade shows
 LOCATION:Las Vegas
-DESCRIPTION:Show days 6–9 January\; media days 4–5 January.\nSource: ht
- tps://www.ces.tech/plan-your-visit/dates-and-hours/
+DESCRIPTION:Show floor 6–9 January (exhibits open 10 AM PT on 6 Jan)\; me
+ dia days 4–5 January.\nSource: https://www.ces.tech/plan-your-visit/date
+ s-and-hours/
 URL:https://www.ces.tech/plan-your-visit/dates-and-hours/
 STATUS:CONFIRMED
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
+UID:entertainment--golden-globe-awards--2027@horizon
+DTSTAMP:20261206T045934Z
+DTSTART:20270111T003000Z
+DTEND:20270111T023000Z
+SUMMARY:Golden Globe Awards 2027 · Entertainment - Awards
+LOCATION:The Beverly Hilton\, Beverly Hills
+DESCRIPTION:84th ceremony\, hosted by Nikki Glaser\, broadcast live on CBS 
+ and Paramount+. Time shown is the CBS-listed 4:30 pm PT start.\nSource: ht
+ tps://www.paramountpressexpress.com/cbs-entertainment/shows/84th-annual-go
+ lden-globes/about/
+URL:https://www.paramountpressexpress.com/cbs-entertainment/shows/84th-annu
+ al-golden-globes/about/
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
 UID:cars--detroit-auto-show--2027@horizon
-DTSTAMP:20261129T042141Z
+DTSTAMP:20261206T045934Z
 DTSTART;VALUE=DATE:20270116
 DTEND;VALUE=DATE:20270125
 SUMMARY:Detroit Auto Show 2027 · Cars - Auto shows
@@ -267,7 +332,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:elections--nigeria-presidential-national-assembly-elections--2027@horiz
  on
-DTSTAMP:20261129T042141Z
+DTSTAMP:20261206T045934Z
 DTSTART;VALUE=DATE:20270116
 DTEND;VALUE=DATE:20270117
 SUMMARY:Nigeria presidential & National Assembly elections · Elections
@@ -280,7 +345,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:entertainment--sundance-film-festival--2027@horizon
-DTSTAMP:20261129T042141Z
+DTSTAMP:20261206T045934Z
 DTSTART;VALUE=DATE:20270121
 DTEND;VALUE=DATE:20270201
 SUMMARY:Sundance Film Festival 2027 · Entertainment - Festivals
@@ -295,7 +360,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:economy--bank-canada-rate-decision-january--2027@horizon
-DTSTAMP:20261129T042141Z
+DTSTAMP:20261206T045934Z
 DTSTART:20270127T144500Z
 DTEND:20270127T164500Z
 SUMMARY:Bank of Canada rate decision — January · Economy - Central banks
@@ -310,37 +375,35 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:economy--federal-reserve-rate-decision-january--2027@horizon
-DTSTAMP:20261129T042141Z
+DTSTAMP:20261206T045934Z
 DTSTART;VALUE=DATE:20270127
 DTEND;VALUE=DATE:20270128
 SUMMARY:Federal Reserve rate decision — January · Economy - Central bank
  s
 LOCATION:Washington\, D.C.
 DESCRIPTION:Meeting 26–27 January\; decision on the second day.\nSource: 
- https://www.federalreserve.gov/newsevents/pressreleases/monetary20261112a.
- htm
-URL:https://www.federalreserve.gov/newsevents/pressreleases/monetary2026111
- 2a.htm
+ https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm
+URL:https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm
 STATUS:CONFIRMED
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:sports--australian-open-finals-weekend--2027@horizon
-DTSTAMP:20261129T042141Z
+DTSTAMP:20261206T045934Z
 DTSTART;VALUE=DATE:20270130
 DTEND;VALUE=DATE:20270201
 SUMMARY:Australian Open 2027 — finals weekend · Sports - Tennis
 LOCATION:Melbourne Park\, Melbourne
-DESCRIPTION:Finals weekend (Sat–Sun). Tournament runs 10/11–31 January 
- 2027\, main draw from 17 January.\nSource: https://www.melbournepark.com.a
- u/event/australian-open-2027/
+DESCRIPTION:Finals weekend (Sat–Sun). Tournament runs 11–31 January 202
+ 7 (opening week 11–16 Jan\, main draw from 17 Jan).\nSource: https://www
+ .melbournepark.com.au/event/australian-open-2027/
 URL:https://www.melbournepark.com.au/event/australian-open-2027/
 STATUS:CONFIRMED
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:sports--malaysia-open-super-1000--2027@horizon
-DTSTAMP:20261129T042141Z
+DTSTAMP:20261206T045934Z
 DTSTART;VALUE=DATE:20270130
 DTEND;VALUE=DATE:20270201
 SUMMARY:Malaysia Open (Super 1000) · Sports - Badminton
@@ -357,49 +420,50 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:games--tata-steel-chess-tournament--2027@horizon
-DTSTAMP:20261129T042141Z
+DTSTAMP:20261206T045934Z
 DTSTART;VALUE=DATE:20270131
 DTEND;VALUE=DATE:20270201
-SUMMARY:Tata Steel Chess Tournament 2027 · Games - Chess
+SUMMARY:(Tentative) Tata Steel Chess Tournament 2027 · Games - Chess
 LOCATION:Wijk aan Zee\, Netherlands
-DESCRIPTION:Final day of the tournament. The 89th edition runs 15 to 31 Jan
+DESCRIPTION:Tentative: Tournament site could not be opened on 6 Dec 2026 (c
+ ertifica.\nFinal day of the tournament. The 89th edition runs 15 to 31 Jan
   2027 (Masters and Challengers sections).\nSource: https://tatasteelchess.
  com/en
 URL:https://tatasteelchess.com/en
-STATUS:CONFIRMED
+STATUS:TENTATIVE
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:metro-events--chinatown-lunar-new-year-parade--2027@horizon
-DTSTAMP:20261129T042141Z
+DTSTAMP:20261206T045934Z
 DTSTART;VALUE=DATE:20270207
 DTEND;VALUE=DATE:20270208
 SUMMARY:(Tentative) Chinatown Lunar New Year Parade · Metro Events - Parad
  es
 LOCATION:Chinatown\, Vancouver
-DESCRIPTION:Tentative: Usually the Sunday after Lunar New Year (6 Feb 2027)
- \; not an.\nTypically starts about 11 a.m. The organizers have not announc
- ed 2027.\nSource: https://fanvancouver.com/vancouver/lunar-new-year/
+DESCRIPTION:Tentative: Provisional (Sunday after Lunar New Year\, 6 Feb 202
+ 7)\; no of.\nTypically starts about 11 a.m. The organizers have not announ
+ ced 2027.\nSource: https://fanvancouver.com/vancouver/lunar-new-year/
 URL:https://fanvancouver.com/vancouver/lunar-new-year/
 STATUS:TENTATIVE
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:entertainment--grammy-awards-69th--2027@horizon
-DTSTAMP:20261129T042141Z
-DTSTART;VALUE=DATE:20270207
-DTEND;VALUE=DATE:20270208
-SUMMARY:(Tentative) Grammy Awards 2027 (69th) · Entertainment - Awards
+DTSTAMP:20261206T045934Z
+DTSTART:20270208T000000Z
+DTEND:20270208T020000Z
+SUMMARY:Grammy Awards 2027 (69th) · Entertainment - Awards
 LOCATION:Crypto.com Arena\, Los Angeles
-DESCRIPTION:Tentative: Date widely reported\; official page not opened.\nSo
- urce: https://www.grammy.com/news/category/press-room/
+DESCRIPTION:Broadcast on ABC\, Disney+ and Hulu\; time is the broadcast sta
+ rt.\nSource: https://www.grammy.com/news/category/press-room/
 URL:https://www.grammy.com/news/category/press-room/
-STATUS:TENTATIVE
+STATUS:CONFIRMED
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:sports--super-bowl-lxi--2027@horizon
-DTSTAMP:20261129T042141Z
+DTSTAMP:20261206T045934Z
 DTSTART;VALUE=DATE:20270214
 DTEND;VALUE=DATE:20270215
 SUMMARY:Super Bowl LXI · Sports - Football
@@ -412,14 +476,28 @@ STATUS:CONFIRMED
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
+UID:entertainment--bafta-film-awards--2027@horizon
+DTSTAMP:20261206T045934Z
+DTSTART;VALUE=DATE:20270221
+DTEND;VALUE=DATE:20270222
+SUMMARY:(Tentative) BAFTA Film Awards 2027 · Entertainment - Awards
+DESCRIPTION:Tentative: Search results cite BAFTA's announcement for Sunday 
+ 21 Feb 2.\nNominations reported for 19 Jan 2027.\nSource: https://www.baft
+ a.org/media-centre/press-releases/2027-film-awards-opens-for-entries/
+URL:https://www.bafta.org/media-centre/press-releases/2027-film-awards-open
+ s-for-entries/
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
 UID:cars--daytona-500--2027@horizon
-DTSTAMP:20261129T042141Z
+DTSTAMP:20261206T045934Z
 DTSTART;VALUE=DATE:20270221
 DTEND;VALUE=DATE:20270222
 SUMMARY:(Tentative) Daytona 500 2027 · Cars - Motorsport
 LOCATION:Daytona International Speedway\, Florida
 DESCRIPTION:Tentative: Date reported by the speedway and NASCAR\; official 
- page coul.\nMoved off Presidents' Day weekend to avoid the Super Bowl on 1
+ page bloc.\nMoved off Presidents' Day weekend to avoid the Super Bowl on 1
  4 Feb.\nSource: https://www.daytonainternationalspeedway.com/2025/10/22/da
  ytona-international-speedway-announces-2027-daytona-500-date/
 URL:https://www.daytonainternationalspeedway.com/2025/10/22/daytona-interna
@@ -429,22 +507,19 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:tech--mwc-barcelona--2027@horizon
-DTSTAMP:20261129T042141Z
+DTSTAMP:20261206T045934Z
 DTSTART;VALUE=DATE:20270301
 DTEND;VALUE=DATE:20270305
-SUMMARY:(Tentative) MWC Barcelona 2027 · Tech - Trade shows
+SUMMARY:MWC Barcelona 2027 · Tech - Trade shows
 LOCATION:Fira Gran Via\, Barcelona
-DESCRIPTION:Tentative: GSMA's page could not be opened to double-check.\nSo
- urce: https://www.gsma.com/get-involved/gsma-membership/gsma_events/gsma-m
- embership-at-mwc-barcelona-2027/
-URL:https://www.gsma.com/get-involved/gsma-membership/gsma_events/gsma-memb
- ership-at-mwc-barcelona-2027/
-STATUS:TENTATIVE
+DESCRIPTION:Source: https://www.mwcbarcelona.com/
+URL:https://www.mwcbarcelona.com/
+STATUS:CONFIRMED
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:money--rrsp-contribution-deadline--2027@horizon
-DTSTAMP:20261129T042141Z
+DTSTAMP:20261206T045934Z
 DTSTART;VALUE=DATE:20270301
 DTEND;VALUE=DATE:20270302
 SUMMARY:(Tentative) RRSP contribution deadline · Money - Savings
@@ -458,7 +533,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:economy--bank-canada-rate-decision-march--2027@horizon
-DTSTAMP:20261129T042141Z
+DTSTAMP:20261206T045934Z
 DTSTART:20270303T144500Z
 DTEND:20270303T164500Z
 SUMMARY:Bank of Canada rate decision — March · Economy - Central banks
@@ -473,7 +548,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:sports--tokyo-marathon--2027@horizon
-DTSTAMP:20261129T042141Z
+DTSTAMP:20261206T045934Z
 DTSTART;VALUE=DATE:20270307
 DTEND;VALUE=DATE:20270308
 SUMMARY:Tokyo Marathon 2027 · Sports - Athletics
@@ -485,7 +560,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:sports--all-england-open-super-1000--2027@horizon
-DTSTAMP:20261129T042141Z
+DTSTAMP:20261206T045934Z
 DTSTART;VALUE=DATE:20270313
 DTEND;VALUE=DATE:20270315
 SUMMARY:All England Open (Super 1000) · Sports - Badminton
@@ -502,35 +577,36 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:entertainment--academy-awards-99th-oscars--2027@horizon
-DTSTAMP:20261129T042141Z
-DTSTART;VALUE=DATE:20270314
-DTEND;VALUE=DATE:20270315
-SUMMARY:(Tentative) Academy Awards (99th Oscars) · Entertainment - Awards
-LOCATION:Los Angeles
-DESCRIPTION:Tentative: Date announced by the Academy\; official page not op
- ened.\nSunday 14 March 2027. The Academy's own site could not be opened fr
- om here.\nSource: https://au.variety.com/2026/film/global/oscars-2027-2028
- -ceremony-dates-march-35012/
-URL:https://au.variety.com/2026/film/global/oscars-2027-2028-ceremony-dates
- -march-35012/
-STATUS:TENTATIVE
+DTSTAMP:20261206T045934Z
+DTSTART:20270314T230000Z
+DTEND:20270315T010000Z
+SUMMARY:Academy Awards (99th Oscars) · Entertainment - Awards
+LOCATION:Dolby Theatre at Ovation Hollywood\, Los Angeles
+DESCRIPTION:Sunday 14 March 2027\, 7 pm ET / 4 pm PT on ABC. Nominations an
+ nounced 21 Jan 2027.\nSource: https://press.oscars.org/news/academy-and-ab
+ c-announce-show-dates-99th-and-100th-oscarsr
+URL:https://press.oscars.org/news/academy-and-abc-announce-show-dates-99th-
+ and-100th-oscarsr
+STATUS:CONFIRMED
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:sports--bahrain--2027@horizon
-DTSTAMP:20261129T042141Z
+DTSTAMP:20261206T045934Z
 DTSTART;VALUE=DATE:20270314
 DTEND;VALUE=DATE:20270315
 SUMMARY:Bahrain Grand Prix · Sports - Formula 1
 LOCATION:Sakhir\, Bahrain
-DESCRIPTION:Source: https://www.formula1.com/en/racing/2027
+DESCRIPTION:Race day is the Sunday that ends the official race weekend (the
+  page lists only weekend ranges)\; no start time published yet.\nSource: h
+ ttps://www.formula1.com/en/racing/2027
 URL:https://www.formula1.com/en/racing/2027
 STATUS:CONFIRMED
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:ai--nvidia-gtc--2027@horizon
-DTSTAMP:20261129T042141Z
+DTSTAMP:20261206T045934Z
 DTSTART;VALUE=DATE:20270315
 DTEND;VALUE=DATE:20270319
 SUMMARY:NVIDIA GTC 2027 · AI - Developer conferences
@@ -543,13 +619,14 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:money--tax-instalment-due-march--2027@horizon
-DTSTAMP:20261129T042141Z
+DTSTAMP:20261206T045934Z
 DTSTART;VALUE=DATE:20270315
 DTEND;VALUE=DATE:20270316
 SUMMARY:(Tentative) Tax instalment due — March · Money - Income tax
 DESCRIPTION:Tentative: CRA's instalment page could not be opened to double-
- check.\nSource: https://www.canada.ca/en/revenue-agency/services/payments/
- payments-cra/individual-payments/income-tax-instalments/due-dates.html
+ check.\nSame quarterly dates as 2026\; CRA has not yet published the 2027 
+ list.\nSource: https://www.canada.ca/en/revenue-agency/services/payments/p
+ ayments-cra/individual-payments/income-tax-instalments/due-dates.html
 URL:https://www.canada.ca/en/revenue-agency/services/payments/payments-cra/
  individual-payments/income-tax-instalments/due-dates.html
 STATUS:TENTATIVE
@@ -557,27 +634,27 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:economy--federal-reserve-rate-decision-march--2027@horizon
-DTSTAMP:20261129T042141Z
+DTSTAMP:20261206T045934Z
 DTSTART;VALUE=DATE:20270317
 DTEND;VALUE=DATE:20270318
 SUMMARY:Federal Reserve rate decision — March · Economy - Central banks
 LOCATION:Washington\, D.C.
 DESCRIPTION:Meeting 16–17 March\; decision on the second day.\nSource: ht
- tps://www.federalreserve.gov/newsevents/pressreleases/monetary20261112a.ht
- m
-URL:https://www.federalreserve.gov/newsevents/pressreleases/monetary2026111
- 2a.htm
+ tps://www.federalreserve.gov/monetarypolicy/fomccalendars.htm
+URL:https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm
 STATUS:CONFIRMED
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:sports--saudi-arabian--2027@horizon
-DTSTAMP:20261129T042141Z
+DTSTAMP:20261206T045934Z
 DTSTART;VALUE=DATE:20270321
 DTEND;VALUE=DATE:20270322
 SUMMARY:Saudi Arabian Grand Prix · Sports - Formula 1
 LOCATION:Jeddah\, Saudi Arabia
-DESCRIPTION:Source: https://www.formula1.com/en/racing/2027
+DESCRIPTION:Race day is the Sunday that ends the official race weekend (the
+  page lists only weekend ranges)\; no start time published yet.\nSource: h
+ ttps://www.formula1.com/en/racing/2027
 URL:https://www.formula1.com/en/racing/2027
 STATUS:CONFIRMED
 TRANSP:TRANSPARENT
@@ -585,7 +662,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:entertainment--godzilla-x-kong-supernova-theatrical-release--2027@horiz
  on
-DTSTAMP:20261129T042141Z
+DTSTAMP:20261206T045934Z
 DTSTART;VALUE=DATE:20270326
 DTEND;VALUE=DATE:20270327
 SUMMARY:(Tentative) Godzilla x Kong: Supernova (theatrical release) · Ente
@@ -598,9 +675,9 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:sports--concacaf-nations-league-finals-final--2027@horizon
-DTSTAMP:20261129T042141Z
-DTSTART;VALUE=DATE:20270328
-DTEND;VALUE=DATE:20270329
+DTSTAMP:20261206T045934Z
+DTSTART:20270329T003000Z
+DTEND:20270329T023000Z
 SUMMARY:Concacaf Nations League Finals: final · Sports - Soccer
 LOCATION:SoFi Stadium\, Los Angeles
 DESCRIPTION:Final on Sunday 28 March 2027 (USA v Mexico and Canada v Panama
@@ -614,22 +691,21 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:money--bc-speculation-vacancy-tax-declaration--2027@horizon
-DTSTAMP:20261129T042141Z
+DTSTAMP:20261206T045934Z
 DTSTART;VALUE=DATE:20270331
 DTEND;VALUE=DATE:20270401
-SUMMARY:(Tentative) BC speculation and vacancy tax declaration · Money - P
- roperty
-DESCRIPTION:Tentative: Declare before 31 March each year (BC government FAQ
- )\; 2027 .\nSource: https://www2.gov.bc.ca/gov/content/taxes/property-taxe
- s/speculation-and-vacancy-tax/faq-speculation-and-vacancy-tax
-URL:https://www2.gov.bc.ca/gov/content/taxes/property-taxes/speculation-and
- -vacancy-tax/faq-speculation-and-vacancy-tax
-STATUS:TENTATIVE
+SUMMARY:BC speculation and vacancy tax declaration · Money - Property
+DESCRIPTION:BC says owners who get a declaration letter must declare before
+  31 March every year.\nSource: https://www2.gov.bc.ca/gov/content/taxes/sp
+ eculation-vacancy-tax/faq-speculation-and-vacancy-tax
+URL:https://www2.gov.bc.ca/gov/content/taxes/speculation-vacancy-tax/faq-sp
+ eculation-and-vacancy-tax
+STATUS:CONFIRMED
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:cars--vancouver-international-auto-show--2027@horizon
-DTSTAMP:20261129T042141Z
+DTSTAMP:20261206T045934Z
 DTSTART;VALUE=DATE:20270331
 DTEND;VALUE=DATE:20270405
 SUMMARY:Vancouver International Auto Show 2027 · Cars - Auto shows
@@ -641,27 +717,29 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:sports--australian--2027@horizon
-DTSTAMP:20261129T042141Z
+DTSTAMP:20261206T045934Z
 DTSTART;VALUE=DATE:20270404
 DTEND;VALUE=DATE:20270405
 SUMMARY:Australian Grand Prix · Sports - Formula 1
 LOCATION:Melbourne\, Australia
-DESCRIPTION:Source: https://www.formula1.com/en/racing/2027
+DESCRIPTION:Race day is the Sunday that ends the official race weekend (the
+  page lists only weekend ranges)\; no start time published yet.\nSource: h
+ ttps://www.formula1.com/en/racing/2027
 URL:https://www.formula1.com/en/racing/2027
 STATUS:CONFIRMED
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:entertainment--juno-awards--2027@horizon
-DTSTAMP:20261129T042141Z
+DTSTAMP:20261206T045934Z
 DTSTART;VALUE=DATE:20270404
 DTEND;VALUE=DATE:20270405
 SUMMARY:Juno Awards 2027 · Entertainment - Awards
 LOCATION:Canada Life Centre\, Winnipeg
-DESCRIPTION:Broadcast day\, the last day of JUNO Week (1 to 4 April 2027). 
- Hosted by Carly Rae Jepsen\, live on CBC.\nSource: https://junoawards.ca/t
- he-juno-awards-return-to-winnipeg-in-2027-putting-a-national-spotlight-on-
- manitobas-creative-spirit/
+DESCRIPTION:Broadcast day\, the last day of JUNO Week (1 to 4 April 2027)\,
+  on CBC\; the page does not name the exact day. Hosted by Carly Rae Jepsen
+ .\nSource: https://junoawards.ca/the-juno-awards-return-to-winnipeg-in-202
+ 7-putting-a-national-spotlight-on-manitobas-creative-spirit/
 URL:https://junoawards.ca/the-juno-awards-return-to-winnipeg-in-2027-puttin
  g-a-national-spotlight-on-manitobas-creative-spirit/
 STATUS:CONFIRMED
@@ -669,44 +747,48 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:entertainment--coachella--2027@horizon
-DTSTAMP:20261129T042141Z
+DTSTAMP:20261206T045934Z
 DTSTART;VALUE=DATE:20270409
 DTEND;VALUE=DATE:20270419
-SUMMARY:(Tentative) Coachella 2027 · Entertainment - Music festivals
+SUMMARY:Coachella 2027 · Entertainment - Music festivals
 LOCATION:Indio\, California
-DESCRIPTION:Tentative: Two weekends\, 9-11 and 16-18 April\, reported by pr
- ess\; offic.\nSource: https://www.coachella.com/
+DESCRIPTION:Two weekends: 9-11 and 16-18 April 2027.\nSource: https://www.c
+ oachella.com/
 URL:https://www.coachella.com/
-STATUS:TENTATIVE
+STATUS:CONFIRMED
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:sports--japanese--2027@horizon
-DTSTAMP:20261129T042141Z
+DTSTAMP:20261206T045934Z
 DTSTART;VALUE=DATE:20270411
 DTEND;VALUE=DATE:20270412
 SUMMARY:Japanese Grand Prix · Sports - Formula 1
 LOCATION:Suzuka\, Japan
-DESCRIPTION:Source: https://www.formula1.com/en/racing/2027
+DESCRIPTION:Race day is the Sunday that ends the official race weekend (the
+  page lists only weekend ranges)\; no start time published yet.\nSource: h
+ ttps://www.formula1.com/en/racing/2027
 URL:https://www.formula1.com/en/racing/2027
 STATUS:CONFIRMED
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:sports--chinese--2027@horizon
-DTSTAMP:20261129T042141Z
+DTSTAMP:20261206T045934Z
 DTSTART;VALUE=DATE:20270418
 DTEND;VALUE=DATE:20270419
 SUMMARY:Chinese Grand Prix · Sports - Formula 1
 LOCATION:Shanghai\, China
-DESCRIPTION:Source: https://www.formula1.com/en/racing/2027
+DESCRIPTION:Race day is the Sunday that ends the official race weekend (the
+  page lists only weekend ranges)\; no start time published yet.\nSource: h
+ ttps://www.formula1.com/en/racing/2027
 URL:https://www.formula1.com/en/racing/2027
 STATUS:CONFIRMED
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:elections--france-presidential-election-first-round--2027@horizon
-DTSTAMP:20261129T042141Z
+DTSTAMP:20261206T045934Z
 DTSTART;VALUE=DATE:20270418
 DTEND;VALUE=DATE:20270419
 SUMMARY:France presidential election — first round · Elections
@@ -719,7 +801,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:sports--boston-marathon--2027@horizon
-DTSTAMP:20261129T042141Z
+DTSTAMP:20261206T045934Z
 DTSTART;VALUE=DATE:20270419
 DTEND;VALUE=DATE:20270420
 SUMMARY:Boston Marathon 2027 · Sports - Athletics
@@ -731,21 +813,21 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:sports--london-marathon--2027@horizon
-DTSTAMP:20261129T042141Z
+DTSTAMP:20261206T045934Z
 DTSTART;VALUE=DATE:20270425
 DTEND;VALUE=DATE:20270426
 SUMMARY:London Marathon 2027 · Sports - Athletics
 LOCATION:London
-DESCRIPTION:Race day (Sunday). For one year only the marathon runs across t
- wo days\, Saturday 24 and Sunday 25 April.\nSource: https://www.londonmara
- thonevents.co.uk/london-marathon
+DESCRIPTION:Race day (Sunday). One-off two-day "Double" event: Saturday 24 
+ and Sunday 25 April 2027.\nSource: https://www.londonmarathonevents.co.uk/
+ london-marathon
 URL:https://www.londonmarathonevents.co.uk/london-marathon
 STATUS:CONFIRMED
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:ai--iclr--2027@horizon
-DTSTAMP:20261129T042141Z
+DTSTAMP:20261206T045934Z
 DTSTART;VALUE=DATE:20270426
 DTEND;VALUE=DATE:20270501
 SUMMARY:ICLR 2027 · AI - Research conferences
@@ -758,7 +840,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:economy--bank-canada-rate-decision-april--2027@horizon
-DTSTAMP:20261129T042141Z
+DTSTAMP:20261206T045934Z
 DTSTART:20270428T134500Z
 DTEND:20270428T154500Z
 SUMMARY:Bank of Canada rate decision — April · Economy - Central banks
@@ -773,22 +855,20 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:economy--federal-reserve-rate-decision-april--2027@horizon
-DTSTAMP:20261129T042141Z
+DTSTAMP:20261206T045934Z
 DTSTART;VALUE=DATE:20270428
 DTEND;VALUE=DATE:20270429
 SUMMARY:Federal Reserve rate decision — April · Economy - Central banks
 LOCATION:Washington\, D.C.
 DESCRIPTION:Meeting 27–28 April\; decision on the second day.\nSource: ht
- tps://www.federalreserve.gov/newsevents/pressreleases/monetary20261112a.ht
- m
-URL:https://www.federalreserve.gov/newsevents/pressreleases/monetary2026111
- 2a.htm
+ tps://www.federalreserve.gov/monetarypolicy/fomccalendars.htm
+URL:https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm
 STATUS:CONFIRMED
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:money--income-tax-filing-payment-deadline--2027@horizon
-DTSTAMP:20261129T042141Z
+DTSTAMP:20261206T045934Z
 DTSTART;VALUE=DATE:20270430
 DTEND;VALUE=DATE:20270501
 SUMMARY:(Tentative) Income tax filing and payment deadline · Money - Incom
@@ -802,22 +882,23 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:sports--sudirman-cup--2027@horizon
-DTSTAMP:20261129T042141Z
+DTSTAMP:20261206T045934Z
 DTSTART;VALUE=DATE:20270501
 DTEND;VALUE=DATE:20270503
-SUMMARY:Sudirman Cup · Sports - Badminton
+SUMMARY:(Tentative) Sudirman Cup · Sports - Badminton
 LOCATION:Beijing\, China
-DESCRIPTION:Finals weekend (Sat–Sun). Full event runs 21 April–2 May 20
- 27.\nSource: https://bwfbadminton.com/news-single/2026/10/14/beijing-to-ho
- st-bwf-sudirman-cup-finals-2027/
+DESCRIPTION:Tentative: BWF page blocked automated reading\; 21 April–2 Ma
+ y 2027 in B.\nFinals weekend (Sat–Sun). Full event runs 21 April–2 May
+  2027.\nSource: https://bwfbadminton.com/news-single/2026/10/14/beijing-to
+ -host-bwf-sudirman-cup-finals-2027/
 URL:https://bwfbadminton.com/news-single/2026/10/14/beijing-to-host-bwf-sud
  irman-cup-finals-2027/
-STATUS:CONFIRMED
+STATUS:TENTATIVE
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:elections--france-presidential-election-runoff--2027@horizon
-DTSTAMP:20261129T042141Z
+DTSTAMP:20261206T045934Z
 DTSTART;VALUE=DATE:20270502
 DTEND;VALUE=DATE:20270503
 SUMMARY:France presidential election — runoff · Elections
@@ -830,35 +911,34 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:sports--miami--2027@horizon
-DTSTAMP:20261129T042141Z
+DTSTAMP:20261206T045934Z
 DTSTART;VALUE=DATE:20270502
 DTEND;VALUE=DATE:20270503
 SUMMARY:Miami Grand Prix · Sports - Formula 1
 LOCATION:Miami\, USA
-DESCRIPTION:Source: https://www.formula1.com/en/racing/2027
+DESCRIPTION:Race day is the Sunday that ends the official race weekend (the
+  page lists only weekend ranges)\; no start time published yet.\nSource: h
+ ttps://www.formula1.com/en/racing/2027
 URL:https://www.formula1.com/en/racing/2027
 STATUS:CONFIRMED
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:entertainment--metallica-bc-place--2027@horizon
-DTSTAMP:20261129T042141Z
-DTSTART;VALUE=DATE:20270508
-DTEND;VALUE=DATE:20270509
-SUMMARY:(Tentative) Metallica at BC Place · Entertainment - Concerts
+DTSTAMP:20261206T045934Z
+DTSTART:20270509T020000Z
+DTEND:20270509T040000Z
+SUMMARY:Metallica at BC Place · Entertainment - Concerts
 LOCATION:BC Place\, Vancouver
-DESCRIPTION:Tentative: Reported by press\; venue page lists no dates yet.\n
- Tickets went on public sale on 25 Sep 2026\, so only resale remains if sol
- d out.\nSource: https://www.ticketnews.com/2026/09/metallica-vancouver-tic
- kets-on-sale-at-bc-place-stadium/
-URL:https://www.ticketnews.com/2026/09/metallica-vancouver-tickets-on-sale-
- at-bc-place-stadium/
-STATUS:TENTATIVE
+DESCRIPTION:M72 World Tour with Limp Bizkit and Avatar.\nSource: https://ww
+ w.bcplace.com/?event=metallica2027
+URL:https://www.bcplace.com/?event=metallica2027
+STATUS:CONFIRMED
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:entertainment--cannes-film-festival--2027@horizon
-DTSTAMP:20261129T042141Z
+DTSTAMP:20261206T045934Z
 DTSTART;VALUE=DATE:20270511
 DTEND;VALUE=DATE:20270523
 SUMMARY:Cannes Film Festival 2027 · Entertainment - Festivals
@@ -872,7 +952,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:entertainment--eurovision-song-contest-final--2027@horizon
-DTSTAMP:20261129T042141Z
+DTSTAMP:20261206T045934Z
 DTSTART;VALUE=DATE:20270515
 DTEND;VALUE=DATE:20270516
 SUMMARY:Eurovision Song Contest 2027 — Grand Final · Entertainment - Mus
@@ -887,64 +967,63 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:entertainment--calvin-harris-rogers-arena--2027@horizon
-DTSTAMP:20261129T042141Z
+DTSTAMP:20261206T045934Z
 DTSTART;VALUE=DATE:20270516
-DTEND;VALUE=DATE:20270517
-SUMMARY:(Tentative) Calvin Harris at Rogers Arena · Entertainment - Concer
- ts
+DTEND;VALUE=DATE:20270518
+SUMMARY:Calvin Harris at Rogers Arena · Entertainment - Concerts
 LOCATION:Rogers Arena\, Vancouver
-DESCRIPTION:Tentative: Reported by press\; venue page could not be opened.\
- nTickets went on sale 22 Oct 2026.\nSource: https://dailyhive.com/vancouve
- r/calvin-harris-matchbox-twenty-vancouver-concerts
-URL:https://dailyhive.com/vancouver/calvin-harris-matchbox-twenty-vancouver
- -concerts
-STATUS:TENTATIVE
+DESCRIPTION:Two nights\, 16 and 17 May\, 8 pm. On-sale dates not stated on 
+ the pages opened.\nSource: https://www.livenation.com/event/1AoZk46GkdF4hO
+ v/calvin-harris-north-america-tour
+URL:https://www.livenation.com/event/1AoZk46GkdF4hOv/calvin-harris-north-am
+ erica-tour
+STATUS:CONFIRMED
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:entertainment--stray-kids-bc-place--2027@horizon
-DTSTAMP:20261129T042141Z
-DTSTART;VALUE=DATE:20270519
-DTEND;VALUE=DATE:20270520
-SUMMARY:(Tentative) Stray Kids at BC Place · Entertainment - Concerts
+DTSTAMP:20261206T045934Z
+DTSTART:20270520T020000Z
+DTEND:20270520T040000Z
+SUMMARY:Stray Kids at BC Place · Entertainment - Concerts
 LOCATION:BC Place\, Vancouver
-DESCRIPTION:Tentative: Third-party listing\; not confirmed on the venue pag
- e.\nListing says tickets went on sale on 18 Nov 2026.\nSource: https://www
- .eventworld.com/stray-kids-vancouver-tickets-05-19-2027/event/606442
-URL:https://www.eventworld.com/stray-kids-vancouver-tickets-05-19-2027/even
- t/606442
-STATUS:TENTATIVE
+DESCRIPTION:Stray Kids World Tour [RUN IT VANCOUVER].\nSource: https://www.
+ bcplace.com/?event=straykids
+URL:https://www.bcplace.com/?event=straykids
+STATUS:CONFIRMED
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:sports--canadian--2027@horizon
-DTSTAMP:20261129T042141Z
+DTSTAMP:20261206T045934Z
 DTSTART;VALUE=DATE:20270523
 DTEND;VALUE=DATE:20270524
 SUMMARY:Canadian Grand Prix · Sports - Formula 1
 LOCATION:Montréal\, Canada
-DESCRIPTION:Source: https://www.formula1.com/en/racing/2027
+DESCRIPTION:Race day is the Sunday that ends the official race weekend (the
+  page lists only weekend ranges)\; no start time published yet.\nSource: h
+ ttps://www.formula1.com/en/racing/2027
 URL:https://www.formula1.com/en/racing/2027
 STATUS:CONFIRMED
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:sports--cape-town-marathon--2027@horizon
-DTSTAMP:20261129T042141Z
+DTSTAMP:20261206T045934Z
 DTSTART;VALUE=DATE:20270523
 DTEND;VALUE=DATE:20270524
 SUMMARY:Cape Town Marathon 2027 · Sports - Athletics
 LOCATION:Cape Town
-DESCRIPTION:Race day (Sunday). Event weekend runs 22 to 23 May. Joins the W
- orld Marathon Majors in 2027 as the eighth Major.\nSource: https://capetow
- nmarathon.com/
+DESCRIPTION:Race day (Sunday 23 May\, derived)\; the official page gives th
+ e event as 22–23 May. Confirmed as the first African World Marathon Majo
+ r.\nSource: https://capetownmarathon.com/
 URL:https://capetownmarathon.com/
 STATUS:CONFIRMED
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:entertainment--star-wars-starfighter-theatrical-release--2027@horizon
-DTSTAMP:20261129T042141Z
+DTSTAMP:20261206T045934Z
 DTSTART;VALUE=DATE:20270528
 DTEND;VALUE=DATE:20270529
 SUMMARY:(Tentative) Star Wars: Starfighter (theatrical release) · Entertai
@@ -957,7 +1036,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:cars--indianapolis-500--2027@horizon
-DTSTAMP:20261129T042141Z
+DTSTAMP:20261206T045934Z
 DTSTART;VALUE=DATE:20270530
 DTEND;VALUE=DATE:20270531
 SUMMARY:Indianapolis 500 2027 · Cars - Motorsport
@@ -970,20 +1049,19 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:tech--computex--2027@horizon
-DTSTAMP:20261129T042141Z
+DTSTAMP:20261206T045934Z
 DTSTART;VALUE=DATE:20270601
 DTEND;VALUE=DATE:20270605
-SUMMARY:(Tentative) Computex 2027 · Tech - Trade shows
+SUMMARY:Computex 2027 · Tech - Trade shows
 LOCATION:Taipei Nangang Exhibition Center\, Taipei
-DESCRIPTION:Tentative: From Taiwan press reports\; organiser page not opene
- d.\nSource: https://cna.com.tw/news/afe/202609220199.aspx
-URL:https://cna.com.tw/news/afe/202609220199.aspx
-STATUS:TENTATIVE
+DESCRIPTION:Source: https://www.computextaipei.com.tw/en/index.html
+URL:https://www.computextaipei.com.tw/en/index.html
+STATUS:CONFIRMED
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:economy--bank-canada-rate-decision-june--2027@horizon
-DTSTAMP:20261129T042141Z
+DTSTAMP:20261206T045934Z
 DTSTART:20270602T134500Z
 DTEND:20270602T154500Z
 SUMMARY:Bank of Canada rate decision — June · Economy - Central banks
@@ -998,7 +1076,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:sports--french-open-finals-weekend--2027@horizon
-DTSTAMP:20261129T042141Z
+DTSTAMP:20261206T045934Z
 DTSTART;VALUE=DATE:20270605
 DTEND;VALUE=DATE:20270607
 SUMMARY:French Open 2027 — finals weekend · Sports - Tennis
@@ -1012,7 +1090,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:sports--indonesia-open-super-1000--2027@horizon
-DTSTAMP:20261129T042141Z
+DTSTAMP:20261206T045934Z
 DTSTART;VALUE=DATE:20270605
 DTEND;VALUE=DATE:20270607
 SUMMARY:Indonesia Open (Super 1000) · Sports - Badminton
@@ -1029,29 +1107,28 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:entertainment--luke-combs-bc-place--2027@horizon
-DTSTAMP:20261129T042141Z
-DTSTART;VALUE=DATE:20270605
-DTEND;VALUE=DATE:20270606
-SUMMARY:(Tentative) Luke Combs at BC Place · Entertainment - Concerts
+DTSTAMP:20261206T045934Z
+DTSTART:20270606T000000Z
+DTEND:20270606T020000Z
+SUMMARY:Luke Combs at BC Place · Entertainment - Concerts
 LOCATION:BC Place\, Vancouver
-DESCRIPTION:Tentative: Reported by press\; venue page lists no dates yet.\n
- Public sale was 21 Aug 2026.\nSource: https://dailyhive.com/vancouver/luke
- -combs-vancouver-concert
-URL:https://dailyhive.com/vancouver/luke-combs-vancouver-concert
-STATUS:TENTATIVE
+DESCRIPTION:My Kinda Saturday Night Tour 2027.\nSource: https://www.bcplace
+ .com/?event=lukecombs
+URL:https://www.bcplace.com/?event=lukecombs
+STATUS:CONFIRMED
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:sports--uefa-champions-league-final--2027@horizon
-DTSTAMP:20261129T042141Z
+DTSTAMP:20261206T045934Z
 DTSTART;VALUE=DATE:20270605
 DTEND;VALUE=DATE:20270606
 SUMMARY:(Tentative) UEFA Champions League final · Sports - Soccer
 LOCATION:Estadio Metropolitano\, Madrid
-DESCRIPTION:Tentative: Date reported by UEFA coverage\; kick-off time not a
- nnounced.\nSaturday 5 June 2027. UEFA's own page could not be opened from 
- here\, so this is not shown as confirmed.\nSource: https://www.si.com/socc
- er/uefa-confirm-2027-champions-league-final-venues
+DESCRIPTION:Tentative: UEFA page not reachable this run (blocked)\; date fr
+ om second.\nSaturday 5 June 2027. UEFA's own page could not be opened from
+  here\, so this is not shown as confirmed.\nSource: https://www.si.com/soc
+ cer/uefa-confirm-2027-champions-league-final-venues
 URL:https://www.si.com/soccer/uefa-confirm-2027-champions-league-final-venu
  es
 STATUS:TENTATIVE
@@ -1059,40 +1136,58 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:sports--monaco--2027@horizon
-DTSTAMP:20261129T042141Z
+DTSTAMP:20261206T045934Z
 DTSTART;VALUE=DATE:20270606
 DTEND;VALUE=DATE:20270607
 SUMMARY:Monaco Grand Prix · Sports - Formula 1
 LOCATION:Monaco
-DESCRIPTION:Source: https://www.formula1.com/en/racing/2027
+DESCRIPTION:Race day is the Sunday that ends the official race weekend (the
+  page lists only weekend ranges)\; no start time published yet.\nSource: h
+ ttps://www.formula1.com/en/racing/2027
 URL:https://www.formula1.com/en/racing/2027
 STATUS:CONFIRMED
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:economy--federal-reserve-rate-decision-june--2027@horizon
-DTSTAMP:20261129T042141Z
+DTSTAMP:20261206T045934Z
 DTSTART;VALUE=DATE:20270609
 DTEND;VALUE=DATE:20270610
 SUMMARY:Federal Reserve rate decision — June · Economy - Central banks
 LOCATION:Washington\, D.C.
 DESCRIPTION:Meeting 8–9 June\; decision on the second day.\nSource: https
- ://www.federalreserve.gov/newsevents/pressreleases/monetary20261112a.htm
-URL:https://www.federalreserve.gov/newsevents/pressreleases/monetary2026111
- 2a.htm
+ ://www.federalreserve.gov/monetarypolicy/fomccalendars.htm
+URL:https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm
 STATUS:CONFIRMED
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
+UID:tech--microsoft-build--2027@horizon
+DTSTAMP:20261206T045934Z
+DTSTART;VALUE=DATE:20270609
+DTEND;VALUE=DATE:20270611
+SUMMARY:(Tentative) Microsoft Build 2027 · Tech - Developer conferences
+LOCATION:San Francisco (not officially confirmed)
+DESCRIPTION:Tentative: Reported by Thurrott on 2 Dec 2026 from a Microsoft 
+ post\; of.\nWednesday 9 to Thursday 10 June 2027.\nSource: https://www.thu
+ rrott.com/microsoft/344469/microsoft-build-is-going-back-to-san-francisco-
+ on-june-9-10-2027
+URL:https://www.thurrott.com/microsoft/344469/microsoft-build-is-going-back
+ -to-san-francisco-on-june-9-10-2027
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
 UID:cars--24-hours-le-mans--2027@horizon
-DTSTAMP:20261129T042141Z
+DTSTAMP:20261206T045934Z
 DTSTART;VALUE=DATE:20270612
 DTEND;VALUE=DATE:20270614
 SUMMARY:24 Hours of Le Mans 2027 · Cars - Motorsport
 LOCATION:Circuit de la Sarthe\, France
-DESCRIPTION:Race Saturday to Sunday. The official event week runs 9 to 13 J
- une 2027.\nSource: https://www.24h-lemans.com/en/news/95th-24-hours-of-le-
- mans-see-you-on-9-13-june-2027-60819
+DESCRIPTION:Race Saturday to Sunday (starts Saturday afternoon\; exact time
+  not stated). The official event week runs 9 to 13 June 2027.\nSource: htt
+ ps://www.24h-lemans.com/en/news/95th-24-hours-of-le-mans-see-you-on-9-13-j
+ une-2027-60819
 URL:https://www.24h-lemans.com/en/news/95th-24-hours-of-le-mans-see-you-on-
  9-13-june-2027-60819
 STATUS:CONFIRMED
@@ -1100,7 +1195,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:planning--lgma-conference--2027@horizon
-DTSTAMP:20261129T042141Z
+DTSTAMP:20261206T045934Z
 DTSTART;VALUE=DATE:20270615
 DTEND;VALUE=DATE:20270618
 SUMMARY:LGMA Annual Conference 2027 · Planning - Conferences
@@ -1113,7 +1208,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:money--tax-filing-deadline-self-employed--2027@horizon
-DTSTAMP:20261129T042141Z
+DTSTAMP:20261206T045934Z
 DTSTART;VALUE=DATE:20270615
 DTEND;VALUE=DATE:20270616
 SUMMARY:(Tentative) Tax filing deadline for self-employed · Money - Income
@@ -1127,13 +1222,14 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:money--tax-instalment-due-june--2027@horizon
-DTSTAMP:20261129T042141Z
+DTSTAMP:20261206T045934Z
 DTSTART;VALUE=DATE:20270615
 DTEND;VALUE=DATE:20270616
 SUMMARY:(Tentative) Tax instalment due — June · Money - Income tax
 DESCRIPTION:Tentative: CRA's instalment page could not be opened to double-
- check.\nSource: https://www.canada.ca/en/revenue-agency/services/payments/
- payments-cra/individual-payments/income-tax-instalments/due-dates.html
+ check.\nSame quarterly dates as 2026\; CRA has not yet published the 2027 
+ list.\nSource: https://www.canada.ca/en/revenue-agency/services/payments/p
+ ayments-cra/individual-payments/income-tax-instalments/due-dates.html
 URL:https://www.canada.ca/en/revenue-agency/services/payments/payments-cra/
  individual-payments/income-tax-instalments/due-dates.html
 STATUS:TENTATIVE
@@ -1141,7 +1237,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:ai--cvpr--2027@horizon
-DTSTAMP:20261129T042141Z
+DTSTAMP:20261206T045934Z
 DTSTART;VALUE=DATE:20270620
 DTEND;VALUE=DATE:20270625
 SUMMARY:CVPR 2027 · AI - Research conferences
@@ -1153,19 +1249,36 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:sports--portuguese--2027@horizon
-DTSTAMP:20261129T042141Z
+DTSTAMP:20261206T045934Z
 DTSTART;VALUE=DATE:20270620
 DTEND;VALUE=DATE:20270621
 SUMMARY:Portuguese Grand Prix · Sports - Formula 1
 LOCATION:Portimão\, Portugal
-DESCRIPTION:Source: https://www.formula1.com/en/racing/2027
+DESCRIPTION:Race day is the Sunday that ends the official race weekend (the
+  page lists only weekend ranges)\; no start time published yet.\nSource: h
+ ttps://www.formula1.com/en/racing/2027
 URL:https://www.formula1.com/en/racing/2027
 STATUS:CONFIRMED
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
+UID:ai--geneva-ai-summit--2027@horizon
+DTSTAMP:20261206T045934Z
+DTSTART;VALUE=DATE:20270621
+DTEND;VALUE=DATE:20270623
+SUMMARY:Geneva AI Summit 2027 · AI - AI summits
+LOCATION:Palexpo\, Geneva\, Switzerland
+DESCRIPTION:Fifth international summit on AI governance\, following the Feb
+ ruary 2026 summit in India.\nSource: https://www.bakom.admin.ch/en/geneva-
+ ai-summit-2027-international-summit-on-artificial-intelligence-in-geneva
+URL:https://www.bakom.admin.ch/en/geneva-ai-summit-2027-international-summi
+ t-on-artificial-intelligence-in-geneva
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
 UID:ai--ai-engineer-world-s-fair--2027@horizon
-DTSTAMP:20261129T042141Z
+DTSTAMP:20261206T045934Z
 DTSTART;VALUE=DATE:20270629
 DTEND;VALUE=DATE:20270702
 SUMMARY:AI Engineer World's Fair 2027 · AI - Developer conferences
@@ -1177,19 +1290,21 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:sports--british--2027@horizon
-DTSTAMP:20261129T042141Z
+DTSTAMP:20261206T045934Z
 DTSTART;VALUE=DATE:20270704
 DTEND;VALUE=DATE:20270705
 SUMMARY:British Grand Prix · Sports - Formula 1
 LOCATION:Silverstone\, Great Britain
-DESCRIPTION:Source: https://www.formula1.com/en/racing/2027
+DESCRIPTION:Race day is the Sunday that ends the official race weekend (the
+  page lists only weekend ranges)\; no start time published yet.\nSource: h
+ ttps://www.formula1.com/en/racing/2027
 URL:https://www.formula1.com/en/racing/2027
 STATUS:CONFIRMED
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:planning--pibc-cip-national-planning-conference-momentum--2027@horizon
-DTSTAMP:20261129T042141Z
+DTSTAMP:20261206T045934Z
 DTSTART;VALUE=DATE:20270706
 DTEND;VALUE=DATE:20270709
 SUMMARY:PIBC & CIP National Planning Conference (MOMENTUM) · Planning - Co
@@ -1204,34 +1319,37 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:sports--wimbledon-finals-weekend--2027@horizon
-DTSTAMP:20261129T042141Z
+DTSTAMP:20261206T045934Z
 DTSTART;VALUE=DATE:20270710
 DTEND;VALUE=DATE:20270712
-SUMMARY:(Tentative) Wimbledon 2027 — finals weekend · Sports - Tennis
+SUMMARY:Wimbledon 2027 — finals weekend · Sports - Tennis
 LOCATION:All England Club\, London
-DESCRIPTION:Tentative: Dates from tennis calendars\; official page could no
- t be read.\nTournament runs 28 June–11 July 2027\; finals weekend is the
-  last Sat–Sun.\nSource: https://www.lta.org.uk/major-tennis-events/?tab=
- grand-slams
-URL:https://www.lta.org.uk/major-tennis-events/?tab=grand-slams
-STATUS:TENTATIVE
+DESCRIPTION:Finals weekend (Sat–Sun) worked out from the end date. Tourna
+ ment runs 28 June–11 July 2027 (LTA event calendar\; wimbledon.com dates
+  page could not be read).\nSource: https://www.lta.org.uk/fan-zone/event-c
+ alendar/?eventtype=Grand+Slam&sort=-
+URL:https://www.lta.org.uk/fan-zone/event-calendar/?eventtype=Grand+Slam&so
+ rt=-
+STATUS:CONFIRMED
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:sports--austrian--2027@horizon
-DTSTAMP:20261129T042141Z
+DTSTAMP:20261206T045934Z
 DTSTART;VALUE=DATE:20270711
 DTEND;VALUE=DATE:20270712
 SUMMARY:Austrian Grand Prix · Sports - Formula 1
 LOCATION:Spielberg\, Austria
-DESCRIPTION:Source: https://www.formula1.com/en/racing/2027
+DESCRIPTION:Race day is the Sunday that ends the official race weekend (the
+  page lists only weekend ranges)\; no start time published yet.\nSource: h
+ ttps://www.formula1.com/en/racing/2027
 URL:https://www.formula1.com/en/racing/2027
 STATUS:CONFIRMED
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:sports--concacaf-gold-cup-final--2027@horizon
-DTSTAMP:20261129T042141Z
+DTSTAMP:20261206T045934Z
 DTSTART;VALUE=DATE:20270711
 DTEND;VALUE=DATE:20270712
 SUMMARY:Concacaf Gold Cup final · Sports - Soccer
@@ -1246,33 +1364,46 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:cars--goodwood-festival-speed--2027@horizon
-DTSTAMP:20261129T042141Z
+DTSTAMP:20261206T045934Z
 DTSTART;VALUE=DATE:20270715
 DTEND;VALUE=DATE:20270719
-SUMMARY:(Tentative) Goodwood Festival of Speed 2027 · Cars - Car festivals
+SUMMARY:Goodwood Festival of Speed 2027 · Cars - Car festivals
 LOCATION:Goodwood\, West Sussex\, England
-DESCRIPTION:Tentative: Dates announced by Goodwood\; official page could no
- t be open.\nSource: https://www.goodwood.com/grr/event-coverage/festival-o
- f-speed/2027-fos-dates-revealed/
-URL:https://www.goodwood.com/grr/event-coverage/festival-of-speed/2027-fos-
+DESCRIPTION:Thursday to Sunday.\nSource: https://api.goodwood.com/grr/event
+ -coverage/festival-of-speed/2027-fos-dates-revealed/
+URL:https://api.goodwood.com/grr/event-coverage/festival-of-speed/2027-fos-
  dates-revealed/
-STATUS:TENTATIVE
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:metro-events--vancouver-folk-music-festival--2027@horizon
+DTSTAMP:20261206T045934Z
+DTSTART;VALUE=DATE:20270716
+DTEND;VALUE=DATE:20270719
+SUMMARY:Vancouver Folk Music Festival · Metro Events - Music
+LOCATION:Jericho Beach Park\, Vancouver
+DESCRIPTION:50th annual festival. Children 12 and under free with an adult.
+ \nSource: https://www.thefestival.bc.ca/
+URL:https://www.thefestival.bc.ca/
+STATUS:CONFIRMED
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:sports--world-aquatics-championships-swimming-finals--2027@horizon
-DTSTAMP:20261129T042141Z
+DTSTAMP:20261206T045934Z
 DTSTART;VALUE=DATE:20270718
 DTEND;VALUE=DATE:20270719
 SUMMARY:(Tentative) World Aquatics Championships 2027 — swimming finals 
  · Sports - Swimming
 LOCATION:Budapest\, Hungary
-DESCRIPTION:Tentative: Final day of the championships\; official page gives
-  the span.\nChampionships run 26 June to 18 July 2027 with pool finals in 
- mid-July. The exact swimming final day is not on the official page.\nSourc
- e: https://www.worldaquatics.com/news/4441229/world-aquatics-announces-com
- petition-schedule-for-the-world-aquatics-championships-and-world-aquatics-
- masters-championships-budapest-2027
+DESCRIPTION:Tentative: Last swimming day per World Aquatics\; individual fi
+ nals sess.\nChampionships run 26 June to 18 July 2027\; elite swimming run
+ s 10–18 July and 18 July is the last swimming day. The exact finals sess
+ ions are not listed on the official page.\nSource: https://www.worldaquati
+ cs.com/news/4441229/world-aquatics-announces-competition-schedule-for-the-
+ world-aquatics-championships-and-world-aquatics-masters-championships-buda
+ pest-2027
 URL:https://www.worldaquatics.com/news/4441229/world-aquatics-announces-com
  petition-schedule-for-the-world-aquatics-championships-and-world-aquatics-
  masters-championships-budapest-2027
@@ -1281,7 +1412,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:economy--bank-canada-rate-decision-july--2027@horizon
-DTSTAMP:20261129T042141Z
+DTSTAMP:20261206T045934Z
 DTSTART:20270721T134500Z
 DTEND:20270721T154500Z
 SUMMARY:Bank of Canada rate decision — July · Economy - Central banks
@@ -1295,35 +1426,52 @@ STATUS:CONFIRMED
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
+UID:sports--world-championships--2027@horizon
+DTSTAMP:20261206T045934Z
+DTSTART;VALUE=DATE:20270724
+DTEND;VALUE=DATE:20270726
+SUMMARY:(Tentative) BWF World Championships · Sports - Badminton
+LOCATION:Mississauga\, Canada
+DESCRIPTION:Tentative: Mississauga dates (14–25 July) from press reports\
+ ; BWF page .\nFinals weekend (Sat–Sun). Full event runs 14–25 July 202
+ 7.\nSource: https://www.sportcal.com/?p=155235
+URL:https://www.sportcal.com/?p=155235
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
 UID:sports--belgian--2027@horizon
-DTSTAMP:20261129T042141Z
+DTSTAMP:20261206T045934Z
 DTSTART;VALUE=DATE:20270725
 DTEND;VALUE=DATE:20270726
 SUMMARY:Belgian Grand Prix · Sports - Formula 1
 LOCATION:Spa-Francorchamps\, Belgium
-DESCRIPTION:Source: https://www.formula1.com/en/racing/2027
+DESCRIPTION:Race day is the Sunday that ends the official race weekend (the
+  page lists only weekend ranges)\; no start time published yet.\nSource: h
+ ttps://www.formula1.com/en/racing/2027
 URL:https://www.formula1.com/en/racing/2027
 STATUS:CONFIRMED
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:sports--fifa-women-s-world-cup-final--2027@horizon
-DTSTAMP:20261129T042141Z
+DTSTAMP:20261206T045934Z
 DTSTART;VALUE=DATE:20270725
 DTEND;VALUE=DATE:20270726
 SUMMARY:FIFA Women's World Cup final · Sports - Soccer
 LOCATION:Maracanã\, Rio de Janeiro\, Brazil
-DESCRIPTION:Final on Sunday 25 July 2027\; the tournament runs 24 June to 2
- 5 July.\nSource: https://inside.fifa.com/organisation/media-releases/women
- s-world-cup-2027-brazil-maracana-match-schedule-unveiled
-URL:https://inside.fifa.com/organisation/media-releases/womens-world-cup-20
- 27-brazil-maracana-match-schedule-unveiled
+DESCRIPTION:Final on Sunday 25 July 2027 per the FIFA match schedule PDF (p
+ rovisional until the revised schedule after the final draw)\; tournament r
+ uns 24 June to 25 July.\nSource: https://digitalhub.fifa.com/asset/6b91dd7
+ 4-c399-46fe-a471-1334da9fc802/fwwc2027_MatchScheduleEN.pdf
+URL:https://digitalhub.fifa.com/asset/6b91dd74-c399-46fe-a471-1334da9fc802/
+ fwwc2027_MatchScheduleEN.pdf
 STATUS:CONFIRMED
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:sports--tour-de-france-final-stage--2027@horizon
-DTSTAMP:20261129T042141Z
+DTSTAMP:20261206T045934Z
 DTSTART;VALUE=DATE:20270725
 DTEND;VALUE=DATE:20270726
 SUMMARY:Tour de France 2027 — final stage · Sports - Cycling
@@ -1335,48 +1483,61 @@ STATUS:CONFIRMED
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
+UID:entertainment--zach-bryan-bc-place--2027@horizon
+DTSTAMP:20261206T045934Z
+DTSTART;VALUE=DATE:20270727
+DTEND;VALUE=DATE:20270729
+SUMMARY:Zach Bryan at BC Place · Entertainment - Concerts
+LOCATION:BC Place\, Vancouver
+DESCRIPTION:Two nights\, 27 and 28 July\; the venue page lists a 7 pm PT ti
+ me for 28 July only.\nSource: https://www.bcplace.com/?event=zachbryan
+URL:https://www.bcplace.com/?event=zachbryan
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
 UID:economy--federal-reserve-rate-decision-july--2027@horizon
-DTSTAMP:20261129T042141Z
+DTSTAMP:20261206T045934Z
 DTSTART;VALUE=DATE:20270728
 DTEND;VALUE=DATE:20270729
 SUMMARY:Federal Reserve rate decision — July · Economy - Central banks
 LOCATION:Washington\, D.C.
 DESCRIPTION:Meeting 27–28 July\; decision on the second day.\nSource: htt
- ps://www.federalreserve.gov/newsevents/pressreleases/monetary20261112a.htm
-URL:https://www.federalreserve.gov/newsevents/pressreleases/monetary2026111
- 2a.htm
+ ps://www.federalreserve.gov/monetarypolicy/fomccalendars.htm
+URL:https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm
 STATUS:CONFIRMED
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
-UID:entertainment--zach-bryan-bc-place--2027@horizon
-DTSTAMP:20261129T042141Z
-DTSTART;VALUE=DATE:20270728
-DTEND;VALUE=DATE:20270729
-SUMMARY:(Tentative) Zach Bryan at BC Place · Entertainment - Concerts
-LOCATION:BC Place\, Vancouver
-DESCRIPTION:Tentative: Date varies between listings (27 or 28 July)\; not c
- onfirmed .\nPublic sale was 23 Oct 2026.\nSource: https://dailyhive.com/va
- ncouver/zach-bryan-vancouver-concert-2027
-URL:https://dailyhive.com/vancouver/zach-bryan-vancouver-concert-2027
-STATUS:TENTATIVE
+UID:ai--icml--2027@horizon
+DTSTAMP:20261206T045934Z
+DTSTART;VALUE=DATE:20270731
+DTEND;VALUE=DATE:20270807
+SUMMARY:ICML 2027 · AI - Research conferences
+DESCRIPTION:Expo day 31 Jul\, tutorials 1 Aug\, main conference 2–4 Aug\,
+  workshops 5–6 Aug. Host city not stated on the dates page.\nSource: htt
+ ps://icml.cc/Conferences/2027/Dates
+URL:https://icml.cc/Conferences/2027/Dates
+STATUS:CONFIRMED
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:sports--hungarian--2027@horizon
-DTSTAMP:20261129T042141Z
+DTSTAMP:20261206T045934Z
 DTSTART;VALUE=DATE:20270801
 DTEND;VALUE=DATE:20270802
 SUMMARY:Hungarian Grand Prix · Sports - Formula 1
 LOCATION:Budapest\, Hungary
-DESCRIPTION:Source: https://www.formula1.com/en/racing/2027
+DESCRIPTION:Race day is the Sunday that ends the official race weekend (the
+  page lists only weekend ranges)\; no start time published yet.\nSource: h
+ ttps://www.formula1.com/en/racing/2027
 URL:https://www.formula1.com/en/racing/2027
 STATUS:CONFIRMED
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:science--total-solar-eclipse--2027@horizon
-DTSTAMP:20261129T042141Z
+DTSTAMP:20261206T045934Z
 DTSTART:20270802T100700Z
 DTEND:20270802T120700Z
 SUMMARY:Total solar eclipse · Science & Space - Space
@@ -1391,7 +1552,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:cars--pebble-beach-concours-d-elegance--2027@horizon
-DTSTAMP:20261129T042141Z
+DTSTAMP:20261206T045934Z
 DTSTART;VALUE=DATE:20270815
 DTEND;VALUE=DATE:20270816
 SUMMARY:Pebble Beach Concours d'Elegance 2027 · Cars - Car festivals
@@ -1407,7 +1568,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:sports--diamond-league-final--2027@horizon
-DTSTAMP:20261129T042141Z
+DTSTAMP:20261206T045934Z
 DTSTART;VALUE=DATE:20270825
 DTEND;VALUE=DATE:20270827
 SUMMARY:Diamond League Final 2027 · Sports - Athletics
@@ -1421,13 +1582,13 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:sports--sydney-marathon--2027@horizon
-DTSTAMP:20261129T042141Z
+DTSTAMP:20261206T045934Z
 DTSTART;VALUE=DATE:20270829
 DTEND;VALUE=DATE:20270830
 SUMMARY:(Tentative) Sydney Marathon 2027 · Sports - Athletics
 LOCATION:Sydney
-DESCRIPTION:Tentative: Date from marathon calendars\; official page did not
-  state it.\nSource: https://therunningchannel.com/world-marathon-majors-20
+DESCRIPTION:Tentative: Date from marathon calendars\; official Sydney Marat
+ hon page .\nSource: https://therunningchannel.com/world-marathon-majors-20
  27/
 URL:https://therunningchannel.com/world-marathon-majors-2027/
 STATUS:TENTATIVE
@@ -1435,19 +1596,21 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:sports--italian--2027@horizon
-DTSTAMP:20261129T042141Z
+DTSTAMP:20261206T045934Z
 DTSTART;VALUE=DATE:20270905
 DTEND;VALUE=DATE:20270906
 SUMMARY:Italian Grand Prix · Sports - Formula 1
 LOCATION:Monza\, Italy
-DESCRIPTION:Source: https://www.formula1.com/en/racing/2027
+DESCRIPTION:Race day is the Sunday that ends the official race weekend (the
+  page lists only weekend ranges)\; no start time published yet.\nSource: h
+ ttps://www.formula1.com/en/racing/2027
 URL:https://www.formula1.com/en/racing/2027
 STATUS:CONFIRMED
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:economy--bank-canada-rate-decision-september--2027@horizon
-DTSTAMP:20261129T042141Z
+DTSTAMP:20261206T045934Z
 DTSTART:20270908T134500Z
 DTEND:20270908T154500Z
 SUMMARY:Bank of Canada rate decision — September · Economy - Central ban
@@ -1463,7 +1626,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:sports--china-open-super-1000--2027@horizon
-DTSTAMP:20261129T042141Z
+DTSTAMP:20261206T045934Z
 DTSTART;VALUE=DATE:20270911
 DTEND;VALUE=DATE:20270913
 SUMMARY:China Open (Super 1000) · Sports - Badminton
@@ -1480,34 +1643,36 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:sports--us-open-finals-weekend--2027@horizon
-DTSTAMP:20261129T042141Z
+DTSTAMP:20261206T045934Z
 DTSTART;VALUE=DATE:20270911
 DTEND;VALUE=DATE:20270913
 SUMMARY:(Tentative) US Open 2027 — finals weekend · Sports - Tennis
 LOCATION:Flushing Meadows\, New York
 DESCRIPTION:Tentative: Dates from tennis calendars\; official page could no
- t be read.\nTournament runs 30 August–12 September 2027\; one listing sh
- owed earlier qualifying dates.\nSource: https://allsportdb.com/Competition
- s/Grand-Slam-316
+ t be read.\nFinals weekend (Sat–Sun) worked out from end date. LTA calen
+ dar lists 22 Aug–12 Sep 2027 (incl. qualifying)\; usopen.org could not b
+ e read.\nSource: https://allsportdb.com/Competitions/Grand-Slam-316
 URL:https://allsportdb.com/Competitions/Grand-Slam-316
 STATUS:TENTATIVE
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:sports--spanish--2027@horizon
-DTSTAMP:20261129T042141Z
+DTSTAMP:20261206T045934Z
 DTSTART;VALUE=DATE:20270912
 DTEND;VALUE=DATE:20270913
 SUMMARY:Spanish Grand Prix · Sports - Formula 1
 LOCATION:Madrid\, Spain
-DESCRIPTION:Source: https://www.formula1.com/en/racing/2027
+DESCRIPTION:Race day is the Sunday that ends the official race weekend (the
+  page lists only weekend ranges)\; no start time published yet.\nSource: h
+ ttps://www.formula1.com/en/racing/2027
 URL:https://www.formula1.com/en/racing/2027
 STATUS:CONFIRMED
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:economy--federal-reserve-rate-decision-september--2027@horizon
-DTSTAMP:20261129T042141Z
+DTSTAMP:20261206T045934Z
 DTSTART;VALUE=DATE:20270915
 DTEND;VALUE=DATE:20270916
 SUMMARY:Federal Reserve rate decision — September · Economy - Central ba
@@ -1515,22 +1680,21 @@ SUMMARY:Federal Reserve rate decision — September · Economy - Central ba
 LOCATION:Washington\, D.C.
 DESCRIPTION:Meeting 14–15 September\; decision on the second day. The 26
  –27 October 2027 meeting is strategy-only\, with no rate decision.\nSour
- ce: https://www.federalreserve.gov/newsevents/pressreleases/monetary202611
- 12a.htm
-URL:https://www.federalreserve.gov/newsevents/pressreleases/monetary2026111
- 2a.htm
+ ce: https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm
+URL:https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm
 STATUS:CONFIRMED
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:money--tax-instalment-due-september--2027@horizon
-DTSTAMP:20261129T042141Z
+DTSTAMP:20261206T045934Z
 DTSTART;VALUE=DATE:20270915
 DTEND;VALUE=DATE:20270916
 SUMMARY:(Tentative) Tax instalment due — September · Money - Income tax
 DESCRIPTION:Tentative: CRA's instalment page could not be opened to double-
- check.\nSource: https://www.canada.ca/en/revenue-agency/services/payments/
- payments-cra/individual-payments/income-tax-instalments/due-dates.html
+ check.\nSame quarterly dates as 2026\; CRA has not yet published the 2027 
+ list.\nSource: https://www.canada.ca/en/revenue-agency/services/payments/p
+ ayments-cra/individual-payments/income-tax-instalments/due-dates.html
 URL:https://www.canada.ca/en/revenue-agency/services/payments/payments-cra/
  individual-payments/income-tax-instalments/due-dates.html
 STATUS:TENTATIVE
@@ -1538,7 +1702,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:sports--world-athletics-championships-final-weekend--2027@horizon
-DTSTAMP:20261129T042141Z
+DTSTAMP:20261206T045934Z
 DTSTART;VALUE=DATE:20270918
 DTEND;VALUE=DATE:20270920
 SUMMARY:World Athletics Championships 2027 — final weekend · Sports - At
@@ -1555,71 +1719,74 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:planning--ubcm-convention--2027@horizon
-DTSTAMP:20261129T042141Z
+DTSTAMP:20261206T045934Z
 DTSTART;VALUE=DATE:20270920
 DTEND;VALUE=DATE:20270925
-SUMMARY:(Tentative) UBCM Convention 2027 · Planning - Conferences
+SUMMARY:UBCM Convention 2027 · Planning - Conferences
 LOCATION:Whistler Conference Centre\, Whistler
-DESCRIPTION:Tentative: UBCM's pages list 20–24 September\; their date tab
- le loads dy.\nHotel room blocks open 18 Nov 2026.\nSource: https://www.ubc
- m.ca/convention-resolutions/future-conventions
+DESCRIPTION:Hotel room blocks open 18 Nov 2026.\nSource: https://www.ubcm.c
+ a/convention-resolutions/future-conventions
 URL:https://www.ubcm.ca/convention-resolutions/future-conventions
-STATUS:TENTATIVE
+STATUS:CONFIRMED
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:sports--azerbaijan--2027@horizon
-DTSTAMP:20261129T042141Z
+DTSTAMP:20261206T045934Z
 DTSTART;VALUE=DATE:20270926
 DTEND;VALUE=DATE:20270927
 SUMMARY:Azerbaijan Grand Prix · Sports - Formula 1
 LOCATION:Baku\, Azerbaijan
-DESCRIPTION:Source: https://www.formula1.com/en/racing/2027
+DESCRIPTION:Race day is the Sunday that ends the official race weekend (the
+  page lists only weekend ranges)\; no start time published yet.\nSource: h
+ ttps://www.formula1.com/en/racing/2027
 URL:https://www.formula1.com/en/racing/2027
 STATUS:CONFIRMED
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:sports--berlin-marathon--2027@horizon
-DTSTAMP:20261129T042141Z
+DTSTAMP:20261206T045934Z
 DTSTART;VALUE=DATE:20270926
 DTEND;VALUE=DATE:20270927
 SUMMARY:Berlin Marathon 2027 · Sports - Athletics
 LOCATION:Berlin
-DESCRIPTION:Source: https://www.bmw-berlin-marathon.com/en/
+DESCRIPTION:Title sponsor changes to Generali in 2027.\nSource: https://www
+ .bmw-berlin-marathon.com/en/
 URL:https://www.bmw-berlin-marathon.com/en/
 STATUS:CONFIRMED
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:sports--turkish--2027@horizon
-DTSTAMP:20261129T042141Z
+DTSTAMP:20261206T045934Z
 DTSTART;VALUE=DATE:20271003
 DTEND;VALUE=DATE:20271004
 SUMMARY:Turkish Grand Prix · Sports - Formula 1
 LOCATION:Istanbul\, Türkiye
-DESCRIPTION:Source: https://www.formula1.com/en/racing/2027
+DESCRIPTION:Race day is the Sunday that ends the official race weekend (the
+  page lists only weekend ranges)\; no start time published yet.\nSource: h
+ ttps://www.formula1.com/en/racing/2027
 URL:https://www.formula1.com/en/racing/2027
 STATUS:CONFIRMED
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:games--chess-tour-finals--2027@horizon
-DTSTAMP:20261129T042141Z
+DTSTAMP:20261206T045934Z
 DTSTART;VALUE=DATE:20271004
 DTEND;VALUE=DATE:20271005
 SUMMARY:Grand Chess Tour Finals 2027 · Games - Chess
-LOCATION:São Paulo\, Brazil
 DESCRIPTION:Final day of the event. The Finals run 26 Sep to 4 Oct 2027 per
-  the tour's calendar\; the exact final-round day is not published yet.\nSo
- urce: https://grandchesstour.org/
+  the tour site\; host city listed as TBA (São Paulo hosted 2025). Exact f
+ inal-round day not published.\nSource: https://grandchesstour.org/
 URL:https://grandchesstour.org/
 STATUS:CONFIRMED
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:sports--chicago-marathon--2027@horizon
-DTSTAMP:20261129T042141Z
+DTSTAMP:20261206T045934Z
 DTSTART;VALUE=DATE:20271010
 DTEND;VALUE=DATE:20271011
 SUMMARY:Chicago Marathon 2027 · Sports - Athletics
@@ -1631,19 +1798,21 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:sports--singapore--2027@horizon
-DTSTAMP:20261129T042141Z
+DTSTAMP:20261206T045934Z
 DTSTART;VALUE=DATE:20271010
 DTEND;VALUE=DATE:20271011
 SUMMARY:Singapore Grand Prix · Sports - Formula 1
 LOCATION:Singapore
-DESCRIPTION:Source: https://www.formula1.com/en/racing/2027
+DESCRIPTION:Race day is the Sunday that ends the official race weekend (the
+  page lists only weekend ranges)\; no start time published yet.\nSource: h
+ ttps://www.formula1.com/en/racing/2027
 URL:https://www.formula1.com/en/racing/2027
 STATUS:CONFIRMED
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:sports--denmark-open-super-1000--2027@horizon
-DTSTAMP:20261129T042141Z
+DTSTAMP:20261206T045934Z
 DTSTART;VALUE=DATE:20271023
 DTEND;VALUE=DATE:20271025
 SUMMARY:Denmark Open (Super 1000) · Sports - Badminton
@@ -1660,7 +1829,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:elections--argentina-general-election--2027@horizon
-DTSTAMP:20261129T042141Z
+DTSTAMP:20261206T045934Z
 DTSTART;VALUE=DATE:20271024
 DTEND;VALUE=DATE:20271025
 SUMMARY:(Tentative) Argentina general election · Elections
@@ -1673,19 +1842,21 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:sports--united-states--2027@horizon
-DTSTAMP:20261129T042141Z
+DTSTAMP:20261206T045934Z
 DTSTART;VALUE=DATE:20271024
 DTEND;VALUE=DATE:20271025
 SUMMARY:United States Grand Prix · Sports - Formula 1
 LOCATION:Austin\, USA
-DESCRIPTION:Source: https://www.formula1.com/en/racing/2027
+DESCRIPTION:Race day is the Sunday that ends the official race weekend (the
+  page lists only weekend ranges)\; no start time published yet.\nSource: h
+ ttps://www.formula1.com/en/racing/2027
 URL:https://www.formula1.com/en/racing/2027
 STATUS:CONFIRMED
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:economy--bank-canada-rate-decision-october--2027@horizon
-DTSTAMP:20261129T042141Z
+DTSTAMP:20261206T045934Z
 DTSTART:20271027T134500Z
 DTEND:20271027T154500Z
 SUMMARY:Bank of Canada rate decision — October · Economy - Central banks
@@ -1700,25 +1871,27 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:sports--mexico-city--2027@horizon
-DTSTAMP:20261129T042141Z
+DTSTAMP:20261206T045934Z
 DTSTART;VALUE=DATE:20271031
 DTEND;VALUE=DATE:20271101
 SUMMARY:Mexico City Grand Prix · Sports - Formula 1
 LOCATION:Mexico City\, Mexico
-DESCRIPTION:Source: https://www.formula1.com/en/racing/2027
+DESCRIPTION:Race day is the Sunday that ends the official race weekend (the
+  page lists only weekend ranges)\; no start time published yet.\nSource: h
+ ttps://www.formula1.com/en/racing/2027
 URL:https://www.formula1.com/en/racing/2027
 STATUS:CONFIRMED
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:sports--new-york-city-marathon--2027@horizon
-DTSTAMP:20261129T042141Z
+DTSTAMP:20261206T045934Z
 DTSTART;VALUE=DATE:20271107
 DTEND;VALUE=DATE:20271108
 SUMMARY:(Tentative) New York City Marathon 2027 · Sports - Athletics
 LOCATION:New York City
-DESCRIPTION:Tentative: Date from marathon calendars\; official site could n
- ot be ope.\nSource: https://therunningchannel.com/world-marathon-majors-20
+DESCRIPTION:Tentative: Date from marathon calendars and NYRR countdown repo
+ rts\; off.\nSource: https://therunningchannel.com/world-marathon-majors-20
  27/
 URL:https://therunningchannel.com/world-marathon-majors-2027/
 STATUS:TENTATIVE
@@ -1726,19 +1899,38 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:sports--sao-paulo--2027@horizon
-DTSTAMP:20261129T042141Z
+DTSTAMP:20261206T045934Z
 DTSTART;VALUE=DATE:20271107
 DTEND;VALUE=DATE:20271108
 SUMMARY:São Paulo Grand Prix · Sports - Formula 1
 LOCATION:São Paulo\, Brazil
-DESCRIPTION:Source: https://www.formula1.com/en/racing/2027
+DESCRIPTION:Race day is the Sunday that ends the official race weekend (the
+  page lists only weekend ranges)\; no start time published yet.\nSource: h
+ ttps://www.formula1.com/en/racing/2027
 URL:https://www.formula1.com/en/racing/2027
 STATUS:CONFIRMED
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
+UID:sports--wta-finals--2027@horizon
+DTSTAMP:20261206T045934Z
+DTSTART;VALUE=DATE:20271113
+DTEND;VALUE=DATE:20271115
+SUMMARY:(Tentative) WTA Finals 2027 · Sports - Tennis
+LOCATION:Spectrum Center\, Charlotte
+DESCRIPTION:Tentative: Dates from local news report of the WTA announcement
+ \; WTA pa.\nFinals weekend (Sat–Sun). Full event runs 10–14 November 2
+ 027 at Spectrum Center\, Charlotte.\nSource: https://www.wbtv.com/2026/09/
+ 16/tennis-community-excited-womens-tennis-association-finals-move-queen-ci
+ ty/
+URL:https://www.wbtv.com/2026/09/16/tennis-community-excited-womens-tennis-
+ association-finals-move-queen-city/
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
 UID:economy--federal-reserve-rate-decision-november--2027@horizon
-DTSTAMP:20261129T042141Z
+DTSTAMP:20261206T045934Z
 DTSTART;VALUE=DATE:20271117
 DTEND;VALUE=DATE:20271118
 SUMMARY:Federal Reserve rate decision — November · Economy - Central ban
@@ -1746,21 +1938,49 @@ SUMMARY:Federal Reserve rate decision — November · Economy - Central ban
 LOCATION:Washington\, D.C.
 DESCRIPTION:Meeting 16–17 November\; decision on the second day. This rep
  laced the usual December meeting.\nSource: https://www.federalreserve.gov/
- newsevents/pressreleases/monetary20261112a.htm
-URL:https://www.federalreserve.gov/newsevents/pressreleases/monetary2026111
- 2a.htm
+ monetarypolicy/fomccalendars.htm
+URL:https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm
 STATUS:CONFIRMED
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:sports--las-vegas--2027@horizon
-DTSTAMP:20261129T042141Z
+DTSTAMP:20261206T045934Z
 DTSTART;VALUE=DATE:20271120
 DTEND;VALUE=DATE:20271121
 SUMMARY:Las Vegas Grand Prix · Sports - Formula 1
 LOCATION:Las Vegas\, USA
 DESCRIPTION:The official weekend runs Thursday–Saturday\, so the race is 
  on Saturday (local time).\nSource: https://www.formula1.com/en/racing/2027
+URL:https://www.formula1.com/en/racing/2027
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:ai--eu-ai-act-high-risk-annex-iii-obligations-apply--2027@horizon
+DTSTAMP:20261206T045934Z
+DTSTART;VALUE=DATE:20271202
+DTEND;VALUE=DATE:20271203
+SUMMARY:(Tentative) EU AI Act: high-risk (Annex III) obligations apply · A
+ I - Regulation
+LOCATION:European Union
+DESCRIPTION:Tentative: Fixed date from the provisional Digital Omnibus deal
+  (7 May .\nSource: https://artificialintelligenceact.eu/implementation-tim
+ eline/
+URL:https://artificialintelligenceact.eu/implementation-timeline/
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:sports--qatar--2027@horizon
+DTSTAMP:20261206T045934Z
+DTSTART;VALUE=DATE:20271205
+DTEND;VALUE=DATE:20271206
+SUMMARY:Qatar Grand Prix · Sports - Formula 1
+LOCATION:Lusail\, Qatar
+DESCRIPTION:Race day is the Sunday ending the 3–5 December race weekend\;
+  no start time published yet.\nSource: https://www.formula1.com/en/racing/
+ 2027
 URL:https://www.formula1.com/en/racing/2027
 STATUS:CONFIRMED
 TRANSP:TRANSPARENT

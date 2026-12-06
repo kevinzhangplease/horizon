@@ -8,20 +8,21 @@ REFRESH-INTERVAL;VALUE=DURATION:PT12H
 X-PUBLISHED-TTL:PT12H
 BEGIN:VEVENT
 UID:sports--world-tour-finals--2026@horizon
-DTSTAMP:20261129T042141Z
+DTSTAMP:20261206T045934Z
 DTSTART;VALUE=DATE:20261212
 DTEND;VALUE=DATE:20261214
-SUMMARY:BWF World Tour Finals 2026 · Sports - Badminton
+SUMMARY:(Tentative) BWF World Tour Finals 2026 · Sports - Badminton
 LOCATION:Hangzhou\, China
-DESCRIPTION:Finals weekend (Sat–Sun). Full event runs 9–13 December 202
- 6.\nSource: https://bwfworldtourfinals.bwfbadminton.com/info/
+DESCRIPTION:Tentative: Official BWF page blocked automated reading\; 9–13
+  December 2.\nFinals weekend (Sat–Sun). Full event runs 9–13 December 
+ 2026.\nSource: https://bwfworldtourfinals.bwfbadminton.com/info/
 URL:https://bwfworldtourfinals.bwfbadminton.com/info/
-STATUS:CONFIRMED
+STATUS:TENTATIVE
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:sports--mls-cup--2026@horizon
-DTSTAMP:20261129T042141Z
+DTSTAMP:20261206T045934Z
 DTSTART;VALUE=DATE:20261218
 DTEND;VALUE=DATE:20261219
 SUMMARY:MLS Cup 2026 · Sports - Soccer
@@ -36,21 +37,21 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:sports--australian-open-finals-weekend--2027@horizon
-DTSTAMP:20261129T042141Z
+DTSTAMP:20261206T045934Z
 DTSTART;VALUE=DATE:20270130
 DTEND;VALUE=DATE:20270201
 SUMMARY:Australian Open 2027 — finals weekend · Sports - Tennis
 LOCATION:Melbourne Park\, Melbourne
-DESCRIPTION:Finals weekend (Sat–Sun). Tournament runs 10/11–31 January 
- 2027\, main draw from 17 January.\nSource: https://www.melbournepark.com.a
- u/event/australian-open-2027/
+DESCRIPTION:Finals weekend (Sat–Sun). Tournament runs 11–31 January 202
+ 7 (opening week 11–16 Jan\, main draw from 17 Jan).\nSource: https://www
+ .melbournepark.com.au/event/australian-open-2027/
 URL:https://www.melbournepark.com.au/event/australian-open-2027/
 STATUS:CONFIRMED
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:sports--malaysia-open-super-1000--2027@horizon
-DTSTAMP:20261129T042141Z
+DTSTAMP:20261206T045934Z
 DTSTART;VALUE=DATE:20270130
 DTEND;VALUE=DATE:20270201
 SUMMARY:Malaysia Open (Super 1000) · Sports - Badminton
@@ -67,7 +68,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:sports--super-bowl-lxi--2027@horizon
-DTSTAMP:20261129T042141Z
+DTSTAMP:20261206T045934Z
 DTSTART;VALUE=DATE:20270214
 DTEND;VALUE=DATE:20270215
 SUMMARY:Super Bowl LXI · Sports - Football
@@ -81,7 +82,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:sports--tokyo-marathon--2027@horizon
-DTSTAMP:20261129T042141Z
+DTSTAMP:20261206T045934Z
 DTSTART;VALUE=DATE:20270307
 DTEND;VALUE=DATE:20270308
 SUMMARY:Tokyo Marathon 2027 · Sports - Athletics
@@ -93,7 +94,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:sports--all-england-open-super-1000--2027@horizon
-DTSTAMP:20261129T042141Z
+DTSTAMP:20261206T045934Z
 DTSTART;VALUE=DATE:20270313
 DTEND;VALUE=DATE:20270315
 SUMMARY:All England Open (Super 1000) · Sports - Badminton
@@ -110,33 +111,37 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:sports--bahrain--2027@horizon
-DTSTAMP:20261129T042141Z
+DTSTAMP:20261206T045934Z
 DTSTART;VALUE=DATE:20270314
 DTEND;VALUE=DATE:20270315
 SUMMARY:Bahrain Grand Prix · Sports - Formula 1
 LOCATION:Sakhir\, Bahrain
-DESCRIPTION:Source: https://www.formula1.com/en/racing/2027
+DESCRIPTION:Race day is the Sunday that ends the official race weekend (the
+  page lists only weekend ranges)\; no start time published yet.\nSource: h
+ ttps://www.formula1.com/en/racing/2027
 URL:https://www.formula1.com/en/racing/2027
 STATUS:CONFIRMED
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:sports--saudi-arabian--2027@horizon
-DTSTAMP:20261129T042141Z
+DTSTAMP:20261206T045934Z
 DTSTART;VALUE=DATE:20270321
 DTEND;VALUE=DATE:20270322
 SUMMARY:Saudi Arabian Grand Prix · Sports - Formula 1
 LOCATION:Jeddah\, Saudi Arabia
-DESCRIPTION:Source: https://www.formula1.com/en/racing/2027
+DESCRIPTION:Race day is the Sunday that ends the official race weekend (the
+  page lists only weekend ranges)\; no start time published yet.\nSource: h
+ ttps://www.formula1.com/en/racing/2027
 URL:https://www.formula1.com/en/racing/2027
 STATUS:CONFIRMED
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:sports--concacaf-nations-league-finals-final--2027@horizon
-DTSTAMP:20261129T042141Z
-DTSTART;VALUE=DATE:20270328
-DTEND;VALUE=DATE:20270329
+DTSTAMP:20261206T045934Z
+DTSTART:20270329T003000Z
+DTEND:20270329T023000Z
 SUMMARY:Concacaf Nations League Finals: final · Sports - Soccer
 LOCATION:SoFi Stadium\, Los Angeles
 DESCRIPTION:Final on Sunday 28 March 2027 (USA v Mexico and Canada v Panama
@@ -150,43 +155,49 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:sports--australian--2027@horizon
-DTSTAMP:20261129T042141Z
+DTSTAMP:20261206T045934Z
 DTSTART;VALUE=DATE:20270404
 DTEND;VALUE=DATE:20270405
 SUMMARY:Australian Grand Prix · Sports - Formula 1
 LOCATION:Melbourne\, Australia
-DESCRIPTION:Source: https://www.formula1.com/en/racing/2027
+DESCRIPTION:Race day is the Sunday that ends the official race weekend (the
+  page lists only weekend ranges)\; no start time published yet.\nSource: h
+ ttps://www.formula1.com/en/racing/2027
 URL:https://www.formula1.com/en/racing/2027
 STATUS:CONFIRMED
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:sports--japanese--2027@horizon
-DTSTAMP:20261129T042141Z
+DTSTAMP:20261206T045934Z
 DTSTART;VALUE=DATE:20270411
 DTEND;VALUE=DATE:20270412
 SUMMARY:Japanese Grand Prix · Sports - Formula 1
 LOCATION:Suzuka\, Japan
-DESCRIPTION:Source: https://www.formula1.com/en/racing/2027
+DESCRIPTION:Race day is the Sunday that ends the official race weekend (the
+  page lists only weekend ranges)\; no start time published yet.\nSource: h
+ ttps://www.formula1.com/en/racing/2027
 URL:https://www.formula1.com/en/racing/2027
 STATUS:CONFIRMED
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:sports--chinese--2027@horizon
-DTSTAMP:20261129T042141Z
+DTSTAMP:20261206T045934Z
 DTSTART;VALUE=DATE:20270418
 DTEND;VALUE=DATE:20270419
 SUMMARY:Chinese Grand Prix · Sports - Formula 1
 LOCATION:Shanghai\, China
-DESCRIPTION:Source: https://www.formula1.com/en/racing/2027
+DESCRIPTION:Race day is the Sunday that ends the official race weekend (the
+  page lists only weekend ranges)\; no start time published yet.\nSource: h
+ ttps://www.formula1.com/en/racing/2027
 URL:https://www.formula1.com/en/racing/2027
 STATUS:CONFIRMED
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:sports--boston-marathon--2027@horizon
-DTSTAMP:20261129T042141Z
+DTSTAMP:20261206T045934Z
 DTSTART;VALUE=DATE:20270419
 DTEND;VALUE=DATE:20270420
 SUMMARY:Boston Marathon 2027 · Sports - Athletics
@@ -198,74 +209,79 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:sports--london-marathon--2027@horizon
-DTSTAMP:20261129T042141Z
+DTSTAMP:20261206T045934Z
 DTSTART;VALUE=DATE:20270425
 DTEND;VALUE=DATE:20270426
 SUMMARY:London Marathon 2027 · Sports - Athletics
 LOCATION:London
-DESCRIPTION:Race day (Sunday). For one year only the marathon runs across t
- wo days\, Saturday 24 and Sunday 25 April.\nSource: https://www.londonmara
- thonevents.co.uk/london-marathon
+DESCRIPTION:Race day (Sunday). One-off two-day "Double" event: Saturday 24 
+ and Sunday 25 April 2027.\nSource: https://www.londonmarathonevents.co.uk/
+ london-marathon
 URL:https://www.londonmarathonevents.co.uk/london-marathon
 STATUS:CONFIRMED
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:sports--sudirman-cup--2027@horizon
-DTSTAMP:20261129T042141Z
+DTSTAMP:20261206T045934Z
 DTSTART;VALUE=DATE:20270501
 DTEND;VALUE=DATE:20270503
-SUMMARY:Sudirman Cup · Sports - Badminton
+SUMMARY:(Tentative) Sudirman Cup · Sports - Badminton
 LOCATION:Beijing\, China
-DESCRIPTION:Finals weekend (Sat–Sun). Full event runs 21 April–2 May 20
- 27.\nSource: https://bwfbadminton.com/news-single/2026/10/14/beijing-to-ho
- st-bwf-sudirman-cup-finals-2027/
+DESCRIPTION:Tentative: BWF page blocked automated reading\; 21 April–2 Ma
+ y 2027 in B.\nFinals weekend (Sat–Sun). Full event runs 21 April–2 May
+  2027.\nSource: https://bwfbadminton.com/news-single/2026/10/14/beijing-to
+ -host-bwf-sudirman-cup-finals-2027/
 URL:https://bwfbadminton.com/news-single/2026/10/14/beijing-to-host-bwf-sud
  irman-cup-finals-2027/
-STATUS:CONFIRMED
+STATUS:TENTATIVE
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:sports--miami--2027@horizon
-DTSTAMP:20261129T042141Z
+DTSTAMP:20261206T045934Z
 DTSTART;VALUE=DATE:20270502
 DTEND;VALUE=DATE:20270503
 SUMMARY:Miami Grand Prix · Sports - Formula 1
 LOCATION:Miami\, USA
-DESCRIPTION:Source: https://www.formula1.com/en/racing/2027
+DESCRIPTION:Race day is the Sunday that ends the official race weekend (the
+  page lists only weekend ranges)\; no start time published yet.\nSource: h
+ ttps://www.formula1.com/en/racing/2027
 URL:https://www.formula1.com/en/racing/2027
 STATUS:CONFIRMED
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:sports--canadian--2027@horizon
-DTSTAMP:20261129T042141Z
+DTSTAMP:20261206T045934Z
 DTSTART;VALUE=DATE:20270523
 DTEND;VALUE=DATE:20270524
 SUMMARY:Canadian Grand Prix · Sports - Formula 1
 LOCATION:Montréal\, Canada
-DESCRIPTION:Source: https://www.formula1.com/en/racing/2027
+DESCRIPTION:Race day is the Sunday that ends the official race weekend (the
+  page lists only weekend ranges)\; no start time published yet.\nSource: h
+ ttps://www.formula1.com/en/racing/2027
 URL:https://www.formula1.com/en/racing/2027
 STATUS:CONFIRMED
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:sports--cape-town-marathon--2027@horizon
-DTSTAMP:20261129T042141Z
+DTSTAMP:20261206T045934Z
 DTSTART;VALUE=DATE:20270523
 DTEND;VALUE=DATE:20270524
 SUMMARY:Cape Town Marathon 2027 · Sports - Athletics
 LOCATION:Cape Town
-DESCRIPTION:Race day (Sunday). Event weekend runs 22 to 23 May. Joins the W
- orld Marathon Majors in 2027 as the eighth Major.\nSource: https://capetow
- nmarathon.com/
+DESCRIPTION:Race day (Sunday 23 May\, derived)\; the official page gives th
+ e event as 22–23 May. Confirmed as the first African World Marathon Majo
+ r.\nSource: https://capetownmarathon.com/
 URL:https://capetownmarathon.com/
 STATUS:CONFIRMED
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:sports--french-open-finals-weekend--2027@horizon
-DTSTAMP:20261129T042141Z
+DTSTAMP:20261206T045934Z
 DTSTART;VALUE=DATE:20270605
 DTEND;VALUE=DATE:20270607
 SUMMARY:French Open 2027 — finals weekend · Sports - Tennis
@@ -279,7 +295,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:sports--indonesia-open-super-1000--2027@horizon
-DTSTAMP:20261129T042141Z
+DTSTAMP:20261206T045934Z
 DTSTART;VALUE=DATE:20270605
 DTEND;VALUE=DATE:20270607
 SUMMARY:Indonesia Open (Super 1000) · Sports - Badminton
@@ -296,15 +312,15 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:sports--uefa-champions-league-final--2027@horizon
-DTSTAMP:20261129T042141Z
+DTSTAMP:20261206T045934Z
 DTSTART;VALUE=DATE:20270605
 DTEND;VALUE=DATE:20270606
 SUMMARY:(Tentative) UEFA Champions League final · Sports - Soccer
 LOCATION:Estadio Metropolitano\, Madrid
-DESCRIPTION:Tentative: Date reported by UEFA coverage\; kick-off time not a
- nnounced.\nSaturday 5 June 2027. UEFA's own page could not be opened from 
- here\, so this is not shown as confirmed.\nSource: https://www.si.com/socc
- er/uefa-confirm-2027-champions-league-final-venues
+DESCRIPTION:Tentative: UEFA page not reachable this run (blocked)\; date fr
+ om second.\nSaturday 5 June 2027. UEFA's own page could not be opened from
+  here\, so this is not shown as confirmed.\nSource: https://www.si.com/soc
+ cer/uefa-confirm-2027-champions-league-final-venues
 URL:https://www.si.com/soccer/uefa-confirm-2027-champions-league-final-venu
  es
 STATUS:TENTATIVE
@@ -312,70 +328,79 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:sports--monaco--2027@horizon
-DTSTAMP:20261129T042141Z
+DTSTAMP:20261206T045934Z
 DTSTART;VALUE=DATE:20270606
 DTEND;VALUE=DATE:20270607
 SUMMARY:Monaco Grand Prix · Sports - Formula 1
 LOCATION:Monaco
-DESCRIPTION:Source: https://www.formula1.com/en/racing/2027
+DESCRIPTION:Race day is the Sunday that ends the official race weekend (the
+  page lists only weekend ranges)\; no start time published yet.\nSource: h
+ ttps://www.formula1.com/en/racing/2027
 URL:https://www.formula1.com/en/racing/2027
 STATUS:CONFIRMED
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:sports--portuguese--2027@horizon
-DTSTAMP:20261129T042141Z
+DTSTAMP:20261206T045934Z
 DTSTART;VALUE=DATE:20270620
 DTEND;VALUE=DATE:20270621
 SUMMARY:Portuguese Grand Prix · Sports - Formula 1
 LOCATION:Portimão\, Portugal
-DESCRIPTION:Source: https://www.formula1.com/en/racing/2027
+DESCRIPTION:Race day is the Sunday that ends the official race weekend (the
+  page lists only weekend ranges)\; no start time published yet.\nSource: h
+ ttps://www.formula1.com/en/racing/2027
 URL:https://www.formula1.com/en/racing/2027
 STATUS:CONFIRMED
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:sports--british--2027@horizon
-DTSTAMP:20261129T042141Z
+DTSTAMP:20261206T045934Z
 DTSTART;VALUE=DATE:20270704
 DTEND;VALUE=DATE:20270705
 SUMMARY:British Grand Prix · Sports - Formula 1
 LOCATION:Silverstone\, Great Britain
-DESCRIPTION:Source: https://www.formula1.com/en/racing/2027
+DESCRIPTION:Race day is the Sunday that ends the official race weekend (the
+  page lists only weekend ranges)\; no start time published yet.\nSource: h
+ ttps://www.formula1.com/en/racing/2027
 URL:https://www.formula1.com/en/racing/2027
 STATUS:CONFIRMED
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:sports--wimbledon-finals-weekend--2027@horizon
-DTSTAMP:20261129T042141Z
+DTSTAMP:20261206T045934Z
 DTSTART;VALUE=DATE:20270710
 DTEND;VALUE=DATE:20270712
-SUMMARY:(Tentative) Wimbledon 2027 — finals weekend · Sports - Tennis
+SUMMARY:Wimbledon 2027 — finals weekend · Sports - Tennis
 LOCATION:All England Club\, London
-DESCRIPTION:Tentative: Dates from tennis calendars\; official page could no
- t be read.\nTournament runs 28 June–11 July 2027\; finals weekend is the
-  last Sat–Sun.\nSource: https://www.lta.org.uk/major-tennis-events/?tab=
- grand-slams
-URL:https://www.lta.org.uk/major-tennis-events/?tab=grand-slams
-STATUS:TENTATIVE
+DESCRIPTION:Finals weekend (Sat–Sun) worked out from the end date. Tourna
+ ment runs 28 June–11 July 2027 (LTA event calendar\; wimbledon.com dates
+  page could not be read).\nSource: https://www.lta.org.uk/fan-zone/event-c
+ alendar/?eventtype=Grand+Slam&sort=-
+URL:https://www.lta.org.uk/fan-zone/event-calendar/?eventtype=Grand+Slam&so
+ rt=-
+STATUS:CONFIRMED
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:sports--austrian--2027@horizon
-DTSTAMP:20261129T042141Z
+DTSTAMP:20261206T045934Z
 DTSTART;VALUE=DATE:20270711
 DTEND;VALUE=DATE:20270712
 SUMMARY:Austrian Grand Prix · Sports - Formula 1
 LOCATION:Spielberg\, Austria
-DESCRIPTION:Source: https://www.formula1.com/en/racing/2027
+DESCRIPTION:Race day is the Sunday that ends the official race weekend (the
+  page lists only weekend ranges)\; no start time published yet.\nSource: h
+ ttps://www.formula1.com/en/racing/2027
 URL:https://www.formula1.com/en/racing/2027
 STATUS:CONFIRMED
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:sports--concacaf-gold-cup-final--2027@horizon
-DTSTAMP:20261129T042141Z
+DTSTAMP:20261206T045934Z
 DTSTART;VALUE=DATE:20270711
 DTEND;VALUE=DATE:20270712
 SUMMARY:Concacaf Gold Cup final · Sports - Soccer
@@ -390,18 +415,19 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:sports--world-aquatics-championships-swimming-finals--2027@horizon
-DTSTAMP:20261129T042141Z
+DTSTAMP:20261206T045934Z
 DTSTART;VALUE=DATE:20270718
 DTEND;VALUE=DATE:20270719
 SUMMARY:(Tentative) World Aquatics Championships 2027 — swimming finals 
  · Sports - Swimming
 LOCATION:Budapest\, Hungary
-DESCRIPTION:Tentative: Final day of the championships\; official page gives
-  the span.\nChampionships run 26 June to 18 July 2027 with pool finals in 
- mid-July. The exact swimming final day is not on the official page.\nSourc
- e: https://www.worldaquatics.com/news/4441229/world-aquatics-announces-com
- petition-schedule-for-the-world-aquatics-championships-and-world-aquatics-
- masters-championships-budapest-2027
+DESCRIPTION:Tentative: Last swimming day per World Aquatics\; individual fi
+ nals sess.\nChampionships run 26 June to 18 July 2027\; elite swimming run
+ s 10–18 July and 18 July is the last swimming day. The exact finals sess
+ ions are not listed on the official page.\nSource: https://www.worldaquati
+ cs.com/news/4441229/world-aquatics-announces-competition-schedule-for-the-
+ world-aquatics-championships-and-world-aquatics-masters-championships-buda
+ pest-2027
 URL:https://www.worldaquatics.com/news/4441229/world-aquatics-announces-com
  petition-schedule-for-the-world-aquatics-championships-and-world-aquatics-
  masters-championships-budapest-2027
@@ -409,35 +435,52 @@ STATUS:TENTATIVE
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
+UID:sports--world-championships--2027@horizon
+DTSTAMP:20261206T045934Z
+DTSTART;VALUE=DATE:20270724
+DTEND;VALUE=DATE:20270726
+SUMMARY:(Tentative) BWF World Championships · Sports - Badminton
+LOCATION:Mississauga\, Canada
+DESCRIPTION:Tentative: Mississauga dates (14–25 July) from press reports\
+ ; BWF page .\nFinals weekend (Sat–Sun). Full event runs 14–25 July 202
+ 7.\nSource: https://www.sportcal.com/?p=155235
+URL:https://www.sportcal.com/?p=155235
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
 UID:sports--belgian--2027@horizon
-DTSTAMP:20261129T042141Z
+DTSTAMP:20261206T045934Z
 DTSTART;VALUE=DATE:20270725
 DTEND;VALUE=DATE:20270726
 SUMMARY:Belgian Grand Prix · Sports - Formula 1
 LOCATION:Spa-Francorchamps\, Belgium
-DESCRIPTION:Source: https://www.formula1.com/en/racing/2027
+DESCRIPTION:Race day is the Sunday that ends the official race weekend (the
+  page lists only weekend ranges)\; no start time published yet.\nSource: h
+ ttps://www.formula1.com/en/racing/2027
 URL:https://www.formula1.com/en/racing/2027
 STATUS:CONFIRMED
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:sports--fifa-women-s-world-cup-final--2027@horizon
-DTSTAMP:20261129T042141Z
+DTSTAMP:20261206T045934Z
 DTSTART;VALUE=DATE:20270725
 DTEND;VALUE=DATE:20270726
 SUMMARY:FIFA Women's World Cup final · Sports - Soccer
 LOCATION:Maracanã\, Rio de Janeiro\, Brazil
-DESCRIPTION:Final on Sunday 25 July 2027\; the tournament runs 24 June to 2
- 5 July.\nSource: https://inside.fifa.com/organisation/media-releases/women
- s-world-cup-2027-brazil-maracana-match-schedule-unveiled
-URL:https://inside.fifa.com/organisation/media-releases/womens-world-cup-20
- 27-brazil-maracana-match-schedule-unveiled
+DESCRIPTION:Final on Sunday 25 July 2027 per the FIFA match schedule PDF (p
+ rovisional until the revised schedule after the final draw)\; tournament r
+ uns 24 June to 25 July.\nSource: https://digitalhub.fifa.com/asset/6b91dd7
+ 4-c399-46fe-a471-1334da9fc802/fwwc2027_MatchScheduleEN.pdf
+URL:https://digitalhub.fifa.com/asset/6b91dd74-c399-46fe-a471-1334da9fc802/
+ fwwc2027_MatchScheduleEN.pdf
 STATUS:CONFIRMED
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:sports--tour-de-france-final-stage--2027@horizon
-DTSTAMP:20261129T042141Z
+DTSTAMP:20261206T045934Z
 DTSTART;VALUE=DATE:20270725
 DTEND;VALUE=DATE:20270726
 SUMMARY:Tour de France 2027 — final stage · Sports - Cycling
@@ -450,19 +493,21 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:sports--hungarian--2027@horizon
-DTSTAMP:20261129T042141Z
+DTSTAMP:20261206T045934Z
 DTSTART;VALUE=DATE:20270801
 DTEND;VALUE=DATE:20270802
 SUMMARY:Hungarian Grand Prix · Sports - Formula 1
 LOCATION:Budapest\, Hungary
-DESCRIPTION:Source: https://www.formula1.com/en/racing/2027
+DESCRIPTION:Race day is the Sunday that ends the official race weekend (the
+  page lists only weekend ranges)\; no start time published yet.\nSource: h
+ ttps://www.formula1.com/en/racing/2027
 URL:https://www.formula1.com/en/racing/2027
 STATUS:CONFIRMED
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:sports--diamond-league-final--2027@horizon
-DTSTAMP:20261129T042141Z
+DTSTAMP:20261206T045934Z
 DTSTART;VALUE=DATE:20270825
 DTEND;VALUE=DATE:20270827
 SUMMARY:Diamond League Final 2027 · Sports - Athletics
@@ -476,13 +521,13 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:sports--sydney-marathon--2027@horizon
-DTSTAMP:20261129T042141Z
+DTSTAMP:20261206T045934Z
 DTSTART;VALUE=DATE:20270829
 DTEND;VALUE=DATE:20270830
 SUMMARY:(Tentative) Sydney Marathon 2027 · Sports - Athletics
 LOCATION:Sydney
-DESCRIPTION:Tentative: Date from marathon calendars\; official page did not
-  state it.\nSource: https://therunningchannel.com/world-marathon-majors-20
+DESCRIPTION:Tentative: Date from marathon calendars\; official Sydney Marat
+ hon page .\nSource: https://therunningchannel.com/world-marathon-majors-20
  27/
 URL:https://therunningchannel.com/world-marathon-majors-2027/
 STATUS:TENTATIVE
@@ -490,19 +535,21 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:sports--italian--2027@horizon
-DTSTAMP:20261129T042141Z
+DTSTAMP:20261206T045934Z
 DTSTART;VALUE=DATE:20270905
 DTEND;VALUE=DATE:20270906
 SUMMARY:Italian Grand Prix · Sports - Formula 1
 LOCATION:Monza\, Italy
-DESCRIPTION:Source: https://www.formula1.com/en/racing/2027
+DESCRIPTION:Race day is the Sunday that ends the official race weekend (the
+  page lists only weekend ranges)\; no start time published yet.\nSource: h
+ ttps://www.formula1.com/en/racing/2027
 URL:https://www.formula1.com/en/racing/2027
 STATUS:CONFIRMED
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:sports--china-open-super-1000--2027@horizon
-DTSTAMP:20261129T042141Z
+DTSTAMP:20261206T045934Z
 DTSTART;VALUE=DATE:20270911
 DTEND;VALUE=DATE:20270913
 SUMMARY:China Open (Super 1000) · Sports - Badminton
@@ -519,34 +566,36 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:sports--us-open-finals-weekend--2027@horizon
-DTSTAMP:20261129T042141Z
+DTSTAMP:20261206T045934Z
 DTSTART;VALUE=DATE:20270911
 DTEND;VALUE=DATE:20270913
 SUMMARY:(Tentative) US Open 2027 — finals weekend · Sports - Tennis
 LOCATION:Flushing Meadows\, New York
 DESCRIPTION:Tentative: Dates from tennis calendars\; official page could no
- t be read.\nTournament runs 30 August–12 September 2027\; one listing sh
- owed earlier qualifying dates.\nSource: https://allsportdb.com/Competition
- s/Grand-Slam-316
+ t be read.\nFinals weekend (Sat–Sun) worked out from end date. LTA calen
+ dar lists 22 Aug–12 Sep 2027 (incl. qualifying)\; usopen.org could not b
+ e read.\nSource: https://allsportdb.com/Competitions/Grand-Slam-316
 URL:https://allsportdb.com/Competitions/Grand-Slam-316
 STATUS:TENTATIVE
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:sports--spanish--2027@horizon
-DTSTAMP:20261129T042141Z
+DTSTAMP:20261206T045934Z
 DTSTART;VALUE=DATE:20270912
 DTEND;VALUE=DATE:20270913
 SUMMARY:Spanish Grand Prix · Sports - Formula 1
 LOCATION:Madrid\, Spain
-DESCRIPTION:Source: https://www.formula1.com/en/racing/2027
+DESCRIPTION:Race day is the Sunday that ends the official race weekend (the
+  page lists only weekend ranges)\; no start time published yet.\nSource: h
+ ttps://www.formula1.com/en/racing/2027
 URL:https://www.formula1.com/en/racing/2027
 STATUS:CONFIRMED
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:sports--world-athletics-championships-final-weekend--2027@horizon
-DTSTAMP:20261129T042141Z
+DTSTAMP:20261206T045934Z
 DTSTART;VALUE=DATE:20270918
 DTEND;VALUE=DATE:20270920
 SUMMARY:World Athletics Championships 2027 — final weekend · Sports - At
@@ -563,43 +612,48 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:sports--azerbaijan--2027@horizon
-DTSTAMP:20261129T042141Z
+DTSTAMP:20261206T045934Z
 DTSTART;VALUE=DATE:20270926
 DTEND;VALUE=DATE:20270927
 SUMMARY:Azerbaijan Grand Prix · Sports - Formula 1
 LOCATION:Baku\, Azerbaijan
-DESCRIPTION:Source: https://www.formula1.com/en/racing/2027
+DESCRIPTION:Race day is the Sunday that ends the official race weekend (the
+  page lists only weekend ranges)\; no start time published yet.\nSource: h
+ ttps://www.formula1.com/en/racing/2027
 URL:https://www.formula1.com/en/racing/2027
 STATUS:CONFIRMED
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:sports--berlin-marathon--2027@horizon
-DTSTAMP:20261129T042141Z
+DTSTAMP:20261206T045934Z
 DTSTART;VALUE=DATE:20270926
 DTEND;VALUE=DATE:20270927
 SUMMARY:Berlin Marathon 2027 · Sports - Athletics
 LOCATION:Berlin
-DESCRIPTION:Source: https://www.bmw-berlin-marathon.com/en/
+DESCRIPTION:Title sponsor changes to Generali in 2027.\nSource: https://www
+ .bmw-berlin-marathon.com/en/
 URL:https://www.bmw-berlin-marathon.com/en/
 STATUS:CONFIRMED
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:sports--turkish--2027@horizon
-DTSTAMP:20261129T042141Z
+DTSTAMP:20261206T045934Z
 DTSTART;VALUE=DATE:20271003
 DTEND;VALUE=DATE:20271004
 SUMMARY:Turkish Grand Prix · Sports - Formula 1
 LOCATION:Istanbul\, Türkiye
-DESCRIPTION:Source: https://www.formula1.com/en/racing/2027
+DESCRIPTION:Race day is the Sunday that ends the official race weekend (the
+  page lists only weekend ranges)\; no start time published yet.\nSource: h
+ ttps://www.formula1.com/en/racing/2027
 URL:https://www.formula1.com/en/racing/2027
 STATUS:CONFIRMED
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:sports--chicago-marathon--2027@horizon
-DTSTAMP:20261129T042141Z
+DTSTAMP:20261206T045934Z
 DTSTART;VALUE=DATE:20271010
 DTEND;VALUE=DATE:20271011
 SUMMARY:Chicago Marathon 2027 · Sports - Athletics
@@ -611,19 +665,21 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:sports--singapore--2027@horizon
-DTSTAMP:20261129T042141Z
+DTSTAMP:20261206T045934Z
 DTSTART;VALUE=DATE:20271010
 DTEND;VALUE=DATE:20271011
 SUMMARY:Singapore Grand Prix · Sports - Formula 1
 LOCATION:Singapore
-DESCRIPTION:Source: https://www.formula1.com/en/racing/2027
+DESCRIPTION:Race day is the Sunday that ends the official race weekend (the
+  page lists only weekend ranges)\; no start time published yet.\nSource: h
+ ttps://www.formula1.com/en/racing/2027
 URL:https://www.formula1.com/en/racing/2027
 STATUS:CONFIRMED
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:sports--denmark-open-super-1000--2027@horizon
-DTSTAMP:20261129T042141Z
+DTSTAMP:20261206T045934Z
 DTSTART;VALUE=DATE:20271023
 DTEND;VALUE=DATE:20271025
 SUMMARY:Denmark Open (Super 1000) · Sports - Badminton
@@ -640,37 +696,41 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:sports--united-states--2027@horizon
-DTSTAMP:20261129T042141Z
+DTSTAMP:20261206T045934Z
 DTSTART;VALUE=DATE:20271024
 DTEND;VALUE=DATE:20271025
 SUMMARY:United States Grand Prix · Sports - Formula 1
 LOCATION:Austin\, USA
-DESCRIPTION:Source: https://www.formula1.com/en/racing/2027
+DESCRIPTION:Race day is the Sunday that ends the official race weekend (the
+  page lists only weekend ranges)\; no start time published yet.\nSource: h
+ ttps://www.formula1.com/en/racing/2027
 URL:https://www.formula1.com/en/racing/2027
 STATUS:CONFIRMED
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:sports--mexico-city--2027@horizon
-DTSTAMP:20261129T042141Z
+DTSTAMP:20261206T045934Z
 DTSTART;VALUE=DATE:20271031
 DTEND;VALUE=DATE:20271101
 SUMMARY:Mexico City Grand Prix · Sports - Formula 1
 LOCATION:Mexico City\, Mexico
-DESCRIPTION:Source: https://www.formula1.com/en/racing/2027
+DESCRIPTION:Race day is the Sunday that ends the official race weekend (the
+  page lists only weekend ranges)\; no start time published yet.\nSource: h
+ ttps://www.formula1.com/en/racing/2027
 URL:https://www.formula1.com/en/racing/2027
 STATUS:CONFIRMED
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:sports--new-york-city-marathon--2027@horizon
-DTSTAMP:20261129T042141Z
+DTSTAMP:20261206T045934Z
 DTSTART;VALUE=DATE:20271107
 DTEND;VALUE=DATE:20271108
 SUMMARY:(Tentative) New York City Marathon 2027 · Sports - Athletics
 LOCATION:New York City
-DESCRIPTION:Tentative: Date from marathon calendars\; official site could n
- ot be ope.\nSource: https://therunningchannel.com/world-marathon-majors-20
+DESCRIPTION:Tentative: Date from marathon calendars and NYRR countdown repo
+ rts\; off.\nSource: https://therunningchannel.com/world-marathon-majors-20
  27/
 URL:https://therunningchannel.com/world-marathon-majors-2027/
 STATUS:TENTATIVE
@@ -678,25 +738,58 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:sports--sao-paulo--2027@horizon
-DTSTAMP:20261129T042141Z
+DTSTAMP:20261206T045934Z
 DTSTART;VALUE=DATE:20271107
 DTEND;VALUE=DATE:20271108
 SUMMARY:São Paulo Grand Prix · Sports - Formula 1
 LOCATION:São Paulo\, Brazil
-DESCRIPTION:Source: https://www.formula1.com/en/racing/2027
+DESCRIPTION:Race day is the Sunday that ends the official race weekend (the
+  page lists only weekend ranges)\; no start time published yet.\nSource: h
+ ttps://www.formula1.com/en/racing/2027
 URL:https://www.formula1.com/en/racing/2027
 STATUS:CONFIRMED
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
+UID:sports--wta-finals--2027@horizon
+DTSTAMP:20261206T045934Z
+DTSTART;VALUE=DATE:20271113
+DTEND;VALUE=DATE:20271115
+SUMMARY:(Tentative) WTA Finals 2027 · Sports - Tennis
+LOCATION:Spectrum Center\, Charlotte
+DESCRIPTION:Tentative: Dates from local news report of the WTA announcement
+ \; WTA pa.\nFinals weekend (Sat–Sun). Full event runs 10–14 November 2
+ 027 at Spectrum Center\, Charlotte.\nSource: https://www.wbtv.com/2026/09/
+ 16/tennis-community-excited-womens-tennis-association-finals-move-queen-ci
+ ty/
+URL:https://www.wbtv.com/2026/09/16/tennis-community-excited-womens-tennis-
+ association-finals-move-queen-city/
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
 UID:sports--las-vegas--2027@horizon
-DTSTAMP:20261129T042141Z
+DTSTAMP:20261206T045934Z
 DTSTART;VALUE=DATE:20271120
 DTEND;VALUE=DATE:20271121
 SUMMARY:Las Vegas Grand Prix · Sports - Formula 1
 LOCATION:Las Vegas\, USA
 DESCRIPTION:The official weekend runs Thursday–Saturday\, so the race is 
  on Saturday (local time).\nSource: https://www.formula1.com/en/racing/2027
+URL:https://www.formula1.com/en/racing/2027
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:sports--qatar--2027@horizon
+DTSTAMP:20261206T045934Z
+DTSTART;VALUE=DATE:20271205
+DTEND;VALUE=DATE:20271206
+SUMMARY:Qatar Grand Prix · Sports - Formula 1
+LOCATION:Lusail\, Qatar
+DESCRIPTION:Race day is the Sunday ending the 3–5 December race weekend\;
+  no start time published yet.\nSource: https://www.formula1.com/en/racing/
+ 2027
 URL:https://www.formula1.com/en/racing/2027
 STATUS:CONFIRMED
 TRANSP:TRANSPARENT

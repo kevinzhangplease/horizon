@@ -8,7 +8,7 @@ REFRESH-INTERVAL;VALUE=DURATION:PT12H
 X-PUBLISHED-TTL:PT12H
 BEGIN:VEVENT
 UID:tech--aws-re-invent-ceo-keynote--2026@horizon
-DTSTAMP:20261129T042141Z
+DTSTAMP:20261206T045934Z
 DTSTART:20261201T163000Z
 DTEND:20261201T184500Z
 SUMMARY:AWS re:Invent 2026 — CEO keynote · Tech - Developer conferences
@@ -22,42 +22,55 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:tech--ces--2027@horizon
-DTSTAMP:20261129T042141Z
+DTSTAMP:20261206T045934Z
 DTSTART;VALUE=DATE:20270106
 DTEND;VALUE=DATE:20270110
 SUMMARY:CES 2027 · Tech - Trade shows
 LOCATION:Las Vegas
-DESCRIPTION:Show days 6–9 January\; media days 4–5 January.\nSource: ht
- tps://www.ces.tech/plan-your-visit/dates-and-hours/
+DESCRIPTION:Show floor 6–9 January (exhibits open 10 AM PT on 6 Jan)\; me
+ dia days 4–5 January.\nSource: https://www.ces.tech/plan-your-visit/date
+ s-and-hours/
 URL:https://www.ces.tech/plan-your-visit/dates-and-hours/
 STATUS:CONFIRMED
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:tech--mwc-barcelona--2027@horizon
-DTSTAMP:20261129T042141Z
+DTSTAMP:20261206T045934Z
 DTSTART;VALUE=DATE:20270301
 DTEND;VALUE=DATE:20270305
-SUMMARY:(Tentative) MWC Barcelona 2027 · Tech - Trade shows
+SUMMARY:MWC Barcelona 2027 · Tech - Trade shows
 LOCATION:Fira Gran Via\, Barcelona
-DESCRIPTION:Tentative: GSMA's page could not be opened to double-check.\nSo
- urce: https://www.gsma.com/get-involved/gsma-membership/gsma_events/gsma-m
- embership-at-mwc-barcelona-2027/
-URL:https://www.gsma.com/get-involved/gsma-membership/gsma_events/gsma-memb
- ership-at-mwc-barcelona-2027/
-STATUS:TENTATIVE
+DESCRIPTION:Source: https://www.mwcbarcelona.com/
+URL:https://www.mwcbarcelona.com/
+STATUS:CONFIRMED
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:tech--computex--2027@horizon
-DTSTAMP:20261129T042141Z
+DTSTAMP:20261206T045934Z
 DTSTART;VALUE=DATE:20270601
 DTEND;VALUE=DATE:20270605
-SUMMARY:(Tentative) Computex 2027 · Tech - Trade shows
+SUMMARY:Computex 2027 · Tech - Trade shows
 LOCATION:Taipei Nangang Exhibition Center\, Taipei
-DESCRIPTION:Tentative: From Taiwan press reports\; organiser page not opene
- d.\nSource: https://cna.com.tw/news/afe/202609220199.aspx
-URL:https://cna.com.tw/news/afe/202609220199.aspx
+DESCRIPTION:Source: https://www.computextaipei.com.tw/en/index.html
+URL:https://www.computextaipei.com.tw/en/index.html
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:tech--microsoft-build--2027@horizon
+DTSTAMP:20261206T045934Z
+DTSTART;VALUE=DATE:20270609
+DTEND;VALUE=DATE:20270611
+SUMMARY:(Tentative) Microsoft Build 2027 · Tech - Developer conferences
+LOCATION:San Francisco (not officially confirmed)
+DESCRIPTION:Tentative: Reported by Thurrott on 2 Dec 2026 from a Microsoft 
+ post\; of.\nWednesday 9 to Thursday 10 June 2027.\nSource: https://www.thu
+ rrott.com/microsoft/344469/microsoft-build-is-going-back-to-san-francisco-
+ on-june-9-10-2027
+URL:https://www.thurrott.com/microsoft/344469/microsoft-build-is-going-back
+ -to-san-francisco-on-june-9-10-2027
 STATUS:TENTATIVE
 TRANSP:TRANSPARENT
 END:VEVENT
