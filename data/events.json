@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-06T05:40:29.772Z",
+  "generatedAt": "2026-12-06T06:03:57.367Z",
   "window": {
     "start": "2026-12-05",
     "end": "2027-12-05"
@@ -48,10 +48,10 @@
       "count": 2
     },
     "metro-events": {
-      "lastSuccess": "2026-12-06T05:40:29.772Z",
+      "lastSuccess": "2026-12-06T06:03:57.367Z",
       "lastFull": "2026-12-06T05:40:29.772Z",
       "lastError": null,
-      "count": 25
+      "count": 26
     },
     "economy": {
       "lastSuccess": "2026-12-06T04:58:41.285Z",
@@ -98,6 +98,77 @@
   },
   "events": [
     {
+      "id": "metro-events--astra-lumina-stanley-park--2026",
+      "topicId": "metro-events",
+      "title": "Astra Lumina at Stanley Park",
+      "status": "confirmed",
+      "start": "2026-10-22",
+      "end": "2027-02-28",
+      "timeUtc": null,
+      "expectedMonth": "2026-10",
+      "windowLabel": null,
+      "location": "Stanley Park Railway site, 690 Pipeline Rd, Vancouver",
+      "sourceUrl": "https://astralumina.com/vancouver/",
+      "sourceName": "Astra Lumina (Fever)",
+      "notes": "One-kilometre timed evening night walk; organiser page says it started October 2026, opening day 22 Oct from Destination Vancouver, end date is the last day on the Fever ticket calendar (28 Feb 2027). Rain or shine; no cash; book ahead as tickets can sell out; no sold-out notice seen on 6 Dec.",
+      "sub": "Holiday lights",
+      "kids": true,
+      "cost": "From $35.90 adult, $25.90 child (4-12); ",
+      "ages": "All ages",
+      "setting": "outdoor",
+      "related": [
+        {
+          "label": "Timed tickets on sale now (Fever app / website, dated tickets to 28 Feb 2027)",
+          "date": null,
+          "when": "On sale now",
+          "sourceUrl": "https://astralumina.com/vancouver/",
+          "checked": true
+        }
+      ],
+      "verifiedAt": "2026-12-06T06:03:57.367Z",
+      "firstSeen": "2026-12-06T06:03:57.367Z",
+      "lastSeen": "2026-12-06T06:03:57.367Z",
+      "missedRuns": 0,
+      "linkCheckedAt": "2026-12-06T06:04:16.772Z",
+      "linkState": "ok"
+    },
+    {
+      "id": "metro-events--holiday-splash-vancouver-aquarium--2026",
+      "topicId": "metro-events",
+      "title": "Holiday Splash at Vancouver Aquarium",
+      "status": "tentative",
+      "start": "2026-11-12",
+      "end": "2027-01-03",
+      "timeUtc": null,
+      "expectedMonth": "2026-11",
+      "windowLabel": "Listings agree on 12 Nov 2026 to 3 Jan 2027; aquarium page n",
+      "location": "Vancouver Aquarium, Stanley Park, Vancouver",
+      "sourceUrl": "https://www.vanaqua.org/explore/special-events/holiday-splash",
+      "sourceName": "Vancouver Aquarium",
+      "notes": "From listing sites (Destination Vancouver, Vancouver Mom, Vancouver Sun); the aquarium site blocked us. Scuba Claus dive shows daily until 24 Dec, lights and Jellyfish Snow Globe. Breakfast with Santa on select dates 29 Nov-23 Dec (booking needed; sells out). Frogs Forever level reopens January 2027",
+      "sub": "Holiday lights",
+      "kids": true,
+      "annual": true,
+      "cost": "Included with aquarium admission (price ",
+      "ages": "All ages",
+      "setting": "indoor",
+      "related": [
+        {
+          "label": "Breakfast with Santa (select dates, book ahead)",
+          "date": null,
+          "when": "29 Nov to 23 Dec 2026, from a search result, not opened",
+          "sourceUrl": "https://vanaqua.org/explore/special-events/breakfast-with-santa",
+          "checked": false
+        }
+      ],
+      "firstSeen": "2026-12-06T06:03:43.496Z",
+      "lastSeen": "2026-12-06T06:03:43.496Z",
+      "missedRuns": 0,
+      "verifiedAt": null,
+      "linkCheckedAt": "2026-12-06T06:04:16.772Z",
+      "linkState": "ok"
+    },
+    {
       "id": "metro-events--vancouver-christmas-market--2026",
       "topicId": "metro-events",
       "title": "Vancouver Christmas Market",
@@ -130,7 +201,7 @@
       "firstSeen": "2026-11-28T19:35:22.474Z",
       "lastSeen": "2026-12-06T05:40:29.772Z",
       "missedRuns": 0,
-      "linkCheckedAt": "2026-12-06T05:40:57.694Z",
+      "linkCheckedAt": "2026-12-06T06:04:16.772Z",
       "linkState": "ok"
     },
     {
@@ -169,7 +240,7 @@
       "firstSeen": "2026-11-28T19:35:22.591Z",
       "lastSeen": "2026-12-06T05:40:29.772Z",
       "missedRuns": 0,
-      "linkCheckedAt": "2026-12-06T05:40:57.694Z",
+      "linkCheckedAt": "2026-12-06T06:04:16.772Z",
       "linkState": "ok"
     },
     {
@@ -192,7 +263,7 @@
       "lastSeen": "2026-11-29T04:06:35.537Z",
       "missedRuns": 1,
       "verifiedAt": null,
-      "linkCheckedAt": "2026-12-06T05:40:57.694Z",
+      "linkCheckedAt": "2026-12-06T06:04:16.772Z",
       "linkState": "ok"
     },
     {
@@ -227,7 +298,7 @@
       "firstSeen": "2026-12-06T05:40:29.772Z",
       "lastSeen": "2026-12-06T05:40:29.772Z",
       "missedRuns": 0,
-      "linkCheckedAt": "2026-12-06T05:40:57.694Z",
+      "linkCheckedAt": "2026-12-06T06:04:16.772Z",
       "linkState": "ok"
     },
     {
@@ -258,7 +329,7 @@
       "firstSeen": "2026-12-06T05:40:29.772Z",
       "lastSeen": "2026-12-06T05:40:29.772Z",
       "missedRuns": 0,
-      "linkCheckedAt": "2026-12-06T05:40:57.694Z",
+      "linkCheckedAt": "2026-12-06T06:04:16.772Z",
       "linkState": "ok"
     },
     {
@@ -285,7 +356,7 @@
       "lastSeen": "2026-12-06T05:40:29.772Z",
       "missedRuns": 0,
       "verifiedAt": null,
-      "linkCheckedAt": "2026-12-06T05:40:57.694Z",
+      "linkCheckedAt": "2026-12-06T06:04:16.772Z",
       "linkState": "ok"
     },
     {
@@ -315,8 +386,35 @@
       "lastSeen": "2026-12-06T05:40:29.772Z",
       "missedRuns": 0,
       "verifiedAt": null,
-      "linkCheckedAt": "2026-12-06T05:40:57.694Z",
+      "linkCheckedAt": "2026-12-06T06:04:16.772Z",
       "linkState": "ok"
+    },
+    {
+      "id": "metro-events--lights-lafarge--2026",
+      "topicId": "metro-events",
+      "title": "Lights at Lafarge",
+      "status": "tentative",
+      "start": "2026-11-27",
+      "end": "2027-02-16",
+      "timeUtc": null,
+      "expectedMonth": "2026-11",
+      "windowLabel": "Source link no longer opens",
+      "location": "Lafarge Lake, Town Centre Park, Coquitlam",
+      "sourceUrl": "https://www.coquitlam.ca/784/Lights-at-Lafarge",
+      "sourceName": "City of Coquitlam",
+      "notes": "1.6 km lights pathway, nightly after dusk (kick-off Fri 27 Nov); on until midnight on New Year's Eve; runs to Tue 16 Feb 2027. Weekly Park Spark Light Brigade activities. Next to Lafarge Lake-Douglas SkyTrain station; no booking. Source link no longer opens, so this is not shown as confirmed.",
+      "sub": "Holiday lights",
+      "kids": true,
+      "annual": true,
+      "cost": "Free",
+      "ages": "All ages",
+      "setting": "outdoor",
+      "verifiedAt": "2026-12-06T06:03:57.367Z",
+      "firstSeen": "2026-12-06T06:03:57.367Z",
+      "lastSeen": "2026-12-06T06:03:57.367Z",
+      "missedRuns": 0,
+      "linkCheckedAt": "2026-12-06T06:04:16.772Z",
+      "linkState": "dead"
     },
     {
       "id": "ns-events--shipyards-christmas-market--2026",
@@ -345,7 +443,7 @@
       "firstSeen": "2026-12-06T05:40:29.772Z",
       "lastSeen": "2026-12-06T05:40:29.772Z",
       "missedRuns": 0,
-      "linkCheckedAt": "2026-12-06T05:40:57.694Z",
+      "linkCheckedAt": "2026-12-06T06:04:16.772Z",
       "linkState": "ok"
     },
     {
@@ -384,7 +482,7 @@
       "lastSeen": "2026-12-06T05:40:29.772Z",
       "missedRuns": 0,
       "verifiedAt": null,
-      "linkCheckedAt": "2026-12-06T05:40:57.694Z",
+      "linkCheckedAt": "2026-12-06T06:04:16.772Z",
       "linkState": "ok"
     },
     {
@@ -405,7 +503,7 @@
       "firstSeen": "2026-11-28T15:42:07.434Z",
       "lastSeen": "2026-11-28T20:20:58.283Z",
       "missedRuns": 1,
-      "linkCheckedAt": "2026-12-06T05:40:57.694Z",
+      "linkCheckedAt": "2026-12-06T06:04:16.772Z",
       "linkState": "ok",
       "result": {
         "text": "People’s Party first with about 134 of 350 seats, PSOE 116, Vox 52 (press report); Sánchez conceded.",
@@ -436,7 +534,61 @@
       "lastSeen": "2026-11-28T20:20:58.283Z",
       "missedRuns": 1,
       "sub": "Developer conferences",
-      "linkCheckedAt": "2026-12-06T05:40:57.694Z",
+      "linkCheckedAt": "2026-12-06T06:04:16.772Z",
+      "linkState": "ok"
+    },
+    {
+      "id": "metro-events--gingerbread-lane-hyatt-regency-vancouver--2026",
+      "topicId": "metro-events",
+      "title": "Gingerbread Lane at the Hyatt Regency Vancouver",
+      "status": "tentative",
+      "start": "2026-12-03",
+      "end": "2026-12-28",
+      "timeUtc": null,
+      "expectedMonth": "2026-12",
+      "windowLabel": "Dates from Miss604, hotel page not opened",
+      "location": "Hyatt Regency Vancouver lobby, downtown",
+      "sourceUrl": "https://miss604.com/2026/11/free-holiday-events-in-vancouver-the-valley-2026/",
+      "sourceName": "Miss604 (listing)",
+      "notes": "From a listing site; the hotel page blocked us. Canada's longest-running gingerbread display, contest entries from pastry chefs, amateur bakers and students.",
+      "sub": "Holiday lights",
+      "kids": true,
+      "annual": true,
+      "cost": "Free (donations to Make-A-Wish Canada)",
+      "ages": "All ages",
+      "setting": "indoor",
+      "firstSeen": "2026-12-06T06:03:43.496Z",
+      "lastSeen": "2026-12-06T06:03:43.496Z",
+      "missedRuns": 0,
+      "verifiedAt": null,
+      "linkCheckedAt": "2026-12-06T06:04:16.772Z",
+      "linkState": "ok"
+    },
+    {
+      "id": "metro-events--holidays-robson-fleurs-de-villes-joyeux--2026",
+      "topicId": "metro-events",
+      "title": "Holidays on Robson and Fleurs de Villes JOYEUX",
+      "status": "confirmed",
+      "start": "2026-12-04",
+      "end": "2026-12-13",
+      "timeUtc": null,
+      "expectedMonth": "2026-12",
+      "windowLabel": null,
+      "location": "Robson Street (Burrard to Jervis), downtown Vancouver",
+      "sourceUrl": "https://robsonstreet.ca/2026/11/celebrate-the-holiday-season-on-robson-street/",
+      "sourceName": "Robson Street Business Association",
+      "notes": "Seven floral displays 4-13 Dec. Free family activities (carolers, letters to Santa, crafts, gift wrapping) on Sat 5 and Sat 12 Dec, 1-4pm, at Bute Plaza and the Robson and Thurlow parklet. Only Sat 12 Dec still to come. No booking.",
+      "sub": "Festivals",
+      "kids": true,
+      "annual": true,
+      "cost": "Free",
+      "ages": "All ages",
+      "setting": "outdoor",
+      "verifiedAt": "2026-12-06T06:03:43.496Z",
+      "firstSeen": "2026-12-06T06:03:43.496Z",
+      "lastSeen": "2026-12-06T06:03:43.496Z",
+      "missedRuns": 0,
+      "linkCheckedAt": "2026-12-06T06:04:16.772Z",
       "linkState": "ok"
     },
     {
@@ -466,7 +618,7 @@
       "firstSeen": "2026-12-06T05:13:31.900Z",
       "lastSeen": "2026-12-06T05:40:29.772Z",
       "missedRuns": 0,
-      "linkCheckedAt": "2026-12-06T05:40:57.694Z",
+      "linkCheckedAt": "2026-12-06T06:04:16.772Z",
       "linkState": "ok"
     },
     {
@@ -494,7 +646,7 @@
       "firstSeen": "2026-12-06T04:58:41.285Z",
       "lastSeen": "2026-12-06T05:40:29.772Z",
       "missedRuns": 0,
-      "linkCheckedAt": "2026-12-06T05:40:57.694Z",
+      "linkCheckedAt": "2026-12-06T06:04:16.772Z",
       "linkState": "ok"
     },
     {
@@ -517,7 +669,7 @@
       "firstSeen": "2026-11-29T04:06:35.537Z",
       "lastSeen": "2026-12-06T04:58:41.285Z",
       "missedRuns": 0,
-      "linkCheckedAt": "2026-12-06T05:40:57.694Z",
+      "linkCheckedAt": "2026-12-06T06:04:16.772Z",
       "linkState": "ok"
     },
     {
@@ -542,7 +694,7 @@
       "firstSeen": "2026-11-29T02:51:40.465Z",
       "lastSeen": "2026-12-06T04:58:41.285Z",
       "missedRuns": 0,
-      "linkCheckedAt": "2026-12-06T05:40:57.694Z",
+      "linkCheckedAt": "2026-12-06T06:04:16.772Z",
       "linkState": "ok"
     },
     {
@@ -564,7 +716,7 @@
       "firstSeen": "2026-11-29T02:51:40.465Z",
       "lastSeen": "2026-12-06T04:58:41.285Z",
       "missedRuns": 0,
-      "linkCheckedAt": "2026-12-06T05:40:57.694Z",
+      "linkCheckedAt": "2026-12-06T06:04:16.772Z",
       "linkState": "ok"
     },
     {
@@ -586,7 +738,7 @@
       "firstSeen": "2026-11-29T04:06:35.537Z",
       "lastSeen": "2026-12-06T04:58:41.285Z",
       "missedRuns": 0,
-      "linkCheckedAt": "2026-12-06T05:40:57.694Z",
+      "linkCheckedAt": "2026-12-06T06:04:16.772Z",
       "linkState": "ok"
     },
     {
@@ -610,7 +762,7 @@
       "lastSeen": "2026-12-06T04:58:41.285Z",
       "missedRuns": 0,
       "verifiedAt": "2026-11-28T20:20:58.283Z",
-      "linkCheckedAt": "2026-12-06T05:40:57.694Z",
+      "linkCheckedAt": "2026-12-06T06:04:16.772Z",
       "linkState": "ok"
     },
     {
@@ -638,7 +790,7 @@
       "firstSeen": "2026-12-06T04:58:41.285Z",
       "lastSeen": "2026-12-06T05:40:29.772Z",
       "missedRuns": 0,
-      "linkCheckedAt": "2026-12-06T05:40:57.694Z",
+      "linkCheckedAt": "2026-12-06T06:04:16.772Z",
       "linkState": "ok"
     },
     {
@@ -668,7 +820,7 @@
       "firstSeen": "2026-12-06T05:13:31.900Z",
       "lastSeen": "2026-12-06T05:40:29.772Z",
       "missedRuns": 0,
-      "linkCheckedAt": "2026-12-06T05:40:57.694Z",
+      "linkCheckedAt": "2026-12-06T06:04:16.772Z",
       "linkState": "ok"
     },
     {
@@ -708,7 +860,7 @@
       "firstSeen": "2026-12-06T05:13:31.900Z",
       "lastSeen": "2026-12-06T05:40:29.772Z",
       "missedRuns": 0,
-      "linkCheckedAt": "2026-12-06T05:40:57.694Z",
+      "linkCheckedAt": "2026-12-06T06:04:16.772Z",
       "linkState": "ok"
     },
     {
@@ -731,7 +883,7 @@
       "firstSeen": "2026-11-29T02:51:40.465Z",
       "lastSeen": "2026-12-06T04:58:41.285Z",
       "missedRuns": 0,
-      "linkCheckedAt": "2026-12-06T05:40:57.694Z",
+      "linkCheckedAt": "2026-12-06T06:04:16.772Z",
       "linkState": "ok"
     },
     {
@@ -754,7 +906,7 @@
       "lastSeen": "2026-12-06T04:58:41.285Z",
       "missedRuns": 0,
       "verifiedAt": null,
-      "linkCheckedAt": "2026-12-06T05:40:57.694Z",
+      "linkCheckedAt": "2026-12-06T06:04:16.772Z",
       "linkState": "ok"
     },
     {
@@ -792,7 +944,7 @@
       "firstSeen": "2026-12-06T05:40:29.772Z",
       "lastSeen": "2026-12-06T05:40:29.772Z",
       "missedRuns": 0,
-      "linkCheckedAt": "2026-12-06T05:40:57.694Z",
+      "linkCheckedAt": "2026-12-06T06:04:16.772Z",
       "linkState": "ok"
     },
     {
@@ -819,7 +971,7 @@
       "firstSeen": "2026-11-29T03:40:25.394Z",
       "lastSeen": "2026-12-06T04:58:41.285Z",
       "missedRuns": 0,
-      "linkCheckedAt": "2026-12-06T05:40:57.694Z",
+      "linkCheckedAt": "2026-12-06T06:04:16.772Z",
       "linkState": "ok"
     },
     {
@@ -849,7 +1001,7 @@
       "firstSeen": "2026-12-06T04:58:41.285Z",
       "lastSeen": "2026-12-06T05:40:29.772Z",
       "missedRuns": 0,
-      "linkCheckedAt": "2026-12-06T05:40:57.694Z",
+      "linkCheckedAt": "2026-12-06T06:04:16.772Z",
       "linkState": "ok"
     },
     {
@@ -889,7 +1041,7 @@
       "firstSeen": "2026-12-06T05:13:31.900Z",
       "lastSeen": "2026-12-06T05:40:29.772Z",
       "missedRuns": 0,
-      "linkCheckedAt": "2026-12-06T05:40:57.694Z",
+      "linkCheckedAt": "2026-12-06T06:04:16.772Z",
       "linkState": "ok"
     },
     {
@@ -929,7 +1081,7 @@
       "firstSeen": "2026-12-06T05:13:31.900Z",
       "lastSeen": "2026-12-06T05:40:29.772Z",
       "missedRuns": 0,
-      "linkCheckedAt": "2026-12-06T05:40:57.694Z",
+      "linkCheckedAt": "2026-12-06T06:04:16.772Z",
       "linkState": "ok"
     },
     {
@@ -969,7 +1121,70 @@
       "firstSeen": "2026-12-06T05:13:31.900Z",
       "lastSeen": "2026-12-06T05:40:29.772Z",
       "missedRuns": 0,
-      "linkCheckedAt": "2026-12-06T05:40:57.694Z",
+      "linkCheckedAt": "2026-12-06T06:04:16.772Z",
+      "linkState": "ok"
+    },
+    {
+      "id": "metro-events--cpkc-holiday-train-port-moody--2026",
+      "topicId": "metro-events",
+      "title": "CPKC Holiday Train, Port Moody",
+      "status": "tentative",
+      "start": "2026-12-20",
+      "end": null,
+      "timeUtc": null,
+      "expectedMonth": "2026-12",
+      "windowLabel": "City page lists 20 Dec 2026 without time or venue",
+      "location": "Port Moody Recreation Complex, 300 Ioco Road",
+      "sourceUrl": "https://www.portmoody.ca/arts-culture-and-heritage/events/events-at-a-glance/",
+      "sourceName": "City of Port Moody",
+      "notes": "City events page lists the CPKC Holiday Train on 20 Dec 2026 but gives no time or place yet (a recheck of the weekday is advised). 2025 edition: 4-6 p.m., train arrived 4:50 p.m., free activities, food by donation for SHARE. Tentative until the city posts its 2026 details.",
+      "sub": "Festivals",
+      "kids": true,
+      "annual": true,
+      "cost": "Free",
+      "ages": "All ages",
+      "setting": "both",
+      "firstSeen": "2026-12-06T06:03:43.496Z",
+      "lastSeen": "2026-12-06T06:03:43.496Z",
+      "missedRuns": 0,
+      "verifiedAt": null,
+      "linkCheckedAt": "2026-12-06T06:04:16.772Z",
+      "linkState": "ok"
+    },
+    {
+      "id": "metro-events--winter-solstice-lantern-festival--2026",
+      "topicId": "metro-events",
+      "title": "Winter Solstice Lantern Festival",
+      "status": "confirmed",
+      "start": "2026-12-21",
+      "end": null,
+      "timeUtc": null,
+      "expectedMonth": "2026-12",
+      "windowLabel": null,
+      "location": "Yaletown (Roundhouse) and Granville Island (False Creek Community Centre), Vancouver",
+      "sourceUrl": "https://www.secretlantern.org/annual-winter-solstice-lantern-festival",
+      "sourceName": "Secret Lantern Society",
+      "notes": "33rd annual festival, Monday 21 Dec 2026. Lantern processions and a labyrinth of light; times not yet posted (2025 ran 6-10pm). Lantern-making workshops are held beforehand at community centres.",
+      "sub": "Festivals",
+      "kids": true,
+      "annual": true,
+      "cost": "Free (labyrinth tickets may be extra)",
+      "ages": "All ages",
+      "setting": "outdoor",
+      "related": [
+        {
+          "label": "Lantern workshops and festival schedule",
+          "date": null,
+          "when": "See organiser site (schedule not yet posted)",
+          "sourceUrl": "https://www.secretlantern.org/annual-winter-solstice-lantern-festival",
+          "checked": true
+        }
+      ],
+      "verifiedAt": "2026-12-06T06:03:43.496Z",
+      "firstSeen": "2026-12-06T06:03:43.496Z",
+      "lastSeen": "2026-12-06T06:03:43.496Z",
+      "missedRuns": 0,
+      "linkCheckedAt": "2026-12-06T06:04:16.772Z",
       "linkState": "ok"
     },
     {
@@ -995,7 +1210,7 @@
       "firstSeen": "2026-11-29T02:51:35.940Z",
       "lastSeen": "2026-12-06T04:58:41.285Z",
       "missedRuns": 0,
-      "linkCheckedAt": "2026-12-06T05:40:57.694Z",
+      "linkCheckedAt": "2026-12-06T06:04:16.772Z",
       "linkState": "ok"
     },
     {
@@ -1021,7 +1236,7 @@
       "firstSeen": "2026-11-28T19:33:14.894Z",
       "lastSeen": "2026-12-06T04:58:41.285Z",
       "missedRuns": 0,
-      "linkCheckedAt": "2026-12-06T05:40:57.694Z",
+      "linkCheckedAt": "2026-12-06T06:04:16.772Z",
       "linkState": "ok"
     },
     {
@@ -1044,7 +1259,7 @@
       "firstSeen": "2026-11-29T04:06:35.537Z",
       "lastSeen": "2026-12-06T04:58:41.285Z",
       "missedRuns": 0,
-      "linkCheckedAt": "2026-12-06T05:40:57.694Z",
+      "linkCheckedAt": "2026-12-06T06:04:16.772Z",
       "linkState": "ok"
     },
     {
@@ -1065,7 +1280,7 @@
       "firstSeen": "2026-11-28T15:42:07.434Z",
       "lastSeen": "2026-12-06T04:58:41.285Z",
       "missedRuns": 0,
-      "linkCheckedAt": "2026-12-06T05:40:57.694Z",
+      "linkCheckedAt": "2026-12-06T06:04:16.772Z",
       "linkState": "ok"
     },
     {
@@ -1098,7 +1313,7 @@
       "firstSeen": "2026-11-28T19:35:22.474Z",
       "lastSeen": "2026-12-06T05:40:29.772Z",
       "missedRuns": 0,
-      "linkCheckedAt": "2026-12-06T05:40:57.694Z",
+      "linkCheckedAt": "2026-12-06T06:04:16.772Z",
       "linkState": "ok"
     },
     {
@@ -1121,7 +1336,7 @@
       "firstSeen": "2026-11-28T19:33:14.894Z",
       "lastSeen": "2026-12-06T04:58:41.285Z",
       "missedRuns": 0,
-      "linkCheckedAt": "2026-12-06T05:40:57.694Z",
+      "linkCheckedAt": "2026-12-06T06:04:16.772Z",
       "linkState": "ok"
     },
     {
@@ -1146,7 +1361,7 @@
       "firstSeen": "2026-11-29T02:51:40.465Z",
       "lastSeen": "2026-12-06T04:58:41.285Z",
       "missedRuns": 0,
-      "linkCheckedAt": "2026-12-06T05:40:57.694Z",
+      "linkCheckedAt": "2026-12-06T06:04:16.772Z",
       "linkState": "ok"
     },
     {
@@ -1168,7 +1383,7 @@
       "firstSeen": "2026-11-29T02:51:40.465Z",
       "lastSeen": "2026-12-06T04:58:41.285Z",
       "missedRuns": 0,
-      "linkCheckedAt": "2026-12-06T05:40:57.694Z",
+      "linkCheckedAt": "2026-12-06T06:04:16.772Z",
       "linkState": "ok"
     },
     {
@@ -1191,7 +1406,7 @@
       "firstSeen": "2026-11-29T02:51:35.940Z",
       "lastSeen": "2026-12-06T04:58:41.285Z",
       "missedRuns": 0,
-      "linkCheckedAt": "2026-12-06T05:40:57.694Z",
+      "linkCheckedAt": "2026-12-06T06:04:16.772Z",
       "linkState": "ok"
     },
     {
@@ -1215,7 +1430,7 @@
       "firstSeen": "2026-11-28T15:52:29.609Z",
       "lastSeen": "2026-12-06T04:58:41.285Z",
       "missedRuns": 0,
-      "linkCheckedAt": "2026-12-06T05:40:57.694Z",
+      "linkCheckedAt": "2026-12-06T06:04:16.772Z",
       "linkState": "ok"
     },
     {
@@ -1239,7 +1454,7 @@
       "lastSeen": "2026-12-06T04:58:41.285Z",
       "missedRuns": 0,
       "verifiedAt": "2026-11-29T04:06:35.537Z",
-      "linkCheckedAt": "2026-12-06T05:40:57.694Z",
+      "linkCheckedAt": "2026-12-06T06:04:16.772Z",
       "linkState": "unknown"
     },
     {
@@ -1261,7 +1476,7 @@
       "lastSeen": "2026-12-06T04:58:41.285Z",
       "missedRuns": 0,
       "verifiedAt": null,
-      "linkCheckedAt": "2026-12-06T05:40:57.694Z",
+      "linkCheckedAt": "2026-12-06T06:04:16.772Z",
       "linkState": "ok"
     },
     {
@@ -1287,7 +1502,7 @@
       "firstSeen": "2026-11-29T04:06:35.537Z",
       "lastSeen": "2026-12-06T04:58:41.285Z",
       "missedRuns": 0,
-      "linkCheckedAt": "2026-12-06T05:40:57.694Z",
+      "linkCheckedAt": "2026-12-06T06:04:16.772Z",
       "linkState": "ok"
     },
     {
@@ -1309,7 +1524,7 @@
       "firstSeen": "2026-11-29T03:22:17.796Z",
       "lastSeen": "2026-12-06T04:58:41.285Z",
       "missedRuns": 0,
-      "linkCheckedAt": "2026-12-06T05:40:57.694Z",
+      "linkCheckedAt": "2026-12-06T06:04:16.772Z",
       "linkState": "ok"
     },
     {
@@ -1341,7 +1556,7 @@
       "lastSeen": "2026-12-06T04:58:41.285Z",
       "missedRuns": 0,
       "verifiedAt": null,
-      "linkCheckedAt": "2026-12-06T05:40:57.694Z",
+      "linkCheckedAt": "2026-12-06T06:04:16.772Z",
       "linkState": "ok"
     },
     {
@@ -1364,7 +1579,7 @@
       "lastSeen": "2026-12-06T04:58:41.285Z",
       "missedRuns": 0,
       "verifiedAt": null,
-      "linkCheckedAt": "2026-12-06T05:40:57.694Z",
+      "linkCheckedAt": "2026-12-06T06:04:16.772Z",
       "linkState": "ok"
     },
     {
@@ -1413,7 +1628,7 @@
       "lastSeen": "2026-12-06T05:40:29.772Z",
       "missedRuns": 0,
       "verifiedAt": null,
-      "linkCheckedAt": "2026-12-06T05:40:57.694Z",
+      "linkCheckedAt": "2026-12-06T06:04:16.772Z",
       "linkState": "ok"
     },
     {
@@ -1458,7 +1673,7 @@
       "lastSeen": "2026-12-06T04:58:41.285Z",
       "missedRuns": 0,
       "verifiedAt": null,
-      "linkCheckedAt": "2026-12-06T05:40:57.694Z",
+      "linkCheckedAt": "2026-12-06T06:04:16.772Z",
       "linkState": "ok"
     },
     {
@@ -1481,7 +1696,7 @@
       "firstSeen": "2026-11-29T02:51:35.940Z",
       "lastSeen": "2026-12-06T04:58:41.285Z",
       "missedRuns": 0,
-      "linkCheckedAt": "2026-12-06T05:40:57.694Z",
+      "linkCheckedAt": "2026-12-06T06:04:16.772Z",
       "linkState": "ok"
     },
     {
@@ -1504,7 +1719,7 @@
       "lastSeen": "2026-12-06T04:58:41.285Z",
       "missedRuns": 0,
       "verifiedAt": null,
-      "linkCheckedAt": "2026-12-06T05:40:57.694Z",
+      "linkCheckedAt": "2026-12-06T06:04:16.772Z",
       "linkState": "ok"
     },
     {
@@ -1529,7 +1744,7 @@
       "firstSeen": "2026-11-29T02:51:40.465Z",
       "lastSeen": "2026-12-06T04:58:41.285Z",
       "missedRuns": 0,
-      "linkCheckedAt": "2026-12-06T05:40:57.694Z",
+      "linkCheckedAt": "2026-12-06T06:04:16.772Z",
       "linkState": "ok"
     },
     {
@@ -1564,7 +1779,7 @@
       "firstSeen": "2026-12-06T05:40:29.772Z",
       "lastSeen": "2026-12-06T05:40:29.772Z",
       "missedRuns": 0,
-      "linkCheckedAt": "2026-12-06T05:40:57.694Z",
+      "linkCheckedAt": "2026-12-06T06:04:16.772Z",
       "linkState": "ok"
     },
     {
@@ -1587,7 +1802,7 @@
       "firstSeen": "2026-11-29T03:22:17.796Z",
       "lastSeen": "2026-12-06T04:58:41.285Z",
       "missedRuns": 0,
-      "linkCheckedAt": "2026-12-06T05:40:57.694Z",
+      "linkCheckedAt": "2026-12-06T06:04:16.772Z",
       "linkState": "ok"
     },
     {
@@ -1611,7 +1826,7 @@
       "firstSeen": "2026-11-28T15:52:29.609Z",
       "lastSeen": "2026-12-06T04:58:41.285Z",
       "missedRuns": 0,
-      "linkCheckedAt": "2026-12-06T05:40:57.694Z",
+      "linkCheckedAt": "2026-12-06T06:04:16.772Z",
       "linkState": "ok"
     },
     {
@@ -1636,7 +1851,7 @@
       "firstSeen": "2026-11-28T19:33:14.894Z",
       "lastSeen": "2026-12-06T04:58:41.285Z",
       "missedRuns": 0,
-      "linkCheckedAt": "2026-12-06T05:40:57.694Z",
+      "linkCheckedAt": "2026-12-06T06:04:16.772Z",
       "linkState": "ok"
     },
     {
@@ -1660,7 +1875,7 @@
       "firstSeen": "2026-11-28T15:52:29.609Z",
       "lastSeen": "2026-12-06T04:58:41.285Z",
       "missedRuns": 0,
-      "linkCheckedAt": "2026-12-06T05:40:57.694Z",
+      "linkCheckedAt": "2026-12-06T06:04:16.772Z",
       "linkState": "ok"
     },
     {
@@ -1683,7 +1898,7 @@
       "firstSeen": "2026-11-28T16:20:19.417Z",
       "lastSeen": "2026-12-06T04:58:41.285Z",
       "missedRuns": 0,
-      "linkCheckedAt": "2026-12-06T05:40:57.694Z",
+      "linkCheckedAt": "2026-12-06T06:04:16.772Z",
       "linkState": "ok"
     },
     {
@@ -1706,7 +1921,7 @@
       "lastSeen": "2026-12-06T04:58:41.285Z",
       "missedRuns": 0,
       "verifiedAt": null,
-      "linkCheckedAt": "2026-12-06T05:40:57.694Z",
+      "linkCheckedAt": "2026-12-06T06:04:16.772Z",
       "linkState": "ok"
     },
     {
@@ -1728,7 +1943,7 @@
       "firstSeen": "2026-11-29T02:51:40.465Z",
       "lastSeen": "2026-12-06T04:58:41.285Z",
       "missedRuns": 0,
-      "linkCheckedAt": "2026-12-06T05:40:57.694Z",
+      "linkCheckedAt": "2026-12-06T06:04:16.772Z",
       "linkState": "ok"
     },
     {
@@ -1752,7 +1967,7 @@
       "firstSeen": "2026-11-28T15:52:29.609Z",
       "lastSeen": "2026-12-06T04:58:41.285Z",
       "missedRuns": 0,
-      "linkCheckedAt": "2026-12-06T05:40:57.694Z",
+      "linkCheckedAt": "2026-12-06T06:04:16.772Z",
       "linkState": "ok"
     },
     {
@@ -1774,7 +1989,7 @@
       "lastSeen": "2026-12-06T04:58:41.285Z",
       "missedRuns": 0,
       "verifiedAt": null,
-      "linkCheckedAt": "2026-12-06T05:40:57.694Z",
+      "linkCheckedAt": "2026-12-06T06:04:16.772Z",
       "linkState": "ok"
     },
     {
@@ -1800,7 +2015,7 @@
       "firstSeen": "2026-11-29T03:22:17.796Z",
       "lastSeen": "2026-12-06T04:58:41.285Z",
       "missedRuns": 0,
-      "linkCheckedAt": "2026-12-06T05:40:57.694Z",
+      "linkCheckedAt": "2026-12-06T06:04:16.772Z",
       "linkState": "ok"
     },
     {
@@ -1823,7 +2038,7 @@
       "firstSeen": "2026-11-29T02:51:40.465Z",
       "lastSeen": "2026-12-06T04:58:41.285Z",
       "missedRuns": 0,
-      "linkCheckedAt": "2026-12-06T05:40:57.694Z",
+      "linkCheckedAt": "2026-12-06T06:04:16.772Z",
       "linkState": "ok"
     },
     {
@@ -1846,7 +2061,7 @@
       "firstSeen": "2026-11-29T04:06:35.537Z",
       "lastSeen": "2026-12-06T04:58:41.285Z",
       "missedRuns": 0,
-      "linkCheckedAt": "2026-12-06T05:40:57.694Z",
+      "linkCheckedAt": "2026-12-06T06:04:16.772Z",
       "linkState": "ok"
     },
     {
@@ -1870,7 +2085,7 @@
       "lastSeen": "2026-12-06T04:58:41.285Z",
       "missedRuns": 0,
       "verifiedAt": null,
-      "linkCheckedAt": "2026-12-06T05:40:57.694Z",
+      "linkCheckedAt": "2026-12-06T06:04:16.772Z",
       "linkState": "ok"
     },
     {
@@ -1896,7 +2111,7 @@
       "lastSeen": "2026-12-06T05:40:29.772Z",
       "missedRuns": 0,
       "verifiedAt": null,
-      "linkCheckedAt": "2026-12-06T05:40:57.694Z",
+      "linkCheckedAt": "2026-12-06T06:04:16.772Z",
       "linkState": "ok"
     },
     {
@@ -1920,7 +2135,7 @@
       "firstSeen": "2026-11-28T15:52:29.609Z",
       "lastSeen": "2026-12-06T04:58:41.285Z",
       "missedRuns": 0,
-      "linkCheckedAt": "2026-12-06T05:40:57.694Z",
+      "linkCheckedAt": "2026-12-06T06:04:16.772Z",
       "linkState": "ok"
     },
     {
@@ -1953,7 +2168,7 @@
       "firstSeen": "2026-11-29T04:06:35.537Z",
       "lastSeen": "2026-12-06T04:58:41.285Z",
       "missedRuns": 0,
-      "linkCheckedAt": "2026-12-06T05:40:57.694Z",
+      "linkCheckedAt": "2026-12-06T06:04:16.772Z",
       "linkState": "ok"
     },
     {
@@ -1985,7 +2200,7 @@
       "firstSeen": "2026-11-29T04:06:35.537Z",
       "lastSeen": "2026-12-06T04:58:41.285Z",
       "missedRuns": 0,
-      "linkCheckedAt": "2026-12-06T05:40:57.694Z",
+      "linkCheckedAt": "2026-12-06T06:04:16.772Z",
       "linkState": "ok"
     },
     {
@@ -2009,7 +2224,7 @@
       "firstSeen": "2026-11-28T15:52:29.609Z",
       "lastSeen": "2026-12-06T04:58:41.285Z",
       "missedRuns": 0,
-      "linkCheckedAt": "2026-12-06T05:40:57.694Z",
+      "linkCheckedAt": "2026-12-06T06:04:16.772Z",
       "linkState": "ok"
     },
     {
@@ -2033,7 +2248,7 @@
       "firstSeen": "2026-11-28T15:52:29.609Z",
       "lastSeen": "2026-12-06T04:58:41.285Z",
       "missedRuns": 0,
-      "linkCheckedAt": "2026-12-06T05:40:57.694Z",
+      "linkCheckedAt": "2026-12-06T06:04:16.772Z",
       "linkState": "ok"
     },
     {
@@ -2054,7 +2269,7 @@
       "firstSeen": "2026-11-28T15:42:07.434Z",
       "lastSeen": "2026-12-06T04:58:41.285Z",
       "missedRuns": 0,
-      "linkCheckedAt": "2026-12-06T05:40:57.694Z",
+      "linkCheckedAt": "2026-12-06T06:04:16.772Z",
       "linkState": "ok"
     },
     {
@@ -2077,7 +2292,7 @@
       "firstSeen": "2026-11-29T03:22:17.796Z",
       "lastSeen": "2026-12-06T04:58:41.285Z",
       "missedRuns": 0,
-      "linkCheckedAt": "2026-12-06T05:40:57.694Z",
+      "linkCheckedAt": "2026-12-06T06:04:16.772Z",
       "linkState": "ok"
     },
     {
@@ -2100,7 +2315,7 @@
       "firstSeen": "2026-11-29T03:22:17.796Z",
       "lastSeen": "2026-12-06T04:58:41.285Z",
       "missedRuns": 0,
-      "linkCheckedAt": "2026-12-06T05:40:57.694Z",
+      "linkCheckedAt": "2026-12-06T06:04:16.772Z",
       "linkState": "ok"
     },
     {
@@ -2123,7 +2338,7 @@
       "firstSeen": "2026-11-29T04:06:35.537Z",
       "lastSeen": "2026-12-06T04:58:41.285Z",
       "missedRuns": 0,
-      "linkCheckedAt": "2026-12-06T05:40:57.694Z",
+      "linkCheckedAt": "2026-12-06T06:04:16.772Z",
       "linkState": "ok"
     },
     {
@@ -2148,7 +2363,7 @@
       "firstSeen": "2026-11-29T02:51:40.465Z",
       "lastSeen": "2026-12-06T04:58:41.285Z",
       "missedRuns": 0,
-      "linkCheckedAt": "2026-12-06T05:40:57.694Z",
+      "linkCheckedAt": "2026-12-06T06:04:16.772Z",
       "linkState": "ok"
     },
     {
@@ -2170,7 +2385,7 @@
       "firstSeen": "2026-11-29T02:51:40.465Z",
       "lastSeen": "2026-12-06T04:58:41.285Z",
       "missedRuns": 0,
-      "linkCheckedAt": "2026-12-06T05:40:57.694Z",
+      "linkCheckedAt": "2026-12-06T06:04:16.772Z",
       "linkState": "ok"
     },
     {
@@ -2193,7 +2408,7 @@
       "lastSeen": "2026-12-06T04:58:41.285Z",
       "missedRuns": 0,
       "verifiedAt": null,
-      "linkCheckedAt": "2026-12-06T05:40:57.694Z",
+      "linkCheckedAt": "2026-12-06T06:04:16.772Z",
       "linkState": "ok"
     },
     {
@@ -2221,7 +2436,7 @@
       "lastSeen": "2026-12-06T05:40:29.772Z",
       "missedRuns": 0,
       "verifiedAt": null,
-      "linkCheckedAt": "2026-12-06T05:40:57.694Z",
+      "linkCheckedAt": "2026-12-06T06:04:16.772Z",
       "linkState": "ok"
     },
     {
@@ -2244,7 +2459,7 @@
       "lastSeen": "2026-12-06T04:58:41.285Z",
       "missedRuns": 0,
       "verifiedAt": "2026-11-28T20:20:58.283Z",
-      "linkCheckedAt": "2026-12-06T05:40:57.694Z",
+      "linkCheckedAt": "2026-12-06T06:04:16.772Z",
       "linkState": "ok"
     },
     {
@@ -2265,7 +2480,7 @@
       "firstSeen": "2026-11-28T15:42:07.434Z",
       "lastSeen": "2026-12-06T04:58:41.285Z",
       "missedRuns": 0,
-      "linkCheckedAt": "2026-12-06T05:40:57.694Z",
+      "linkCheckedAt": "2026-12-06T06:04:16.772Z",
       "linkState": "ok"
     },
     {
@@ -2289,7 +2504,7 @@
       "firstSeen": "2026-11-28T15:52:29.609Z",
       "lastSeen": "2026-12-06T04:58:41.285Z",
       "missedRuns": 0,
-      "linkCheckedAt": "2026-12-06T05:40:57.694Z",
+      "linkCheckedAt": "2026-12-06T06:04:16.772Z",
       "linkState": "ok"
     },
     {
@@ -2314,7 +2529,7 @@
       "firstSeen": "2026-11-29T04:06:35.537Z",
       "lastSeen": "2026-12-06T04:58:41.285Z",
       "missedRuns": 0,
-      "linkCheckedAt": "2026-12-06T05:40:57.694Z",
+      "linkCheckedAt": "2026-12-06T06:04:16.772Z",
       "linkState": "ok"
     },
     {
@@ -2337,7 +2552,7 @@
       "firstSeen": "2026-11-28T19:33:14.894Z",
       "lastSeen": "2026-12-06T04:58:41.285Z",
       "missedRuns": 0,
-      "linkCheckedAt": "2026-12-06T05:40:57.694Z",
+      "linkCheckedAt": "2026-12-06T06:04:16.772Z",
       "linkState": "ok"
     },
     {
@@ -2369,7 +2584,7 @@
       "firstSeen": "2026-11-29T04:06:35.537Z",
       "lastSeen": "2026-12-06T04:58:41.285Z",
       "missedRuns": 0,
-      "linkCheckedAt": "2026-12-06T05:40:57.694Z",
+      "linkCheckedAt": "2026-12-06T06:04:16.772Z",
       "linkState": "ok"
     },
     {
@@ -2395,7 +2610,7 @@
       "lastSeen": "2026-12-06T04:58:41.285Z",
       "missedRuns": 0,
       "previousStart": "2027-05-16",
-      "linkCheckedAt": "2026-12-06T05:40:57.694Z",
+      "linkCheckedAt": "2026-12-06T06:04:16.772Z",
       "linkState": "ok"
     },
     {
@@ -2420,7 +2635,7 @@
       "firstSeen": "2026-11-29T04:06:35.537Z",
       "lastSeen": "2026-12-06T04:58:41.285Z",
       "missedRuns": 0,
-      "linkCheckedAt": "2026-12-06T05:40:57.694Z",
+      "linkCheckedAt": "2026-12-06T06:04:16.772Z",
       "linkState": "ok"
     },
     {
@@ -2444,7 +2659,7 @@
       "firstSeen": "2026-11-28T15:52:29.609Z",
       "lastSeen": "2026-12-06T04:58:41.285Z",
       "missedRuns": 0,
-      "linkCheckedAt": "2026-12-06T05:40:57.694Z",
+      "linkCheckedAt": "2026-12-06T06:04:16.772Z",
       "linkState": "ok"
     },
     {
@@ -2467,7 +2682,7 @@
       "firstSeen": "2026-11-29T03:22:17.796Z",
       "lastSeen": "2026-12-06T04:58:41.285Z",
       "missedRuns": 0,
-      "linkCheckedAt": "2026-12-06T05:40:57.694Z",
+      "linkCheckedAt": "2026-12-06T06:04:16.772Z",
       "linkState": "ok"
     },
     {
@@ -2489,7 +2704,7 @@
       "lastSeen": "2026-12-06T04:58:41.285Z",
       "missedRuns": 0,
       "verifiedAt": null,
-      "linkCheckedAt": "2026-12-06T05:40:57.694Z",
+      "linkCheckedAt": "2026-12-06T06:04:16.772Z",
       "linkState": "ok"
     },
     {
@@ -2521,7 +2736,7 @@
       "firstSeen": "2026-11-29T04:06:35.537Z",
       "lastSeen": "2026-12-06T04:58:41.285Z",
       "missedRuns": 0,
-      "linkCheckedAt": "2026-12-06T05:40:57.694Z",
+      "linkCheckedAt": "2026-12-06T06:04:16.772Z",
       "linkState": "ok"
     },
     {
@@ -2557,7 +2772,7 @@
       "firstSeen": "2026-12-06T05:40:29.772Z",
       "lastSeen": "2026-12-06T05:40:29.772Z",
       "missedRuns": 0,
-      "linkCheckedAt": "2026-12-06T05:40:57.694Z",
+      "linkCheckedAt": "2026-12-06T06:04:16.772Z",
       "linkState": "ok"
     },
     {
@@ -2580,7 +2795,7 @@
       "lastSeen": "2026-12-06T04:58:41.285Z",
       "missedRuns": 0,
       "verifiedAt": null,
-      "linkCheckedAt": "2026-12-06T05:40:57.694Z",
+      "linkCheckedAt": "2026-12-06T06:04:16.772Z",
       "linkState": "ok"
     },
     {
@@ -2625,8 +2840,36 @@
       "lastSeen": "2026-12-06T04:58:41.285Z",
       "missedRuns": 0,
       "verifiedAt": null,
-      "linkCheckedAt": "2026-12-06T05:40:57.694Z",
+      "linkCheckedAt": "2026-12-06T06:04:16.772Z",
       "linkState": "ok"
+    },
+    {
+      "id": "metro-events--hyack-multicultural-parade-festival-park--2027",
+      "topicId": "metro-events",
+      "title": "Hyack Multicultural Parade and Festival in the Park",
+      "status": "tbd",
+      "start": null,
+      "end": null,
+      "timeUtc": null,
+      "expectedMonth": "2027-05",
+      "windowLabel": "Usually late May (Saturday); 2027 date not announced",
+      "location": "Uptown New Westminster (parade) and Tipperary Park (festival)",
+      "sourceUrl": "https://www.newwestcity.ca/calendar-of-events/events/8713.php",
+      "sourceName": "City of New Westminster / Hyack Festival Association",
+      "notes": "From listing sites (604 Now, Todo Canada); the city page was blocked, so the date basis is unverified.",
+      "sub": "Parades",
+      "kids": true,
+      "annual": true,
+      "cost": "Free",
+      "ages": "All ages",
+      "setting": "outdoor",
+      "expectedBasis": "2026 edition: Sat 23 May, parade 11 a.m., festival 1-5 p.m. at Tipperary Park (listing sites; city page not readable)",
+      "firstSeen": "2026-12-06T06:03:43.496Z",
+      "lastSeen": "2026-12-06T06:03:43.496Z",
+      "missedRuns": 0,
+      "verifiedAt": null,
+      "linkCheckedAt": "2026-12-06T06:04:16.772Z",
+      "linkState": "dead"
     },
     {
       "id": "sports--mls-cup--2027",
@@ -2649,7 +2892,7 @@
       "lastSeen": "2026-12-06T04:58:41.285Z",
       "missedRuns": 0,
       "verifiedAt": null,
-      "linkCheckedAt": "2026-12-06T05:40:57.694Z",
+      "linkCheckedAt": "2026-12-06T06:04:16.772Z",
       "linkState": "ok"
     },
     {
@@ -2697,7 +2940,7 @@
       "firstSeen": "2026-11-29T02:51:35.940Z",
       "lastSeen": "2026-12-06T04:58:41.285Z",
       "missedRuns": 0,
-      "linkCheckedAt": "2026-12-06T05:40:57.694Z",
+      "linkCheckedAt": "2026-12-06T06:04:16.772Z",
       "linkState": "ok"
     },
     {
@@ -2722,7 +2965,7 @@
       "firstSeen": "2026-11-29T02:51:40.465Z",
       "lastSeen": "2026-12-06T04:58:41.285Z",
       "missedRuns": 0,
-      "linkCheckedAt": "2026-12-06T05:40:57.694Z",
+      "linkCheckedAt": "2026-12-06T06:04:16.772Z",
       "linkState": "ok"
     },
     {
@@ -2746,7 +2989,7 @@
       "firstSeen": "2026-11-29T02:51:35.940Z",
       "lastSeen": "2026-12-06T04:58:41.285Z",
       "missedRuns": 0,
-      "linkCheckedAt": "2026-12-06T05:40:57.694Z",
+      "linkCheckedAt": "2026-12-06T06:04:16.772Z",
       "linkState": "ok"
     },
     {
@@ -2770,7 +3013,7 @@
       "firstSeen": "2026-11-28T15:52:29.609Z",
       "lastSeen": "2026-12-06T04:58:41.285Z",
       "missedRuns": 0,
-      "linkCheckedAt": "2026-12-06T05:40:57.694Z",
+      "linkCheckedAt": "2026-12-06T06:04:16.772Z",
       "linkState": "ok"
     },
     {
@@ -2795,7 +3038,7 @@
       "firstSeen": "2026-11-29T04:06:35.537Z",
       "lastSeen": "2026-12-06T04:58:41.285Z",
       "missedRuns": 0,
-      "linkCheckedAt": "2026-12-06T05:40:57.694Z",
+      "linkCheckedAt": "2026-12-06T06:04:16.772Z",
       "linkState": "ok"
     },
     {
@@ -2818,7 +3061,7 @@
       "lastSeen": "2026-12-06T04:58:41.285Z",
       "missedRuns": 0,
       "verifiedAt": null,
-      "linkCheckedAt": "2026-12-06T05:40:57.694Z",
+      "linkCheckedAt": "2026-12-06T06:04:16.772Z",
       "linkState": "ok"
     },
     {
@@ -2842,7 +3085,7 @@
       "firstSeen": "2026-11-28T15:52:29.609Z",
       "lastSeen": "2026-12-06T04:58:41.285Z",
       "missedRuns": 0,
-      "linkCheckedAt": "2026-12-06T05:40:57.694Z",
+      "linkCheckedAt": "2026-12-06T06:04:16.772Z",
       "linkState": "ok"
     },
     {
@@ -2864,7 +3107,7 @@
       "firstSeen": "2026-11-29T02:51:40.465Z",
       "lastSeen": "2026-12-06T04:58:41.285Z",
       "missedRuns": 0,
-      "linkCheckedAt": "2026-12-06T05:40:57.694Z",
+      "linkCheckedAt": "2026-12-06T06:04:16.772Z",
       "linkState": "ok"
     },
     {
@@ -2887,7 +3130,7 @@
       "lastSeen": "2026-12-06T04:58:41.285Z",
       "missedRuns": 0,
       "verifiedAt": null,
-      "linkCheckedAt": "2026-12-06T05:40:57.694Z",
+      "linkCheckedAt": "2026-12-06T06:04:16.772Z",
       "linkState": "ok"
     },
     {
@@ -2911,7 +3154,7 @@
       "firstSeen": "2026-11-29T04:06:35.537Z",
       "lastSeen": "2026-12-06T04:58:41.285Z",
       "missedRuns": 0,
-      "linkCheckedAt": "2026-12-06T05:40:57.694Z",
+      "linkCheckedAt": "2026-12-06T06:04:16.772Z",
       "linkState": "ok"
     },
     {
@@ -2943,7 +3186,7 @@
       "firstSeen": "2026-11-28T16:20:19.417Z",
       "lastSeen": "2026-12-06T04:58:41.285Z",
       "missedRuns": 0,
-      "linkCheckedAt": "2026-12-06T05:40:57.694Z",
+      "linkCheckedAt": "2026-12-06T06:04:16.772Z",
       "linkState": "ok"
     },
     {
@@ -2966,7 +3209,7 @@
       "lastSeen": "2026-12-06T04:58:41.285Z",
       "missedRuns": 0,
       "verifiedAt": null,
-      "linkCheckedAt": "2026-12-06T05:40:57.694Z",
+      "linkCheckedAt": "2026-12-06T06:04:16.772Z",
       "linkState": "ok"
     },
     {
@@ -2989,7 +3232,7 @@
       "lastSeen": "2026-12-06T04:58:41.285Z",
       "missedRuns": 0,
       "verifiedAt": null,
-      "linkCheckedAt": "2026-12-06T05:40:57.694Z",
+      "linkCheckedAt": "2026-12-06T06:04:16.772Z",
       "linkState": "ok"
     },
     {
@@ -3012,7 +3255,7 @@
       "firstSeen": "2026-11-29T04:06:35.537Z",
       "lastSeen": "2026-12-06T04:58:41.285Z",
       "missedRuns": 0,
-      "linkCheckedAt": "2026-12-06T05:40:57.694Z",
+      "linkCheckedAt": "2026-12-06T06:04:16.772Z",
       "linkState": "ok"
     },
     {
@@ -3036,7 +3279,7 @@
       "firstSeen": "2026-11-28T15:52:29.609Z",
       "lastSeen": "2026-12-06T04:58:41.285Z",
       "missedRuns": 0,
-      "linkCheckedAt": "2026-12-06T05:40:57.694Z",
+      "linkCheckedAt": "2026-12-06T06:04:16.772Z",
       "linkState": "ok"
     },
     {
@@ -3058,7 +3301,7 @@
       "firstSeen": "2026-12-06T04:58:41.285Z",
       "lastSeen": "2026-12-06T04:58:41.285Z",
       "missedRuns": 0,
-      "linkCheckedAt": "2026-12-06T05:40:57.694Z",
+      "linkCheckedAt": "2026-12-06T06:04:16.772Z",
       "linkState": "ok"
     },
     {
@@ -3084,7 +3327,7 @@
       "firstSeen": "2026-12-06T05:40:29.772Z",
       "lastSeen": "2026-12-06T05:40:29.772Z",
       "missedRuns": 0,
-      "linkCheckedAt": "2026-12-06T05:40:57.694Z",
+      "linkCheckedAt": "2026-12-06T06:04:16.772Z",
       "linkState": "ok"
     },
     {
@@ -3107,7 +3350,7 @@
       "firstSeen": "2026-11-28T16:20:19.417Z",
       "lastSeen": "2026-12-06T04:58:41.285Z",
       "missedRuns": 0,
-      "linkCheckedAt": "2026-12-06T05:40:57.694Z",
+      "linkCheckedAt": "2026-12-06T06:04:16.772Z",
       "linkState": "ok"
     },
     {
@@ -3170,7 +3413,35 @@
       "lastSeen": "2026-12-06T05:40:29.772Z",
       "missedRuns": 0,
       "verifiedAt": null,
-      "linkCheckedAt": "2026-12-06T05:40:57.694Z",
+      "linkCheckedAt": "2026-12-06T06:04:16.772Z",
+      "linkState": "ok"
+    },
+    {
+      "id": "metro-events--golden-spike-days-festival-port-moody--2027",
+      "topicId": "metro-events",
+      "title": "Golden Spike Days Festival (Port Moody)",
+      "status": "tbd",
+      "start": null,
+      "end": null,
+      "timeUtc": null,
+      "expectedMonth": "2027-06",
+      "windowLabel": "Usually late June; 2027 dates not announced",
+      "location": "Rocky Point Park, Port Moody",
+      "sourceUrl": "https://www.goldenspike.ca",
+      "sourceName": "Golden Spike Days Society",
+      "notes": "Volunteer-run Port Moody festival with live music, food trucks and kids' activities. The society site shows a 'June 2027' heading but no 2027 dates.",
+      "sub": "Festivals",
+      "kids": true,
+      "annual": true,
+      "cost": "Admission by donation",
+      "ages": "All ages",
+      "setting": "outdoor",
+      "expectedBasis": "2026 (50th) edition: Sat 27 - Sun 28 June, Rocky Point Park (goldenspike.ca)",
+      "firstSeen": "2026-12-06T06:03:43.496Z",
+      "lastSeen": "2026-12-06T06:03:43.496Z",
+      "missedRuns": 0,
+      "verifiedAt": null,
+      "linkCheckedAt": "2026-12-06T06:04:16.772Z",
       "linkState": "ok"
     },
     {
@@ -3197,7 +3468,7 @@
       "lastSeen": "2026-12-06T05:40:29.772Z",
       "missedRuns": 0,
       "verifiedAt": null,
-      "linkCheckedAt": "2026-12-06T05:40:57.694Z",
+      "linkCheckedAt": "2026-12-06T06:04:16.772Z",
       "linkState": "ok"
     },
     {
@@ -3221,7 +3492,7 @@
       "lastSeen": "2026-12-06T04:58:41.285Z",
       "missedRuns": 0,
       "verifiedAt": null,
-      "linkCheckedAt": "2026-12-06T05:40:57.694Z",
+      "linkCheckedAt": "2026-12-06T06:04:16.772Z",
       "linkState": "ok"
     },
     {
@@ -3245,7 +3516,7 @@
       "lastSeen": "2026-12-06T04:58:41.285Z",
       "missedRuns": 0,
       "verifiedAt": null,
-      "linkCheckedAt": "2026-12-06T05:40:57.694Z",
+      "linkCheckedAt": "2026-12-06T06:04:16.772Z",
       "linkState": "ok"
     },
     {
@@ -3273,7 +3544,7 @@
       "lastSeen": "2026-12-06T04:58:41.285Z",
       "missedRuns": 0,
       "verifiedAt": null,
-      "linkCheckedAt": "2026-12-06T05:40:57.694Z",
+      "linkCheckedAt": "2026-12-06T06:04:16.772Z",
       "linkState": "ok"
     },
     {
@@ -3299,7 +3570,7 @@
       "lastSeen": "2026-12-06T05:40:29.772Z",
       "missedRuns": 0,
       "verifiedAt": null,
-      "linkCheckedAt": "2026-12-06T05:40:57.694Z",
+      "linkCheckedAt": "2026-12-06T06:04:16.772Z",
       "linkState": "ok"
     },
     {
@@ -3323,7 +3594,7 @@
       "firstSeen": "2026-11-28T15:52:29.609Z",
       "lastSeen": "2026-12-06T04:58:41.285Z",
       "missedRuns": 0,
-      "linkCheckedAt": "2026-12-06T05:40:57.694Z",
+      "linkCheckedAt": "2026-12-06T06:04:16.772Z",
       "linkState": "ok"
     },
     {
@@ -3355,7 +3626,7 @@
       "firstSeen": "2026-11-28T16:20:19.417Z",
       "lastSeen": "2026-12-06T04:58:41.285Z",
       "missedRuns": 0,
-      "linkCheckedAt": "2026-12-06T05:40:57.694Z",
+      "linkCheckedAt": "2026-12-06T06:04:16.772Z",
       "linkState": "ok"
     },
     {
@@ -3379,7 +3650,7 @@
       "firstSeen": "2026-11-29T02:51:35.940Z",
       "lastSeen": "2026-12-06T04:58:41.285Z",
       "missedRuns": 0,
-      "linkCheckedAt": "2026-12-06T05:40:57.694Z",
+      "linkCheckedAt": "2026-12-06T06:04:16.772Z",
       "linkState": "ok"
     },
     {
@@ -3403,7 +3674,7 @@
       "firstSeen": "2026-11-28T15:52:29.609Z",
       "lastSeen": "2026-12-06T04:58:41.285Z",
       "missedRuns": 0,
-      "linkCheckedAt": "2026-12-06T05:40:57.694Z",
+      "linkCheckedAt": "2026-12-06T06:04:16.772Z",
       "linkState": "ok"
     },
     {
@@ -3426,7 +3697,7 @@
       "firstSeen": "2026-11-29T03:22:17.796Z",
       "lastSeen": "2026-12-06T04:58:41.285Z",
       "missedRuns": 0,
-      "linkCheckedAt": "2026-12-06T05:40:57.694Z",
+      "linkCheckedAt": "2026-12-06T06:04:16.772Z",
       "linkState": "ok"
     },
     {
@@ -3449,7 +3720,7 @@
       "firstSeen": "2026-11-29T04:06:35.537Z",
       "lastSeen": "2026-12-06T04:58:41.285Z",
       "missedRuns": 0,
-      "linkCheckedAt": "2026-12-06T05:40:57.694Z",
+      "linkCheckedAt": "2026-12-06T06:04:16.772Z",
       "linkState": "ok"
     },
     {
@@ -3485,7 +3756,7 @@
       "firstSeen": "2026-11-28T19:35:22.474Z",
       "lastSeen": "2026-12-06T05:40:29.772Z",
       "missedRuns": 0,
-      "linkCheckedAt": "2026-12-06T05:40:57.694Z",
+      "linkCheckedAt": "2026-12-06T06:04:16.772Z",
       "linkState": "ok"
     },
     {
@@ -3508,7 +3779,7 @@
       "lastSeen": "2026-12-06T04:58:41.285Z",
       "missedRuns": 0,
       "verifiedAt": null,
-      "linkCheckedAt": "2026-12-06T05:40:57.694Z",
+      "linkCheckedAt": "2026-12-06T06:04:16.772Z",
       "linkState": "ok"
     },
     {
@@ -3533,7 +3804,7 @@
       "firstSeen": "2026-11-29T02:51:40.465Z",
       "lastSeen": "2026-12-06T04:58:41.285Z",
       "missedRuns": 0,
-      "linkCheckedAt": "2026-12-06T05:40:57.694Z",
+      "linkCheckedAt": "2026-12-06T06:04:16.772Z",
       "linkState": "ok"
     },
     {
@@ -3556,7 +3827,7 @@
       "lastSeen": "2026-12-06T04:58:41.285Z",
       "missedRuns": 0,
       "verifiedAt": null,
-      "linkCheckedAt": "2026-12-06T05:40:57.694Z",
+      "linkCheckedAt": "2026-12-06T06:04:16.772Z",
       "linkState": "ok"
     },
     {
@@ -3580,7 +3851,7 @@
       "firstSeen": "2026-11-28T15:52:29.609Z",
       "lastSeen": "2026-12-06T04:58:41.285Z",
       "missedRuns": 0,
-      "linkCheckedAt": "2026-12-06T05:40:57.694Z",
+      "linkCheckedAt": "2026-12-06T06:04:16.772Z",
       "linkState": "ok"
     },
     {
@@ -3603,7 +3874,7 @@
       "firstSeen": "2026-11-29T03:22:17.796Z",
       "lastSeen": "2026-12-06T04:58:41.285Z",
       "missedRuns": 0,
-      "linkCheckedAt": "2026-12-06T05:40:57.694Z",
+      "linkCheckedAt": "2026-12-06T06:04:16.772Z",
       "linkState": "ok"
     },
     {
@@ -3627,7 +3898,7 @@
       "firstSeen": "2026-11-29T03:22:17.796Z",
       "lastSeen": "2026-12-06T04:58:41.285Z",
       "missedRuns": 0,
-      "linkCheckedAt": "2026-12-06T05:40:57.694Z",
+      "linkCheckedAt": "2026-12-06T06:04:16.772Z",
       "linkState": "ok"
     },
     {
@@ -3650,7 +3921,7 @@
       "lastSeen": "2026-12-06T04:58:41.285Z",
       "missedRuns": 0,
       "previousStart": "2027-07-28",
-      "linkCheckedAt": "2026-12-06T05:40:57.694Z",
+      "linkCheckedAt": "2026-12-06T06:04:16.772Z",
       "linkState": "ok"
     },
     {
@@ -3672,7 +3943,7 @@
       "firstSeen": "2026-11-29T02:51:40.465Z",
       "lastSeen": "2026-12-06T04:58:41.285Z",
       "missedRuns": 0,
-      "linkCheckedAt": "2026-12-06T05:40:57.694Z",
+      "linkCheckedAt": "2026-12-06T06:04:16.772Z",
       "linkState": "ok"
     },
     {
@@ -3695,7 +3966,7 @@
       "firstSeen": "2026-11-29T04:06:35.537Z",
       "lastSeen": "2026-12-06T04:58:41.285Z",
       "missedRuns": 0,
-      "linkCheckedAt": "2026-12-06T05:40:57.694Z",
+      "linkCheckedAt": "2026-12-06T06:04:16.772Z",
       "linkState": "ok"
     },
     {
@@ -3718,7 +3989,7 @@
       "lastSeen": "2026-12-06T04:58:41.285Z",
       "missedRuns": 0,
       "verifiedAt": null,
-      "linkCheckedAt": "2026-12-06T05:40:57.694Z",
+      "linkCheckedAt": "2026-12-06T06:04:16.772Z",
       "linkState": "ok"
     },
     {
@@ -3766,7 +4037,7 @@
       "lastSeen": "2026-12-06T05:40:29.772Z",
       "missedRuns": 0,
       "verifiedAt": null,
-      "linkCheckedAt": "2026-12-06T05:40:57.694Z",
+      "linkCheckedAt": "2026-12-06T06:04:16.772Z",
       "linkState": "ok"
     },
     {
@@ -3793,7 +4064,7 @@
       "lastSeen": "2026-12-06T05:40:29.772Z",
       "missedRuns": 0,
       "verifiedAt": null,
-      "linkCheckedAt": "2026-12-06T05:40:57.694Z",
+      "linkCheckedAt": "2026-12-06T06:04:16.772Z",
       "linkState": "ok"
     },
     {
@@ -3821,7 +4092,7 @@
       "lastSeen": "2026-12-06T05:40:29.772Z",
       "missedRuns": 0,
       "verifiedAt": null,
-      "linkCheckedAt": "2026-12-06T05:40:57.694Z",
+      "linkCheckedAt": "2026-12-06T06:04:16.772Z",
       "linkState": "ok"
     },
     {
@@ -3867,7 +4138,7 @@
       "firstSeen": "2026-11-28T15:52:29.609Z",
       "lastSeen": "2026-12-06T04:58:41.285Z",
       "missedRuns": 0,
-      "linkCheckedAt": "2026-12-06T05:40:57.694Z",
+      "linkCheckedAt": "2026-12-06T06:04:16.772Z",
       "linkState": "ok"
     },
     {
@@ -3892,7 +4163,7 @@
       "firstSeen": "2026-11-28T15:42:07.434Z",
       "lastSeen": "2026-12-06T04:58:41.285Z",
       "missedRuns": 0,
-      "linkCheckedAt": "2026-12-06T05:40:57.694Z",
+      "linkCheckedAt": "2026-12-06T06:04:16.772Z",
       "linkState": "ok"
     },
     {
@@ -3915,7 +4186,7 @@
       "firstSeen": "2026-11-29T04:06:35.537Z",
       "lastSeen": "2026-12-06T04:58:41.285Z",
       "missedRuns": 0,
-      "linkCheckedAt": "2026-12-06T05:40:57.694Z",
+      "linkCheckedAt": "2026-12-06T06:04:16.772Z",
       "linkState": "ok"
     },
     {
@@ -3938,7 +4209,7 @@
       "firstSeen": "2026-11-29T03:22:17.796Z",
       "lastSeen": "2026-12-06T04:58:41.285Z",
       "missedRuns": 0,
-      "linkCheckedAt": "2026-12-06T05:40:57.694Z",
+      "linkCheckedAt": "2026-12-06T06:04:16.772Z",
       "linkState": "ok"
     },
     {
@@ -3961,7 +4232,7 @@
       "lastSeen": "2026-12-06T04:58:41.285Z",
       "missedRuns": 0,
       "verifiedAt": null,
-      "linkCheckedAt": "2026-12-06T05:40:57.694Z",
+      "linkCheckedAt": "2026-12-06T06:04:16.772Z",
       "linkState": "ok"
     },
     {
@@ -4009,7 +4280,7 @@
       "lastSeen": "2026-12-06T05:40:29.772Z",
       "missedRuns": 0,
       "verifiedAt": null,
-      "linkCheckedAt": "2026-12-06T05:40:57.694Z",
+      "linkCheckedAt": "2026-12-06T06:04:16.772Z",
       "linkState": "ok"
     },
     {
@@ -4034,7 +4305,7 @@
       "lastSeen": "2026-12-06T05:40:29.772Z",
       "missedRuns": 0,
       "verifiedAt": null,
-      "linkCheckedAt": "2026-12-06T05:40:57.694Z",
+      "linkCheckedAt": "2026-12-06T06:04:16.772Z",
       "linkState": "ok"
     },
     {
@@ -4058,7 +4329,7 @@
       "firstSeen": "2026-11-28T15:52:29.609Z",
       "lastSeen": "2026-12-06T04:58:41.285Z",
       "missedRuns": 0,
-      "linkCheckedAt": "2026-12-06T05:40:57.694Z",
+      "linkCheckedAt": "2026-12-06T06:04:16.772Z",
       "linkState": "ok"
     },
     {
@@ -4083,7 +4354,7 @@
       "firstSeen": "2026-11-29T02:51:40.465Z",
       "lastSeen": "2026-12-06T04:58:41.285Z",
       "missedRuns": 0,
-      "linkCheckedAt": "2026-12-06T05:40:57.694Z",
+      "linkCheckedAt": "2026-12-06T06:04:16.772Z",
       "linkState": "ok"
     },
     {
@@ -4107,7 +4378,7 @@
       "firstSeen": "2026-11-28T15:52:29.609Z",
       "lastSeen": "2026-12-06T04:58:41.285Z",
       "missedRuns": 0,
-      "linkCheckedAt": "2026-12-06T05:40:57.694Z",
+      "linkCheckedAt": "2026-12-06T06:04:16.772Z",
       "linkState": "ok"
     },
     {
@@ -4131,7 +4402,7 @@
       "lastSeen": "2026-12-06T04:58:41.285Z",
       "missedRuns": 0,
       "verifiedAt": null,
-      "linkCheckedAt": "2026-12-06T05:40:57.694Z",
+      "linkCheckedAt": "2026-12-06T06:04:16.772Z",
       "linkState": "ok"
     },
     {
@@ -4155,7 +4426,7 @@
       "firstSeen": "2026-11-28T15:52:29.609Z",
       "lastSeen": "2026-12-06T04:58:41.285Z",
       "missedRuns": 0,
-      "linkCheckedAt": "2026-12-06T05:40:57.694Z",
+      "linkCheckedAt": "2026-12-06T06:04:16.772Z",
       "linkState": "ok"
     },
     {
@@ -4177,7 +4448,7 @@
       "firstSeen": "2026-11-29T02:51:40.465Z",
       "lastSeen": "2026-12-06T04:58:41.285Z",
       "missedRuns": 0,
-      "linkCheckedAt": "2026-12-06T05:40:57.694Z",
+      "linkCheckedAt": "2026-12-06T06:04:16.772Z",
       "linkState": "ok"
     },
     {
@@ -4200,7 +4471,7 @@
       "lastSeen": "2026-12-06T04:58:41.285Z",
       "missedRuns": 0,
       "verifiedAt": null,
-      "linkCheckedAt": "2026-12-06T05:40:57.694Z",
+      "linkCheckedAt": "2026-12-06T06:04:16.772Z",
       "linkState": "ok"
     },
     {
@@ -4223,7 +4494,7 @@
       "firstSeen": "2026-11-29T03:22:17.796Z",
       "lastSeen": "2026-12-06T04:58:41.285Z",
       "missedRuns": 0,
-      "linkCheckedAt": "2026-12-06T05:40:57.694Z",
+      "linkCheckedAt": "2026-12-06T06:04:16.772Z",
       "linkState": "ok"
     },
     {
@@ -4262,7 +4533,7 @@
       "firstSeen": "2026-11-28T16:20:19.417Z",
       "lastSeen": "2026-12-06T04:58:41.285Z",
       "missedRuns": 0,
-      "linkCheckedAt": "2026-12-06T05:40:57.694Z",
+      "linkCheckedAt": "2026-12-06T06:04:16.772Z",
       "linkState": "ok"
     },
     {
@@ -4286,7 +4557,7 @@
       "firstSeen": "2026-11-28T15:52:29.609Z",
       "lastSeen": "2026-12-06T04:58:41.285Z",
       "missedRuns": 0,
-      "linkCheckedAt": "2026-12-06T05:40:57.694Z",
+      "linkCheckedAt": "2026-12-06T06:04:16.772Z",
       "linkState": "ok"
     },
     {
@@ -4309,7 +4580,7 @@
       "firstSeen": "2026-11-29T03:22:17.796Z",
       "lastSeen": "2026-12-06T04:58:41.285Z",
       "missedRuns": 0,
-      "linkCheckedAt": "2026-12-06T05:40:57.694Z",
+      "linkCheckedAt": "2026-12-06T06:04:16.772Z",
       "linkState": "ok"
     },
     {
@@ -4420,7 +4691,7 @@
       "lastSeen": "2026-12-06T04:58:41.285Z",
       "missedRuns": 0,
       "verifiedAt": null,
-      "linkCheckedAt": "2026-12-06T05:40:57.694Z",
+      "linkCheckedAt": "2026-12-06T06:04:16.772Z",
       "linkState": "ok"
     },
     {
@@ -4466,7 +4737,7 @@
       "firstSeen": "2026-11-28T15:52:29.609Z",
       "lastSeen": "2026-12-06T04:58:41.285Z",
       "missedRuns": 0,
-      "linkCheckedAt": "2026-12-06T05:40:57.694Z",
+      "linkCheckedAt": "2026-12-06T06:04:16.772Z",
       "linkState": "ok"
     },
     {
@@ -4490,7 +4761,7 @@
       "firstSeen": "2026-11-29T04:06:35.537Z",
       "lastSeen": "2026-12-06T04:58:41.285Z",
       "missedRuns": 0,
-      "linkCheckedAt": "2026-12-06T05:40:57.694Z",
+      "linkCheckedAt": "2026-12-06T06:04:16.772Z",
       "linkState": "ok"
     },
     {
@@ -4513,7 +4784,7 @@
       "firstSeen": "2026-11-29T03:22:17.796Z",
       "lastSeen": "2026-12-06T04:58:41.285Z",
       "missedRuns": 0,
-      "linkCheckedAt": "2026-12-06T05:40:57.694Z",
+      "linkCheckedAt": "2026-12-06T06:04:16.772Z",
       "linkState": "ok"
     },
     {
@@ -4537,7 +4808,7 @@
       "firstSeen": "2026-11-28T15:52:29.609Z",
       "lastSeen": "2026-12-06T04:58:41.285Z",
       "missedRuns": 0,
-      "linkCheckedAt": "2026-12-06T05:40:57.694Z",
+      "linkCheckedAt": "2026-12-06T06:04:16.772Z",
       "linkState": "ok"
     },
     {
@@ -4561,7 +4832,7 @@
       "firstSeen": "2026-11-28T15:52:29.609Z",
       "lastSeen": "2026-12-06T04:58:41.285Z",
       "missedRuns": 0,
-      "linkCheckedAt": "2026-12-06T05:40:57.694Z",
+      "linkCheckedAt": "2026-12-06T06:04:16.772Z",
       "linkState": "ok"
     },
     {
@@ -4604,7 +4875,7 @@
       "firstSeen": "2026-11-28T15:52:29.609Z",
       "lastSeen": "2026-12-06T04:58:41.285Z",
       "missedRuns": 0,
-      "linkCheckedAt": "2026-12-06T05:40:57.694Z",
+      "linkCheckedAt": "2026-12-06T06:04:16.772Z",
       "linkState": "ok"
     },
     {
@@ -4629,7 +4900,7 @@
       "firstSeen": "2026-11-29T02:51:40.465Z",
       "lastSeen": "2026-12-06T04:58:41.285Z",
       "missedRuns": 0,
-      "linkCheckedAt": "2026-12-06T05:40:57.694Z",
+      "linkCheckedAt": "2026-12-06T06:04:16.772Z",
       "linkState": "ok"
     },
     {
@@ -4653,7 +4924,7 @@
       "firstSeen": "2026-11-28T15:52:29.609Z",
       "lastSeen": "2026-12-06T04:58:41.285Z",
       "missedRuns": 0,
-      "linkCheckedAt": "2026-12-06T05:40:57.694Z",
+      "linkCheckedAt": "2026-12-06T06:04:16.772Z",
       "linkState": "ok"
     },
     {
@@ -4676,7 +4947,7 @@
       "lastSeen": "2026-12-06T04:58:41.285Z",
       "missedRuns": 0,
       "verifiedAt": null,
-      "linkCheckedAt": "2026-12-06T05:40:57.694Z",
+      "linkCheckedAt": "2026-12-06T06:04:16.772Z",
       "linkState": "ok"
     },
     {
@@ -4725,7 +4996,7 @@
       "lastSeen": "2026-12-06T05:40:29.772Z",
       "missedRuns": 0,
       "verifiedAt": null,
-      "linkCheckedAt": "2026-12-06T05:40:57.694Z",
+      "linkCheckedAt": "2026-12-06T06:04:16.772Z",
       "linkState": "ok"
     },
     {
@@ -4749,7 +5020,7 @@
       "lastSeen": "2026-12-06T04:58:41.285Z",
       "missedRuns": 0,
       "verifiedAt": null,
-      "linkCheckedAt": "2026-12-06T05:40:57.694Z",
+      "linkCheckedAt": "2026-12-06T06:04:16.772Z",
       "linkState": "ok"
     },
     {
@@ -4773,7 +5044,7 @@
       "lastSeen": "2026-12-06T04:58:41.285Z",
       "missedRuns": 0,
       "verifiedAt": null,
-      "linkCheckedAt": "2026-12-06T05:40:57.694Z",
+      "linkCheckedAt": "2026-12-06T06:04:16.772Z",
       "linkState": "ok"
     },
     {
@@ -4797,7 +5068,7 @@
       "lastSeen": "2026-12-06T04:58:41.285Z",
       "missedRuns": 0,
       "verifiedAt": null,
-      "linkCheckedAt": "2026-12-06T05:40:57.694Z",
+      "linkCheckedAt": "2026-12-06T06:04:16.772Z",
       "linkState": "ok"
     },
     {
@@ -4820,7 +5091,7 @@
       "lastSeen": "2026-12-06T04:58:41.285Z",
       "missedRuns": 0,
       "verifiedAt": null,
-      "linkCheckedAt": "2026-12-06T05:40:57.694Z",
+      "linkCheckedAt": "2026-12-06T06:04:16.772Z",
       "linkState": "ok"
     },
     {
@@ -4844,7 +5115,7 @@
       "firstSeen": "2026-11-28T15:52:29.609Z",
       "lastSeen": "2026-12-06T04:58:41.285Z",
       "missedRuns": 0,
-      "linkCheckedAt": "2026-12-06T05:40:57.694Z",
+      "linkCheckedAt": "2026-12-06T06:04:16.772Z",
       "linkState": "ok"
     },
     {
@@ -4868,7 +5139,7 @@
       "lastSeen": "2026-12-06T04:58:41.285Z",
       "missedRuns": 0,
       "verifiedAt": null,
-      "linkCheckedAt": "2026-12-06T05:40:57.694Z",
+      "linkCheckedAt": "2026-12-06T06:04:16.772Z",
       "linkState": "ok"
     },
     {
@@ -4890,7 +5161,7 @@
       "firstSeen": "2026-11-29T02:51:40.465Z",
       "lastSeen": "2026-12-06T04:58:41.285Z",
       "missedRuns": 0,
-      "linkCheckedAt": "2026-12-06T05:40:57.694Z",
+      "linkCheckedAt": "2026-12-06T06:04:16.772Z",
       "linkState": "ok"
     },
     {
@@ -4914,7 +5185,7 @@
       "firstSeen": "2026-11-28T15:52:29.609Z",
       "lastSeen": "2026-12-06T04:58:41.285Z",
       "missedRuns": 0,
-      "linkCheckedAt": "2026-12-06T05:40:57.694Z",
+      "linkCheckedAt": "2026-12-06T06:04:16.772Z",
       "linkState": "ok"
     },
     {
@@ -5004,7 +5275,7 @@
       "lastSeen": "2026-12-06T04:58:41.285Z",
       "missedRuns": 0,
       "verifiedAt": null,
-      "linkCheckedAt": "2026-12-06T05:40:57.694Z",
+      "linkCheckedAt": "2026-12-06T06:04:16.772Z",
       "linkState": "ok"
     },
     {
@@ -5028,7 +5299,7 @@
       "lastSeen": "2026-12-06T04:58:41.285Z",
       "missedRuns": 0,
       "verifiedAt": null,
-      "linkCheckedAt": "2026-12-06T05:40:57.694Z",
+      "linkCheckedAt": "2026-12-06T06:04:16.772Z",
       "linkState": "ok"
     },
     {
@@ -5050,7 +5321,7 @@
       "lastSeen": "2026-12-06T04:58:41.285Z",
       "missedRuns": 0,
       "verifiedAt": null,
-      "linkCheckedAt": "2026-12-06T05:40:57.694Z",
+      "linkCheckedAt": "2026-12-06T06:04:16.772Z",
       "linkState": "ok"
     },
     {
@@ -5074,8 +5345,9 @@
       "firstSeen": "2026-12-06T04:58:41.285Z",
       "lastSeen": "2026-12-06T04:58:41.285Z",
       "missedRuns": 0,
-      "linkCheckedAt": "2026-12-06T05:40:57.694Z",
+      "linkCheckedAt": "2026-12-06T06:04:16.772Z",
       "linkState": "ok"
     }
-  ]
+  ],
+  "linksCheckedAt": "2026-12-06T06:04:16.772Z"
 }

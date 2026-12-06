@@ -1,6 +1,78 @@
 {
-  "updatedAt": "2026-12-06T05:40:29.772Z",
+  "updatedAt": "2026-12-06T06:03:57.367Z",
   "changes": [
+    {
+      "at": "2026-12-06T06:03:57.367Z",
+      "topicId": "metro-events",
+      "eventId": "metro-events--astra-lumina-stanley-park--2026",
+      "title": "Astra Lumina at Stanley Park",
+      "type": "new",
+      "to": "2026-10-22 to 2027-02-28"
+    },
+    {
+      "at": "2026-12-06T06:03:57.367Z",
+      "topicId": "metro-events",
+      "eventId": "metro-events--lights-lafarge--2026",
+      "title": "Lights at Lafarge",
+      "type": "new",
+      "to": "2026-11-27 to 2027-02-16"
+    },
+    {
+      "at": "2026-12-06T06:03:43.496Z",
+      "topicId": "metro-events",
+      "eventId": "metro-events--winter-solstice-lantern-festival--2026",
+      "title": "Winter Solstice Lantern Festival",
+      "type": "new",
+      "to": "2026-12-21"
+    },
+    {
+      "at": "2026-12-06T06:03:43.496Z",
+      "topicId": "metro-events",
+      "eventId": "metro-events--holidays-robson-fleurs-de-villes-joyeux--2026",
+      "title": "Holidays on Robson and Fleurs de Villes JOYEUX",
+      "type": "new",
+      "to": "2026-12-04 to 2026-12-13"
+    },
+    {
+      "at": "2026-12-06T06:03:43.496Z",
+      "topicId": "metro-events",
+      "eventId": "metro-events--holiday-splash-vancouver-aquarium--2026",
+      "title": "Holiday Splash at Vancouver Aquarium",
+      "type": "new",
+      "to": "2026-11-12 to 2027-01-03"
+    },
+    {
+      "at": "2026-12-06T06:03:43.496Z",
+      "topicId": "metro-events",
+      "eventId": "metro-events--gingerbread-lane-hyatt-regency-vancouver--2026",
+      "title": "Gingerbread Lane at the Hyatt Regency Vancouver",
+      "type": "new",
+      "to": "2026-12-03 to 2026-12-28"
+    },
+    {
+      "at": "2026-12-06T06:03:43.496Z",
+      "topicId": "metro-events",
+      "eventId": "metro-events--cpkc-holiday-train-port-moody--2026",
+      "title": "CPKC Holiday Train, Port Moody",
+      "type": "new",
+      "to": "2026-12-20"
+    },
+    {
+      "at": "2026-12-06T06:03:43.496Z",
+      "topicId": "metro-events",
+      "eventId": "metro-events--golden-spike-days-festival-port-moody--2027",
+      "title": "Golden Spike Days Festival (Port Moody)",
+      "type": "new",
+      "to": "TBD (2027-06)"
+    },
+    {
+      "at": "2026-12-06T06:03:43.496Z",
+      "topicId": "metro-events",
+      "eventId": "metro-events--hyack-multicultural-parade-festival-park--2027",
+      "title": "Hyack Multicultural Parade and Festival in the Park",
+      "type": "new",
+      "to": "TBD (2027-05)"
+    },
     {
       "at": "2026-12-06T05:40:29.772Z",
       "topicId": "ns-events",

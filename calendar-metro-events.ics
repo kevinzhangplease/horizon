@@ -7,8 +7,43 @@ X-WR-CALNAME:Horizon — Metro Events
 REFRESH-INTERVAL;VALUE=DURATION:PT12H
 X-PUBLISHED-TTL:PT12H
 BEGIN:VEVENT
+UID:metro-events--astra-lumina-stanley-park--2026@horizon
+DTSTAMP:20261206T060429Z
+DTSTART;VALUE=DATE:20261022
+DTEND;VALUE=DATE:20270301
+SUMMARY:Astra Lumina at Stanley Park · Metro Events - Holiday lights
+LOCATION:Stanley Park Railway site\, 690 Pipeline Rd\, Vancouver
+DESCRIPTION:One-kilometre timed evening night walk\; organiser page says it
+  started October 2026\, opening day 22 Oct from Destination Vancouver\, en
+ d date is the last day on the Fever ticket calendar (28 Feb 2027). Rain or
+  shine\; no cash\; book ahead as tickets can sell out\; no sold-out notice
+  seen on 6 Dec.\nSource: https://astralumina.com/vancouver/
+URL:https://astralumina.com/vancouver/
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:metro-events--holiday-splash-vancouver-aquarium--2026@horizon
+DTSTAMP:20261206T060429Z
+DTSTART;VALUE=DATE:20261112
+DTEND;VALUE=DATE:20270104
+SUMMARY:(Tentative) Holiday Splash at Vancouver Aquarium · Metro Events - 
+ Holiday lights
+LOCATION:Vancouver Aquarium\, Stanley Park\, Vancouver
+DESCRIPTION:Tentative: Listings agree on 12 Nov 2026 to 3 Jan 2027\; aquari
+ um page n.\nFrom listing sites (Destination Vancouver\, Vancouver Mom\, Va
+ ncouver Sun)\; the aquarium site blocked us. Scuba Claus dive shows daily 
+ until 24 Dec\, lights and Jellyfish Snow Globe. Breakfast with Santa on se
+ lect dates 29 Nov-23 Dec (booking needed\; sells out). Frogs Forever level
+  reopens January 2027\nSource: https://www.vanaqua.org/explore/special-eve
+ nts/holiday-splash
+URL:https://www.vanaqua.org/explore/special-events/holiday-splash
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
 UID:metro-events--vancouver-christmas-market--2026@horizon
-DTSTAMP:20261206T055936Z
+DTSTAMP:20261206T060429Z
 DTSTART;VALUE=DATE:20261116
 DTEND;VALUE=DATE:20261225
 SUMMARY:Vancouver Christmas Market · Metro Events - Markets
@@ -25,7 +60,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:metro-events--festive-village-burnaby-village-museum--2026@horizon
-DTSTAMP:20261206T055936Z
+DTSTAMP:20261206T060429Z
 DTSTART;VALUE=DATE:20261125
 DTEND;VALUE=DATE:20270104
 SUMMARY:Festive Village at Burnaby Village Museum · Metro Events - Holiday
@@ -42,7 +77,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:metro-events--christmas-canada-place--2026@horizon
-DTSTAMP:20261206T055936Z
+DTSTAMP:20261206T060429Z
 DTSTART;VALUE=DATE:20261127
 DTEND;VALUE=DATE:20270104
 SUMMARY:(Tentative) Christmas at Canada Place · Metro Events - Holiday lig
@@ -57,8 +92,25 @@ STATUS:TENTATIVE
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
+UID:metro-events--lights-lafarge--2026@horizon
+DTSTAMP:20261206T060429Z
+DTSTART;VALUE=DATE:20261127
+DTEND;VALUE=DATE:20270217
+SUMMARY:(Tentative) Lights at Lafarge · Metro Events - Holiday lights
+LOCATION:Lafarge Lake\, Town Centre Park\, Coquitlam
+DESCRIPTION:Tentative: Source link no longer opens.\n1.6 km lights pathway\
+ , nightly after dusk (kick-off Fri 27 Nov)\; on until midnight on New Year
+ 's Eve\; runs to Tue 16 Feb 2027. Weekly Park Spark Light Brigade activiti
+ es. Next to Lafarge Lake-Douglas SkyTrain station\; no booking. Source lin
+ k no longer opens\, so this is not shown as confirmed.\nSource: https://ww
+ w.coquitlam.ca/784/Lights-at-Lafarge
+URL:https://www.coquitlam.ca/784/Lights-at-Lafarge
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
 UID:metro-events--vandusen-festival-lights--2026@horizon
-DTSTAMP:20261206T055936Z
+DTSTAMP:20261206T060429Z
 DTSTART;VALUE=DATE:20261127
 DTEND;VALUE=DATE:20270104
 SUMMARY:(Tentative) VanDusen Festival of Lights · Metro Events - Holiday l
@@ -75,8 +127,79 @@ STATUS:TENTATIVE
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
+UID:metro-events--gingerbread-lane-hyatt-regency-vancouver--2026@horizon
+DTSTAMP:20261206T060429Z
+DTSTART;VALUE=DATE:20261203
+DTEND;VALUE=DATE:20261229
+SUMMARY:(Tentative) Gingerbread Lane at the Hyatt Regency Vancouver · Metr
+ o Events - Holiday lights
+LOCATION:Hyatt Regency Vancouver lobby\, downtown
+DESCRIPTION:Tentative: Dates from Miss604\, hotel page not opened.\nFrom a 
+ listing site\; the hotel page blocked us. Canada's longest-running gingerb
+ read display\, contest entries from pastry chefs\, amateur bakers and stud
+ ents.\nSource: https://miss604.com/2026/11/free-holiday-events-in-vancouve
+ r-the-valley-2026/
+URL:https://miss604.com/2026/11/free-holiday-events-in-vancouver-the-valley
+ -2026/
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:metro-events--holidays-robson-fleurs-de-villes-joyeux--2026@horizon
+DTSTAMP:20261206T060429Z
+DTSTART;VALUE=DATE:20261204
+DTEND;VALUE=DATE:20261214
+SUMMARY:Holidays on Robson and Fleurs de Villes JOYEUX · Metro Events - Fe
+ stivals
+LOCATION:Robson Street (Burrard to Jervis)\, downtown Vancouver
+DESCRIPTION:Seven floral displays 4-13 Dec. Free family activities (caroler
+ s\, letters to Santa\, crafts\, gift wrapping) on Sat 5 and Sat 12 Dec\, 1
+ -4pm\, at Bute Plaza and the Robson and Thurlow parklet. Only Sat 12 Dec s
+ till to come. No booking.\nSource: https://robsonstreet.ca/2026/11/celebra
+ te-the-holiday-season-on-robson-street/
+URL:https://robsonstreet.ca/2026/11/celebrate-the-holiday-season-on-robson-
+ street/
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:metro-events--cpkc-holiday-train-port-moody--2026@horizon
+DTSTAMP:20261206T060429Z
+DTSTART;VALUE=DATE:20261220
+DTEND;VALUE=DATE:20261221
+SUMMARY:(Tentative) CPKC Holiday Train\, Port Moody · Metro Events - Festi
+ vals
+LOCATION:Port Moody Recreation Complex\, 300 Ioco Road
+DESCRIPTION:Tentative: City page lists 20 Dec 2026 without time or venue.\n
+ City events page lists the CPKC Holiday Train on 20 Dec 2026 but gives no 
+ time or place yet (a recheck of the weekday is advised). 2025 edition: 4-6
+  p.m.\, train arrived 4:50 p.m.\, free activities\, food by donation for S
+ HARE. Tentative until the city posts its 2026 details.\nSource: https://ww
+ w.portmoody.ca/arts-culture-and-heritage/events/events-at-a-glance/
+URL:https://www.portmoody.ca/arts-culture-and-heritage/events/events-at-a-g
+ lance/
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:metro-events--winter-solstice-lantern-festival--2026@horizon
+DTSTAMP:20261206T060429Z
+DTSTART;VALUE=DATE:20261221
+DTEND;VALUE=DATE:20261222
+SUMMARY:Winter Solstice Lantern Festival · Metro Events - Festivals
+LOCATION:Yaletown (Roundhouse) and Granville Island (False Creek Community 
+ Centre)\, Vancouver
+DESCRIPTION:33rd annual festival\, Monday 21 Dec 2026. Lantern processions 
+ and a labyrinth of light\; times not yet posted (2025 ran 6-10pm). Lantern
+ -making workshops are held beforehand at community centres.\nSource: https
+ ://www.secretlantern.org/annual-winter-solstice-lantern-festival
+URL:https://www.secretlantern.org/annual-winter-solstice-lantern-festival
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
 UID:metro-events--dine-out-vancouver--2027@horizon
-DTSTAMP:20261206T055936Z
+DTSTAMP:20261206T060429Z
 DTSTART;VALUE=DATE:20270119
 DTEND;VALUE=DATE:20270213
 SUMMARY:Dine Out Vancouver · Metro Events - Food
@@ -89,7 +212,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:metro-events--festival-du-bois--2027@horizon
-DTSTAMP:20261206T055936Z
+DTSTAMP:20261206T060429Z
 DTSTART;VALUE=DATE:20270305
 DTEND;VALUE=DATE:20270308
 SUMMARY:Festival du Bois · Metro Events - Festivals
@@ -103,7 +226,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:metro-events--vancouver-international-children-s-festival-50th--2027@ho
  rizon
-DTSTAMP:20261206T055936Z
+DTSTAMP:20261206T060429Z
 DTSTART;VALUE=DATE:20270531
 DTEND;VALUE=DATE:20270607
 SUMMARY:Vancouver International Children's Festival (50th) · Metro Events 
@@ -118,7 +241,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:metro-events--concord-pacific-dragon-boat-festival--2027@horizon
-DTSTAMP:20261206T055936Z
+DTSTAMP:20261206T060429Z
 DTSTART;VALUE=DATE:20270625
 DTEND;VALUE=DATE:20270628
 SUMMARY:Concord Pacific Dragon Boat Festival · Metro Events - Festivals
@@ -132,7 +255,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:metro-events--vancouver-folk-music-festival--2027@horizon
-DTSTAMP:20261206T055936Z
+DTSTAMP:20261206T060429Z
 DTSTART;VALUE=DATE:20270716
 DTEND;VALUE=DATE:20270719
 SUMMARY:Vancouver Folk Music Festival · Metro Events - Music
@@ -145,7 +268,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:metro-events--festival-du-bois--2027--deadline-0@horizon
-DTSTAMP:20261206T055936Z
+DTSTAMP:20261206T060429Z
 DTSTART;VALUE=DATE:20270305
 DTEND;VALUE=DATE:20270306
 SUMMARY:Advance tickets on sale until · Festival du Bois
