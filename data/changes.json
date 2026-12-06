@@ -1,6 +1,176 @@
 {
-  "updatedAt": "2026-12-06T05:13:31.900Z",
+  "updatedAt": "2026-12-06T05:40:29.772Z",
   "changes": [
+    {
+      "at": "2026-12-06T05:40:29.772Z",
+      "topicId": "ns-events",
+      "eventId": "ns-events--shipyards-christmas-market--2026",
+      "title": "Shipyards Christmas Market",
+      "type": "new",
+      "to": "2026-11-27 to 2026-12-24"
+    },
+    {
+      "at": "2026-12-06T05:40:29.772Z",
+      "topicId": "ns-events",
+      "eventId": "ns-events--peak-christmas-grouse-mountain--2026",
+      "title": "The Peak of Christmas (Grouse Mountain)",
+      "type": "new",
+      "to": "2026-11-20 to 2026-12-24"
+    },
+    {
+      "at": "2026-12-06T05:40:29.772Z",
+      "topicId": "ns-events",
+      "eventId": "ns-events--holiday-hi-light-festival-park-tilford--2026",
+      "title": "Holiday Hi-Light Festival at Park & Tilford",
+      "type": "new",
+      "to": "2026-11-27 to 2026-12-31"
+    },
+    {
+      "at": "2026-12-06T05:40:29.772Z",
+      "topicId": "ns-events",
+      "eventId": "ns-events--lynn-canyon-winter-celebration--2026",
+      "title": "Lynn Canyon Winter Celebration",
+      "type": "new",
+      "to": "2026-12-18"
+    },
+    {
+      "at": "2026-12-06T05:40:29.772Z",
+      "topicId": "ns-events",
+      "eventId": "ns-events--halloween-spooktacular-lynn-valley-village--2027",
+      "title": "Halloween Spooktacular at Lynn Valley Village",
+      "type": "new",
+      "to": "TBD (2027-10)"
+    },
+    {
+      "at": "2026-12-06T05:40:29.772Z",
+      "topicId": "ns-events",
+      "eventId": "ns-events--canada-day-shipyards--2027",
+      "title": "Canada Day at The Shipyards",
+      "type": "new",
+      "to": "TBD (2027-07)"
+    },
+    {
+      "at": "2026-12-06T05:40:29.772Z",
+      "topicId": "metro-events",
+      "eventId": "metro-events--dine-out-vancouver--2027",
+      "title": "Dine Out Vancouver",
+      "type": "moved",
+      "from": "TBD (2027-01)",
+      "to": "2027-01-19 to 2027-02-12"
+    },
+    {
+      "at": "2026-12-06T05:40:29.772Z",
+      "topicId": "metro-events",
+      "eventId": "metro-events--chinatown-lunar-new-year-parade--2027",
+      "title": "Chinatown Lunar New Year Parade",
+      "type": "moved",
+      "from": "2027-02-07",
+      "to": "TBD (2027-02)"
+    },
+    {
+      "at": "2026-12-06T05:40:29.772Z",
+      "topicId": "metro-events",
+      "eventId": "metro-events--festive-village-burnaby-village-museum--2026",
+      "title": "Festive Village at Burnaby Village Museum",
+      "type": "new",
+      "to": "2026-11-25 to 2027-01-03"
+    },
+    {
+      "at": "2026-12-06T05:40:29.772Z",
+      "topicId": "metro-events",
+      "eventId": "metro-events--noel-surrey-with-magic-bright-nights--2026",
+      "title": "Noël Surrey with the Magic of Bright Nights",
+      "type": "new",
+      "to": "2026-11-27 to 2026-12-29"
+    },
+    {
+      "at": "2026-12-06T05:40:29.772Z",
+      "topicId": "metro-events",
+      "eventId": "metro-events--christmas-canada-place--2026",
+      "title": "Christmas at Canada Place",
+      "type": "new",
+      "to": "2026-11-27 to 2027-01-03"
+    },
+    {
+      "at": "2026-12-06T05:40:29.772Z",
+      "topicId": "metro-events",
+      "eventId": "metro-events--langley-christmas-village--2026",
+      "title": "Langley Christmas Village",
+      "type": "new",
+      "to": "2026-11-26 to 2026-12-24"
+    },
+    {
+      "at": "2026-12-06T05:40:29.772Z",
+      "topicId": "metro-events",
+      "eventId": "metro-events--concord-pacific-dragon-boat-festival--2027",
+      "title": "Concord Pacific Dragon Boat Festival",
+      "type": "new",
+      "to": "2027-06-25 to 2027-06-27"
+    },
+    {
+      "at": "2026-12-06T05:40:29.772Z",
+      "topicId": "metro-events",
+      "eventId": "metro-events--surrey-khalsa-day-vaisakhi-parade--2027",
+      "title": "Surrey Khalsa Day Vaisakhi Parade",
+      "type": "new",
+      "to": "TBD (2027-04)"
+    },
+    {
+      "at": "2026-12-06T05:40:29.772Z",
+      "topicId": "metro-events",
+      "eventId": "metro-events--vancouver-pride-parade--2027",
+      "title": "Vancouver Pride Parade",
+      "type": "new",
+      "to": "TBD (2027-08)"
+    },
+    {
+      "at": "2026-12-06T05:40:29.772Z",
+      "topicId": "metro-events",
+      "eventId": "metro-events--honda-celebration-light--2027",
+      "title": "Honda Celebration of Light",
+      "type": "new",
+      "to": "TBD (2027-07)"
+    },
+    {
+      "at": "2026-12-06T05:40:29.772Z",
+      "topicId": "metro-events",
+      "eventId": "metro-events--festival-du-bois--2027",
+      "title": "Festival du Bois",
+      "type": "new",
+      "to": "2027-03-05 to 2027-03-07"
+    },
+    {
+      "at": "2026-12-06T05:40:29.772Z",
+      "topicId": "metro-events",
+      "eventId": "metro-events--vancouver-international-children-s-festival-50th--2027",
+      "title": "Vancouver International Children's Festival (50th)",
+      "type": "new",
+      "to": "2027-05-31 to 2027-06-06"
+    },
+    {
+      "at": "2026-12-06T05:40:29.772Z",
+      "topicId": "metro-events",
+      "eventId": "metro-events--cloverdale-rodeo-country-fair--2027",
+      "title": "Cloverdale Rodeo and Country Fair",
+      "type": "new",
+      "to": "2027-05-14 to 2027-05-24"
+    },
+    {
+      "at": "2026-12-06T05:40:29.772Z",
+      "topicId": "metro-events",
+      "eventId": "metro-events--aberdeen-centre-lunar-new-year-flower-gift-fair--2027",
+      "title": "Aberdeen Centre Lunar New Year Flower and Gift Fair",
+      "type": "new",
+      "to": "2027-01-29 to 2027-02-07"
+    },
+    {
+      "at": "2026-12-06T05:40:29.772Z",
+      "topicId": "metro-events",
+      "eventId": "metro-events--vancouver-vaisakhi-parade--2027",
+      "title": "Vancouver Vaisakhi Parade",
+      "type": "new",
+      "to": "TBD (2027-04)"
+    },
     {
       "at": "2026-12-06T05:13:31.900Z",
       "topicId": "ns-events",

@@ -8,7 +8,7 @@ REFRESH-INTERVAL;VALUE=DURATION:PT12H
 X-PUBLISHED-TTL:PT12H
 BEGIN:VEVENT
 UID:ns-events--canyon-lights--2026@horizon
-DTSTAMP:20261206T051419Z
+DTSTAMP:20261206T054111Z
 DTSTART;VALUE=DATE:20261120
 DTEND;VALUE=DATE:20270111
 SUMMARY:Canyon Lights · NS events - Holiday
@@ -21,37 +21,58 @@ STATUS:CONFIRMED
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
-UID:ns-events--spirit-season-festival--2026@horizon
-DTSTAMP:20261206T051419Z
-DTSTART:20261128T230000Z
-DTEND:20261129T040000Z
-SUMMARY:Spirit of the Season Festival · NS events - Holiday
-LOCATION:The Shipyards\, foot of Lonsdale Ave\, North Vancouver
-DESCRIPTION:4–9 p.m. Free family festival: tree lighting\, Santa and Mrs.
-  Claus arrive 5 p.m. by fire truck\, outdoor skating\, live music.\nSource
- : https://www.cnv.org/Parks-Recreation/Annual-Events/Spirit-of-the-Season
-URL:https://www.cnv.org/Parks-Recreation/Annual-Events/Spirit-of-the-Season
+UID:ns-events--peak-christmas-grouse-mountain--2026@horizon
+DTSTAMP:20261206T054111Z
+DTSTART;VALUE=DATE:20261120
+DTEND;VALUE=DATE:20261225
+SUMMARY:The Peak of Christmas (Grouse Mountain) · NS events - Holiday
+LOCATION:Grouse Mountain\, North Vancouver
+DESCRIPTION:Santa's Workshop\, Light Walk\, mountaintop skating pond\, slid
+ ing zone\, figure skating shows. Santa visits need a separate same-day boo
+ king by QR code at the Workshop. Workshop hours 11 a.m.-8 p.m. on 12-23 De
+ c\, 10 a.m.-4 p.m. on 24 Dec. One Grouse events page lists the start as 3 
+ Dec\; the main page s\nSource: https://www.grousemountain.com/peak-of-chri
+ stmas
+URL:https://www.grousemountain.com/peak-of-christmas
 STATUS:CONFIRMED
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
-UID:ns-events--lynn-valley-parade-trees-tree-lighting--2026@horizon
-DTSTAMP:20261206T051419Z
-DTSTART:20261130T000000Z
-DTEND:20261130T020000Z
-SUMMARY:Lynn Valley Parade of Trees: tree lighting · NS events - Holiday
-LOCATION:Lynn Valley Village\, North Vancouver
-DESCRIPTION:Lighting ceremony 5 p.m. with face painting and children's craf
- ts\; the decorated trees stay up through the holiday season (end date not 
- stated).\nSource: https://lynnvalleylife.com/news-events/parade-of-trees-2
- 026
-URL:https://lynnvalleylife.com/news-events/parade-of-trees-2026
+UID:ns-events--holiday-hi-light-festival-park-tilford--2026@horizon
+DTSTAMP:20261206T054111Z
+DTSTART;VALUE=DATE:20261127
+DTEND;VALUE=DATE:20270101
+SUMMARY:(Tentative) Holiday Hi-Light Festival at Park & Tilford · NS event
+ s - Holiday
+LOCATION:Park & Tilford Gardens\, 333 Brooksbank Ave\, North Vancouver
+DESCRIPTION:Tentative: Dates and hours from a listing site (Vancouver's Bes
+ t Places.\nFrom a listing site. Lights on nightly 5-8 p.m.\, closed 3 and 
+ 25 Dec\, closes 4 p.m. on 24 and 31 Dec. Do604 also lists it nightly from 
+ 5 p.m.\nSource: https://vancouversbestplaces.com/north-shore/north-vancouv
+ er/holiday-hi-light-festival-at-park-and-tilford/
+URL:https://vancouversbestplaces.com/north-shore/north-vancouver/holiday-hi
+ -light-festival-at-park-and-tilford/
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:ns-events--shipyards-christmas-market--2026@horizon
+DTSTAMP:20261206T054111Z
+DTSTART;VALUE=DATE:20261127
+DTEND;VALUE=DATE:20261225
+SUMMARY:Shipyards Christmas Market · NS events - Markets
+LOCATION:The Shipyards\, 125 Victory Ship Way\, North Vancouver
+DESCRIPTION:90+ chalets\, Santa's chalet\, live music and a free outdoor sk
+ ating rink. Hours 11 a.m.-9 p.m. to 17 Dec (10 p.m. Fri-Sun)\, 11 a.m.-10 
+ p.m. 18-23 Dec\, 11 a.m.-8 p.m. 24 Dec. Not run by the City.\nSource: http
+ s://shipyardschristmasmarket.com/
+URL:https://shipyardschristmasmarket.com/
 STATUS:CONFIRMED
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:ns-events--deep-cove-holiday-bonfire-santa-ships--2026@horizon
-DTSTAMP:20261206T051419Z
+DTSTAMP:20261206T054111Z
 DTSTART:20261206T020000Z
 DTEND:20261206T040000Z
 SUMMARY:Deep Cove Holiday Bonfire & Santa Ships · NS events - Holiday
@@ -66,7 +87,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:ns-events--dundarave-festival-nativity-paddle-songs--2026@horizon
-DTSTAMP:20261206T051419Z
+DTSTAMP:20261206T054111Z
 DTSTART:20261205T190000Z
 DTEND:20261205T210000Z
 SUMMARY:Dundarave Festival: Nativity & Paddle Songs · NS events - Holiday
@@ -80,7 +101,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:ns-events--dundarave-festival-world-christmas--2026@horizon
-DTSTAMP:20261206T051419Z
+DTSTAMP:20261206T054111Z
 DTSTART:20261212T190000Z
 DTEND:20261212T210000Z
 SUMMARY:Dundarave Festival: The World Christmas · NS events - Holiday
@@ -94,7 +115,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:ns-events--holiday-cheer-lynn-valley-village--2026@horizon
-DTSTAMP:20261206T051419Z
+DTSTAMP:20261206T054111Z
 DTSTART:20261212T200000Z
 DTEND:20261212T220000Z
 SUMMARY:Holiday Cheer at Lynn Valley Village · NS events - Holiday
@@ -110,7 +131,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:ns-events--north-pole-family-fest--2026@horizon
-DTSTAMP:20261206T051419Z
+DTSTAMP:20261206T054111Z
 DTSTART:20261213T180000Z
 DTEND:20261213T210000Z
 SUMMARY:North Pole Family Fest · NS events - Holiday
@@ -125,9 +146,23 @@ STATUS:CONFIRMED
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
+UID:ns-events--lynn-canyon-winter-celebration--2026@horizon
+DTSTAMP:20261206T054111Z
+DTSTART:20261218T170000Z
+DTEND:20261218T190000Z
+SUMMARY:Lynn Canyon Winter Celebration · NS events - Holiday
+LOCATION:Lynn Canyon Ecology Centre\, Lynn Canyon Park\, North Vancouver
+DESCRIPTION:Craft a lantern\, Solstice Storytime at 11 a.m.\, kids' area up
+ dates. Centre admission is by donation\, no reservation needed.\nSource: h
+ ttps://ecologycentre.ca/
+URL:https://ecologycentre.ca/
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
 UID:ns-events--dundarave-festival-christmas-wassail-bonfire-night--2026@hor
  izon
-DTSTAMP:20261206T051419Z
+DTSTAMP:20261206T054111Z
 DTSTART:20261219T220000Z
 DTEND:20261220T040000Z
 SUMMARY:Dundarave Festival: Christmas Wassail & Bonfire Night · NS events 
@@ -142,7 +177,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:ns-events--ron-andrews-family-winterfest--2026@horizon
-DTSTAMP:20261206T051419Z
+DTSTAMP:20261206T054111Z
 DTSTART:20261219T170000Z
 DTEND:20261219T183000Z
 SUMMARY:Ron Andrews Family Winterfest · NS events - Holiday
@@ -157,7 +192,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:ns-events--skate-with-santa--2026@horizon
-DTSTAMP:20261206T051419Z
+DTSTAMP:20261206T054111Z
 DTSTART:20261219T180000Z
 DTEND:20261219T200000Z
 SUMMARY:Skate with Santa · NS events - Holiday
@@ -173,7 +208,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:ns-events--enchanted-delbrook-family-holiday--2026@horizon
-DTSTAMP:20261206T051419Z
+DTSTAMP:20261206T054111Z
 DTSTART:20261219T170000Z
 DTEND:20261219T210000Z
 SUMMARY:The Enchanted Delbrook Family Holiday Event · NS events - Holiday
@@ -184,6 +219,15 @@ DESCRIPTION:Full as of 6 Dec: join the waitlist. Cookies\, ornaments and a
 URL:https://www.nvrc.ca/notices-events-blog/whats-new/nvrc-holiday-events-a
  ctivities-2026
 STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:ns-events--lynn-canyon-winter-celebration--2026--deadline-0@horizon
+DTSTAMP:20261206T054111Z
+DTSTART;VALUE=DATE:20261216
+DTEND;VALUE=DATE:20261217
+SUMMARY:Winter 2027 programs registration · Lynn Canyon Winter Celebration
+URL:https://ecologycentre.ca
 TRANSP:TRANSPARENT
 END:VEVENT
 END:VCALENDAR
