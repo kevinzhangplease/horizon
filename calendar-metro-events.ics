@@ -8,7 +8,7 @@ REFRESH-INTERVAL;VALUE=DURATION:PT12H
 X-PUBLISHED-TTL:PT12H
 BEGIN:VEVENT
 UID:metro-events--vancouver-christmas-market--2026@horizon
-DTSTAMP:20261206T054111Z
+DTSTAMP:20261206T055936Z
 DTSTART;VALUE=DATE:20261116
 DTEND;VALUE=DATE:20261225
 SUMMARY:Vancouver Christmas Market · Metro Events - Markets
@@ -25,7 +25,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:metro-events--festive-village-burnaby-village-museum--2026@horizon
-DTSTAMP:20261206T054111Z
+DTSTAMP:20261206T055936Z
 DTSTART;VALUE=DATE:20261125
 DTEND;VALUE=DATE:20270104
 SUMMARY:Festive Village at Burnaby Village Museum · Metro Events - Holiday
@@ -41,24 +41,8 @@ STATUS:CONFIRMED
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
-UID:metro-events--langley-christmas-village--2026@horizon
-DTSTAMP:20261206T054111Z
-DTSTART;VALUE=DATE:20261126
-DTEND;VALUE=DATE:20261225
-SUMMARY:(Tentative) Langley Christmas Village · Metro Events - Markets
-LOCATION:Langley City
-DESCRIPTION:Tentative: Dates from the City of Langley listing as shown in s
- earch re.\nFree holiday attraction\; one listing says it opens 25 Nov. Fro
- m a listing site.\nSource: https://www.langleycity.ca/community-culture/ar
- ts-culture/events-calendar/langley-christmas-village
-URL:https://www.langleycity.ca/community-culture/arts-culture/events-calend
- ar/langley-christmas-village
-STATUS:TENTATIVE
-TRANSP:TRANSPARENT
-END:VEVENT
-BEGIN:VEVENT
 UID:metro-events--christmas-canada-place--2026@horizon
-DTSTAMP:20261206T054111Z
+DTSTAMP:20261206T055936Z
 DTSTART;VALUE=DATE:20261127
 DTEND;VALUE=DATE:20270104
 SUMMARY:(Tentative) Christmas at Canada Place · Metro Events - Holiday lig
@@ -73,24 +57,8 @@ STATUS:TENTATIVE
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
-UID:metro-events--noel-surrey-with-magic-bright-nights--2026@horizon
-DTSTAMP:20261206T054111Z
-DTSTART;VALUE=DATE:20261127
-DTEND;VALUE=DATE:20261230
-SUMMARY:Noël Surrey with the Magic of Bright Nights · Metro Events - Holi
- day lights
-LOCATION:Cloverdale Fairgrounds\, Surrey
-DESCRIPTION:Bright Nights moved here from Stanley Park (train offline). Ope
- n nightly 3-9:30pm\; closed Nov 30\, Dec 7\, 24\, 25. Timed tickets booked
-  online\; sold-out days not checked.\nSource: https://www.noelfestival.com
- /
-URL:https://www.noelfestival.com/
-STATUS:CONFIRMED
-TRANSP:TRANSPARENT
-END:VEVENT
-BEGIN:VEVENT
 UID:metro-events--vandusen-festival-lights--2026@horizon
-DTSTAMP:20261206T054111Z
+DTSTAMP:20261206T055936Z
 DTSTART;VALUE=DATE:20261127
 DTEND;VALUE=DATE:20270104
 SUMMARY:(Tentative) VanDusen Festival of Lights · Metro Events - Holiday l
@@ -108,7 +76,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:metro-events--dine-out-vancouver--2027@horizon
-DTSTAMP:20261206T054111Z
+DTSTAMP:20261206T055936Z
 DTSTART;VALUE=DATE:20270119
 DTEND;VALUE=DATE:20270213
 SUMMARY:Dine Out Vancouver · Metro Events - Food
@@ -120,26 +88,8 @@ STATUS:CONFIRMED
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
-UID:metro-events--aberdeen-centre-lunar-new-year-flower-gift-fair--2027@hor
- izon
-DTSTAMP:20261206T054111Z
-DTSTART;VALUE=DATE:20270129
-DTEND;VALUE=DATE:20270208
-SUMMARY:(Tentative) Aberdeen Centre Lunar New Year Flower and Gift Fair · 
- Metro Events - Festivals
-LOCATION:Aberdeen Centre\, Richmond
-DESCRIPTION:Tentative: From a listing site\, organiser page not confirmed\;
-  Lunar New.\nFrom a listing site\; organiser page did not show it yet.\nSo
- urce: https://www.destinationvancouver.com/events/Aberdeen-Centre-Lunar-Ne
- w-Year-Flower-and-Gift-Fair-2602061100
-URL:https://www.destinationvancouver.com/events/Aberdeen-Centre-Lunar-New-Y
- ear-Flower-and-Gift-Fair-2602061100
-STATUS:TENTATIVE
-TRANSP:TRANSPARENT
-END:VEVENT
-BEGIN:VEVENT
 UID:metro-events--festival-du-bois--2027@horizon
-DTSTAMP:20261206T054111Z
+DTSTAMP:20261206T055936Z
 DTSTART;VALUE=DATE:20270305
 DTEND;VALUE=DATE:20270308
 SUMMARY:Festival du Bois · Metro Events - Festivals
@@ -151,22 +101,9 @@ STATUS:CONFIRMED
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
-UID:metro-events--cloverdale-rodeo-country-fair--2027@horizon
-DTSTAMP:20261206T054111Z
-DTSTART;VALUE=DATE:20270514
-DTEND;VALUE=DATE:20270525
-SUMMARY:Cloverdale Rodeo and Country Fair · Metro Events - Fairs
-LOCATION:Cloverdale Fairgrounds\, Surrey
-DESCRIPTION:Site headlines May 14-24\, 2027\; rodeo May 20-24 (May long wee
- kend). Daily times not read.\nSource: https://cloverdalerodeo.com/
-URL:https://cloverdalerodeo.com/
-STATUS:CONFIRMED
-TRANSP:TRANSPARENT
-END:VEVENT
-BEGIN:VEVENT
 UID:metro-events--vancouver-international-children-s-festival-50th--2027@ho
  rizon
-DTSTAMP:20261206T054111Z
+DTSTAMP:20261206T055936Z
 DTSTART;VALUE=DATE:20270531
 DTEND;VALUE=DATE:20270607
 SUMMARY:Vancouver International Children's Festival (50th) · Metro Events 
@@ -181,7 +118,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:metro-events--concord-pacific-dragon-boat-festival--2027@horizon
-DTSTAMP:20261206T054111Z
+DTSTAMP:20261206T055936Z
 DTSTART;VALUE=DATE:20270625
 DTEND;VALUE=DATE:20270628
 SUMMARY:Concord Pacific Dragon Boat Festival · Metro Events - Festivals
@@ -195,7 +132,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:metro-events--vancouver-folk-music-festival--2027@horizon
-DTSTAMP:20261206T054111Z
+DTSTAMP:20261206T055936Z
 DTSTART;VALUE=DATE:20270716
 DTEND;VALUE=DATE:20270719
 SUMMARY:Vancouver Folk Music Festival · Metro Events - Music
@@ -208,21 +145,11 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:metro-events--festival-du-bois--2027--deadline-0@horizon
-DTSTAMP:20261206T054111Z
+DTSTAMP:20261206T055936Z
 DTSTART;VALUE=DATE:20270305
 DTEND;VALUE=DATE:20270306
 SUMMARY:Advance tickets on sale until · Festival du Bois
 URL:https://www.festivaldubois.ca/
-TRANSP:TRANSPARENT
-END:VEVENT
-BEGIN:VEVENT
-UID:metro-events--cloverdale-rodeo-country-fair--2027--deadline-0@horizon
-DTSTAMP:20261206T054111Z
-DTSTART;VALUE=DATE:20270331
-DTEND;VALUE=DATE:20270401
-SUMMARY:Early ticket savings (up to 25%) end · Cloverdale Rodeo and Countr
- y Fair
-URL:https://cloverdalerodeo.com/
 TRANSP:TRANSPARENT
 END:VEVENT
 END:VCALENDAR

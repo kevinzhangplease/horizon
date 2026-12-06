@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-11-29T04:21:41.174Z",
+  "updatedAt": "2026-12-06T05:59:36.500Z",
   "topics": [
     {
       "id": "sports",
@@ -90,9 +90,9 @@
       "icon": "music",
       "enabled": true,
       "attend": true,
-      "rules": "Signature seasonal festivals across Metro Vancouver OUTSIDE the North Shore, ESPECIALLY ONES AIMED AT KIDS AND FAMILIES: cultural celebrations, markets and holiday traditions in Vancouver, Burnaby, Richmond, Surrey, the Tri-Cities and the rest of the Lower Mainland. Examples: Dine Out Vancouver, the Chinatown Lunar New Year Parade, Vancouver Cherry Blossom Festival, the Jazz and Folk Music Festivals, Bard on the Beach, the PNE Fair, VanDusen Festival of Lights, and Vancouver Christmas Market. Show the whole event with its full official dates. Do NOT include anything in North Vancouver, West Vancouver, Lynn Valley or Deep Cove; those belong to NS events.",
-      "ignore": "Regular weekly programs and drop-in classes, small neighbourhood events, club meetings, adults-only nightlife, sports league games, and events outside Metro Vancouver (the NS events category covers the North Shore in more detail). Anything on the North Shore (North Vancouver, West Vancouver, Lynn Valley, Deep Cove): the NS events category covers it.",
-      "updatedAt": "2026-11-28T19:35:03.404Z"
+      "rules": "Signature seasonal festivals across Metro Vancouver OUTSIDE the North Shore, ESPECIALLY ONES AIMED AT KIDS AND FAMILIES: cultural celebrations, markets and holiday traditions in Vancouver, Burnaby, Port Moody, Coquitlam and New Westminster (the places closest to North Vancouver, so these come first). Examples: Dine Out Vancouver, the Chinatown Lunar New Year Parade, Vancouver Cherry Blossom Festival, the Jazz and Folk Music Festivals, Bard on the Beach, the PNE Fair, VanDusen Festival of Lights, and Vancouver Christmas Market. Far-away places (Richmond, Surrey, Langley, Delta, White Rock, Abbotsford and beyond) are NOT wanted: the family is unlikely to go. Show the whole event with its full official dates. Do NOT include anything in North Vancouver, West Vancouver, Lynn Valley or Deep Cove; those belong to NS events.",
+      "ignore": "Regular weekly programs and drop-in classes, small neighbourhood events, club meetings, adults-only nightlife, sports league games, and events outside Metro Vancouver (the NS events category covers the North Shore in more detail). Anything on the North Shore (North Vancouver, West Vancouver, Lynn Valley, Deep Cove): the NS events category covers it. Events in Richmond, Surrey, Langley, Delta, White Rock, Abbotsford and further out, unless one of them is among the very biggest events in the whole region.",
+      "updatedAt": "2026-12-06T05:59:36.494Z"
     },
     {
       "id": "entertainment",
