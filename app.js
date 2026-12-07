@@ -9,7 +9,7 @@ const store = {
   get(k, d) { try { const v = localStorage.getItem(`horizon:${k}`); return v === null ? d : JSON.parse(v); } catch { return d; } },
   set(k, v) { try { localStorage.setItem(`horizon:${k}`, JSON.stringify(v)); } catch { /* private mode */ } },
 };
-const PREF_DEFAULTS = { theme: 'system', weekStart: 0, tz: 'pacific', startView: 'last', showTbd: true, reduceMotion: false, showPast: false, showDeadlines: true, showSchool: true, showNo: false, layout: 'auto', density: 'comfortable', textSize: 'normal', contrast: 'normal' };
+const PREF_DEFAULTS = { theme: 'system', weekStart: 0, tz: 'pacific', startView: 'last', showTbd: true, reduceMotion: false, showPast: false, showDeadlines: true, showSchool: true, hideNo: false, layout: 'auto', density: 'comfortable', textSize: 'normal', contrast: 'normal' };
 let prefs = { ...PREF_DEFAULTS, ...store.get('prefs', {}) };
 const tzOpt = () => (prefs.tz === 'local' ? {} : { timeZone: TIME_ZONE });
 const tzLabel = () => (prefs.tz === 'local' ? 'your time zone' : 'Pacific time');
@@ -157,7 +157,7 @@ function filtered({ ignoreTopicFilter = false } = {}) {
     if (state.status !== 'all' && e.status !== state.status) return false;
     if (state.onlyMine && !isMine(e.id)) return false;
     if (state.familyWeekend && !(e.kids && e.start && overlapsWeekend(e))) return false;
-    if (!prefs.showNo && state.rsvp[e.id] === 'no' && !state.onlyMine) return false;
+    if (prefs.hideNo && state.rsvp[e.id] === 'no' && !state.onlyMine) return false;
     if (!ignoreTopicFilter && state.selected.size && !state.selected.has(e.topicId)) return false;
     if (!q) return true;
     return [e.title, e.location, topicOf(e).name, e.sub, e.notes, e.windowLabel, e.sourceName, e.expectedBasis, ...(e.related || []).map((r) => r.label)].some((v) => v && v.toLowerCase().includes(q));
@@ -168,7 +168,8 @@ const sortKey = (e) => e.start || (e.expectedMonth ? `${e.expectedMonth}-32` : '
 const isSeries = (e) => (e.end && e.end !== e.start && e.kind !== 'deadline' ? 1 : 0);
 const byDate = (a, b) => sortKey(a).localeCompare(sortKey(b)) || isSeries(a) - isSeries(b) || topicRank(a.topicId) - topicRank(b.topicId) || a.title.localeCompare(b.title);
 /** Events on one particular day: one-time events first, then runs of days; inside each, category priority (the order of the category buttons), then the usual order. */
-const byDay = (a, b) => isSeries(a) - isSeries(b) || topicRank(a.topicId) - topicRank(b.topicId) || byDate(a, b);
+const noRank = (e) => (e.kind !== 'deadline' && rsvpOf(e) === 'no' ? 1 : 0);
+const byDay = (a, b) => noRank(a) - noRank(b) || isSeries(a) - isSeries(b) || topicRank(a.topicId) - topicRank(b.topicId) || byDate(a, b);
 const monthOf = (e) => (e.start ? e.start.slice(0, 7) : e.expectedMonth || 'later');
 
 // ---------------------------------------------------------------- trust helpers
@@ -178,8 +179,9 @@ const lastDayOf = (e) => e.end || e.start;
 /** 'today' for a short event happening today (long runs like a six-week market are only tagged Live), 'past' once it is over. */
 /** A one-day event stands out; an event that runs over several days is one of a series of days and fades slightly. */
 function runClass(e) {
-  if (e.kind === 'deadline' || !e.start) return '';
-  return e.end && e.end !== e.start ? 'is-series' : 'is-once';
+  const rs = e.kind !== 'deadline' && rsvpOf(e) ? `is-${rsvpOf(e)}` : ''; // is-going, is-maybe, is-no
+  if (e.kind === 'deadline' || !e.start) return rs;
+  return `${e.end && e.end !== e.start ? 'is-series' : 'is-once'} ${rs}`;
 }
 function dayState(e) {
   if (!e.start) return '';
@@ -438,7 +440,7 @@ function row(e, { showRelative = true } = {}) {
   const priceX = extras.find((y) => y.cls === 'cost-meta');
   if (priceX) end.push(`<span class="${priceX.cls} mob-only">${priceX.html}</span>`); // price first on a phone
   const rs = rsvpOf(e);
-  if (rs) end.push(`<span class="rsvp-mark rsvp-${rs}" title="${RSVP_MARK[rs][1]}" aria-label="${RSVP_MARK[rs][1]}">${RSVP_MARK[rs][0]}</span>`);
+  if (rs) end.push(`<span class="rsvp-mark sm rsvp-${rs}" title="${RSVP_MARK[rs][1]}" aria-label="${RSVP_MARK[rs][1]}">${RSVP_MARK[rs][0]}</span>`);
   if (showRelative && rel && rel.unit === 'now' && e.status !== 'tbd') end.push('<span class="badge badge-live">Live</span>');
   if (e.status !== 'tbd') end.push(statusBadge(e));
   end.push(changeBadge(e));
@@ -449,7 +451,7 @@ function row(e, { showRelative = true } = {}) {
     <span class="datebox">${box}</span>
     <span class="row-main"><span class="row-title">${esc(e.title)}</span>
       <span class="row-meta">${meta.join('')}</span></span>
-    <span class="row-end">${end.join('')}${ICON.chev}</span>
+    <span class="row-end">${end.join('')}</span>${ICON.chev}
   </button>`;
 }
 
@@ -669,12 +671,12 @@ function weekEventHtml(e, d, compact = false) {
   const dayOf = days > 1 ? `Day ${daysBetween(e.start, d) + 1} of ${days}` : null;
   const lt = e.start === d ? localTime(e) : null; // a time applies to the first day
   const meta = (compact ? [lt ? lt.time : null, dayOf] : [lt ? lt.time : null, dayOf, catLabel(t.name, e.sub), e.location]).filter(Boolean).map(esc).join(' · ');
-  const mark = rsvpOf(e) ? `<span class="rsvp-mark rsvp-${rsvpOf(e)}" aria-label="${RSVP_MARK[rsvpOf(e)][1]}">${RSVP_MARK[rsvpOf(e)][0]}</span>` : '';
+  const mark = e.kind !== 'deadline' && rsvpOf(e) ? `<span class="rsvp-mark sm rsvp-${rsvpOf(e)}" title="${RSVP_MARK[rsvpOf(e)][1]}" aria-label="${RSVP_MARK[rsvpOf(e)][1]}">${RSVP_MARK[rsvpOf(e)][0]}</span>` : '';
   const dl = e.kind === 'deadline' ? ' wk-deadline' : '';
   return `<button type="button" class="wk-ev${dl} ${dayState(e) ? `is-${dayState(e)}` : ''} ${runClass(e)}" data-event="${esc(evId(e))}" style="--c:${esc(t.color)}">
-    <span class="wk-ic">${iconSvg(t.icon)}</span>
+    <span class="wk-left"><span class="wk-ic">${iconSvg(t.icon)}</span>${mark}</span>
     <span class="wk-main"><span class="wk-title">${esc(e.title)}</span><span class="wk-meta">${meta}</span></span>
-    <span class="wk-tags">${mark}${statusBadge(e)}</span></button>`;
+    <span class="wk-tags">${statusBadge(e)}</span></button>`;
 }
 
 function renderWeekStacked(list) {
@@ -891,7 +893,7 @@ function monthPage(list, ym) {
     const lk = lay.find((x) => x.kind !== 'note')?.kind;
     const cls = ['cal-cell', d === today ? 'today' : '', d < today ? 'past' : '', d === state.calDay ? 'selected' : '', lk ? `lay-${lk}` : ''].join(' ');
     const shown = evs.length > MAX_BLOCKS ? evs.slice(0, MAX_BLOCKS - 1) : evs;
-    const blocks = shown.map((e) => `<span class="pill ${e.status} ${runClass(e)}" role="button" data-event="${esc(evId(e))}" style="--c:${esc(topicOf(e).color)}" title="${esc(e.title)}">${ticon(topicOf(e))}<span class="pt">${esc(e.title)}</span></span>`).join('');
+    const blocks = shown.map((e) => `<span class="pill ${e.status} ${runClass(e)}" role="button" data-event="${esc(evId(e))}" style="--c:${esc(topicOf(e).color)}" title="${esc(e.title)}">${ticon(topicOf(e))}${e.kind !== 'deadline' && rsvpOf(e) && rsvpOf(e) !== 'maybe' ? `<span class="rsvp-mark sm pill-mark rsvp-${rsvpOf(e)}" aria-label="${RSVP_MARK[rsvpOf(e)][1]}">${RSVP_MARK[rsvpOf(e)][0]}</span>` : ''}<span class="pt">${esc(e.title)}</span></span>`).join('');
     const more = evs.length > MAX_BLOCKS ? `<span class="more">+${evs.length - shown.length} more</span>` : '';
     const dots = evs.length ? `<span class="cal-dots">${evs.slice(0, 4).map((e) => ticon(topicOf(e))).join('')}</span>` : '';
     cells += `<div class="${cls}" data-day="${d}" role="button" tabindex="0" aria-label="${esc(fmt(d, { weekday: 'long', month: 'long', day: 'numeric' }))}${evs.length ? `, ${evs.length} event${evs.length > 1 ? 's' : ''}` : ''}">
@@ -941,9 +943,10 @@ function renderCalendar(list) {
 
 /** Give each event block as many title lines as fit, so long titles end with an ellipsis instead of being cut mid-line. */
 function fitPills() {
-  const MIN = 20; // smallest comfortable block height (one line of text)
-  const GAP = 3;
-  const MORE = 16;
+  const compact = document.documentElement.dataset.density === 'compact'; // Compact packs more events into each day
+  const MIN = compact ? 15 : 20; // smallest comfortable block height (one line of text)
+  const GAP = compact ? 1 : 3;
+  const MORE = compact ? 13 : 16;
   document.querySelectorAll('.cal-evs').forEach((box) => {
     // undo a previous fit (resize)
     box.querySelectorAll('.pill').forEach((p) => { p.style.display = ''; });
@@ -974,7 +977,7 @@ function fitPills() {
     if (!t) return;
     const tiny = heights[i] < 28; // crowded cell: tighten the padding so one line still fits
     p.style.padding = tiny ? '2px 6px' : '';
-    t.style.webkitLineClamp = String(Math.max(1, Math.floor((heights[i] - (tiny ? 4 : 10)) / 15)));
+    t.style.webkitLineClamp = String(Math.max(1, Math.floor((heights[i] - (tiny ? 4 : 10)) / (compact ? 13 : 15))));
   });
 }
 
@@ -1362,7 +1365,7 @@ function dayCardHtml(d, mode = 'pop', pinned = false) {
   const pane = mode === 'pane';
   if (!evs.length && !pane) return null;
   const colors = [...new Set(evs.map((e) => topicOf(e).color))];
-  const max = pane ? 12 : 6;
+  const max = pane ? 60 : 6; // the side pane lists a whole day (it scrolls), so Not going events at the bottom are still there
   const rows = evs.slice(0, max).map((e) => {
     const t = topicOf(e);
     const days = e.end && e.end !== e.start ? daysBetween(e.start, e.end) + 1 : 1;
@@ -1372,9 +1375,8 @@ function dayCardHtml(d, mode = 'pop', pinned = false) {
     const note = e.status !== 'confirmed' && e.windowLabel ? `<span class="dp-note">${esc(e.windowLabel)}</span>` : '';
     const attrs = pane ? ` data-event="${esc(evId(e))}" role="button" tabindex="0"` : '';
     return `<div class="dp-row ${dayState(e) ? `is-${dayState(e)}` : ''} ${runClass(e)}"${attrs} style="--c:${esc(t.color)}">
-      <span class="dp-ic">${iconSvg(t.icon)}</span>
-      <span class="dp-main"><span class="dp-title">${esc(e.title)}</span><span class="dp-meta">${meta}</span>${note}</span>
-      ${rsvpOf(e) ? `<span class="rsvp-mark rsvp-${rsvpOf(e)}" aria-label="${RSVP_MARK[rsvpOf(e)][1]}">${RSVP_MARK[rsvpOf(e)][0]}</span>` : ''}${statusBadge(e)}
+      <span class="dp-left"><span class="dp-ic">${iconSvg(t.icon)}</span>${e.kind !== 'deadline' && rsvpOf(e) ? `<span class="rsvp-mark sm rsvp-${rsvpOf(e)}" title="${RSVP_MARK[rsvpOf(e)][1]}" aria-label="${RSVP_MARK[rsvpOf(e)][1]}">${RSVP_MARK[rsvpOf(e)][0]}</span>` : ''}</span>
+      <span class="dp-main"><span class="dp-title">${esc(e.title)}</span><span class="dp-meta">${meta}</span>${note}<span class="dp-tags">${statusBadge(e)}</span></span>
     </div>`;
   }).join('');
   const more = evs.length > max ? `<div class="dp-more">+${evs.length - max} more</div>` : '';
@@ -1660,7 +1662,7 @@ function setPref(key, val) {
   prefs[key] = key === 'weekStart' ? Number(val) : val;
   savePrefs();
   renderOptions();
-  if (['weekStart', 'tz', 'showTbd', 'showPast', 'showDeadlines', 'showSchool', 'showNo', 'density', 'layout'].includes(key)) render(); // these change what the views show
+  if (['weekStart', 'tz', 'showTbd', 'showPast', 'showDeadlines', 'showSchool', 'hideNo', 'density', 'textSize', 'layout'].includes(key)) render(); // these change what the views show
 }
 
 function renderOptions() {
@@ -1675,11 +1677,11 @@ function renderOptions() {
       <select id="optStart" class="input" data-pref-select="startView">${views.map(([v, l]) => `<option value="${v}" ${prefs.startView === v ? 'selected' : ''}>${l}</option>`).join('')}</select></div>
     <div class="opt"><span class="opt-label">Layout</span>${seg('layout', [['auto', 'Auto'], ['phone', 'Phone'], ['desktop', 'Desktop']])}</div>
     <div class="opt"><span class="opt-label">Spacing</span>${seg('density', [['comfortable', 'Comfortable'], ['compact', 'Compact']])}</div>
-    <div class="opt"><span class="opt-label">Text size</span>${seg('textSize', [['normal', 'Normal'], ['large', 'Large'], ['xlarge', 'Larger']])}</div>
+    <div class="opt"><span class="opt-label">Text size</span>${seg('textSize', [['small', 'Small'], ['normal', 'Normal'], ['large', 'Large'], ['xlarge', 'Larger']])}</div>
     <div class="opt"><span class="opt-label">Contrast</span>${seg('contrast', [['normal', 'Standard'], ['high', 'High']])}</div>
     <div class="opt">
       <div class="switch-row"><span>Also show the past 7 days</span><input type="checkbox" class="toggle" data-pref-toggle="showPast" aria-label="Also show the past 7 days" ${prefs.showPast ? 'checked' : ''}></div>
-      <div class="switch-row"><span>Show events I marked Not going</span><input type="checkbox" class="toggle" data-pref-toggle="showNo" aria-label="Show events I marked Not going" ${prefs.showNo ? 'checked' : ''}></div>
+      <div class="switch-row"><span>Hide events I marked Not going</span><input type="checkbox" class="toggle" data-pref-toggle="hideNo" aria-label="Hide events I marked Not going" ${prefs.hideNo ? 'checked' : ''}></div>
       <div class="switch-row"><span>Shade school days off and holidays</span><input type="checkbox" class="toggle" data-pref-toggle="showSchool" aria-label="Shade school days off and holidays" ${prefs.showSchool ? 'checked' : ''}></div>
       <div class="switch-row"><span>Show registration deadlines on the calendar</span><input type="checkbox" class="toggle" data-pref-toggle="showDeadlines" aria-label="Show registration deadlines on the calendar" ${prefs.showDeadlines ? 'checked' : ''}></div>
       <div class="switch-row"><span>Show events with no date yet (TBD)</span><input type="checkbox" class="toggle" data-pref-toggle="showTbd" aria-label="Show events with no date yet" ${prefs.showTbd ? 'checked' : ''}></div>
