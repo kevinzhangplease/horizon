@@ -986,3 +986,11 @@ html.mobile .row > .chev { display: none; }
 .events tr.is-going.is-going td { background: #166534; }
 :is(.row, .wk-ev).is-going.is-going { box-shadow: none; }
 :is(.row, .wk-ev).is-going.is-going.is-today { box-shadow: inset 4px 0 0 #fff; }
+
+/* sync box in Options */
+.sync-box { border: 1px solid var(--border); border-radius: 12px; padding: 10px 12px; margin: 8px 0 12px; display: grid; gap: 6px; }
+.sync-box p { margin: 0; font-size: 12.5px; line-height: 1.4; }
+.sync-warn { color: #B45309; font-weight: 600; }
+.sync-join { display: flex; gap: 6px; }
+.sync-join .input { flex: 1; min-width: 0; font-size: 12.5px; }
+.sync-or { margin-top: 4px !important; }

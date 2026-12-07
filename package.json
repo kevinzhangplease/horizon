@@ -11,5 +11,8 @@
     "test": "node --test tests/*.test.mjs",
     "dev": "node scripts/dev-server.mjs",
     "preview": "node scripts/dev-server.mjs --sample"
+  },
+  "dependencies": {
+    "@vercel/blob": "^2.9.0"
   }
 }

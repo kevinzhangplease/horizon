@@ -3,6 +3,7 @@ import { iconSvg } from '/lib/icons.mjs';
 import { buildICS, googleCalendarUrl, isExportable } from '/lib/ics.mjs';
 import { SKILLS } from '/lib/skills.mjs';
 import { esc, safeUrl, parse, fmt, monthName, ICON, catLabel } from '/lib/format.mjs';
+import { cleanItems, mergeItems, toItems, parseSyncCode } from '/lib/rsvpsync.mjs';
 
 // ---------------------------------------------------------------- state
 const store = {
@@ -46,6 +47,9 @@ const state = {
   layerLive: null,
   status: 'all', // all | confirmed | tentative | tbd
   rsvp: loadRsvp(),
+  rsvpT: store.get('rsvpT', {}), // when each answer was given (so devices can agree on the newest)
+  syncKey: store.get('syncKey', null), // the private code that links your devices
+  syncInfo: { status: store.get('syncKey', null) ? 'idle' : 'off', at: null },
   onlyMine: false,
   familyWeekend: false,
   loadedAt: Date.now(),
@@ -1504,6 +1508,10 @@ document.addEventListener('click', async (ev) => {
 
   if (el.dataset.openGuide !== undefined) { closeOptions(); return el.dataset.openGuide === 'skills' ? openSkills() : openCategories(); }
   if (el.dataset.resetOrder !== undefined) { state.topicOrder = []; store.set('topicOrder', []); closeOptions(); return render(); }
+  if (el.dataset.syncOn !== undefined) return turnSyncOn(newSyncCode());
+  if (el.dataset.syncJoin !== undefined) { const code = parseSyncCode($('#syncJoin')?.value); if (code) turnSyncOn(code); else { $('#syncJoin').value = ''; $('#syncJoin').placeholder = 'That is not a valid link or code'; } return; }
+  if (el.dataset.syncOff !== undefined) { state.syncKey = null; store.set('syncKey', null); state.syncInfo = { status: 'off', at: null }; return renderOptions(); }
+  if (el.dataset.syncCopy !== undefined) { try { await navigator.clipboard.writeText(`${location.origin}/#sync=${state.syncKey}`); el.textContent = 'Copied'; } catch { el.textContent = 'Select and copy'; } return; }
   if (el.dataset.view) return setView(el.dataset.view);
   if (el.dataset.week !== undefined) {
     const base = weekStartOf(today);
@@ -1526,8 +1534,7 @@ document.addEventListener('click', async (ev) => {
   if (el.dataset.mineToggle !== undefined) { state.onlyMine = !state.onlyMine; return render(); }
   if (el.dataset.rsvp) {
     const id = el.dataset.rsvpId;
-    if (state.rsvp[id] === el.dataset.rsvp) delete state.rsvp[id]; else state.rsvp[id] = el.dataset.rsvp; // tap again to clear
-    store.set('rsvp', state.rsvp);
+    setRsvp(id, state.rsvp[id] === el.dataset.rsvp ? null : el.dataset.rsvp); // tap again to clear
     el.parentElement.querySelectorAll('.rsvp-btn').forEach((b) => b.setAttribute('aria-pressed', String(state.rsvp[id] === b.dataset.rsvp)));
     return render();
   }
@@ -1634,6 +1641,83 @@ $('#scrim').addEventListener('click', closeDrawer);
 $('#search').addEventListener('input', (ev) => { state.query = ev.target.value; render(); });
 $('#modal').addEventListener('click', (ev) => { if (ev.target.id === 'modal') closeModal(); });
 
+
+// ---------------------------------------------------------------- sync answers between devices
+/** Record (or clear, with null) your answer for an event, and tell your other devices. */
+function setRsvp(id, value) {
+  if (value) state.rsvp[id] = value; else delete state.rsvp[id];
+  state.rsvpT[id] = Date.now();
+  store.set('rsvp', state.rsvp);
+  store.set('rsvpT', state.rsvpT);
+  queueSync();
+}
+let syncTimer = null;
+let syncBusy = false;
+const queueSync = () => { if (!state.syncKey) return; clearTimeout(syncTimer); syncTimer = setTimeout(syncNow, 600); };
+async function syncNow() {
+  if (!state.syncKey || syncBusy) return;
+  syncBusy = true;
+  try {
+    const local = toItems(state.rsvp, state.rsvpT);
+    const r = await fetch('/api/rsvp', { method: 'POST', headers: { 'Content-Type': 'application/json' }, cache: 'no-store', body: JSON.stringify({ k: state.syncKey, items: local }) });
+    if (r.status === 501) { state.syncInfo = { status: 'notconfigured', at: null }; return; }
+    if (!r.ok) throw new Error(`sync answered ${r.status}`);
+    const remote = cleanItems((await r.json()).items);
+    const { merged, changed } = mergeItems(local, remote);
+    if (changed) { // another device answered more recently: take its answers
+      const rsvp = {};
+      const times = {};
+      for (const [id, it] of Object.entries(merged)) { times[id] = it.t; if (it.v) rsvp[id] = it.v; }
+      state.rsvp = rsvp;
+      state.rsvpT = times;
+      store.set('rsvp', rsvp);
+      store.set('rsvpT', times);
+      render();
+    }
+    state.syncInfo = { status: 'ok', at: Date.now() };
+  } catch {
+    state.syncInfo = { status: 'error', at: state.syncInfo.at };
+  } finally {
+    syncBusy = false;
+    if (!optsPanel.hidden) renderOptions();
+  }
+}
+function turnSyncOn(code) {
+  state.syncKey = code;
+  store.set('syncKey', code);
+  state.syncInfo = { status: 'idle', at: null };
+  syncNow();
+}
+const newSyncCode = () => [...crypto.getRandomValues(new Uint8Array(16))].map((b) => b.toString(16).padStart(2, '0')).join('');
+/** A link with #sync=CODE (from your other device) turns sync on here; the code is then removed from the address bar. */
+function adoptSyncFromHash() {
+  const p = new URLSearchParams(location.hash.slice(1));
+  const code = parseSyncCode(p.get('sync'));
+  if (!p.has('sync')) return;
+  p.delete('sync');
+  try { history.replaceState(null, '', p.toString() ? `#${p}` : location.pathname + location.search); } catch { /* sandboxed frame */ }
+  if (code && code !== state.syncKey) { state.syncKey = code; store.set('syncKey', code); state.syncInfo = { status: 'idle', at: null }; }
+}
+const syncAgo = (t) => { const m = Math.round((Date.now() - t) / 60000); return m < 1 ? 'just now' : m === 1 ? '1 minute ago' : `${m} minutes ago`; };
+function syncBlockHtml() {
+  const info = state.syncInfo;
+  if (!state.syncKey) {
+    return `<div class="sync-box"><strong>Same answers on every device</strong>
+      <p class="muted">Your Going / Maybe / Not going answers can follow you between your computer and phone. They are saved in your own Vercel account under a private random code.</p>
+      <button type="button" class="btn btn-sm" data-sync-on>Turn on sync</button>
+      <p class="muted sync-or">Already on another device? Paste its link or code:</p>
+      <div class="sync-join"><input id="syncJoin" class="input" placeholder="Paste link or code" autocomplete="off" spellcheck="false"><button type="button" class="btn btn-sm" data-sync-join>Join</button></div></div>`;
+  }
+  const status = info.status === 'ok' ? `On · synced ${esc(syncAgo(info.at))}` : info.status === 'error' ? 'On · could not reach the server just now; will retry' : info.status === 'notconfigured' ? 'The server part is not set up yet (see below)' : 'On · syncing…';
+  const link = `${location.origin}/#sync=${state.syncKey}`;
+  return `<div class="sync-box"><strong>Same answers on every device</strong>
+    <p class="${info.status === 'notconfigured' || info.status === 'error' ? 'sync-warn' : 'muted'}">${status}</p>
+    ${info.status === 'notconfigured' ? '<p class="muted">In Vercel: your project, Storage, Create Database, Blob (private), and connect it to the Horizon project. Then reload this page.</p>' : ''}
+    <p class="muted">To use it on another device, open this link there (or paste it under “Join”). Keep it private: anyone with it can see and change your answers.</p>
+    <div class="sync-join"><input class="input" readonly value="${esc(link)}" aria-label="Your private sync link" onfocus="this.select()"><button type="button" class="btn btn-sm" data-sync-copy>Copy</button></div>
+    <button type="button" class="btn btn-sm btn-ghost" data-sync-off>Turn off on this device</button></div>`;
+}
+
 // ---------------------------------------------------------------- options
 const optsPanel = document.createElement('div');
 optsPanel.className = 'opts';
@@ -1690,6 +1774,7 @@ function renderOptions() {
     <div class="opt opt-pair"><button type="button" class="btn" data-open-guide="categories">Categories</button><button type="button" class="btn" data-open-guide="skills">Skills</button></div>
     <div class="opt"><span class="opt-label">Category order</span><button type="button" class="btn btn-sm" data-reset-order>Reset order</button></div>
     <p class="muted opt-note">Drag the category buttons to put your priorities first. Events on the same day are listed in that order.</p>
+    ${syncBlockHtml()}
     <div class="opt"><button type="button" class="btn btn-sm reset" data-pref-reset>Reset to defaults</button></div>`;
 }
 
@@ -1745,10 +1830,16 @@ window.addEventListener('popstate', () => { // the Back button restores the earl
 
 if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('/sw.js').catch(() => {});
 
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') syncNow(); });
+window.addEventListener('online', syncNow);
+setInterval(() => { if (document.visibilityState === 'visible') syncNow(); }, 90000);
+
 (async function boot() {
   applyPrefs();
+  adoptSyncFromHash();
   await loadData();
   const open = stateFromUrl();
   render();
   if (open && state.events.some((e) => e.id === open)) openEvent(open, { fromUrl: true });
+  syncNow();
 })();

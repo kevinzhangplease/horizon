@@ -349,3 +349,29 @@ test('data safety: every saved headline is valid, recent in shape, and within th
   }
   for (const [t, n] of Object.entries(counts)) assert.ok(n <= 5, `${t} has ${n} headlines`);
 });
+
+test('sync: answers merge by newest time, clears spread, and bad input is dropped', async () => {
+  const { cleanItems, mergeItems, toItems, parseSyncCode, handleRsvp } = await import('../lib/rsvpsync.mjs');
+  const now = 1_800_000_000_000;
+  assert.deepEqual(cleanItems({ a: { v: 'going', t: now }, b: { v: 'perhaps', t: now }, 'bad id!': { v: 'no', t: now }, c: { v: null, t: now }, d: { v: 'no', t: now + 9e9 }, e: 5 }, now), { a: { v: 'going', t: now }, c: { v: null, t: now } });
+  const { merged, changed } = mergeItems({ a: { v: 'going', t: 10 }, b: { v: 'no', t: 50 } }, { a: { v: 'no', t: 20 }, b: { v: 'going', t: 40 }, c: { v: 'maybe', t: 5 } });
+  assert.ok(changed);
+  assert.deepEqual(merged, { a: { v: 'no', t: 20 }, b: { v: 'no', t: 50 }, c: { v: 'maybe', t: 5 } }, 'the newer answer wins per event');
+  assert.equal(mergeItems({ a: { v: 'going', t: 10 } }, { a: { v: null, t: 11 } }).merged.a.v, null, 'a clear is an answer too');
+  assert.deepEqual(toItems({ a: 'going' }, { a: 7, b: 9 }), { a: { v: 'going', t: 7 }, b: { v: null, t: 9 } });
+  assert.equal(toItems({ old: 'maybe' }, {}).old.t, 1, 'answers from before sync are the oldest');
+  assert.equal(parseSyncCode('https://x.app/#sync=0123456789abcdef0123456789abcdef'), '0123456789abcdef0123456789abcdef');
+  assert.equal(parseSyncCode('nonsense'), null);
+  // the server logic, with a memory store
+  const mem = {};
+  const store = { read: async (k) => mem[k] || {}, write: async (k, v) => { mem[k] = v; } };
+  const key = 'ab'.repeat(16);
+  assert.equal((await handleRsvp({ k: 'short', items: {} }, store, now)).status, 400);
+  assert.equal((await handleRsvp({ k: key, items: {} }, null, now)).status, 501, 'no storage connected yet');
+  let r = await handleRsvp({ k: key, items: { x: { v: 'going', t: now - 5 } } }, store, now);
+  assert.equal(r.status, 200);
+  r = await handleRsvp({ k: key, items: { x: { v: 'no', t: now - 9 }, y: { v: 'maybe', t: now - 1 } } }, store, now);
+  assert.deepEqual(r.body.items, { x: { v: 'going', t: now - 5 }, y: { v: 'maybe', t: now - 1 } }, 'an older answer does not overwrite a newer one');
+  assert.deepEqual(Object.keys(mem), [key]);
+  assert.equal((await handleRsvp({ k: key, items: {} }, { read: async () => { throw new Error('x'); }, write: async () => {} }, now)).status, 502);
+});

@@ -54,3 +54,13 @@ An event is shown as confirmed only if it has a source link and Claude opened th
 ## Deploy
 
 Vercel deploys the repository's default branch automatically on every push. Nothing to configure beyond the Vercel project that already exists; no keys, PINs or tokens are needed anymore.
+
+## Same Going / Maybe / Not going answers on every device (optional)
+
+Answers are saved in each browser. To share them between your computer and phone:
+
+1. In Vercel, open the **horizon** project, then **Storage**, **Create Database**, choose **Blob**, pick **Private**, and **connect it to the horizon project** (this adds a `BLOB_READ_WRITE_TOKEN` setting by itself). Wait for the project to redeploy.
+2. On your computer open the site, then **Options**, then **Turn on sync**. Copy the private link it shows.
+3. Open that link on your phone (or paste it under "Join" in Options). From then on answers follow you, and the cards update by themselves when you come back to the page.
+
+The link holds a long random code. Anyone who has it can see and change your answers, so keep it private. The answers live in your own Vercel Blob store; the free plan is plenty. Without step 1, Options says the server part is not set up and each device keeps its own answers.
