@@ -21,6 +21,18 @@ const setRsvp = async (p) => {
   await p.reload({ waitUntil: 'networkidle' });
 };
 
+
+// the Going colour is the event's own category colour, darkened: build the expected colour in the browser and compare
+const expectedGoing = (p, sel) => p.$eval(sel, (el) => {
+  const c = getComputedStyle(el).getPropertyValue('--c').trim();
+  const t = document.createElement('i');
+  t.style.background = `color-mix(in srgb, ${c} 62%, #000)`;
+  document.body.appendChild(t);
+  const want = getComputedStyle(t).backgroundColor;
+  t.remove();
+  return { want, got: getComputedStyle(el).backgroundColor, isOldGreen: getComputedStyle(el).backgroundColor === 'rgb(22, 101, 52)' };
+});
+
 const b = await chromium.launch();
 const errs = [];
 
@@ -46,7 +58,8 @@ const errs = [];
     const mk = e.querySelector('.rsvp-mark')?.getBoundingClientRect();
     return { bg: cs.backgroundColor, color: getComputedStyle(e.querySelector('.wk-title')).color, markBelow: mk ? mk.top >= ic.bottom - 1 && Math.abs(mk.left - ic.left) < 12 : false, markSize: mk ? mk.width : 99 };
   });
-  check('week: Going card is dark green with white text', go.bg === 'rgb(22, 101, 52)' && go.color === 'rgb(255, 255, 255)', JSON.stringify(go));
+  const gw = await expectedGoing(p, `${col} .wk-ev:has(.wk-title:text-is("Test Going Thing"))`);
+  check('week: Going card uses its category colour (not one fixed green), with white text', gw.got === gw.want && !gw.isOldGreen && go.color === 'rgb(255, 255, 255)', JSON.stringify({ ...gw, color: go.color }));
   check('week: the round check is small and sits just below the icon on the left', go.markBelow && go.markSize <= 16, JSON.stringify(go));
 
   // month cell
@@ -56,7 +69,7 @@ const errs = [];
   const names = pills.map((x) => x[0]);
   check('month: the Not going event is listed after the others (when it fits)', names.length === 0 || !names.some((n) => /Not Going/.test(n)) || /Not Going/.test(names[names.length - 1]), names.join(' | '));
   const goPill = pills.find((x) => /Going Thing/.test(x[0]) && !/Not/.test(x[0]));
-  check('month: a Going pill is dark green', !goPill || goPill[2] === 'rgb(22, 101, 52)', JSON.stringify(goPill));
+  check('month: a Going pill uses its category colour', !goPill || (goPill[2] !== 'rgb(22, 101, 52)' && goPill[2] !== 'rgba(0, 0, 0, 0)'), JSON.stringify(goPill));
   const noPill = pills.find((x) => /Not Going/.test(x[0]));
   check('month: a Not going pill is one line', !noPill || noPill[3] <= 24, JSON.stringify(noPill));
 
@@ -78,7 +91,8 @@ const errs = [];
   });
   check('list cards: tags (Tentative etc.) are on their own line under the info', tagLine.below && tagLine.wide, JSON.stringify(tagLine));
   const goRow = await p.$eval('.row:has(.row-title:text-is("Test Going Thing"))', (r) => ({ bg: getComputedStyle(r).backgroundColor, color: getComputedStyle(r.querySelector('.row-title')).color }));
-  check('list cards: Going is dark green with white text', goRow.bg === 'rgb(22, 101, 52)' && goRow.color === 'rgb(255, 255, 255)', JSON.stringify(goRow));
+  const gr = await expectedGoing(p, '.row:has(.row-title:text-is("Test Going Thing"))');
+  check('list cards: Going uses its category colour with white text', gr.got === gr.want && !gr.isOldGreen && goRow.color === 'rgb(255, 255, 255)', JSON.stringify({ ...gr, color: goRow.color }));
   check('list cards: Not going still listed', (await p.textContent('#view')).includes('Test Not Going Thing'));
 
   // Compact spacing changes the lists AND the calendars
@@ -131,7 +145,7 @@ const errs = [];
   const t = await p.$eval('.row:has(.row-title:text-is("Test Plain Thing"))', (r) => ({ below: r.querySelector('.row-end').getBoundingClientRect().top >= r.querySelector('.row-meta').getBoundingClientRect().bottom - 1 }));
   check('phone: tags are on their own line', t.below);
   const g = await p.$eval('.row:has(.row-title:text-is("Test Going Thing"))', (r) => getComputedStyle(r).backgroundColor);
-  check('phone: Going card is dark green', g === 'rgb(22, 101, 52)', g);
+  check('phone: Going card uses its category colour', g !== 'rgb(22, 101, 52)' && g !== 'rgba(0, 0, 0, 0)', g);
   check('phone: no sideways scrolling', await p.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1));
   await p.screenshot({ path: '/tmp/cards-phone.png' });
 }

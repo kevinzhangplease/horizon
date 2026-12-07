@@ -919,15 +919,15 @@ html.mobile .row > .chev { display: none; }
 .dp-row { grid-template-columns: 34px minmax(0, 1fr); align-items: start; }
 
 /* Going: the card in reverse, dark green with white text */
-.row.is-going, .wk-ev.is-going, .dp-row.is-going, .pill.is-going, .events tr.is-going td { background: #166534; color: #fff; }
-.row.is-going:hover, .wk-ev.is-going:hover, .dp-row.is-going:hover { background: #14532D; }
+.row.is-going, .wk-ev.is-going, .dp-row.is-going, .pill.is-going, .events tr.is-going td { background: var(--going); color: #fff; }
+.row.is-going:hover, .wk-ev.is-going:hover, .dp-row.is-going:hover { background: var(--going-hover); }
 .is-going .row-title, .is-going .wk-title, .is-going .dp-title, .is-going .c-title { color: #fff; }
 .is-going .row-meta, .is-going .wk-meta, .is-going .dp-meta, .is-going .row-end, .is-going .datebox .mon, .is-going .datebox .wd, .is-going .dp-note, .is-going .loc, .is-going .cat-sub, .is-going .rel { color: rgba(255, 255, 255, .82); }
 .is-going .datebox .day, .is-going .datebox .tm { color: #fff; }
 .is-going .wk-ic, .is-going .dp-ic, .is-going .ticon { color: #fff; }
 .dp-row.is-going .dp-ic { background: rgba(255, 255, 255, .16); }
-.is-going .rsvp-mark.rsvp-going { background: #fff; color: #166534; }
-.row.is-going, .wk-ev.is-going { box-shadow: none; border-color: #166534; }
+.is-going .rsvp-mark.rsvp-going { background: #fff; color: var(--going); }
+.row.is-going, .wk-ev.is-going { box-shadow: none; border-color: var(--going); }
 .row.is-going:not(.is-today)::before { content: none; }
 .row.is-series.is-going:not(.is-past), .wk-ev.is-series.is-going:not(.is-past), .dp-row.is-series.is-going:not(.is-past), .pill.is-series.is-going { opacity: 1; } /* what you are going to never fades */
 .pill.is-going .pt { font-weight: 700; }
@@ -981,9 +981,9 @@ html.mobile .row > .chev { display: none; }
 :root[data-density="compact"] .nw-sum { font-size: 12.5px; margin-top: 3px; }
 
 /* make Going win over the one-time highlight (higher specificity) */
-:is(.row, .wk-ev, .dp-row).is-going.is-going:not(.is-today), :is(.row, .wk-ev, .dp-row).is-going.is-going { background: #166534; border-color: #166534; }
-:is(.row, .wk-ev, .dp-row).is-going.is-going:hover { background: #14532D; }
-.events tr.is-going.is-going td { background: #166534; }
+:is(.row, .wk-ev, .dp-row).is-going.is-going:not(.is-today), :is(.row, .wk-ev, .dp-row).is-going.is-going { background: var(--going); border-color: var(--going); }
+:is(.row, .wk-ev, .dp-row).is-going.is-going:hover { background: var(--going-hover); }
+.events tr.is-going.is-going td { background: var(--going); }
 :is(.row, .wk-ev).is-going.is-going { box-shadow: none; }
 :is(.row, .wk-ev).is-going.is-going.is-today { box-shadow: inset 4px 0 0 #fff; }
 
@@ -994,3 +994,6 @@ html.mobile .row > .chev { display: none; }
 .sync-join { display: flex; gap: 6px; }
 .sync-join .input { flex: 1; min-width: 0; font-size: 12.5px; }
 .sync-or { margin-top: 4px !important; }
+
+/* Going: the card takes its own category colour (darkened so white text stays readable) */
+.is-going { --going: color-mix(in srgb, var(--c, #166534) 62%, #000); --going-hover: color-mix(in srgb, var(--c, #166534) 50%, #000); }
