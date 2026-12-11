@@ -8,34 +8,36 @@ REFRESH-INTERVAL;VALUE=DURATION:PT12H
 X-PUBLISHED-TTL:PT12H
 BEGIN:VEVENT
 UID:metro-events--astra-lumina-stanley-park--2026@horizon
-DTSTAMP:20261206T060548Z
+DTSTAMP:20261211T041929Z
 DTSTART;VALUE=DATE:20261022
 DTEND;VALUE=DATE:20270301
-SUMMARY:Astra Lumina at Stanley Park · Metro Events - Holiday lights
+SUMMARY:(Tentative) Astra Lumina at Stanley Park · Metro Events - Holiday 
+ lights
 LOCATION:Stanley Park Railway site\, 690 Pipeline Rd\, Vancouver
-DESCRIPTION:One-kilometre timed evening night walk\; organiser page says it
-  started October 2026\, opening day 22 Oct from Destination Vancouver\, en
- d date is the last day on the Fever ticket calendar (28 Feb 2027). Rain or
-  shine\; no cash\; book ahead as tickets can sell out\; no sold-out notice
-  seen on 6 Dec.\nSource: https://astralumina.com/vancouver/
+DESCRIPTION:Tentative: Organiser page says it starts October 2026 and gives
+  no end .\nOne-hour timed evening night walk. Organiser page (opened 11 De
+ c) says it started October 2026 with no end date\; end 28 Feb 2027 comes f
+ rom the Fever ticket calendar\, not re-seen. Arrive 15 minutes early. Rain
+  or shine\; no cash\, no box office\; book ahead as tickets can sell out\;
+  waitlist link on the\nSource: https://astralumina.com/vancouver/
 URL:https://astralumina.com/vancouver/
-STATUS:CONFIRMED
+STATUS:TENTATIVE
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:metro-events--holiday-splash-vancouver-aquarium--2026@horizon
-DTSTAMP:20261206T060548Z
+DTSTAMP:20261211T041929Z
 DTSTART;VALUE=DATE:20261112
 DTEND;VALUE=DATE:20270104
 SUMMARY:(Tentative) Holiday Splash at Vancouver Aquarium · Metro Events - 
  Holiday lights
 LOCATION:Vancouver Aquarium\, Stanley Park\, Vancouver
 DESCRIPTION:Tentative: Listings agree on 12 Nov 2026 to 3 Jan 2027\; aquari
- um page n.\nFrom listing sites (Destination Vancouver\, Vancouver Mom\, Va
- ncouver Sun)\; the aquarium site blocked us. Scuba Claus dive shows daily 
- until 24 Dec\, lights and Jellyfish Snow Globe. Breakfast with Santa on se
- lect dates 29 Nov-23 Dec (booking needed\; sells out). Frogs Forever level
-  reopens January 2027\nSource: https://www.vanaqua.org/explore/special-eve
+ um site b.\nFrom listing sites (Destination Vancouver\, Vancouver Mom\, Va
+ ncouver Sun)\; vanaqua.org returned 403 again. Scuba Claus dive shows dail
+ y until 24 Dec\, lights and Jellyfish Snow Globe. Breakfast with Santa on 
+ select dates 29 Nov-23 Dec (booking needed\; sells out). Frogs Forever lev
+ el reopens January 20\nSource: https://www.vanaqua.org/explore/special-eve
  nts/holiday-splash
 URL:https://www.vanaqua.org/explore/special-events/holiday-splash
 STATUS:TENTATIVE
@@ -43,24 +45,24 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:metro-events--vancouver-christmas-market--2026@horizon
-DTSTAMP:20261206T060548Z
+DTSTAMP:20261211T041929Z
 DTSTART;VALUE=DATE:20261116
 DTEND;VALUE=DATE:20261225
 SUMMARY:Vancouver Christmas Market · Metro Events - Markets
 LOCATION:Jack Poole Plaza\, Vancouver
-DESCRIPTION:Runs 16 Nov-24 Dec 2026. Hours: Fri 4 Dec 4-9:30 p.m.\; 5-18 De
- c Sun-Thu 11:30 a.m.-9:30 p.m. and Fri-Sat to 10 p.m.\; 19-23 Dec 10 a.m.-
- 10 p.m.\; 24 Dec 10 a.m.-6 p.m. (final day). Timed 30-minute arrival windo
- w for single entry. Kids 6 and under free without a ticket. Breakfast with
-  Santa/Grinch sold\nSource: https://www.vancouverchristmasmarket.com/plan-
- your-visit/
+DESCRIPTION:Runs 16 Nov-24 Dec 2026 (home page\, 11 Dec). Hours: 5-18 Dec S
+ un-Thu 11:30 a.m.-9:30 p.m.\, Fri-Sat to 10 p.m.\; 19-23 Dec 10 a.m.-10 p.
+ m.\; 24 Dec 10 a.m.-6 p.m. (final day). Final entry 30 minutes before clos
+ e. Timed 30-minute arrival window for single entry. Kids 6 and under free.
+  No sold-out notice\nSource: https://www.vancouverchristmasmarket.com/plan
+ -your-visit/
 URL:https://www.vancouverchristmasmarket.com/plan-your-visit/
 STATUS:CONFIRMED
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:metro-events--festive-village-burnaby-village-museum--2026@horizon
-DTSTAMP:20261206T060548Z
+DTSTAMP:20261211T041929Z
 DTSTART;VALUE=DATE:20261125
 DTEND;VALUE=DATE:20270104
 SUMMARY:Festive Village at Burnaby Village Museum · Metro Events - Holiday
@@ -77,7 +79,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:metro-events--christmas-canada-place--2026@horizon
-DTSTAMP:20261206T060548Z
+DTSTAMP:20261211T041929Z
 DTSTART;VALUE=DATE:20261127
 DTEND;VALUE=DATE:20270104
 SUMMARY:(Tentative) Christmas at Canada Place · Metro Events - Holiday lig
@@ -93,33 +95,36 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:metro-events--lights-lafarge--2026@horizon
-DTSTAMP:20261206T060548Z
+DTSTAMP:20261211T041929Z
 DTSTART;VALUE=DATE:20261127
 DTEND;VALUE=DATE:20270217
-SUMMARY:(Tentative) Lights at Lafarge · Metro Events - Holiday lights
+SUMMARY:Lights at Lafarge · Metro Events - Holiday lights
 LOCATION:Lafarge Lake\, Town Centre Park\, Coquitlam
-DESCRIPTION:Tentative: Dates from a news article\; the City of Coquitlam pa
- ge could not be opened.\nFree. On nightly 4 to 11 pm. Opening night 27 Nov
- \, 5 to 8 pm. Over a million lights at Lafarge Lake\, next to Lafarge Lake
- -Douglas SkyTrain.\nSource: https://dailyhive.com/vancouver/lights-at-lafa
- rge-coquitlam-2026
-URL:https://dailyhive.com/vancouver/lights-at-lafarge-coquitlam-2026
-STATUS:TENTATIVE
+DESCRIPTION:City page (opened 11 Dec): display nightly until Tue 16 Feb 202
+ 7\; kick-off event Fri 27 Nov. Display hours not on the city page (a news 
+ article said 4-11 p.m.)\; food vendors 4-10 p.m.\, New Year's Eve 4 p.m.-1
+ 2:30 a.m.\; city suggests before 6 p.m. or after 8 p.m. to avoid crowds. F
+ ree. Next to Lafarg\nSource: https://www.coquitlam.ca/784/Lights-at-Lafarg
+ e
+URL:https://www.coquitlam.ca/784/Lights-at-Lafarge
+STATUS:CONFIRMED
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:metro-events--vandusen-festival-lights--2026@horizon
-DTSTAMP:20261206T060548Z
+DTSTAMP:20261211T041929Z
 DTSTART;VALUE=DATE:20261127
 DTEND;VALUE=DATE:20270104
 SUMMARY:(Tentative) VanDusen Festival of Lights · Metro Events - Holiday l
  ights
 LOCATION:VanDusen Botanical Garden\, Vancouver
-DESCRIPTION:Tentative: Dates read on the Destination Vancouver listing\; th
- e City of.\nDaily 27 Nov-3 Jan\, 4-10 p.m.\, closed 25 Dec\; last entry ab
- out 8:30-9 p.m. Timed-entry tickets only (sold through ShowPass)\; weekend
- s and holidays tend to sell out. From listing sites.\nSource: https://vanc
- ouver.ca/news-calendar/vandusen-festival-of-lights-returns-nov-2026.aspx
+DESCRIPTION:Tentative: City of Vancouver page returned 403 again\; dates re
+ ad on the.\nDaily 27 Nov-3 Jan\, 4-10 p.m.\, closed 25 Dec (Destination Va
+ ncouver listing\; City page and vandusen.org not readable). Timed-entry ti
+ ckets only (listing says book at vandusenfestivaloflights.ca)\; weekends a
+ nd holidays tend to sell out\; no sold-out notice on the listing\; price n
+ ot read.\nSource: https://vancouver.ca/news-calendar/vandusen-festival-of-
+ lights-returns-nov-2026.aspx
 URL:https://vancouver.ca/news-calendar/vandusen-festival-of-lights-returns-
  nov-2026.aspx
 STATUS:TENTATIVE
@@ -127,17 +132,18 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:metro-events--gingerbread-lane-hyatt-regency-vancouver--2026@horizon
-DTSTAMP:20261206T060548Z
+DTSTAMP:20261211T041929Z
 DTSTART;VALUE=DATE:20261203
 DTEND;VALUE=DATE:20261229
 SUMMARY:(Tentative) Gingerbread Lane at the Hyatt Regency Vancouver · Metr
  o Events - Holiday lights
 LOCATION:Hyatt Regency Vancouver lobby\, downtown
-DESCRIPTION:Tentative: Dates from Miss604\, hotel page not opened.\nFrom a 
- listing site\; the hotel page blocked us. Canada's longest-running gingerb
- read display\, contest entries from pastry chefs\, amateur bakers and stud
- ents.\nSource: https://miss604.com/2026/11/free-holiday-events-in-vancouve
- r-the-valley-2026/
+DESCRIPTION:Tentative: Start date conflicts between listings (3 Dec on Miss
+ 604\, 27 .\nFrom listing sites\; hotel and Destination Vancouver pages gav
+ e no dates. 34th annual display in the Hyatt lobby\, 655 Burrard St. Canad
+ a's longest-running gingerbread display\; free\, donations to Make-A-Wish 
+ Canada.\nSource: https://miss604.com/2026/11/free-holiday-events-in-vancou
+ ver-the-valley-2026/
 URL:https://miss604.com/2026/11/free-holiday-events-in-vancouver-the-valley
  -2026/
 STATUS:TENTATIVE
@@ -145,17 +151,17 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:metro-events--holidays-robson-fleurs-de-villes-joyeux--2026@horizon
-DTSTAMP:20261206T060548Z
+DTSTAMP:20261211T041929Z
 DTSTART;VALUE=DATE:20261204
 DTEND;VALUE=DATE:20261214
 SUMMARY:Holidays on Robson and Fleurs de Villes JOYEUX · Metro Events - Fe
  stivals
 LOCATION:Robson Street (Burrard to Jervis)\, downtown Vancouver
-DESCRIPTION:Seven floral displays 4-13 Dec. Free family activities (caroler
- s\, letters to Santa\, crafts\, gift wrapping) on Sat 5 and Sat 12 Dec\, 1
- -4pm\, at Bute Plaza and the Robson and Thurlow parklet. Only Sat 12 Dec s
- till to come. No booking.\nSource: https://robsonstreet.ca/2026/11/celebra
- te-the-holiday-season-on-robson-street/
+DESCRIPTION:Floral displays 4-13 Dec. Free family activities (carolers\, le
+ tters to Santa\, crafts\, gift wrapping) Sat 5 and Sat 12 Dec\, 1-4 p.m.\,
+  at Bute Plaza and the Robson and Thurlow parklet. Only Sat 12 Dec still t
+ o come. No booking.\nSource: https://robsonstreet.ca/2026/11/celebrate-the
+ -holiday-season-on-robson-street/
 URL:https://robsonstreet.ca/2026/11/celebrate-the-holiday-season-on-robson-
  street/
 STATUS:CONFIRMED
@@ -163,61 +169,85 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:metro-events--cpkc-holiday-train-port-moody--2026@horizon
-DTSTAMP:20261206T060548Z
+DTSTAMP:20261211T041929Z
 DTSTART;VALUE=DATE:20261220
 DTEND;VALUE=DATE:20261221
-SUMMARY:(Tentative) CPKC Holiday Train\, Port Moody · Metro Events - Festi
- vals
+SUMMARY:CPKC Holiday Train\, Port Moody · Metro Events - Festivals
 LOCATION:Port Moody Recreation Complex\, 300 Ioco Road
-DESCRIPTION:Tentative: City page lists 20 Dec 2026 without time or venue.\n
- City events page lists the CPKC Holiday Train on 20 Dec 2026 but gives no 
- time or place yet (a recheck of the weekday is advised). 2025 edition: 4-6
-  p.m.\, train arrived 4:50 p.m.\, free activities\, food by donation for S
- HARE. Tentative until the city posts its 2026 details.\nSource: https://ww
- w.portmoody.ca/arts-culture-and-heritage/events/events-at-a-glance/
+DESCRIPTION:City of Port Moody (events page and 7 Dec news post) states the
+  train arrives Sunday 20 Dec 2026\; time and venue not yet given. 2025 edi
+ tion: 4-6 p.m. at Port Moody Recreation Complex\, free activities\, food b
+ y donation for SHARE. Check the city before going.\nSource: https://www.po
+ rtmoody.ca/arts-culture-and-heritage/events/events-at-a-glance/
 URL:https://www.portmoody.ca/arts-culture-and-heritage/events/events-at-a-g
  lance/
-STATUS:TENTATIVE
+STATUS:CONFIRMED
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:metro-events--winter-solstice-lantern-festival--2026@horizon
-DTSTAMP:20261206T060548Z
+DTSTAMP:20261211T041929Z
 DTSTART;VALUE=DATE:20261221
 DTEND;VALUE=DATE:20261222
 SUMMARY:Winter Solstice Lantern Festival · Metro Events - Festivals
 LOCATION:Yaletown (Roundhouse) and Granville Island (False Creek Community 
  Centre)\, Vancouver
-DESCRIPTION:33rd annual festival\, Monday 21 Dec 2026. Lantern processions 
- and a labyrinth of light\; times not yet posted (2025 ran 6-10pm). Lantern
- -making workshops are held beforehand at community centres.\nSource: https
- ://www.secretlantern.org/annual-winter-solstice-lantern-festival
+DESCRIPTION:33rd annual festival\, Monday 21 Dec 2026\, at the Roundhouse (
+ Yaletown) and False Creek Community Centre (Granville Island). Times not p
+ osted (2025 ran 6-10 p.m.). Labyrinth of Light is ticketed through the org
+ aniser\; buy early for preferred time slot. Lantern-making workshops befor
+ ehand at community\nSource: https://www.secretlantern.org/annual-winter-so
+ lstice-lantern-festival
 URL:https://www.secretlantern.org/annual-winter-solstice-lantern-festival
 STATUS:CONFIRMED
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
+UID:metro-events--vancouver-polar-bear-swim--2027@horizon
+DTSTAMP:20261211T041929Z
+DTSTART:20270101T183000Z
+DTEND:20270101T230000Z
+SUMMARY:(Tentative) Vancouver Polar Bear Swim 2027 · Metro Events - Festiv
+ als
+LOCATION:English Bay Beach\, Vancouver
+DESCRIPTION:Tentative: date not yet confirmed.\n107th swim\, Fri 1 Jan 2027
+ \, 11:30 a.m.-4 p.m. with the swim itself at 2:30 p.m. Destination Vancouv
+ er listing opened\; City of Vancouver page returned 403\, so kept tentativ
+ e. A search summary of the City page says free\, walk-up registration 12:3
+ 0-2 p.m. with photo ID (not seen).\nSource: https://www.destinationvancouv
+ er.com/events/listings/Vancouver-Polar-Bear-Swim-2701011030
+URL:https://www.destinationvancouver.com/events/listings/Vancouver-Polar-Be
+ ar-Swim-2701011030
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
 UID:metro-events--dine-out-vancouver--2027@horizon
-DTSTAMP:20261206T060548Z
+DTSTAMP:20261211T041929Z
 DTSTART;VALUE=DATE:20270119
 DTEND;VALUE=DATE:20270213
 SUMMARY:Dine Out Vancouver · Metro Events - Food
 LOCATION:Restaurants across Vancouver
-DESCRIPTION:25th season. Prix-fixe menus at participating restaurants\; pop
- ular spots book fast.\nSource: https://www.dineoutvancouver.com/
+DESCRIPTION:25th season\, 19 Jan-12 Feb 2027 (organiser page). Prix-fixe me
+ nus at participating restaurants\; popular spots book fast. Attraction dea
+ ls include 20% off on top attractions.\nSource: https://www.dineoutvancouv
+ er.com/
 URL:https://www.dineoutvancouver.com/
 STATUS:CONFIRMED
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:metro-events--festival-du-bois--2027@horizon
-DTSTAMP:20261206T060548Z
+DTSTAMP:20261211T041929Z
 DTSTART;VALUE=DATE:20270305
 DTEND;VALUE=DATE:20270308
 SUMMARY:Festival du Bois · Metro Events - Festivals
 LOCATION:Mackin Park\, Coquitlam
-DESCRIPTION:BC's largest francophone festival: music\, workshops\, kids and
-  family shows. Times not read.\nSource: https://www.festivaldubois.ca/
+DESCRIPTION:38th annual festival\, Fri 5-Sun 7 Mar 2027\, Mackin Park. BC's
+  largest francophone festival: music\, workshops\, kids and family shows. 
+ Hours not posted. The page is labelled Home 2026\, so the advance-sale dea
+ dline may be from an earlier edition.\nSource: https://www.festivaldubois.
+ ca/
 URL:https://www.festivaldubois.ca/
 STATUS:CONFIRMED
 TRANSP:TRANSPARENT
@@ -225,53 +255,56 @@ END:VEVENT
 BEGIN:VEVENT
 UID:metro-events--vancouver-international-children-s-festival-50th--2027@ho
  rizon
-DTSTAMP:20261206T060548Z
+DTSTAMP:20261211T041929Z
 DTSTART;VALUE=DATE:20270531
 DTEND;VALUE=DATE:20270607
 SUMMARY:Vancouver International Children's Festival (50th) · Metro Events 
  - Festivals
 LOCATION:Granville Island\, Vancouver
-DESCRIPTION:50th anniversary edition\; live shows and Activity Village. Tic
- ket sale date not announced on the page.\nSource: https://www.childrensfes
- tival.ca/
+DESCRIPTION:50th anniversary edition\, 31 May-6 Jun 2027 (organiser page). 
+ Live shows and Activity Village. Ticket sale date and prices not on the pa
+ ge.\nSource: https://www.childrensfestival.ca/
 URL:https://www.childrensfestival.ca/
 STATUS:CONFIRMED
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:metro-events--concord-pacific-dragon-boat-festival--2027@horizon
-DTSTAMP:20261206T060548Z
+DTSTAMP:20261211T041929Z
 DTSTART;VALUE=DATE:20270625
 DTEND;VALUE=DATE:20270628
 SUMMARY:Concord Pacific Dragon Boat Festival · Metro Events - Festivals
 LOCATION:Concord Pacific Place\, False Creek\, Vancouver
-DESCRIPTION:Returns after the 2026 festival was replaced by a one-day regat
- ta (22 Aug 2026). A calendar listing shows about 9 a.m.-9 p.m.\, not on th
- e organiser page.\nSource: https://dragonboatbc.ca/media/
-URL:https://dragonboatbc.ca/media/
+DESCRIPTION:Festival site (opened 11 Dec) states 25-27 June 2027\; daily ho
+ urs not on that page (a calendar listing showed about 9 a.m.-9 p.m.). The 
+ 2026 festival was replaced by a one-day regatta.\nSource: https://concordd
+ ragonboatfestival.ca/
+URL:https://concorddragonboatfestival.ca/
 STATUS:CONFIRMED
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:metro-events--vancouver-folk-music-festival--2027@horizon
-DTSTAMP:20261206T060548Z
+DTSTAMP:20261211T041929Z
 DTSTART;VALUE=DATE:20270716
 DTEND;VALUE=DATE:20270719
 SUMMARY:Vancouver Folk Music Festival · Metro Events - Music
 LOCATION:Jericho Beach Park\, Vancouver
-DESCRIPTION:50th annual festival\, Fri 16-Sun 18 July 2027\, rain or shine.
-  Hours not yet posted.\nSource: https://www.thefestival.bc.ca/
+DESCRIPTION:50th annual festival\, Fri 16-Sun 18 July 2027\, Jericho Beach 
+ Park (organiser page). Hours and lineup not posted.\nSource: https://www.t
+ hefestival.bc.ca/
 URL:https://www.thefestival.bc.ca/
 STATUS:CONFIRMED
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:metro-events--festival-du-bois--2027--deadline-0@horizon
-DTSTAMP:20261206T060548Z
+DTSTAMP:20261211T041929Z
 DTSTART;VALUE=DATE:20270305
 DTEND;VALUE=DATE:20270306
-SUMMARY:Advance tickets on sale until · Festival du Bois
-URL:https://www.festivaldubois.ca/
+SUMMARY:Advance tickets on sale until midnight (page labelled 2026\, may be
+  stale) · Festival du Bois
+URL:https://www.festivaldubois.ca
 TRANSP:TRANSPARENT
 END:VEVENT
 END:VCALENDAR

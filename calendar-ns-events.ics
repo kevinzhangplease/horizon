@@ -8,48 +8,49 @@ REFRESH-INTERVAL;VALUE=DURATION:PT12H
 X-PUBLISHED-TTL:PT12H
 BEGIN:VEVENT
 UID:ns-events--canyon-lights--2026@horizon
-DTSTAMP:20261206T060548Z
+DTSTAMP:20261211T041929Z
 DTSTART;VALUE=DATE:20261120
 DTEND;VALUE=DATE:20270111
 SUMMARY:Canyon Lights · NS events - Holiday
 LOCATION:Capilano Suspension Bridge Park\, North Vancouver
-DESCRIPTION:Daily 11 a.m.-10 p.m.\, last entry 9 p.m.\, closed 25 December.
-  Hours subject to change\; children 0-5 free.\nSource: https://www.capbrid
- ge.com/tickets-and-hours/
+DESCRIPTION:Daily 11 a.m.-10 p.m. (gates close 9 p.m.\; guests may stay one
+  hour past closing)\, closed 25 December. Hours subject to change. Childre
+ n 0-5 free\; limited availability at peak times\, visits in 1-hour arrival
+  windows.\nSource: https://www.capbridge.com/tickets-and-hours/
 URL:https://www.capbridge.com/tickets-and-hours/
 STATUS:CONFIRMED
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:ns-events--peak-christmas-grouse-mountain--2026@horizon
-DTSTAMP:20261206T060548Z
+DTSTAMP:20261211T041929Z
 DTSTART;VALUE=DATE:20261120
 DTEND;VALUE=DATE:20261225
 SUMMARY:The Peak of Christmas (Grouse Mountain) · NS events - Holiday
 LOCATION:Grouse Mountain\, North Vancouver
-DESCRIPTION:Santa's Workshop\, Light Walk\, mountaintop skating pond\, slid
- ing zone\, figure skating shows. Santa visits need a separate same-day boo
- king by QR code at the Workshop. Workshop hours 11 a.m.-8 p.m. on 12-23 De
- c\, 10 a.m.-4 p.m. on 24 Dec. One Grouse events page lists the start as 3 
- Dec\; the main page s\nSource: https://www.grousemountain.com/peak-of-chri
- stmas
+DESCRIPTION:Santa's Workshop\, Light Walk\, mountaintop skating pond\, figu
+ re skating shows. Workshop hours 7-11 Dec 12-7 p.m.\, 12-23 Dec 11 a.m.-8 
+ p.m.\, 24 Dec 10 a.m.-4 p.m. Skate rental $10 adult\, $6 child. The main P
+ eak of Christmas page and the events listing both give 20 Nov-24 Dec.\nSou
+ rce: https://www.grousemountain.com/peak-of-christmas
 URL:https://www.grousemountain.com/peak-of-christmas
 STATUS:CONFIRMED
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:ns-events--holiday-hi-light-festival-park-tilford--2026@horizon
-DTSTAMP:20261206T060548Z
+DTSTAMP:20261211T041929Z
 DTSTART;VALUE=DATE:20261127
 DTEND;VALUE=DATE:20270101
 SUMMARY:(Tentative) Holiday Hi-Light Festival at Park & Tilford · NS event
  s - Holiday
 LOCATION:Park & Tilford Gardens\, 333 Brooksbank Ave\, North Vancouver
-DESCRIPTION:Tentative: Dates and hours from a listing site (Vancouver's Bes
- t Places.\nFrom a listing site. Lights on nightly 5-8 p.m.\, closed 3 and 
- 25 Dec\, closes 4 p.m. on 24 and 31 Dec. Do604 also lists it nightly from 
- 5 p.m.\nSource: https://vancouversbestplaces.com/north-shore/north-vancouv
- er/holiday-hi-light-festival-at-park-and-tilford/
+DESCRIPTION:Tentative: Dates and hours from listing sites only (Vancouver's
+  Best Pl.\nFrom listing sites\, not confirmed with the organiser. Lights o
+ n nightly from 5 p.m. to about 8 p.m.\; listings say closed 3 and 25 Dec a
+ nd closing 4 p.m. on 24 and 31 Dec.\nSource: https://vancouversbestplaces.
+ com/north-shore/north-vancouver/holiday-hi-light-festival-at-park-and-tilf
+ ord/
 URL:https://vancouversbestplaces.com/north-shore/north-vancouver/holiday-hi
  -light-festival-at-park-and-tilford/
 STATUS:TENTATIVE
@@ -57,22 +58,23 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:ns-events--shipyards-christmas-market--2026@horizon
-DTSTAMP:20261206T060548Z
+DTSTAMP:20261211T041929Z
 DTSTART;VALUE=DATE:20261127
 DTEND;VALUE=DATE:20261225
 SUMMARY:Shipyards Christmas Market · NS events - Markets
 LOCATION:The Shipyards\, 125 Victory Ship Way\, North Vancouver
 DESCRIPTION:90+ chalets\, Santa's chalet\, live music and a free outdoor sk
- ating rink. Hours 11 a.m.-9 p.m. to 17 Dec (10 p.m. Fri-Sun)\, 11 a.m.-10 
- p.m. 18-23 Dec\, 11 a.m.-8 p.m. 24 Dec. Not run by the City.\nSource: http
- s://shipyardschristmasmarket.com/
+ ating rink. Hours: Sun-Thu 11 a.m.-9 p.m. and Fri-Sat 11 a.m.-10 p.m. to 1
+ 7 Dec\; 11 a.m.-10 p.m. 18-23 Dec\; 11 a.m.-8 p.m. on 24 Dec. Free skating
+  noon-8 p.m. (bring skates\, rentals at the Supply Shop). Free photos with
+  Santa weekdays 4:30\nSource: https://shipyardschristmasmarket.com/
 URL:https://shipyardschristmasmarket.com/
 STATUS:CONFIRMED
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:ns-events--deep-cove-holiday-bonfire-santa-ships--2026@horizon
-DTSTAMP:20261206T060548Z
+DTSTAMP:20261211T041929Z
 DTSTART:20261206T020000Z
 DTEND:20261206T040000Z
 SUMMARY:Deep Cove Holiday Bonfire & Santa Ships · NS events - Holiday
@@ -87,7 +89,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:ns-events--dundarave-festival-nativity-paddle-songs--2026@horizon
-DTSTAMP:20261206T060548Z
+DTSTAMP:20261211T041929Z
 DTSTART:20261205T190000Z
 DTEND:20261205T210000Z
 SUMMARY:Dundarave Festival: Nativity & Paddle Songs · NS events - Holiday
@@ -101,7 +103,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:ns-events--dundarave-festival-world-christmas--2026@horizon
-DTSTAMP:20261206T060548Z
+DTSTAMP:20261211T041929Z
 DTSTART:20261212T190000Z
 DTEND:20261212T210000Z
 SUMMARY:Dundarave Festival: The World Christmas · NS events - Holiday
@@ -115,15 +117,16 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:ns-events--holiday-cheer-lynn-valley-village--2026@horizon
-DTSTAMP:20261206T060548Z
+DTSTAMP:20261211T041929Z
 DTSTART:20261212T200000Z
 DTEND:20261212T220000Z
 SUMMARY:Holiday Cheer at Lynn Valley Village · NS events - Holiday
 LOCATION:Lynn Valley Village\, North Vancouver
 DESCRIPTION:Holiday crafts and cards in the Community Room (mobile printing
-  press from the Burnaby Art Gallery)\, plus roaming carolers.\nSource: htt
- ps://www.nvrc.ca/notices-events-blog/whats-new/nvrc-holiday-events-activit
- ies-2026
+  press from the Burnaby Art Gallery)\, roaming carolers\, and the LVCA Par
+ ade of Trees in the plaza. Free\, no registration listed.\nSource: https:/
+ /www.nvrc.ca/notices-events-blog/whats-new/nvrc-holiday-events-activities-
+ 2026
 URL:https://www.nvrc.ca/notices-events-blog/whats-new/nvrc-holiday-events-a
  ctivities-2026
 STATUS:CONFIRMED
@@ -131,15 +134,15 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:ns-events--north-pole-family-fest--2026@horizon
-DTSTAMP:20261206T060548Z
+DTSTAMP:20261211T041929Z
 DTSTART:20261213T180000Z
 DTEND:20261213T210000Z
 SUMMARY:North Pole Family Fest · NS events - Holiday
 LOCATION:Lynn Creek Community Recreation Centre
 DESCRIPTION:Photos with Santa\, holiday crafts\, hot chocolate and snacks f
- or purchase. Registration is required for every person attending\, parents
-  included\; limited drop-in spaces.\nSource: https://www.nvrc.ca/notices-e
- vents-blog/whats-new/nvrc-holiday-events-activities-2026
+ or purchase. FULL as of 11 Dec: join the waitlist. Registration is require
+ d for every person attending\, parents included.\nSource: https://www.nvrc
+ .ca/notices-events-blog/whats-new/nvrc-holiday-events-activities-2026
 URL:https://www.nvrc.ca/notices-events-blog/whats-new/nvrc-holiday-events-a
  ctivities-2026
 STATUS:CONFIRMED
@@ -147,14 +150,15 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:ns-events--lynn-canyon-winter-celebration--2026@horizon
-DTSTAMP:20261206T060548Z
+DTSTAMP:20261211T041929Z
 DTSTART:20261218T170000Z
 DTEND:20261218T190000Z
 SUMMARY:Lynn Canyon Winter Celebration · NS events - Holiday
 LOCATION:Lynn Canyon Ecology Centre\, Lynn Canyon Park\, North Vancouver
 DESCRIPTION:Craft a lantern\, Solstice Storytime at 11 a.m.\, kids' area up
- dates. Centre admission is by donation\, no reservation needed.\nSource: h
- ttps://ecologycentre.ca/
+ dates. Centre admission by donation\, no reservation needed. Ecology Centr
+ e closed 24-26 Dec and 1 Jan\, open noon-4 p.m. 27 Dec-4 Jan.\nSource: htt
+ ps://ecologycentre.ca/
 URL:https://ecologycentre.ca/
 STATUS:CONFIRMED
 TRANSP:TRANSPARENT
@@ -162,29 +166,31 @@ END:VEVENT
 BEGIN:VEVENT
 UID:ns-events--dundarave-festival-christmas-wassail-bonfire-night--2026@hor
  izon
-DTSTAMP:20261206T060548Z
+DTSTAMP:20261211T041929Z
 DTSTART:20261219T220000Z
 DTEND:20261220T040000Z
 SUMMARY:Dundarave Festival: Christmas Wassail & Bonfire Night · NS events 
  - Holiday
 LOCATION:Festival Longhouse\, Dundarave Beach\, West Vancouver
-DESCRIPTION:3 PM to 9 PM. Part of the Dundarave Festival\, four themed Satu
- rdays before Christmas (28 Nov\, 5\, 12 and 19 Dec). Free and fully access
- ible.\nSource: https://www.dundaravefestival.ca/
+DESCRIPTION:3 p.m. to 9 p.m. Bonfire lit at dusk\, Santa arrives\, circus k
+ ids\, bonfire carolling\, square dancing at 8 p.m. Last of four themed Sat
+ urdays before Christmas. Free and fully accessible.\nSource: https://www.d
+ undaravefestival.ca/
 URL:https://www.dundaravefestival.ca/
 STATUS:CONFIRMED
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:ns-events--ron-andrews-family-winterfest--2026@horizon
-DTSTAMP:20261206T060548Z
+DTSTAMP:20261211T041929Z
 DTSTART:20261219T170000Z
 DTEND:20261219T183000Z
 SUMMARY:Ron Andrews Family Winterfest · NS events - Holiday
 LOCATION:Ron Andrews Community Recreation Centre
-DESCRIPTION:Cards\, ornaments\, slime and games from 10 to 11:30\, then a s
- wim at 11:30.\nSource: https://www.nvrc.ca/notices-events-blog/whats-new/n
- vrc-holiday-events-activities-2026
+DESCRIPTION:Cards\, ornaments\, slime\, games and hot cocoa 10 to 11:30\, t
+ hen a swim at 11:30. Registration open (not full) as of 11 Dec.\nSource: h
+ ttps://www.nvrc.ca/notices-events-blog/whats-new/nvrc-holiday-events-activ
+ ities-2026
 URL:https://www.nvrc.ca/notices-events-blog/whats-new/nvrc-holiday-events-a
  ctivities-2026
 STATUS:CONFIRMED
@@ -192,15 +198,15 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:ns-events--skate-with-santa--2026@horizon
-DTSTAMP:20261206T060548Z
+DTSTAMP:20261211T041929Z
 DTSTART:20261219T180000Z
 DTEND:20261219T200000Z
 SUMMARY:Skate with Santa · NS events - Holiday
 LOCATION:Harry Jerome Community Recreation Centre (arena)
-DESCRIPTION:Full as of 6 Dec: join the waitlist. Cost includes admission\, 
- skate and helmet rentals\, a holiday craft and hot chocolate. Register eve
- ry family member.\nSource: https://www.nvrc.ca/notices-events-blog/whats-n
- ew/nvrc-holiday-events-activities-2026
+DESCRIPTION:FULL as of 11 Dec: join the waitlist. Cost includes admission\,
+  skate and helmet rentals\, a holiday craft and hot chocolate. Register ev
+ ery family member.\nSource: https://www.nvrc.ca/notices-events-blog/whats-
+ new/nvrc-holiday-events-activities-2026
 URL:https://www.nvrc.ca/notices-events-blog/whats-new/nvrc-holiday-events-a
  ctivities-2026
 STATUS:CONFIRMED
@@ -208,25 +214,68 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:ns-events--enchanted-delbrook-family-holiday--2026@horizon
-DTSTAMP:20261206T060548Z
+DTSTAMP:20261211T041929Z
 DTSTART:20261219T170000Z
 DTEND:20261219T210000Z
 SUMMARY:The Enchanted Delbrook Family Holiday Event · NS events - Holiday
 LOCATION:Delbrook Community Recreation Centre
-DESCRIPTION:Full as of 6 Dec: join the waitlist. Cookies\, ornaments and a 
- snowball fight 10 to 12\, then a swim at noon.\nSource: https://www.nvrc.c
- a/notices-events-blog/whats-new/nvrc-holiday-events-activities-2026
+DESCRIPTION:FULL as of 11 Dec: join the waitlist. Cookies\, hot chocolate\,
+  ornaments and a snowball fight 10 to 12\, then a swim at noon. (Delbrook 
+ closed 10 Dec for a power outage only.)\nSource: https://www.nvrc.ca/notic
+ es-events-blog/whats-new/nvrc-holiday-events-activities-2026
 URL:https://www.nvrc.ca/notices-events-blog/whats-new/nvrc-holiday-events-a
  ctivities-2026
 STATUS:CONFIRMED
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
+UID:ns-events--new-year-s-eve-grouse-mountain--2026@horizon
+DTSTAMP:20261211T041929Z
+DTSTART;VALUE=DATE:20261231
+DTEND;VALUE=DATE:20270102
+SUMMARY:New Year's Eve at Grouse Mountain · NS events - Holiday
+LOCATION:Grouse Mountain\, North Vancouver
+DESCRIPTION:Family-friendly evening 5 p.m.-1 a.m.: fireworks at 7 p.m. and 
+ midnight\, DJ skate party\, Light Walk scavenger hunt\, owl talks\, crafts
+  and sliding zone (5-9 p.m.). Adults-only Timber Room party is separate ($
+ 120). Ticket sales close at capacity.\nSource: https://www.grousemountain.
+ com/events/new-year-s-eve-at-grouse-mountain
+URL:https://www.grousemountain.com/events/new-year-s-eve-at-grouse-mountain
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:ns-events--love-lights--2027@horizon
+DTSTAMP:20261211T041929Z
+DTSTART;VALUE=DATE:20270129
+DTEND;VALUE=DATE:20270222
+SUMMARY:Love Lights · NS events - Holiday
+LOCATION:Capilano Suspension Bridge Park\, North Vancouver
+DESCRIPTION:Valentine's light display after dark (aimed at couples\, friend
+ s and families). Park hours 10 a.m.-8 p.m.\, guests may stay an hour past 
+ closing. Children 0-5 free.\nSource: https://www.capbridge.com/events/love
+ -lights/
+URL:https://www.capbridge.com/events/love-lights/
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
 UID:ns-events--lynn-canyon-winter-celebration--2026--deadline-0@horizon
-DTSTAMP:20261206T060548Z
+DTSTAMP:20261211T041929Z
 DTSTART;VALUE=DATE:20261216
 DTEND;VALUE=DATE:20261217
-SUMMARY:Winter 2027 programs registration · Lynn Canyon Winter Celebration
+SUMMARY:Winter 2027 programs: member early registration · Lynn Canyon Wint
+ er Celebration
+URL:https://ecologycentre.ca
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:ns-events--lynn-canyon-winter-celebration--2026--deadline-1@horizon
+DTSTAMP:20261211T041929Z
+DTSTART;VALUE=DATE:20270101
+DTEND;VALUE=DATE:20270102
+SUMMARY:Winter 2027 programs: public registration opens · Lynn Canyon Wint
+ er Celebration
 URL:https://ecologycentre.ca
 TRANSP:TRANSPARENT
 END:VEVENT

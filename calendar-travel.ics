@@ -8,14 +8,16 @@ REFRESH-INTERVAL;VALUE=DURATION:PT12H
 X-PUBLISHED-TTL:PT12H
 BEGIN:VEVENT
 UID:travel--grouse-mountain-ski-season-opens--2026@horizon
-DTSTAMP:20261206T060548Z
+DTSTAMP:20261211T041929Z
 DTSTART;VALUE=DATE:20261218
 DTEND;VALUE=DATE:20261219
 SUMMARY:(Tentative) Grouse Mountain ski season opens · Travel - Ski
 LOCATION:Grouse Mountain\, North Vancouver
-DESCRIPTION:Tentative: Projected only\; Grouse's own site still showed skii
- ng closed.\nSource: https://www.onthesnow.com/vancouver/projected-openings
-URL:https://www.onthesnow.com/vancouver/projected-openings
+DESCRIPTION:Tentative: Grouse's own page (opened 11 Dec) says skiing is clo
+ sed\, 'Co.\nLast season opened 19 Dec 2025. Whistler Blackcomb already ope
+ ned (Blackcomb 20 Nov\, Whistler 25 Nov 2026).\nSource: https://www.grouse
+ mountain.com/today
+URL:https://www.grousemountain.com/today
 STATUS:TENTATIVE
 TRANSP:TRANSPARENT
 END:VEVENT

@@ -1,6 +1,218 @@
 {
-  "updatedAt": "2026-12-06T06:03:57.367Z",
+  "updatedAt": "2026-12-11T04:18:40.151Z",
   "changes": [
+    {
+      "at": "2026-12-11T04:18:40.151Z",
+      "topicId": "sports",
+      "eventId": "sports--uefa-champions-league-final--2027",
+      "title": "UEFA Champions League final",
+      "type": "status",
+      "from": "tentative",
+      "to": "confirmed"
+    },
+    {
+      "at": "2026-12-11T04:18:40.151Z",
+      "topicId": "tech",
+      "eventId": "tech--aws-re-invent--2027",
+      "title": "AWS re:Invent 2027",
+      "type": "new",
+      "to": "TBD (2027-11)"
+    },
+    {
+      "at": "2026-12-11T04:18:40.151Z",
+      "topicId": "ai",
+      "eventId": "ai--neurips--2026",
+      "title": "NeurIPS 2026",
+      "type": "moved",
+      "from": "2026-12-06 to 2026-12-12",
+      "to": "2026-12-06 to 2026-12-13"
+    },
+    {
+      "at": "2026-12-11T04:18:40.151Z",
+      "topicId": "games",
+      "eventId": "games--tata-steel-chess-tournament--2027",
+      "title": "Tata Steel Chess Tournament 2027",
+      "type": "status",
+      "from": "tentative",
+      "to": "confirmed"
+    },
+    {
+      "at": "2026-12-11T04:18:40.151Z",
+      "topicId": "entertainment",
+      "eventId": "entertainment--star-wars-starfighter-theatrical-release--2027",
+      "title": "Star Wars: Starfighter (theatrical release)",
+      "type": "status",
+      "from": "tentative",
+      "to": "confirmed"
+    },
+    {
+      "at": "2026-12-11T04:18:40.151Z",
+      "topicId": "entertainment",
+      "eventId": "entertainment--venice-film-festival--2027",
+      "title": "Venice Film Festival 2027",
+      "type": "moved",
+      "from": "TBD (2027-09)",
+      "to": "2027-09-01 to 2027-09-11"
+    },
+    {
+      "at": "2026-12-11T04:18:40.151Z",
+      "topicId": "entertainment",
+      "eventId": "entertainment--u2-bc-place--2027",
+      "title": "U2 at BC Place",
+      "type": "new",
+      "to": "2027-10-18"
+    },
+    {
+      "at": "2026-12-11T04:18:40.151Z",
+      "topicId": "entertainment",
+      "eventId": "entertainment--nickelback-rogers-arena--2027",
+      "title": "Nickelback at Rogers Arena",
+      "type": "new",
+      "to": "2027-04-09"
+    },
+    {
+      "at": "2026-12-11T04:18:40.151Z",
+      "topicId": "entertainment",
+      "eventId": "entertainment--niall-horan-rogers-arena--2027",
+      "title": "Niall Horan at Rogers Arena",
+      "type": "new",
+      "to": "2027-05-29"
+    },
+    {
+      "at": "2026-12-11T04:18:40.151Z",
+      "topicId": "travel",
+      "eventId": "travel--vancouver-cruise-season-starts--2027",
+      "title": "Vancouver cruise season 2027 starts",
+      "type": "moved",
+      "from": "TBD (2027-02)",
+      "to": "TBD (2027-04)"
+    },
+    {
+      "at": "2026-12-11T04:18:40.151Z",
+      "topicId": "architecture-urban-design",
+      "eventId": "architecture-urban-design--world-architecture-festival--2027",
+      "title": "World Architecture Festival 2027",
+      "type": "moved",
+      "from": "TBD (2027-11)",
+      "to": "2027-11-17 to 2027-11-19"
+    },
+    {
+      "at": "2026-12-11T04:18:40.151Z",
+      "topicId": "elections",
+      "eventId": "elections--mexico-federal-election-chamber-deputies--2027",
+      "title": "Mexico federal election (Chamber of Deputies)",
+      "type": "new",
+      "to": "2027-06-06"
+    },
+    {
+      "at": "2026-12-11T04:18:40.151Z",
+      "topicId": "elections",
+      "eventId": "elections--poland-parliamentary-election--2027",
+      "title": "Poland parliamentary election",
+      "type": "new",
+      "to": "TBD (2027-10)"
+    },
+    {
+      "at": "2026-12-11T04:18:40.151Z",
+      "topicId": "economy",
+      "eventId": "economy--bank-canada-rate-decision-december--2027",
+      "title": "Bank of Canada rate decision — December",
+      "type": "new",
+      "to": "2027-12-08"
+    },
+    {
+      "at": "2026-12-11T04:18:40.151Z",
+      "topicId": "money",
+      "eventId": "money--rrsp-contribution-deadline--2027",
+      "title": "RRSP contribution deadline",
+      "type": "status",
+      "from": "tentative",
+      "to": "confirmed"
+    },
+    {
+      "at": "2026-12-11T04:18:40.151Z",
+      "topicId": "money",
+      "eventId": "money--income-tax-filing-payment-deadline--2027",
+      "title": "Income tax filing and payment deadline",
+      "type": "status",
+      "from": "tentative",
+      "to": "confirmed"
+    },
+    {
+      "at": "2026-12-11T04:18:40.151Z",
+      "topicId": "ns-events",
+      "eventId": "ns-events--new-year-s-eve-grouse-mountain--2026",
+      "title": "New Year's Eve at Grouse Mountain",
+      "type": "new",
+      "to": "2026-12-31 to 2027-01-01"
+    },
+    {
+      "at": "2026-12-11T04:18:40.151Z",
+      "topicId": "ns-events",
+      "eventId": "ns-events--love-lights--2027",
+      "title": "Love Lights",
+      "type": "new",
+      "to": "2027-01-29 to 2027-02-21"
+    },
+    {
+      "at": "2026-12-11T04:18:40.151Z",
+      "topicId": "ns-events",
+      "eventId": "ns-events--spirit-season-festival--2027",
+      "title": "Spirit of the Season Festival",
+      "type": "new",
+      "to": "TBD (2027-11)"
+    },
+    {
+      "at": "2026-12-11T04:18:40.151Z",
+      "topicId": "ns-events",
+      "eventId": "ns-events--parade-trees-lynn-valley-village--2027",
+      "title": "Parade of Trees (Lynn Valley Village)",
+      "type": "new",
+      "to": "TBD (2027-11)"
+    },
+    {
+      "at": "2026-12-11T04:18:40.151Z",
+      "topicId": "ns-events",
+      "eventId": "ns-events--dundarave-festival--2027",
+      "title": "Dundarave Festival 2027",
+      "type": "new",
+      "to": "TBD (2027-11)"
+    },
+    {
+      "at": "2026-12-11T04:18:40.151Z",
+      "topicId": "metro-events",
+      "eventId": "metro-events--astra-lumina-stanley-park--2026",
+      "title": "Astra Lumina at Stanley Park",
+      "type": "status",
+      "from": "confirmed",
+      "to": "tentative"
+    },
+    {
+      "at": "2026-12-11T04:18:40.151Z",
+      "topicId": "metro-events",
+      "eventId": "metro-events--lights-lafarge--2026",
+      "title": "Lights at Lafarge",
+      "type": "status",
+      "from": "tentative",
+      "to": "confirmed"
+    },
+    {
+      "at": "2026-12-11T04:18:40.151Z",
+      "topicId": "metro-events",
+      "eventId": "metro-events--cpkc-holiday-train-port-moody--2026",
+      "title": "CPKC Holiday Train, Port Moody",
+      "type": "status",
+      "from": "tentative",
+      "to": "confirmed"
+    },
+    {
+      "at": "2026-12-11T04:18:40.151Z",
+      "topicId": "metro-events",
+      "eventId": "metro-events--vancouver-polar-bear-swim--2027",
+      "title": "Vancouver Polar Bear Swim 2027",
+      "type": "new",
+      "to": "2027-01-01"
+    },
     {
       "at": "2026-12-06T06:03:57.367Z",
       "topicId": "metro-events",

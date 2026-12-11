@@ -8,7 +8,7 @@ REFRESH-INTERVAL;VALUE=DURATION:PT12H
 X-PUBLISHED-TTL:PT12H
 BEGIN:VEVENT
 UID:entertainment--golden-globe-awards--2027@horizon
-DTSTAMP:20261206T060548Z
+DTSTAMP:20261211T041929Z
 DTSTART:20270111T003000Z
 DTEND:20270111T023000Z
 SUMMARY:Golden Globe Awards 2027 · Entertainment - Awards
@@ -24,7 +24,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:entertainment--sundance-film-festival--2027@horizon
-DTSTAMP:20261206T060548Z
+DTSTAMP:20261211T041929Z
 DTSTART;VALUE=DATE:20270121
 DTEND;VALUE=DATE:20270201
 SUMMARY:Sundance Film Festival 2027 · Entertainment - Festivals
@@ -39,26 +39,28 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:entertainment--grammy-awards-69th--2027@horizon
-DTSTAMP:20261206T060548Z
-DTSTART:20270208T000000Z
-DTEND:20270208T020000Z
+DTSTAMP:20261211T041929Z
+DTSTART;VALUE=DATE:20270207
+DTEND;VALUE=DATE:20270208
 SUMMARY:Grammy Awards 2027 (69th) · Entertainment - Awards
 LOCATION:Crypto.com Arena\, Los Angeles
-DESCRIPTION:Broadcast on ABC\, Disney+ and Hulu\; time is the broadcast sta
- rt.\nSource: https://www.grammy.com/news/category/press-room/
+DESCRIPTION:Main ceremony Sunday 7 Feb\, Crypto.com Arena (Disney confirms)
+ \; broadcast on ABC\, Disney+ and Hulu. Premiere Ceremony streams earlier 
+ the same day. Start time not stated on the pages opened.\nSource: https://
+ www.grammy.com/news/category/press-room/
 URL:https://www.grammy.com/news/category/press-room/
 STATUS:CONFIRMED
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:entertainment--bafta-film-awards--2027@horizon
-DTSTAMP:20261206T060548Z
+DTSTAMP:20261211T041929Z
 DTSTART;VALUE=DATE:20270221
 DTEND;VALUE=DATE:20270222
 SUMMARY:(Tentative) BAFTA Film Awards 2027 · Entertainment - Awards
-DESCRIPTION:Tentative: Search results cite BAFTA's announcement for Sunday 
- 21 Feb 2.\nNominations reported for 19 Jan 2027.\nSource: https://www.baft
- a.org/media-centre/press-releases/2027-film-awards-opens-for-entries/
+DESCRIPTION:Tentative: BAFTA pages returned 403\; Sun 21 Feb 2027 seen only
+  via sear.\nNominations reported for 19 Jan 2027.\nSource: https://www.baf
+ ta.org/media-centre/press-releases/2027-film-awards-opens-for-entries/
 URL:https://www.bafta.org/media-centre/press-releases/2027-film-awards-open
  s-for-entries/
 STATUS:TENTATIVE
@@ -66,7 +68,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:entertainment--academy-awards-99th-oscars--2027@horizon
-DTSTAMP:20261206T060548Z
+DTSTAMP:20261211T041929Z
 DTSTART:20270314T230000Z
 DTEND:20270315T010000Z
 SUMMARY:Academy Awards (99th Oscars) · Entertainment - Awards
@@ -82,20 +84,21 @@ END:VEVENT
 BEGIN:VEVENT
 UID:entertainment--godzilla-x-kong-supernova-theatrical-release--2027@horiz
  on
-DTSTAMP:20261206T060548Z
+DTSTAMP:20261211T041929Z
 DTSTART;VALUE=DATE:20270326
 DTEND;VALUE=DATE:20270327
 SUMMARY:(Tentative) Godzilla x Kong: Supernova (theatrical release) · Ente
  rtainment - Releases
-DESCRIPTION:Tentative: Studio release date\; may change.\nSource: https://w
- ww.the-numbers.com/movies/release-schedule/2027
+DESCRIPTION:Tentative: Studio date 26 Mar 2027 reported by trade press\; Wa
+ rner Bros.\nSource: https://www.the-numbers.com/movies/release-schedule/20
+ 27
 URL:https://www.the-numbers.com/movies/release-schedule/2027
 STATUS:TENTATIVE
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:entertainment--juno-awards--2027@horizon
-DTSTAMP:20261206T060548Z
+DTSTAMP:20261211T041929Z
 DTSTART;VALUE=DATE:20270404
 DTEND;VALUE=DATE:20270405
 SUMMARY:Juno Awards 2027 · Entertainment - Awards
@@ -111,7 +114,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:entertainment--coachella--2027@horizon
-DTSTAMP:20261206T060548Z
+DTSTAMP:20261211T041929Z
 DTSTART;VALUE=DATE:20270409
 DTEND;VALUE=DATE:20270419
 SUMMARY:Coachella 2027 · Entertainment - Music festivals
@@ -123,21 +126,38 @@ STATUS:CONFIRMED
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
+UID:entertainment--nickelback-rogers-arena--2027@horizon
+DTSTAMP:20261211T041929Z
+DTSTART:20270410T013000Z
+DTEND:20270410T033000Z
+SUMMARY:Nickelback at Rogers Arena · Entertainment - Concerts
+LOCATION:Rogers Arena\, Vancouver
+DESCRIPTION:Everything Under The Sun Tour. On-sale dates not stated on the 
+ page opened (press reports say sales began mid-October 2026).\nSource: htt
+ ps://www.livenation.com/fr-ca/event/1AoZk4AGkdpX1_P/nickelback-everything-
+ under-the-sun-tour
+URL:https://www.livenation.com/fr-ca/event/1AoZk4AGkdpX1_P/nickelback-every
+ thing-under-the-sun-tour
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
 UID:entertainment--metallica-bc-place--2027@horizon
-DTSTAMP:20261206T060548Z
+DTSTAMP:20261211T041929Z
 DTSTART:20270509T020000Z
 DTEND:20270509T040000Z
 SUMMARY:Metallica at BC Place · Entertainment - Concerts
 LOCATION:BC Place\, Vancouver
-DESCRIPTION:M72 World Tour with Limp Bizkit and Avatar.\nSource: https://ww
- w.bcplace.com/?event=metallica2027
+DESCRIPTION:M72 World Tour with Limp Bizkit and Avatar. Sales have passed: 
+ fan club presale 21 Sep\, local presale 24 Sep\, general on-sale 25 Sep 20
+ 26.\nSource: https://www.bcplace.com/?event=metallica2027
 URL:https://www.bcplace.com/?event=metallica2027
 STATUS:CONFIRMED
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:entertainment--cannes-film-festival--2027@horizon
-DTSTAMP:20261206T060548Z
+DTSTAMP:20261211T041929Z
 DTSTART;VALUE=DATE:20270511
 DTEND;VALUE=DATE:20270523
 SUMMARY:Cannes Film Festival 2027 · Entertainment - Festivals
@@ -151,7 +171,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:entertainment--eurovision-song-contest-final--2027@horizon
-DTSTAMP:20261206T060548Z
+DTSTAMP:20261211T041929Z
 DTSTART;VALUE=DATE:20270515
 DTEND;VALUE=DATE:20270516
 SUMMARY:Eurovision Song Contest 2027 — Grand Final · Entertainment - Mus
@@ -166,14 +186,14 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:entertainment--calvin-harris-rogers-arena--2027@horizon
-DTSTAMP:20261206T060548Z
+DTSTAMP:20261211T041929Z
 DTSTART;VALUE=DATE:20270516
 DTEND;VALUE=DATE:20270518
 SUMMARY:Calvin Harris at Rogers Arena · Entertainment - Concerts
 LOCATION:Rogers Arena\, Vancouver
-DESCRIPTION:Two nights\, 16 and 17 May\, 8 pm. On-sale dates not stated on 
- the pages opened.\nSource: https://www.livenation.com/event/1AoZk46GkdF4hO
- v/calvin-harris-north-america-tour
+DESCRIPTION:Two nights\, 16 and 17 May\; Live Nation lists 8 pm for 16 May.
+  On-sale dates not stated on the page opened.\nSource: https://www.livenat
+ ion.com/event/1AoZk46GkdF4hOv/calvin-harris-north-america-tour
 URL:https://www.livenation.com/event/1AoZk46GkdF4hOv/calvin-harris-north-am
  erica-tour
 STATUS:CONFIRMED
@@ -181,53 +201,98 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:entertainment--stray-kids-bc-place--2027@horizon
-DTSTAMP:20261206T060548Z
+DTSTAMP:20261211T041929Z
 DTSTART:20270520T020000Z
 DTEND:20270520T040000Z
 SUMMARY:Stray Kids at BC Place · Entertainment - Concerts
 LOCATION:BC Place\, Vancouver
-DESCRIPTION:Stray Kids World Tour [RUN IT VANCOUVER].\nSource: https://www.
- bcplace.com/?event=straykids
+DESCRIPTION:Stray Kids World Tour [RUN IT VANCOUVER]. Sales have passed: ar
+ tist presale 18 Nov\, general on-sale 19 Nov 2026.\nSource: https://www.bc
+ place.com/?event=straykids
 URL:https://www.bcplace.com/?event=straykids
 STATUS:CONFIRMED
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:entertainment--star-wars-starfighter-theatrical-release--2027@horizon
-DTSTAMP:20261206T060548Z
+DTSTAMP:20261211T041929Z
 DTSTART;VALUE=DATE:20270528
 DTEND;VALUE=DATE:20270529
-SUMMARY:(Tentative) Star Wars: Starfighter (theatrical release) · Entertai
- nment - Releases
-DESCRIPTION:Tentative: Studio release date\; may change.\nSource: https://w
- ww.the-numbers.com/movies/release-schedule/2027
-URL:https://www.the-numbers.com/movies/release-schedule/2027
-STATUS:TENTATIVE
+SUMMARY:Star Wars: Starfighter (theatrical release) · Entertainment - Rele
+ ases
+DESCRIPTION:Lucasfilm's page lists 28 May 2027\; studio dates can still mov
+ e.\nSource: https://www.starwars.com/films/star-wars-starfighter
+URL:https://www.starwars.com/films/star-wars-starfighter
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:entertainment--niall-horan-rogers-arena--2027@horizon
+DTSTAMP:20261211T041929Z
+DTSTART:20270530T023000Z
+DTEND:20270530T043000Z
+SUMMARY:Niall Horan at Rogers Arena · Entertainment - Concerts
+LOCATION:Rogers Arena\, Vancouver
+DESCRIPTION:Dinner Party Live On Tour\, final North American date. On-sale 
+ dates not stated on the page opened.\nSource: https://www.livenation.com/f
+ r-ca/event/1778v0G61QOdyye/niall-horan-dinner-party-live-on-tour
+URL:https://www.livenation.com/fr-ca/event/1778v0G61QOdyye/niall-horan-dinn
+ er-party-live-on-tour
+STATUS:CONFIRMED
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:entertainment--luke-combs-bc-place--2027@horizon
-DTSTAMP:20261206T060548Z
+DTSTAMP:20261211T041929Z
 DTSTART:20270606T000000Z
 DTEND:20270606T020000Z
 SUMMARY:Luke Combs at BC Place · Entertainment - Concerts
 LOCATION:BC Place\, Vancouver
-DESCRIPTION:My Kinda Saturday Night Tour 2027.\nSource: https://www.bcplace
- .com/?event=lukecombs
+DESCRIPTION:My Kinda Saturday Night Tour 2027. Sales have passed: presale 1
+ 9 Aug\, general on-sale 21 Aug 2026.\nSource: https://www.bcplace.com/?eve
+ nt=lukecombs
 URL:https://www.bcplace.com/?event=lukecombs
 STATUS:CONFIRMED
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:entertainment--zach-bryan-bc-place--2027@horizon
-DTSTAMP:20261206T060548Z
+DTSTAMP:20261211T041929Z
 DTSTART;VALUE=DATE:20270727
 DTEND;VALUE=DATE:20270729
 SUMMARY:Zach Bryan at BC Place · Entertainment - Concerts
 LOCATION:BC Place\, Vancouver
-DESCRIPTION:Two nights\, 27 and 28 July\; the venue page lists a 7 pm PT ti
- me for 28 July only.\nSource: https://www.bcplace.com/?event=zachbryan
+DESCRIPTION:Two nights\, 27 and 28 July\; the venue page lists 7 pm PT for 
+ 28 July only. Sales have passed: presales 21-22 Oct\, general on-sale 23 O
+ ct 2026.\nSource: https://www.bcplace.com/?event=zachbryan
 URL:https://www.bcplace.com/?event=zachbryan
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:entertainment--venice-film-festival--2027@horizon
+DTSTAMP:20261211T041929Z
+DTSTART;VALUE=DATE:20270901
+DTEND;VALUE=DATE:20270912
+SUMMARY:Venice Film Festival 2027 · Entertainment - Festivals
+LOCATION:Lido di Venezia\, Venice
+DESCRIPTION:84th edition.\nSource: https://www.labiennale.org/en/cinema/202
+ 7
+URL:https://www.labiennale.org/en/cinema/2027
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:entertainment--u2-bc-place--2027@horizon
+DTSTAMP:20261211T041929Z
+DTSTART:20271019T020000Z
+DTEND:20271019T040000Z
+SUMMARY:U2 at BC Place · Entertainment - Concerts
+LOCATION:BC Place\, Vancouver
+DESCRIPTION:Final date of the North American stadium leg. Sales have passed
+ : subscriber presale 30 Nov\, Visa presale 2 Dec\, artist presale 3 Dec\, 
+ general on-sale 4 Dec 2026.\nSource: https://www.bcplace.com/?event=u2
+URL:https://www.bcplace.com/?event=u2
 STATUS:CONFIRMED
 TRANSP:TRANSPARENT
 END:VEVENT

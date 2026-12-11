@@ -7,22 +7,8 @@ X-WR-CALNAME:Horizon — Tech
 REFRESH-INTERVAL;VALUE=DURATION:PT12H
 X-PUBLISHED-TTL:PT12H
 BEGIN:VEVENT
-UID:tech--aws-re-invent-ceo-keynote--2026@horizon
-DTSTAMP:20261206T060548Z
-DTSTART:20261201T163000Z
-DTEND:20261201T184500Z
-SUMMARY:AWS re:Invent 2026 — CEO keynote · Tech - Developer conferences
-LOCATION:Las Vegas
-DESCRIPTION:Tuesday 8:30–10:45 AM PT with Matt Garman. The full conferenc
- e runs 30 Nov–4 Dec.\nSource: https://aws.amazon.com/events/reinvent/ses
- sions/keynotes/
-URL:https://aws.amazon.com/events/reinvent/sessions/keynotes/
-STATUS:CONFIRMED
-TRANSP:TRANSPARENT
-END:VEVENT
-BEGIN:VEVENT
 UID:tech--ces--2027@horizon
-DTSTAMP:20261206T060548Z
+DTSTAMP:20261211T041929Z
 DTSTART;VALUE=DATE:20270106
 DTEND;VALUE=DATE:20270110
 SUMMARY:CES 2027 · Tech - Trade shows
@@ -36,7 +22,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:tech--mwc-barcelona--2027@horizon
-DTSTAMP:20261206T060548Z
+DTSTAMP:20261211T041929Z
 DTSTART;VALUE=DATE:20270301
 DTEND;VALUE=DATE:20270305
 SUMMARY:MWC Barcelona 2027 · Tech - Trade shows
@@ -48,7 +34,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:tech--computex--2027@horizon
-DTSTAMP:20261206T060548Z
+DTSTAMP:20261211T041929Z
 DTSTART;VALUE=DATE:20270601
 DTEND;VALUE=DATE:20270605
 SUMMARY:Computex 2027 · Tech - Trade shows
@@ -60,15 +46,15 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:tech--microsoft-build--2027@horizon
-DTSTAMP:20261206T060548Z
+DTSTAMP:20261211T041929Z
 DTSTART;VALUE=DATE:20270609
 DTEND;VALUE=DATE:20270611
 SUMMARY:(Tentative) Microsoft Build 2027 · Tech - Developer conferences
 LOCATION:San Francisco (not officially confirmed)
-DESCRIPTION:Tentative: Reported by Thurrott on 2 Dec 2026 from a Microsoft 
- post\; of.\nWednesday 9 to Thursday 10 June 2027.\nSource: https://www.thu
- rrott.com/microsoft/344469/microsoft-build-is-going-back-to-san-francisco-
- on-june-9-10-2027
+DESCRIPTION:Tentative: Reported by Thurrott on 3 Dec 2026 citing a Microsof
+ t develo.\nWednesday 9 to Thursday 10 June 2027.\nSource: https://www.thur
+ rott.com/microsoft/344469/microsoft-build-is-going-back-to-san-francisco-o
+ n-june-9-10-2027
 URL:https://www.thurrott.com/microsoft/344469/microsoft-build-is-going-back
  -to-san-francisco-on-june-9-10-2027
 STATUS:TENTATIVE

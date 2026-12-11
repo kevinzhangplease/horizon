@@ -7,42 +7,29 @@ X-WR-CALNAME:Horizon — Cars
 REFRESH-INTERVAL;VALUE=DURATION:PT12H
 X-PUBLISHED-TTL:PT12H
 BEGIN:VEVENT
-UID:cars--los-angeles-auto-show--2026@horizon
-DTSTAMP:20261206T060548Z
-DTSTART;VALUE=DATE:20261120
-DTEND;VALUE=DATE:20261130
-SUMMARY:(Tentative) Los Angeles Auto Show 2026 · Cars - Auto shows
-LOCATION:Los Angeles Convention Center
-DESCRIPTION:Tentative: Official page could not be opened\; dates from press
-  coverage.\nSource: https://laautoshow.com/know-before-you-go/
-URL:https://laautoshow.com/know-before-you-go/
-STATUS:TENTATIVE
-TRANSP:TRANSPARENT
-END:VEVENT
-BEGIN:VEVENT
 UID:cars--detroit-auto-show--2027@horizon
-DTSTAMP:20261206T060548Z
+DTSTAMP:20261211T041929Z
 DTSTART;VALUE=DATE:20270116
 DTEND;VALUE=DATE:20270125
 SUMMARY:Detroit Auto Show 2027 · Cars - Auto shows
 LOCATION:Huntington Place\, Detroit
-DESCRIPTION:Public days. Media and Industry Day is 14 Jan and Charity Previ
- ew is Fri 15 Jan.\nSource: https://detroitautoshow.com/faq/
+DESCRIPTION:Public days. Charity Preview is Fri 15 Jan.\nSource: https://de
+ troitautoshow.com/faq/
 URL:https://detroitautoshow.com/faq/
 STATUS:CONFIRMED
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:cars--daytona-500--2027@horizon
-DTSTAMP:20261206T060548Z
+DTSTAMP:20261211T041929Z
 DTSTART;VALUE=DATE:20270221
 DTEND;VALUE=DATE:20270222
 SUMMARY:(Tentative) Daytona 500 2027 · Cars - Motorsport
 LOCATION:Daytona International Speedway\, Florida
-DESCRIPTION:Tentative: Date reported by the speedway and NASCAR\; official 
- page bloc.\nMoved off Presidents' Day weekend to avoid the Super Bowl on 1
- 4 Feb.\nSource: https://www.daytonainternationalspeedway.com/2025/10/22/da
- ytona-international-speedway-announces-2027-daytona-500-date/
+DESCRIPTION:Tentative: Official speedway/NASCAR pages returned 403 and coul
+ d not be.\nMoved off Presidents' Day weekend to avoid the Super Bowl on 14
+  Feb.\nSource: https://www.daytonainternationalspeedway.com/2025/10/22/day
+ tona-international-speedway-announces-2027-daytona-500-date/
 URL:https://www.daytonainternationalspeedway.com/2025/10/22/daytona-interna
  tional-speedway-announces-2027-daytona-500-date/
 STATUS:TENTATIVE
@@ -50,7 +37,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:cars--vancouver-international-auto-show--2027@horizon
-DTSTAMP:20261206T060548Z
+DTSTAMP:20261211T041929Z
 DTSTART;VALUE=DATE:20270331
 DTEND;VALUE=DATE:20270405
 SUMMARY:Vancouver International Auto Show 2027 · Cars - Auto shows
@@ -62,7 +49,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:cars--indianapolis-500--2027@horizon
-DTSTAMP:20261206T060548Z
+DTSTAMP:20261211T041929Z
 DTSTART;VALUE=DATE:20270530
 DTEND;VALUE=DATE:20270531
 SUMMARY:Indianapolis 500 2027 · Cars - Motorsport
@@ -75,7 +62,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:cars--24-hours-le-mans--2027@horizon
-DTSTAMP:20261206T060548Z
+DTSTAMP:20261211T041929Z
 DTSTART;VALUE=DATE:20270612
 DTEND;VALUE=DATE:20270614
 SUMMARY:24 Hours of Le Mans 2027 · Cars - Motorsport
@@ -91,13 +78,14 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:cars--goodwood-festival-speed--2027@horizon
-DTSTAMP:20261206T060548Z
+DTSTAMP:20261211T041929Z
 DTSTART;VALUE=DATE:20270715
 DTEND;VALUE=DATE:20270719
 SUMMARY:Goodwood Festival of Speed 2027 · Cars - Car festivals
 LOCATION:Goodwood\, West Sussex\, England
-DESCRIPTION:Thursday to Sunday.\nSource: https://api.goodwood.com/grr/event
- -coverage/festival-of-speed/2027-fos-dates-revealed/
+DESCRIPTION:Thursday to Sunday. Tickets went on sale to the public 9 Nov 20
+ 26.\nSource: https://api.goodwood.com/grr/event-coverage/festival-of-speed
+ /2027-fos-dates-revealed/
 URL:https://api.goodwood.com/grr/event-coverage/festival-of-speed/2027-fos-
  dates-revealed/
 STATUS:CONFIRMED
@@ -105,7 +93,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:cars--pebble-beach-concours-d-elegance--2027@horizon
-DTSTAMP:20261206T060548Z
+DTSTAMP:20261211T041929Z
 DTSTART;VALUE=DATE:20270815
 DTEND;VALUE=DATE:20270816
 SUMMARY:Pebble Beach Concours d'Elegance 2027 · Cars - Car festivals
