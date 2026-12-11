@@ -78,8 +78,8 @@ const errs = [];
   await p.waitForTimeout(300);
   const pane = await p.$eval('.daycard', (e) => e.textContent);
   check('side pane still shows the Not going event in full', pane.includes('Test Not Going Thing') && pane.includes('Test Place'));
-  const dp = await p.$eval('.daycard .dp-row.is-no', (e) => ({ meta: getComputedStyle(e.querySelector('.dp-meta')).display, mark: !!e.querySelector('.rsvp-mark'), h: e.getBoundingClientRect().height }));
-  check('side pane card keeps its info lines and shows a small grey mark under the icon', dp.meta !== 'none' && dp.mark && dp.h > 36, JSON.stringify(dp));
+  const dp = await p.$eval('.daycard .dp-row.is-no', (e) => { const ic = e.querySelector('.dp-ic').getBoundingClientRect(); const bs = [...e.querySelectorAll('.dp-rb')].map((b) => b.getBoundingClientRect()); return { meta: getComputedStyle(e.querySelector('.dp-meta')).display, buttons: bs.length, below: bs.every((b) => b.top >= ic.bottom - 1 && b.left >= ic.left - 8), pressedNo: e.querySelector('.dp-rb-no').getAttribute('aria-pressed'), h: e.getBoundingClientRect().height }; });
+  check('side pane card keeps its info lines and has two small buttons under the icon (Not going pressed)', dp.meta !== 'none' && dp.buttons === 2 && dp.below && dp.pressedNo === 'true' && dp.h > 36, JSON.stringify(dp));
 
   // list rows: tags on their own line under the info lines
   await p.goto(base + '/#v=agenda', { waitUntil: 'networkidle' });

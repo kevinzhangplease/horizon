@@ -54,6 +54,7 @@ The site shows each event's time next to its date, so look for the start time (a
 - Old style `startTimeUtc` still works but prefer `startTime` + `timeZone`.
 
 ## Extra fields (optional, fill when they apply)
+- `series` (optional, up to 60 characters): a shared name for separate events that belong together, such as every race of one championship ("Formula 1 Grand Prix"), every rate decision of one bank, or every instalment of one tax. It lets the user answer Going or Not going for the whole group at once. Reuse an existing series name exactly (see `data/events.json`); leave it out for one-off events. The days of a single multi-day event do not need it.
 - `sub`: the event's sub-category, one or two words, shown after the category ("Sports - Tennis", "Tech - Trade shows"). Reuse a sub-category already used in that category (see `data/events.json`) before inventing a new one; leave it out when the category has no natural sub-types (Formula 1, Elections).
 - `derived: true` when the headline day (for example the finals weekend, or a Saturday race) was worked out from the official dates rather than stated on the page. The site shows a small "derived" tag.
 - `expectedBasis` for `tbd` events: the evidence for the expected month, in a few words ("2025 edition: 20–21 May"). Only facts you checked; never a hunch.

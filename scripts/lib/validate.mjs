@@ -123,6 +123,8 @@ export function normalizeEvent(raw, topicId, { today, windowEnd }) {
   };
   const subCat = cleanText(raw.sub, 40);
   if (subCat) event.sub = subCat; // sub-category shown after the category, e.g. "Sports - Football"
+  const series = cleanText(raw.series, 60);
+  if (series) event.series = series; // events that belong together (every Grand Prix, every rate decision): the site can mark them all at once
   if (raw.kids === true) event.kids = true; // aimed at children and families
   if (raw.annual === true) event.annual = true; // happens every year: a next-year placeholder is created when it ends
   const cost = cleanText(raw.cost, 40);

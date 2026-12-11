@@ -17,6 +17,7 @@ const attach = async (p) => p.route('**/api/rsvp', async (r) => {
 const answers = (p) => p.evaluate(() => JSON.parse(localStorage.getItem('horizon:rsvp') || '{}'));
 const tick = (p) => p.evaluate(() => document.dispatchEvent(new Event('visibilitychange'))); // the page checks for news when you come back to it
 
+const answer = async (page, v) => { await page.click(`[data-rsvp="${v}"]`); const pop = await page.$('dialog[open] [data-scope="event"]'); if (pop) await pop.click(); await page.waitForTimeout(120); }; // an event with several days or in a series asks what the answer applies to: say "the whole event"
 const b = await chromium.launch();
 const errs = [];
 const A = await (await b.newContext({ viewport: { width: 1440, height: 900 } })).newPage();
@@ -45,7 +46,7 @@ await A.keyboard.press('Escape');
 const ev1 = 'planning--lgma-conference--2027';
 const ev2 = 'sports--super-bowl-lxi--2027';
 await A.goto(base + `/#e=${ev1}`, { waitUntil: 'networkidle' });
-await A.click('[data-rsvp="going"]');
+await answer(A, 'going');
 await A.waitForTimeout(1000);
 check('the answer reaches the server', Object.values(mem).some((m) => m[ev1]?.v === 'going'));
 
@@ -57,7 +58,7 @@ check('the code is removed from the address bar', !(await B.evaluate(() => locat
 
 // answer at B, see it at A
 await B.goto(base + `/#e=${ev2}`, { waitUntil: 'networkidle' });
-await B.click('[data-rsvp="no"]');
+await answer(B, 'no');
 await B.waitForTimeout(1000);
 await tick(A);
 await A.waitForTimeout(800);
@@ -67,14 +68,14 @@ check('the computer picks up the phone’s Not going', a1[ev2] === 'no' && a1[ev
 // the newest answer wins when both change the same event
 await A.waitForTimeout(30);
 await A.goto(base + `/#e=${ev1}`, { waitUntil: 'networkidle' });
-await A.click('[data-rsvp="maybe"]');
+await answer(A, 'maybe');
 await A.waitForTimeout(1000);
 await tick(B);
 await B.waitForTimeout(800);
 check('a later change on the computer replaces the earlier one on the phone', (await answers(B))[ev1] === 'maybe', JSON.stringify(await answers(B)));
 
 // clearing spreads too
-await A.click('[data-rsvp="maybe"]'); // tap again to clear
+await answer(A, 'maybe'); // tap again to clear
 await A.waitForTimeout(1000);
 await tick(B);
 await B.waitForTimeout(800);
@@ -83,7 +84,7 @@ check('clearing an answer clears it on the other device', (await answers(B))[ev1
 // the calendar updates by itself after a sync
 await A.goto(base + '/#v=agenda', { waitUntil: 'networkidle' });
 await B.goto(base + `/#e=${ev1}`, { waitUntil: 'networkidle' });
-await B.click('[data-rsvp="going"]');
+await answer(B, 'going');
 await B.waitForTimeout(1000);
 await tick(A);
 await A.waitForTimeout(900);

@@ -375,3 +375,54 @@ test('sync: answers merge by newest time, clears spread, and bad input is droppe
   assert.deepEqual(Object.keys(mem), [key]);
   assert.equal((await handleRsvp({ k: key, items: {} }, { read: async () => { throw new Error('x'); }, write: async () => {} }, now)).status, 502);
 });
+
+test('answers for one day, a whole event or a series', async () => {
+  const { effective, planChange, scopeChoices, seriesMembers, mineIds, isDayKey, baseId } = await import('../lib/rsvpscope.mjs');
+  const run = { id: 'run', start: '2027-03-08', end: '2027-03-10' };
+  const one = { id: 'one', start: '2027-03-12', end: null };
+  const s1 = { id: 's1', start: '2027-04-01', end: null, series: 'S' };
+  const s2 = { id: 's2', start: '2027-05-01', end: null, series: 'S' };
+  const events = [run, one, s1, s2];
+  assert.deepEqual(scopeChoices(events, run), ['day', 'event']);
+  assert.deepEqual(scopeChoices(events, one), [], 'a single, unrelated event has nothing to choose');
+  assert.deepEqual(scopeChoices(events, s1), ['event', 'series']);
+  assert.equal(seriesMembers(events, one).length, 0);
+  assert.equal(seriesMembers(events, s1).length, 2);
+  // one day
+  let r = {};
+  const apply = (ops) => { for (const { key, value } of ops) { if (value) r[key] = value; else delete r[key]; } };
+  apply(planChange(r, events, run, 'going', { scope: 'day', day: '2027-03-09' }));
+  assert.deepEqual(r, { 'run#2027-03-09': 'going' });
+  assert.equal(effective(r, 'run', '2027-03-09'), 'going');
+  assert.equal(effective(r, 'run', '2027-03-08'), null, 'the other days are untouched');
+  apply(planChange(r, events, run, 'going', { scope: 'day', day: '2027-03-09' }));
+  assert.deepEqual(r, {}, 'the same answer again removes it');
+  // a day answer beats the whole-event answer on that day only
+  r = { run: 'going', 'run#2027-03-09': 'no' };
+  assert.equal(effective(r, 'run', '2027-03-09'), 'no');
+  assert.equal(effective(r, 'run', '2027-03-10'), 'going');
+  // the whole event replaces one-day answers
+  apply(planChange(r, events, run, 'maybe', { scope: 'event' }));
+  assert.deepEqual(r, { run: 'maybe' });
+  // the whole series
+  r = { s1: 'going' };
+  apply(planChange(r, events, s2, 'going', { scope: 'series' }));
+  assert.deepEqual(r, { s1: 'going', s2: 'going' });
+  apply(planChange(r, events, s2, 'going', { scope: 'series' }));
+  assert.deepEqual(r, {}, 'everything already answered the same way: it clears the lot');
+  // Mine counts an event once, whatever mix of whole-event and day answers it has
+  assert.deepEqual([...mineIds({ run: 'going', 'run#2027-03-09': 'no', 'one#2027-03-12': 'maybe', s1: 'no' })].sort(), ['one', 'run']);
+  assert.ok(isDayKey('x#2027-03-09') && !isDayKey('x#d0') && baseId('x#2027-03-09') === 'x');
+});
+
+test('series is kept through validation and re-saving', async () => {
+  const { normalizeEvent } = await import('../scripts/lib/validate.mjs');
+  const win = { today: '2026-11-28', windowEnd: '2027-11-28' };
+  const e = normalizeEvent({ title: 'British Grand Prix', status: 'tbd', expectedMonth: '2027-07', series: '  Formula 1 Grand Prix ' }, 'sports', win).event;
+  assert.equal(e.series, 'Formula 1 Grand Prix');
+  const { mergeTopic } = await import('../scripts/lib/merge.mjs');
+  const old = [{ ...e, id: 'sports--british--2027', firstSeen: 'x', lastSeen: 'x', missedRuns: 0 }];
+  const fresh = [normalizeEvent({ title: 'British Grand Prix', status: 'tbd', expectedMonth: '2027-07' }, 'sports', win).event];
+  const out = mergeTopic(old, fresh, { today: '2026-11-28', runAt: 'now' });
+  assert.equal(out.events[0].series, 'Formula 1 Grand Prix', 'a re-save that forgets the series keeps it');
+});

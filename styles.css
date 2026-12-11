@@ -997,3 +997,24 @@ html.mobile .row > .chev { display: none; }
 
 /* Going: the card takes its own category colour (darkened so white text stays readable) */
 .is-going { --going: color-mix(in srgb, var(--c, #166534) 62%, #000); --going-hover: color-mix(in srgb, var(--c, #166534) 50%, #000); }
+
+/* day panel: Going / Not going buttons under the icon */
+.dp-row { grid-template-columns: 42px minmax(0, 1fr); }
+.dp-rsvp { display: flex; gap: 4px; }
+.dp-rb { width: 19px; height: 19px; padding: 0; border-radius: 50%; border: 1px solid var(--border-strong); background: var(--surface); color: var(--muted); font: inherit; font-size: 10px; font-weight: 800; line-height: 1; cursor: pointer; display: grid; place-items: center; }
+.dp-rb:hover { border-color: var(--ink); color: var(--ink); }
+.dp-rb:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.dp-rb-going[aria-pressed="true"] { background: #16A34A; border-color: #16A34A; color: #fff; }
+.dp-rb-no[aria-pressed="true"] { background: #64748B; border-color: #64748B; color: #fff; }
+.dp-row.is-going .dp-rb { background: transparent; border-color: rgba(255, 255, 255, .6); color: #fff; }
+.dp-row.is-going .dp-rb-going[aria-pressed="true"] { background: #fff; border-color: #fff; color: var(--going); }
+
+/* "Just this one or all of them?" pop-up */
+.scope-pop { padding: 18px 20px 16px; display: grid; gap: 10px; min-width: min(380px, 86vw); }
+.scope-pop h2 { margin: 0; font-size: 18px; }
+.scope-pop p { margin: 0; font-size: 13.5px; }
+.scope-list { display: grid; gap: 8px; margin: 4px 0; }
+.scope-opt { display: grid; gap: 6px; }
+.scope-btn { justify-content: flex-start; text-align: left; white-space: normal; height: auto; min-height: 42px; padding: 8px 12px; line-height: 1.3; }
+.scope-btn .muted { margin-left: 4px; font-weight: 400; }
+#scopeDay { width: 100%; }

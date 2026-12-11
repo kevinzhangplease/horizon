@@ -5,6 +5,7 @@ const base = process.env.BASE || 'http://localhost:3002';
 const fail = [];
 const check = (name, ok, extra = '') => { console.log(`${ok ? 'PASS' : 'FAIL'}  ${name} ${extra}`); if (!ok) fail.push(name); };
 
+const answer = async (page, v) => { await page.click(`[data-rsvp="${v}"]`); const pop = await page.$('dialog[open] [data-scope="event"]'); if (pop) await pop.click(); await page.waitForTimeout(120); }; // an event with several days or in a series asks what the answer applies to: say "the whole event"
 const b = await chromium.launch();
 const p = await b.newPage({ viewport: { width: 1440, height: 900 } });
 const errs = [];
@@ -19,13 +20,13 @@ await p.route('**/data/events.json', async (route) => {
   await route.fulfill({ json: doc });
 });
 await p.goto(base + '/#e=t--a', { waitUntil: 'networkidle' });
-await p.click('[data-rsvp="going"]');
+await answer(p, 'going');
 check('Going button is pressed', (await p.getAttribute('[data-rsvp="going"]', 'aria-pressed')) === 'true');
 await p.keyboard.press('Escape');
 check('no clash with only one going', !(await p.textContent('#view')).includes('Clashes with'));
 
 await p.goto(base + '/#e=t--b', { waitUntil: 'networkidle' });
-await p.click('[data-rsvp="maybe"]');
+await answer(p, 'maybe');
 await p.keyboard.press('Escape');
 await p.waitForTimeout(150);
 check('overlapping Going + Maybe shows a clash', (await p.textContent('#view')).includes('Clashes with'));
@@ -36,7 +37,7 @@ await p.waitForTimeout(300);
 check('day pane warns about the clash', (await p.textContent('.daycard')).includes('Clash'));
 
 await p.goto(base + '/#e=t--b', { waitUntil: 'networkidle' });
-await p.click('[data-rsvp="no"]');
+await answer(p, 'no');
 await p.keyboard.press('Escape');
 await p.waitForTimeout(150);
 check('Not going keeps the event in the lists, in full', (await p.textContent('#view')).includes('Test Festival B'));
@@ -52,7 +53,7 @@ await p.click('#optionsBtn');
 
 // deadline of an event I am going to rises to the top and is marked
 await p.goto(base + '/#e=t--c', { waitUntil: 'networkidle' });
-await p.click('[data-rsvp="going"]');
+await answer(p, 'going');
 await p.keyboard.press('Escape');
 await p.waitForTimeout(150);
 const first = await p.$eval('section:has(#attHead) .chg-text', (e) => e.textContent);

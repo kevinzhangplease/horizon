@@ -7,6 +7,7 @@ const base = process.env.BASE || 'http://localhost:3002';
 const fail = [];
 const check = (name, ok, extra = '') => { console.log(`${ok ? 'PASS' : 'FAIL'}  ${name} ${extra}`); if (!ok) fail.push(name); };
 
+const answer = async (page, v) => { await page.click(`[data-rsvp="${v}"]`); const pop = await page.$('dialog[open] [data-scope="event"]'); if (pop) await pop.click(); await page.waitForTimeout(120); }; // an event with several days or in a series asks what the answer applies to: say "the whole event"
 const b = await chromium.launch();
 const p = await b.newPage({ viewport: { width: 1440, height: 900 } });
 const errs = [];
@@ -35,7 +36,7 @@ await p.click('[data-status="all"]');
 await p.click('.np >> nth=0');
 check('drawer opens', await p.isVisible('#drawer'));
 check('drawer address has the event', (await p.evaluate(() => location.hash)).includes('e='));
-await p.click('[data-rsvp="going"]');
+await answer(p, 'going');
 check('Going counts toward Mine', (await p.$eval('[data-mine-toggle] .count', (e) => e.textContent)) === '1');
 await p.keyboard.press('Escape');
 check('drawer closes on Esc', !(await p.isVisible('#drawer')));

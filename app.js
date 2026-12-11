@@ -4,6 +4,7 @@ import { buildICS, googleCalendarUrl, isExportable } from '/lib/ics.mjs';
 import { SKILLS } from '/lib/skills.mjs';
 import { esc, safeUrl, parse, fmt, monthName, ICON, catLabel } from '/lib/format.mjs';
 import { cleanItems, mergeItems, toItems, parseSyncCode } from '/lib/rsvpsync.mjs';
+import { effective, seriesMembers, isMultiDay, scopeChoices, planChange, mineIds, isDayKey, baseId } from '/lib/rsvpscope.mjs';
 
 // ---------------------------------------------------------------- state
 const store = {
@@ -47,6 +48,8 @@ const state = {
   layerLive: null,
   status: 'all', // all | confirmed | tentative | tbd
   rsvp: loadRsvp(),
+  rsvpRev: 0, // bumped on every change to the answers (caches depend on it)
+  drawerDay: null, // the day the person was looking at when they opened an event
   rsvpT: store.get('rsvpT', {}), // when each answer was given (so devices can agree on the newest)
   syncKey: store.get('syncKey', null), // the private code that links your devices
   syncInfo: { status: store.get('syncKey', null) ? 'idle' : 'off', at: null },
@@ -172,7 +175,8 @@ const sortKey = (e) => e.start || (e.expectedMonth ? `${e.expectedMonth}-32` : '
 const isSeries = (e) => (e.end && e.end !== e.start && e.kind !== 'deadline' ? 1 : 0);
 const byDate = (a, b) => sortKey(a).localeCompare(sortKey(b)) || isSeries(a) - isSeries(b) || topicRank(a.topicId) - topicRank(b.topicId) || a.title.localeCompare(b.title);
 /** Events on one particular day: one-time events first, then runs of days; inside each, category priority (the order of the category buttons), then the usual order. */
-const noRank = (e) => (e.kind !== 'deadline' && rsvpOf(e) === 'no' ? 1 : 0);
+const noRank = (e, day) => (e.kind !== 'deadline' && rsvpOf(e, day) === 'no' ? 1 : 0);
+const byDayFor = (day) => (a, b) => noRank(a, day) - noRank(b, day) || isSeries(a) - isSeries(b) || topicRank(a.topicId) - topicRank(b.topicId) || byDate(a, b);
 const byDay = (a, b) => noRank(a) - noRank(b) || isSeries(a) - isSeries(b) || topicRank(a.topicId) - topicRank(b.topicId) || byDate(a, b);
 const monthOf = (e) => (e.start ? e.start.slice(0, 7) : e.expectedMonth || 'later');
 
@@ -182,8 +186,8 @@ const ago = (iso) => { const n = daysAgo(iso); return n === 0 ? 'today' : n === 
 const lastDayOf = (e) => e.end || e.start;
 /** 'today' for a short event happening today (long runs like a six-week market are only tagged Live), 'past' once it is over. */
 /** A one-day event stands out; an event that runs over several days is one of a series of days and fades slightly. */
-function runClass(e) {
-  const rs = e.kind !== 'deadline' && rsvpOf(e) ? `is-${rsvpOf(e)}` : ''; // is-going, is-maybe, is-no
+function runClass(e, day) {
+  const rs = e.kind !== 'deadline' && rsvpOf(e, day) ? `is-${rsvpOf(e, day)}` : ''; // is-going, is-maybe, is-no
   if (e.kind === 'deadline' || !e.start) return rs;
   return `${e.end && e.end !== e.start ? 'is-series' : 'is-once'} ${rs}`;
 }
@@ -284,10 +288,12 @@ function weekendRange() {
   return { start, end: addDays(start, 2) };
 }
 const overlapsWeekend = (e) => { const w = weekendRange(); return e.start <= w.end && lastDayOf(e) >= w.start; };
-const isMine = (id) => state.rsvp[id] === 'going' || state.rsvp[id] === 'maybe';
+let mineCache = { rev: -1, set: new Set() };
+const mineSet = () => { if (mineCache.rev !== state.rsvpRev) mineCache = { rev: state.rsvpRev, set: mineIds(state.rsvp) }; return mineCache.set; };
+const isMine = (id) => mineSet().has(id); // Going or Maybe, for the whole event or for any day of it
 const RSVP_MARK = { going: ['✓', 'Going'], maybe: ['?', 'Maybe'], no: ['✕', 'Not going'] };
-const rsvpOf = (e) => state.rsvp[e.parentId || e.id] || null;
-const mineCount = () => Object.values(state.rsvp).filter((v) => v === 'going' || v === 'maybe').length;
+const rsvpOf = (e, day) => effective(state.rsvp, e.parentId || e.id, day); // a day's own answer wins over the whole event's
+const mineCount = () => mineSet().size;
 const evId = (e) => e.parentId || e.id; // a deadline item opens its event
 const attendTopic = (id) => state.topics.find((t) => t.id === id)?.attend === true;
 
@@ -675,9 +681,10 @@ function weekEventHtml(e, d, compact = false) {
   const dayOf = days > 1 ? `Day ${daysBetween(e.start, d) + 1} of ${days}` : null;
   const lt = e.start === d ? localTime(e) : null; // a time applies to the first day
   const meta = (compact ? [lt ? lt.time : null, dayOf] : [lt ? lt.time : null, dayOf, catLabel(t.name, e.sub), e.location]).filter(Boolean).map(esc).join(' · ');
-  const mark = e.kind !== 'deadline' && rsvpOf(e) ? `<span class="rsvp-mark sm rsvp-${rsvpOf(e)}" title="${RSVP_MARK[rsvpOf(e)][1]}" aria-label="${RSVP_MARK[rsvpOf(e)][1]}">${RSVP_MARK[rsvpOf(e)][0]}</span>` : '';
+  const rs = e.kind !== 'deadline' ? rsvpOf(e, d) : null;
+  const mark = rs ? `<span class="rsvp-mark sm rsvp-${rs}" title="${RSVP_MARK[rs][1]}" aria-label="${RSVP_MARK[rs][1]}">${RSVP_MARK[rs][0]}</span>` : '';
   const dl = e.kind === 'deadline' ? ' wk-deadline' : '';
-  return `<button type="button" class="wk-ev${dl} ${dayState(e) ? `is-${dayState(e)}` : ''} ${runClass(e)}" data-event="${esc(evId(e))}" style="--c:${esc(t.color)}">
+  return `<button type="button" class="wk-ev${dl} ${dayState(e) ? `is-${dayState(e)}` : ''} ${runClass(e, d)}" data-event="${esc(evId(e))}" style="--c:${esc(t.color)}">
     <span class="wk-left"><span class="wk-ic">${iconSvg(t.icon)}</span>${mark}</span>
     <span class="wk-main"><span class="wk-title">${esc(e.title)}</span><span class="wk-meta">${meta}</span></span>
     <span class="wk-tags">${statusBadge(e)}</span></button>`;
@@ -692,7 +699,7 @@ function renderWeekStacked(list) {
   let total = 0;
   const cols = Array.from({ length: 7 }, (_, i) => {
     const d = addDays(first, i);
-    const evs = eventsOnDay(list, d).sort(byDay).sort((a, b) => (b.kind === 'deadline') - (a.kind === 'deadline'));
+    const evs = eventsOnDay(list, d).sort(byDayFor(d)).sort((a, b) => (b.kind === 'deadline') - (a.kind === 'deadline'));
     total += evs.length;
     const lay = layerOn(d);
     const lk = lay.find((x) => x.kind !== 'note')?.kind;
@@ -733,7 +740,7 @@ const weekLabelHtml = (ws) => `${esc(weekTitle(ws))}${ws === weekStartOf(today) 
 function weekPageHtml(list, ws) {
   const cols = Array.from({ length: 7 }, (_, i) => {
     const d = addDays(ws, i);
-    const evs = eventsOnDay(list, d).sort(byDay).sort((a, b) => (b.kind === 'deadline') - (a.kind === 'deadline'));
+    const evs = eventsOnDay(list, d).sort(byDayFor(d)).sort((a, b) => (b.kind === 'deadline') - (a.kind === 'deadline'));
     const lay = layerOn(d);
     const lk = lay.find((x) => x.kind !== 'note')?.kind;
     const cls = ['wk-col', d === today ? 'today' : '', d < today ? 'past' : '', d === state.calDay ? 'selected' : '', lk ? `wk-lay-${lk}` : ''].join(' ');
@@ -892,12 +899,12 @@ function monthPage(list, ym) {
   for (let i = 0; i < weeks * 7; i++) {
     const d = addDays(addDays(first, -startDow), i);
     if (d.slice(0, 7) !== ym) { cells += '<div class="cal-cell out" aria-hidden="true"></div>'; continue; }
-    const evs = eventsOnDay(list, d).sort(byDay).sort((a, b) => (b.kind === 'deadline') - (a.kind === 'deadline')); // deadlines first: they need action, so they must not hide under "+N more"
+    const evs = eventsOnDay(list, d).sort(byDayFor(d)).sort((a, b) => (b.kind === 'deadline') - (a.kind === 'deadline')); // deadlines first: they need action, so they must not hide under "+N more"
     const lay = layerOn(d);
     const lk = lay.find((x) => x.kind !== 'note')?.kind;
     const cls = ['cal-cell', d === today ? 'today' : '', d < today ? 'past' : '', d === state.calDay ? 'selected' : '', lk ? `lay-${lk}` : ''].join(' ');
     const shown = evs.length > MAX_BLOCKS ? evs.slice(0, MAX_BLOCKS - 1) : evs;
-    const blocks = shown.map((e) => `<span class="pill ${e.status} ${runClass(e)}" role="button" data-event="${esc(evId(e))}" style="--c:${esc(topicOf(e).color)}" title="${esc(e.title)}">${ticon(topicOf(e))}${e.kind !== 'deadline' && rsvpOf(e) && rsvpOf(e) !== 'maybe' ? `<span class="rsvp-mark sm pill-mark rsvp-${rsvpOf(e)}" aria-label="${RSVP_MARK[rsvpOf(e)][1]}">${RSVP_MARK[rsvpOf(e)][0]}</span>` : ''}<span class="pt">${esc(e.title)}</span></span>`).join('');
+    const blocks = shown.map((e) => `<span class="pill ${e.status} ${runClass(e, d)}" role="button" data-event="${esc(evId(e))}" style="--c:${esc(topicOf(e).color)}" title="${esc(e.title)}">${ticon(topicOf(e))}${e.kind !== 'deadline' && rsvpOf(e, d) && rsvpOf(e, d) !== 'maybe' ? `<span class="rsvp-mark sm pill-mark rsvp-${rsvpOf(e, d)}" aria-label="${RSVP_MARK[rsvpOf(e, d)][1]}">${RSVP_MARK[rsvpOf(e, d)][0]}</span>` : ''}<span class="pt">${esc(e.title)}</span></span>`).join('');
     const more = evs.length > MAX_BLOCKS ? `<span class="more">+${evs.length - shown.length} more</span>` : '';
     const dots = evs.length ? `<span class="cal-dots">${evs.slice(0, 4).map((e) => ticon(topicOf(e))).join('')}</span>` : '';
     cells += `<div class="${cls}" data-day="${d}" role="button" tabindex="0" aria-label="${esc(fmt(d, { weekday: 'long', month: 'long', day: 'numeric' }))}${evs.length ? `, ${evs.length} event${evs.length > 1 ? 's' : ''}` : ''}">
@@ -1157,6 +1164,7 @@ let lastFocus = null;
 function openEvent(id, { fromUrl = false } = {}) {
   const e = state.events.find((x) => x.id === id);
   if (!e) return;
+  if (fromUrl) state.drawerDay = null;
   lastFocus = document.activeElement;
   const t = topicOf(e);
   const lt = localTime(e);
@@ -1212,6 +1220,8 @@ function openEvent(id, { fromUrl = false } = {}) {
       <button class="btn btn-sm" data-copy-link="${esc(e.id)}">${ICON.link} Copy link</button>
     </div>
     <div class="rsvp" role="group" aria-label="Are you going?">${['going', 'maybe', 'no'].map((k) => `<button type="button" class="rsvp-btn rsvp-${k}" data-rsvp="${k}" data-rsvp-id="${esc(e.id)}" aria-pressed="${state.rsvp[e.id] === k}">${RSVP_MARK[k][0]} ${RSVP_MARK[k][1]}</button>`).join('')}</div>
+    ${rsvpDaysNote(e)}
+    ${e.series && seriesMembers(state.events, e).length ? `<p class="fine">Part of “${esc(e.series)}” (${seriesMembers(state.events, e).length} events). Going or Not going can be applied to all of them.</p>` : ''}
     ${deadlines ? `<h3 class="eyebrow dr-h">Registration &amp; deadlines</h3><ul class="dr-list">${deadlines}</ul>`
       : (attendTopic(e.topicId) ? '<h3 class="eyebrow dr-h">Registration &amp; deadlines</h3><p class="fine" style="margin:0">Nothing found yet. The next update looks for registration, early-bird and ticket dates.</p>' : '')}
     ${e.notes ? `<p class="fine">${esc(e.notes)}</p>` : ''}
@@ -1305,7 +1315,7 @@ function printMonth(ym) {
     if (d.slice(0, 7) !== ym) { cells += '<div class="ps-cell ps-out"></div>'; continue; }
     const lay = layerOn(d);
     const lk = lay.find((x) => x.kind !== 'note')?.kind;
-    const evs = eventsOnDay(list, d).sort(byDay);
+    const evs = eventsOnDay(list, d).sort(byDayFor(d));
     const items = evs.slice(0, 5).map((e) => {
       const t = e.start === d ? localTime(e) : null;
       const mark = rsvpOf(e) === 'going' ? '✓ ' : rsvpOf(e) === 'maybe' ? '? ' : '';
@@ -1365,7 +1375,7 @@ function openSkills() {
 
 // ---------------------------------------------------------------- day details
 function dayCardHtml(d, mode = 'pop', pinned = false) {
-  const evs = eventsOnDay(withDeadlines(filtered()), d).sort(byDay);
+  const evs = eventsOnDay(withDeadlines(filtered()), d).sort(byDayFor(d));
   const pane = mode === 'pane';
   if (!evs.length && !pane) return null;
   const colors = [...new Set(evs.map((e) => topicOf(e).color))];
@@ -1378,8 +1388,12 @@ function dayCardHtml(d, mode = 'pop', pinned = false) {
     const meta = [catLabel(t.name, e.sub), lt ? lt.time : null, e.location, dayOf].filter(Boolean).map(esc).join(' · ');
     const note = e.status !== 'confirmed' && e.windowLabel ? `<span class="dp-note">${esc(e.windowLabel)}</span>` : '';
     const attrs = pane ? ` data-event="${esc(evId(e))}" role="button" tabindex="0"` : '';
-    return `<div class="dp-row ${dayState(e) ? `is-${dayState(e)}` : ''} ${runClass(e)}"${attrs} style="--c:${esc(t.color)}">
-      <span class="dp-left"><span class="dp-ic">${iconSvg(t.icon)}</span>${e.kind !== 'deadline' && rsvpOf(e) ? `<span class="rsvp-mark sm rsvp-${rsvpOf(e)}" title="${RSVP_MARK[rsvpOf(e)][1]}" aria-label="${RSVP_MARK[rsvpOf(e)][1]}">${RSVP_MARK[rsvpOf(e)][0]}</span>` : ''}</span>
+    const eff = e.kind !== 'deadline' ? rsvpOf(e, d) : null;
+    const btn = (k) => `<button type="button" class="dp-rb dp-rb-${k}" data-day-rsvp="${k}" data-rsvp-id="${esc(e.id)}" data-rsvp-day="${d}" aria-pressed="${eff === k}" title="${RSVP_MARK[k][1]}" aria-label="${RSVP_MARK[k][1]}: ${esc(e.title)}">${RSVP_MARK[k][0]}</button>`;
+    const left = pane && e.kind !== 'deadline' ? `<span class="dp-rsvp">${btn('going')}${btn('no')}</span>`
+      : eff ? `<span class="rsvp-mark sm rsvp-${eff}" title="${RSVP_MARK[eff][1]}" aria-label="${RSVP_MARK[eff][1]}">${RSVP_MARK[eff][0]}</span>` : '';
+    return `<div class="dp-row ${dayState(e) ? `is-${dayState(e)}` : ''} ${runClass(e, d)}"${attrs}${pane ? ` data-day-of="${d}"` : ''} style="--c:${esc(t.color)}">
+      <span class="dp-left"><span class="dp-ic">${iconSvg(t.icon)}</span>${left}</span>
       <span class="dp-main"><span class="dp-title">${esc(e.title)}</span><span class="dp-meta">${meta}</span>${note}<span class="dp-tags">${statusBadge(e)}</span></span>
     </div>`;
   }).join('');
@@ -1533,10 +1547,9 @@ document.addEventListener('click', async (ev) => {
   if (el.dataset.print !== undefined) return printMonth(state.calMonth);
   if (el.dataset.mineToggle !== undefined) { state.onlyMine = !state.onlyMine; return render(); }
   if (el.dataset.rsvp) {
-    const id = el.dataset.rsvpId;
-    setRsvp(id, state.rsvp[id] === el.dataset.rsvp ? null : el.dataset.rsvp); // tap again to clear
-    el.parentElement.querySelectorAll('.rsvp-btn').forEach((b) => b.setAttribute('aria-pressed', String(state.rsvp[id] === b.dataset.rsvp)));
-    return render();
+    const target = state.events.find((x) => x.id === el.dataset.rsvpId);
+    if (target) await chooseRsvp(target, el.dataset.rsvp, state.drawerDay);
+    return;
   }
   if (el.dataset.copyLink) {
     const url = `${location.origin}/#e=${encodeURIComponent(el.dataset.copyLink)}`;
@@ -1565,7 +1578,16 @@ document.addEventListener('click', async (ev) => {
     if (n === 0) { state.calDay = today; syncCalendar(); }
     return scrollToMonth(target);
   }
-  if (el.dataset.event) { ev.stopPropagation(); return openEvent(el.dataset.event); }
+  if (el.dataset.dayRsvp) { // the two buttons on a day panel card
+    const target = state.events.find((x) => x.id === el.dataset.rsvpId);
+    if (target) await chooseRsvp(target, el.dataset.dayRsvp, el.dataset.rsvpDay);
+    return;
+  }
+  if (el.dataset.event) {
+    ev.stopPropagation();
+    state.drawerDay = el.closest('[data-day-of]')?.dataset.dayOf || el.closest('.cal-cell[data-day], .wk-col[data-day]')?.dataset.day || null; // the day it was opened from
+    return openEvent(el.dataset.event);
+  }
   if (el.dataset.yday) {
     const d = el.dataset.yday;
     state.calDay = state.calDay === d ? null : d;
@@ -1643,13 +1665,81 @@ $('#modal').addEventListener('click', (ev) => { if (ev.target.id === 'modal') cl
 
 
 // ---------------------------------------------------------------- sync answers between devices
-/** Record (or clear, with null) your answer for an event, and tell your other devices. */
-function setRsvp(id, value) {
-  if (value) state.rsvp[id] = value; else delete state.rsvp[id];
-  state.rsvpT[id] = Date.now();
+/** Store a set of answers { key, value } (value null clears), and tell your other devices. A key is an event id, or "id#YYYY-MM-DD" for one day. */
+function applyRsvpOps(ops) {
+  const t = Date.now();
+  for (const { key, value } of ops) {
+    if (value) state.rsvp[key] = value; else delete state.rsvp[key];
+    state.rsvpT[key] = t;
+  }
+  state.rsvpRev++;
   store.set('rsvp', state.rsvp);
   store.set('rsvpT', state.rsvpT);
   queueSync();
+}
+const dayLabel = (d) => fmt(d, { weekday: 'short', month: 'short', day: 'numeric' });
+/** "Just this day / all days / the whole series?" Resolves to { scope, day } or null when cancelled. */
+function askScope(e, value, choices, day) {
+  return new Promise((resolve) => {
+    const label = RSVP_MARK[value][1];
+    const last = lastDayOf(e);
+    const members = seriesMembers(state.events, e);
+    const known = day && day >= e.start && day <= last ? day : null;
+    const pickDay = known || (today >= e.start && today <= last ? today : e.start);
+    const already = effective(state.rsvp, e.id, known) === value;
+    const span = e.end && e.end !== e.start ? `${fmt(e.start, { month: 'short', day: 'numeric' })} – ${fmt(e.end, { month: 'short', day: 'numeric' })}` : '';
+    const opts = [];
+    if (choices.includes('day')) {
+      opts.push(`<div class="scope-opt"><button type="button" class="btn scope-btn" data-scope="day">Just ${known ? esc(dayLabel(known)) : 'one day'}</button>${known ? '' : `<input type="date" id="scopeDay" class="input" min="${e.start}" max="${last}" value="${pickDay}" aria-label="Which day">`}</div>`);
+      opts.push(`<button type="button" class="btn scope-btn" data-scope="event">All days of this event <span class="muted">(${esc(span)})</span></button>`);
+    } else if (choices.includes('event')) {
+      opts.push(`<button type="button" class="btn scope-btn" data-scope="event">Just this one <span class="muted">(${esc(e.title)})</span></button>`);
+    }
+    if (choices.includes('series')) opts.push(`<button type="button" class="btn scope-btn" data-scope="series">All ${members.length} events in “${esc(e.series)}”${choices.includes('day') ? ' <span class="muted">(every day of each)</span>' : ''}</button>`);
+    const m = openModal(`<div class="scope-pop"><h2>${already ? `Remove “${esc(label)}”?` : `Mark as “${esc(label)}”`}</h2>
+      <p class="muted">${esc(e.title)}</p>
+      <div class="scope-list">${opts.join('')}</div>
+      <button type="button" class="btn btn-ghost" data-scope-cancel>Cancel</button></div>`);
+    let done = false;
+    const finish = (r) => { if (done) return; done = true; m.removeEventListener('click', onClick); m.removeEventListener('close', onClose); if (m.open) m.close(); resolve(r); };
+    const onClose = () => finish(null);
+    const onClick = (ev) => {
+      const b = ev.target.closest('[data-scope], [data-scope-cancel]');
+      if (!b) return;
+      if (b.dataset.scopeCancel !== undefined) return finish(null);
+      let d = known;
+      if (b.dataset.scope === 'day' && !known) {
+        d = $('#scopeDay')?.value || pickDay;
+        if (d < e.start || d > last) { $('#scopeDay')?.focus(); return; }
+      }
+      finish({ scope: b.dataset.scope, day: d });
+    };
+    m.addEventListener('click', onClick);
+    m.addEventListener('close', onClose);
+  });
+}
+/** The one place an answer is given: ask what it applies to (when there is a choice), store it, redraw. */
+async function chooseRsvp(e, value, day) {
+  let scope = 'event';
+  let pickDay = day || null;
+  const choices = scopeChoices(state.events, e);
+  if (choices.length) {
+    const pick = await askScope(e, value, choices, day);
+    if (!pick) return;
+    scope = pick.scope;
+    pickDay = pick.day;
+  }
+  applyRsvpOps(planChange(state.rsvp, state.events, e, value, { scope, day: pickDay }));
+  render();
+  document.querySelectorAll('#drawer .rsvp-btn').forEach((b) => { if (b.dataset.rsvpId === e.id) b.setAttribute('aria-pressed', String(state.rsvp[e.id] === b.dataset.rsvp)); });
+  const note = $('#drawer .rsvp-days');
+  if (note && $('#drawer').dataset.eventId === e.id) note.outerHTML = rsvpDaysNote(e);
+}
+/** A short line listing days whose answer differs from the event's. */
+function rsvpDaysNote(e) {
+  const days = Object.entries(state.rsvp).filter(([k]) => isDayKey(k) && baseId(k) === e.id).map(([k, v]) => [k.slice(-10), v]).sort();
+  if (!days.length) return '<p class="fine rsvp-days" hidden></p>';
+  return `<p class="fine rsvp-days">Different on some days: ${days.slice(0, 8).map(([d, v]) => `${esc(dayLabel(d))}: ${esc(RSVP_MARK[v][1])}`).join(' · ')}${days.length > 8 ? ` · +${days.length - 8} more` : ''}</p>`;
 }
 let syncTimer = null;
 let syncBusy = false;
@@ -1670,6 +1760,7 @@ async function syncNow() {
       for (const [id, it] of Object.entries(merged)) { times[id] = it.t; if (it.v) rsvp[id] = it.v; }
       state.rsvp = rsvp;
       state.rsvpT = times;
+      state.rsvpRev++;
       store.set('rsvp', rsvp);
       store.set('rsvpT', times);
       render();
