@@ -377,9 +377,11 @@ input[type="color"].input { padding: 3px; height: 38px; }
 .footer { margin-top: 40px; padding-top: 18px; border-top: 1px solid var(--border); font-size: 13px; color: var(--text-2); display: grid; gap: 4px; }
 .footer p { margin: 0; }
 .toast {
-  position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); z-index: 60; background: var(--ink); color: var(--ink-text);
+  position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); z-index: 95; background: var(--ink); color: var(--ink-text);
   padding: 10px 16px; border-radius: 10px; font-size: 14px; box-shadow: var(--shadow-lg); max-width: calc(100vw - 32px);
 }
+.toast-undo { margin-left: 8px; padding: 6px 10px; min-height: 36px; border: 0; background: transparent; color: inherit; font: inherit; font-weight: 700; text-decoration: underline; cursor: pointer; border-radius: 6px; }
+.toast-undo:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .row-title { white-space: normal; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
 

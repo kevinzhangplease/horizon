@@ -1293,9 +1293,17 @@ function openModal(html, { wide = false } = {}) {
 }
 const closeModal = () => { const m = $('#modal'); if (m.open) m.close(); };
 
-function toast(msg, ms = 3200) {
+function toast(msg, ms = 3200, undo = null) {
   const t = $('#toast');
   t.textContent = msg;
+  if (undo) {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'toast-undo';
+    b.textContent = 'Undo';
+    b.addEventListener('click', () => { clearTimeout(toast.timer); t.hidden = true; undo(); });
+    t.append(' ', b);
+  }
   t.hidden = false;
   clearTimeout(toast.timer);
   toast.timer = setTimeout(() => { t.hidden = true; }, ms);
@@ -1550,10 +1558,23 @@ document.addEventListener('click', async (ev) => {
   if (el.id === 'optionsBtn') return optsPanel.hidden ? openOptions() : closeOptions();
   if (el.dataset.optsDone !== undefined) { closeOptions(); return $('#optionsBtn')?.focus(); }
   if (el.dataset.pref) return setPref(el.dataset.pref, el.dataset.val);
-  if (el.dataset.prefReset !== undefined) { prefs = { ...PREF_DEFAULTS }; savePrefs(); renderOptions(); return render(); }
+  if (el.dataset.prefReset !== undefined) {
+    const before = { ...prefs };
+    prefs = { ...PREF_DEFAULTS }; savePrefs(); renderOptions(); render();
+    return toast('Settings reset to defaults.', 8000, () => {
+      prefs = before; savePrefs();
+      if (!optsPanel.hidden) renderOptions();
+      render();
+      toast('Settings restored.');
+    });
+  }
 
   if (el.dataset.openGuide !== undefined) { closeOptions(); return el.dataset.openGuide === 'skills' ? openSkills() : openCategories(); }
-  if (el.dataset.resetOrder !== undefined) { state.topicOrder = []; store.set('topicOrder', []); closeOptions(); return render(); }
+  if (el.dataset.resetOrder !== undefined) {
+    const before = [...state.topicOrder];
+    state.topicOrder = []; store.set('topicOrder', []); closeOptions(); render();
+    return toast('Category order reset.', 8000, () => { state.topicOrder = before; store.set('topicOrder', before); render(); toast('Category order restored.'); });
+  }
   if (el.dataset.syncOn !== undefined) return turnSyncOn(newSyncCode());
   if (el.dataset.syncJoin !== undefined) { const code = parseSyncCode($('#syncJoin')?.value); if (code) turnSyncOn(code); else { $('#syncJoin').value = ''; $('#syncJoin').placeholder = 'That is not a valid link or code'; } return; }
   if (el.dataset.syncOff !== undefined) { state.syncKey = null; store.set('syncKey', null); state.syncInfo = { status: 'off', at: null }; return renderOptions(); }
