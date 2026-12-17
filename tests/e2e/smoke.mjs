@@ -20,18 +20,20 @@ await p.route('**/data/changes.json', (r) => r.fulfill({ json: { changes: [
 await p.goto(base + '/', { waitUntil: 'networkidle' });
 
 const text = (sel) => p.$$eval(sel, (els) => els.map((e) => e.textContent.trim()));
-check('dashboard has what-changed strip', (await text('#chgHead')).length === 1);
+check('dashboard has what-changed strip (inside Behind the scenes)', (await text('details[data-behind] #chgHead')).length === 1);
 check('next-up cards per category', (await p.$$('.np')).length >= 5);
 check('coverage section lists categories', (await p.$$('.cov')).length >= 8);
-check('table is grouped into buckets', (await text('.month-row td')).some((t) => /This week|Next 30 days|Next 3 months|Later|Not yet scheduled/.test(t)));
+check('the dashboard no longer repeats every event as a table (the Agenda has them)', (await p.$$('table.events')).length === 0);
+await p.goto(base + '/#v=agenda', { waitUntil: 'networkidle' });
 check('Moved badge shows on the changed event', (await p.$$('.badge-moved')).length > 0);
+await p.goto(base + '/', { waitUntil: 'networkidle' });
 
 const all = await p.$eval('.chip[data-topic=""] .count', (e) => Number(e.textContent));
-await p.click('[data-status="tbd"]');
+await p.selectOption('#statusFilter', 'tbd');
 const tbd = await p.$eval('.chip[data-topic=""] .count', (e) => Number(e.textContent));
 check('status filter narrows the list', tbd > 0 && tbd < all, `(${all} -> ${tbd})`);
 check('status filter is in the address', (await p.evaluate(() => location.hash)).includes('s=tbd'));
-await p.click('[data-status="all"]');
+await p.selectOption('#statusFilter', 'all');
 
 await p.click('.np >> nth=0');
 check('drawer opens', await p.isVisible('#drawer'));

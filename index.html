@@ -18,7 +18,7 @@
   <script>try{var p=JSON.parse(localStorage.getItem("horizon:prefs")||"{}");if(p.theme&&p.theme!=="system")document.documentElement.setAttribute("data-theme",p.theme);if(p.reduceMotion)document.documentElement.setAttribute("data-motion","reduce");var m=p.layout==="phone"||(p.layout!=="desktop"&&matchMedia("(max-width: 720px)").matches);if(m)document.documentElement.classList.add("mobile");if(p.density==="compact")document.documentElement.setAttribute("data-density","compact");if(p.textSize&&p.textSize!=="normal")document.documentElement.setAttribute("data-text",p.textSize);if(p.contrast==="high")document.documentElement.setAttribute("data-contrast","high")}catch(e){if(matchMedia("(max-width: 720px)").matches)document.documentElement.classList.add("mobile")}</script>
   <link rel="stylesheet" href="/styles.css">
 </head>
-<body>
+<body class="loading">
   <div class="app">
     <header class="topbar">
       <div class="brand">
@@ -53,7 +53,7 @@
     </header>
     <div class="chips" id="chips" role="group" aria-label="Filter by topic"></div>
 
-    <main id="view" tabindex="-1"></main>
+    <main id="view" tabindex="-1"><div class="state-msg" role="status">Loading events…</div></main>
 
     <footer class="footer">
       <p>Every date links to its source. <span class="badge badge-tentative">Tentative</span> = reported but not official. <span class="badge badge-tbd">TBD</span> = expected, date not announced.</p>

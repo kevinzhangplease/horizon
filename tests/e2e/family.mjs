@@ -25,10 +25,10 @@ await p.route('**/data/events.json', async (route) => {
   );
   await route.fulfill({ json: doc });
 });
-await p.goto(base + '/', { waitUntil: 'networkidle' });
+await p.goto(base + '/#v=agenda', { waitUntil: 'networkidle' }); // the full list lives in the Agenda (the dashboard no longer repeats it as a table)
 await p.click('[data-weekend-toggle]');
 await p.waitForTimeout(150);
-const view = await p.textContent('section:has(#allHead)');
+const view = await p.textContent('#view');
 check('"This weekend" shows the kids event this weekend', view.includes('Test Kids Fair'));
 check('and hides adult and later events', !view.includes('Test Adults Gala') && !view.includes('Test Kids Later'));
 check('filter is in the address', (await p.evaluate(() => location.hash)).includes('fw=1'));
@@ -42,11 +42,12 @@ await p.goto(base + '/#e=t--game', { waitUntil: 'networkidle' });
 check('details show where to watch with a link', (await p.textContent('#drawer')).includes('Sportsnet (Canada)') && (await p.$$('#drawer a[href="https://sportsnet.ca/"]')).length === 1);
 
 await p.keyboard.press('Escape');
+await p.goto(base + '/#v=agenda', { waitUntil: 'networkidle' });
 await p.click('#optionsBtn');
 await p.click('[data-pref-toggle="showPast"]');
 await p.click('#optionsBtn');
 await p.waitForTimeout(200);
-check('finished events show their result (past 7 days on)', (await p.textContent('section:has(#allHead)')).includes('Result: Winner: Test Driver'));
+check('finished events show their result (past 7 days on)', (await p.textContent('#view')).includes('Result: Winner: Test Driver'));
 await p.click('#optionsBtn');
 await p.click('[data-pref-reset]');
 

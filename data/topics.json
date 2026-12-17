@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-06T05:59:36.500Z",
+  "updatedAt": "2026-12-17T04:57:08.701Z",
   "topics": [
     {
       "id": "sports",
@@ -128,7 +128,7 @@
     {
       "id": "cars",
       "name": "Cars",
-      "color": "#0072B2",
+      "color": "#4C6EF5",
       "icon": "flag",
       "enabled": true,
       "rules": "Auto shows and major car-world events: the international and local auto shows (Detroit, Paris Motor Show, Vancouver International Auto Show, LA Auto Show), Goodwood Festival of Speed, Monterey Car Week and the Pebble Beach Concours, plus major motorsport other than F1: the Indianapolis 500, Daytona 500 and 24 Hours of Le Mans. Show the race day, or the full official dates of a show. Competitions (races): show only the race or finals day(s), never the whole event week.",
@@ -138,7 +138,7 @@
     {
       "id": "ai",
       "name": "AI",
-      "color": "#D55E00",
+      "color": "#C2185B",
       "icon": "atom",
       "enabled": true,
       "rules": "Major artificial-intelligence events: frontier-lab developer days and model-launch events once an official date is announced (OpenAI DevDay, NVIDIA GTC, AI Engineer World's Fair, and similar events from Anthropic and Google DeepMind), AI research conferences (NeurIPS, ICML, ICLR, CVPR), global AI summits, and AI regulation milestones with fixed dates (EU AI Act application dates, Canadian and US AI rules). Show a conference's full official dates, or the milestone day.",
@@ -148,7 +148,7 @@
     {
       "id": "travel",
       "name": "Travel",
-      "color": "#009E73",
+      "color": "#6A994E",
       "icon": "globe",
       "enabled": true,
       "rules": "Travel dates that affect trips from Vancouver: start dates of new border and entry rules (EU ETIAS and Entry/Exit System, US ESTA and visa changes, Canada eTA rules), ski-season opening days at Whistler Blackcomb, Grouse Mountain and Cypress, the start and end of the Vancouver cruise season, and new airline routes starting at YVR. Show the day it starts or opens.",

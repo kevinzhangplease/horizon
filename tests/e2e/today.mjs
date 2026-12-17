@@ -40,7 +40,10 @@ for (const [label, ctxOpts] of [['desktop', { viewport: { width: 1440, height: 9
   });
   check(`${label}: today has a tinted background`, tint.t !== 'rgba(0, 0, 0, 0)' && tint.t !== tint.plain, JSON.stringify(tint));
   await p.goto(base + '/#v=dashboard', { waitUntil: 'networkidle' });
-  check(`${label}: dashboard table rows get the same treatment`, (await p.$$('.events tr.is-today')).length >= 1 && (await p.$$('.events tr.is-past')).length >= 1);
+  // the dashboard: "Coming up next" is something that has not started yet; a run that started earlier sits in the Happening now line
+  const heroTitle = await p.$eval('.hero h2', (e) => e.textContent.trim());
+  const nowLine = await p.$$eval('.now-strip .now-title', (e) => e.map((x) => x.textContent.trim()));
+  check(`${label}: dashboard leads with something not yet started, and lists the running market under Happening now`, heroTitle !== 'Test Long Market' && nowLine.includes('Test Long Market') && !nowLine.includes('Test Today Fair'), JSON.stringify({ heroTitle, nowLine }));
   await ctx.close();
 }
 check('no page errors', errs.length === 0, errs.join(' | '));

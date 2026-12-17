@@ -56,8 +56,8 @@ await p.goto(base + '/#e=t--c', { waitUntil: 'networkidle' });
 await answer(p, 'going');
 await p.keyboard.press('Escape');
 await p.waitForTimeout(150);
-const first = await p.$eval('section:has(#attHead) .chg-text', (e) => e.textContent);
-check("deadline for an event I'm going to is first in Needs attention", first.includes("You're going: Registration closes"), first);
+const first = await p.$eval('section:has(#headsHead) .chg-text', (e) => e.textContent); // your own alerts sit in "Heads up", outside the folded Behind the scenes
+check("deadline for an event I'm going to is first in Heads up", first.includes("You're going: Registration closes"), first);
 
 // reload keeps answers
 await p.reload({ waitUntil: 'networkidle' });
