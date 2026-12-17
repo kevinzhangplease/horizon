@@ -412,7 +412,29 @@ function renderChips() {
 
 function renderTabs() {
   document.querySelectorAll('.segmented [data-view]').forEach((b) => b.setAttribute('aria-selected', String(b.dataset.view === state.view)));
+  placePill();
 }
+
+/** The highlight behind the selected view tab slides to the new tab instead of jumping. */
+function placePill() {
+  const bar = $('.segmented[aria-label="View"]');
+  const pill = bar?.querySelector('.tab-pill');
+  const sel = bar?.querySelector('[aria-selected="true"]');
+  if (!pill || !sel || !sel.offsetWidth) return;
+  const mode = isMobile() ? 'm' : 'd';
+  const jump = !pill.dataset.placed || pill.dataset.mode !== mode || reduceMotion(); // first time, or the layout just changed
+  if (jump) pill.style.transition = 'none';
+  pill.style.width = `${sel.offsetWidth}px`;
+  pill.style.height = `${sel.offsetHeight}px`;
+  pill.style.transform = `translate(${sel.offsetLeft}px, ${sel.offsetTop}px)`;
+  pill.dataset.placed = '1';
+  pill.dataset.mode = mode;
+  bar.classList.add('has-pill');
+  if (jump) { void pill.offsetWidth; pill.style.transition = ''; }
+}
+const rePlacePill = () => { const p = $('.segmented[aria-label="View"] .tab-pill'); if (p) { delete p.dataset.placed; placePill(); } }; // put it back without sliding
+window.addEventListener('resize', rePlacePill);
+document.fonts?.ready?.then(rePlacePill);
 
 function renderFooter() {
   const el = $('#updatedLine');
@@ -1309,6 +1331,24 @@ function toast(msg, ms = 3200, undo = null) {
   toast.timer = setTimeout(() => { t.hidden = true; }, ms);
 }
 
+/** Confirm a copy right where the person clicked: the button turns into "✓ Copied", then goes back. */
+function copiedOn(btn, msg = 'Copied') {
+  const sr = $('#sr');
+  if (sr) sr.textContent = msg;
+  if (!btn || btn.dataset.copiedBusy) return;
+  btn.dataset.copiedBusy = '1';
+  const old = btn.innerHTML;
+  btn.style.minWidth = `${btn.offsetWidth}px`; // keep the button from changing size
+  btn.classList.add('is-copied');
+  btn.innerHTML = `<span class="copied-ic" aria-hidden="true">${ICON.check}</span> Copied`;
+  setTimeout(() => {
+    btn.innerHTML = old;
+    btn.classList.remove('is-copied');
+    btn.style.minWidth = '';
+    delete btn.dataset.copiedBusy;
+  }, 1700);
+}
+
 // ---------------------------------------------------------------- subscribe
 function openSubscribe() {
   const https = `${location.origin}/calendar.ics`;
@@ -1522,7 +1562,16 @@ function saveTopicOrder(visibleIds) {
     if (over && over !== drag.chip && over.dataset.topic) {
       const r = over.getBoundingClientRect();
       const before = ev.clientY < r.top || (ev.clientY <= r.bottom && ev.clientX < r.left + r.width / 2);
+      const all = chipsOnly();
+      const from = new Map(all.map((c) => [c, c.getBoundingClientRect()]));
       over.parentNode.insertBefore(drag.chip, before ? over : over.nextSibling);
+      if (!reduceMotion()) { // the others slide out of the way instead of jumping
+        for (const c of all) {
+          const a = from.get(c); const b = c.getBoundingClientRect();
+          const dx = a.left - b.left; const dy = a.top - b.top;
+          if (dx || dy) c.animate({ translate: [`${dx}px ${dy}px`, '0 0'] }, { duration: 170, easing: 'cubic-bezier(.2,.7,.3,1)' });
+        }
+      }
     }
     const strip = host.querySelector('.chips-scroll');
     if (strip && strip.scrollWidth > strip.clientWidth) { // phone: keep the strip moving while the chip is near its edge
@@ -1578,7 +1627,7 @@ document.addEventListener('click', async (ev) => {
   if (el.dataset.syncOn !== undefined) return turnSyncOn(newSyncCode());
   if (el.dataset.syncJoin !== undefined) { const code = parseSyncCode($('#syncJoin')?.value); if (code) turnSyncOn(code); else { $('#syncJoin').value = ''; $('#syncJoin').placeholder = 'That is not a valid link or code'; } return; }
   if (el.dataset.syncOff !== undefined) { state.syncKey = null; store.set('syncKey', null); state.syncInfo = { status: 'off', at: null }; return renderOptions(); }
-  if (el.dataset.syncCopy !== undefined) { try { await navigator.clipboard.writeText(`${location.origin}/#sync=${state.syncKey}`); el.textContent = 'Copied'; } catch { el.textContent = 'Select and copy'; } return; }
+  if (el.dataset.syncCopy !== undefined) { try { await navigator.clipboard.writeText(`${location.origin}/#sync=${state.syncKey}`); copiedOn(el, 'Sync link copied.'); } catch { el.textContent = 'Select and copy'; } return; }
   if (el.dataset.view) return setView(el.dataset.view);
   if (el.dataset.week !== undefined) {
     const base = weekStartOf(today);
@@ -1605,10 +1654,10 @@ document.addEventListener('click', async (ev) => {
   }
   if (el.dataset.copyLink) {
     const url = `${location.origin}/#e=${encodeURIComponent(el.dataset.copyLink)}`;
-    try { await navigator.clipboard.writeText(url); toast('Link copied.'); } catch { toast(url, 6000); }
+    try { await navigator.clipboard.writeText(url); copiedOn(el, 'Link copied.'); } catch { toast(url, 6000); }
     return;
   }
-  if (el.dataset.copyText) { try { await navigator.clipboard.writeText(el.dataset.copyText); toast('Feed address copied.'); } catch { toast(el.dataset.copyText, 6000); } return; }
+  if (el.dataset.copyText) { try { await navigator.clipboard.writeText(el.dataset.copyText); copiedOn(el, 'Feed address copied.'); } catch { toast(el.dataset.copyText, 6000); } return; }
   if (el.dataset.downloadMine !== undefined) return downloadICS(state.events.filter((e) => isMine(e.id) && isExportable(e)), 'horizon-my-events.ics');
   if (el.dataset.topic !== undefined && el.classList.contains('chip')) {
     const id = el.dataset.topic;
@@ -1674,7 +1723,7 @@ document.addEventListener('click', async (ev) => {
   if (el.dataset.modalClose !== undefined) return closeModal();
   if (el.dataset.copy !== undefined) {
     const v = $('#feedUrl').value;
-    try { await navigator.clipboard.writeText(v); toast('Feed address copied.'); } catch { $('#feedUrl').select(); }
+    try { await navigator.clipboard.writeText(v); copiedOn(el, 'Feed address copied.'); } catch { $('#feedUrl').select(); }
     return;
   }
   if (el.dataset.downloadFiltered !== undefined) return downloadICS(filtered().filter(isExportable), 'horizon-events.ics');
@@ -1938,6 +1987,9 @@ function openOptions() {
   const w = optsPanel.offsetWidth;
   optsPanel.style.left = `${Math.max(8, Math.min(window.innerWidth - w - 8, r.right - w))}px`;
   optsPanel.style.top = `${r.bottom + 8}px`;
+  // grow out of the gear: the panel scales from the gear's centre point
+  const left = parseFloat(optsPanel.style.left);
+  optsPanel.style.transformOrigin = `${Math.round(r.left + r.width / 2 - left)}px ${Math.round(r.top + r.height / 2 - (r.bottom + 8))}px`;
   optsScrim.hidden = !isMobile();
   $('#optsTitle')?.focus({ preventScroll: true }); // keyboard and screen-reader users land in the panel
 }

@@ -1152,3 +1152,32 @@ html.mobile #calTitle { white-space: nowrap; }
 /* Options: a Done button, and on a phone the page behind is dimmed */
 html.mobile #optionsBtn { position: relative; z-index: 81; } /* the gear stays tappable above the dimmed page, so it can close the panel too */
 .opts-scrim { position: fixed; inset: 0; z-index: 79; background: rgba(10, 12, 16, .38); animation: fade .15s ease; }
+
+/* ---------- Small interactions (Dec 2026) ---------- */
+/* 1. Folded sections open and close smoothly (browsers without support just snap, as before) */
+:root { interpolate-size: allow-keywords; }
+@supports selector(::details-content) {
+  .behind::details-content, .feeds::details-content { height: 0; overflow: clip; transition: height .24s ease, content-visibility .24s allow-discrete; }
+  .behind[open]::details-content, .feeds[open]::details-content { height: auto; }
+}
+/* 2. Copy buttons confirm in place */
+.btn.is-copied { color: var(--c-new); border-color: currentColor; animation: copiedPop .22s ease-out; }
+.copied-ic { display: inline-flex; width: 16px; height: 16px; }
+.copied-ic svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+@keyframes copiedPop { from { transform: scale(.94); } }
+/* 3. Chips slide while being dragged: nothing extra needed in CSS (done with the Web Animations API) */
+/* 4. Options grows out of the gear */
+@keyframes optsGrow { from { opacity: 0; transform: scale(.82); } }
+.opts { animation: optsGrow .18s cubic-bezier(.2, .8, .3, 1); }
+/* 5. The tab highlight glides */
+.segmented[aria-label="View"] { position: relative; }
+.tab-pill { display: none; }
+.segmented.has-pill .tab-pill { display: block; position: absolute; left: 0; top: 0; z-index: 0; pointer-events: none; background: var(--surface); box-shadow: var(--shadow); border-radius: 8px; transition: transform .26s cubic-bezier(.3, .8, .3, 1), width .26s cubic-bezier(.3, .8, .3, 1), height .26s cubic-bezier(.3, .8, .3, 1); }
+.segmented.has-pill[aria-label="View"] button { position: relative; z-index: 1; transition: color .2s; }
+.segmented.has-pill[aria-label="View"] button[aria-selected="true"] { background: transparent; box-shadow: none; }
+html.mobile .segmented.has-pill .tab-pill { background: var(--surface-2); box-shadow: none; border-radius: 10px; }
+html.mobile .segmented.has-pill[aria-label="View"] button[aria-selected="true"] { background: transparent; }
+@media (prefers-reduced-motion: reduce) {
+  .behind::details-content, .feeds::details-content, .tab-pill, .opts { transition: none; animation: none; }
+  .btn.is-copied { animation: none; }
+}
