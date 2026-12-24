@@ -7,8 +7,22 @@ X-WR-CALNAME:Horizon — Architecture & Urban Design
 REFRESH-INTERVAL;VALUE=DURATION:PT12H
 X-PUBLISHED-TTL:PT12H
 BEGIN:VEVENT
+UID:architecture-urban-design--venice-architecture-biennale--2027@horizon
+DTSTAMP:20261224T165026Z
+DTSTART;VALUE=DATE:20270508
+DTEND;VALUE=DATE:20270509
+SUMMARY:Venice Architecture Biennale 2027 · Architecture & Urban Design - 
+ Exhibitions
+LOCATION:Venice\, Italy
+DESCRIPTION:20th International Architecture Exhibition.\nSource: https://ww
+ w.labiennale.org/en/architecture/2027/information
+URL:https://www.labiennale.org/en/architecture/2027/information
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
 UID:architecture-urban-design--world-architecture-festival--2027@horizon
-DTSTAMP:20261211T184536Z
+DTSTAMP:20261224T165026Z
 DTSTART;VALUE=DATE:20271117
 DTEND;VALUE=DATE:20271120
 SUMMARY:World Architecture Festival 2027 · Architecture & Urban Design - F

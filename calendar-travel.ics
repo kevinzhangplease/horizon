@@ -8,7 +8,7 @@ REFRESH-INTERVAL;VALUE=DURATION:PT12H
 X-PUBLISHED-TTL:PT12H
 BEGIN:VEVENT
 UID:travel--grouse-mountain-ski-season-opens--2026@horizon
-DTSTAMP:20261211T184536Z
+DTSTAMP:20261224T165026Z
 DTSTART;VALUE=DATE:20261218
 DTEND;VALUE=DATE:20261219
 SUMMARY:(Tentative) Grouse Mountain ski season opens · Travel - Ski
@@ -19,6 +19,22 @@ DESCRIPTION:Tentative: Grouse's own page (opened 11 Dec) says skiing is clo
  mountain.com/today
 URL:https://www.grousemountain.com/today
 STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:travel--air-canada-vancouver-guangzhou-nonstop-starts--2027@horizon
+DTSTAMP:20261224T165026Z
+DTSTART;VALUE=DATE:20270504
+DTEND;VALUE=DATE:20270505
+SUMMARY:Air Canada Vancouver–Guangzhou nonstop starts · Travel - Flights
+LOCATION:Vancouver International Airport (YVR)
+DESCRIPTION:Three times a week\, year-round\; subject to government approva
+ l.\nSource: https://www.aircanada.com/media/ready-for-take-off-air-canada-
+ expands-global-reach-with-new-routes-and-flights-to-asia-europe-and-latin-
+ america/
+URL:https://www.aircanada.com/media/ready-for-take-off-air-canada-expands-g
+ lobal-reach-with-new-routes-and-flights-to-asia-europe-and-latin-america/
+STATUS:CONFIRMED
 TRANSP:TRANSPARENT
 END:VEVENT
 END:VCALENDAR

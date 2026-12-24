@@ -7,26 +7,8 @@ X-WR-CALNAME:Horizon — Games
 REFRESH-INTERVAL;VALUE=DURATION:PT12H
 X-PUBLISHED-TTL:PT12H
 BEGIN:VEVENT
-UID:games--fide-world-championship-match-gukesh-vs-sindarov--2026@horizon
-DTSTAMP:20261211T184536Z
-DTSTART;VALUE=DATE:20261211
-DTEND;VALUE=DATE:20261213
-SUMMARY:FIDE World Championship Match 2026 (Gukesh vs Sindarov) · Games - 
- Chess
-LOCATION:Geneva\, Switzerland
-DESCRIPTION:Final scheduled game (game 14) on 11 Dec\; tiebreaks on 12 Dec 
- if level at 7–7. Match runs 22 Nov to 12 Dec 2026 at Fondation Martin Bo
- dmer\, Cologny\, Geneva. Not yet decided as of 6 Dec\; Sindarov reportedly
-  led after game 8.\nSource: https://www.fide.com/salesforce-fide-world-cha
- mpionship-match-2026-schedule-format-and-prize-fund-confirmed/
-URL:https://www.fide.com/salesforce-fide-world-championship-match-2026-sche
- dule-format-and-prize-fund-confirmed/
-STATUS:CONFIRMED
-TRANSP:TRANSPARENT
-END:VEVENT
-BEGIN:VEVENT
 UID:games--tata-steel-chess-tournament--2027@horizon
-DTSTAMP:20261211T184536Z
+DTSTAMP:20261224T165026Z
 DTSTART:20270131T110000Z
 DTEND:20270131T130000Z
 SUMMARY:Tata Steel Chess Tournament 2027 · Games - Chess
@@ -41,7 +23,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:games--chess-tour-finals--2027@horizon
-DTSTAMP:20261211T184536Z
+DTSTAMP:20261224T165026Z
 DTSTART;VALUE=DATE:20271004
 DTEND;VALUE=DATE:20271005
 SUMMARY:Grand Chess Tour Finals 2027 · Games - Chess

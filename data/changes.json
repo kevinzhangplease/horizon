@@ -1,6 +1,239 @@
 {
-  "updatedAt": "2026-12-11T04:18:40.151Z",
+  "updatedAt": "2026-12-24T16:49:44.751Z",
   "changes": [
+    {
+      "at": "2026-12-24T16:49:44.751Z",
+      "topicId": "sports",
+      "eventId": "sports--abu-dhabi--2027",
+      "title": "Abu Dhabi Grand Prix",
+      "type": "new",
+      "to": "2027-12-12"
+    },
+    {
+      "at": "2026-12-24T16:49:44.751Z",
+      "topicId": "sports",
+      "eventId": "sports--world-tour-finals--2027",
+      "title": "BWF World Tour Finals 2027",
+      "type": "new",
+      "to": "2027-12-04 to 2027-12-05"
+    },
+    {
+      "at": "2026-12-24T16:49:44.751Z",
+      "topicId": "sports",
+      "eventId": "sports--world-championships--2027",
+      "title": "BWF World Championships",
+      "type": "status",
+      "from": "tentative",
+      "to": "confirmed"
+    },
+    {
+      "at": "2026-12-24T16:49:44.751Z",
+      "topicId": "sports",
+      "eventId": "sports--us-open-finals-weekend--2027",
+      "title": "US Open 2027 — finals weekend",
+      "type": "status",
+      "from": "tentative",
+      "to": "confirmed"
+    },
+    {
+      "at": "2026-12-24T16:49:44.751Z",
+      "topicId": "sports",
+      "eventId": "sports--wta-finals--2027",
+      "title": "WTA Finals 2027",
+      "type": "status",
+      "from": "tentative",
+      "to": "confirmed"
+    },
+    {
+      "at": "2026-12-24T16:49:44.751Z",
+      "topicId": "sports",
+      "eventId": "sports--atp-finals--2027",
+      "title": "ATP Finals 2027",
+      "type": "moved",
+      "from": "TBD (2027-11)",
+      "to": "2027-11-20 to 2027-11-21"
+    },
+    {
+      "at": "2026-12-24T16:49:44.751Z",
+      "topicId": "sports",
+      "eventId": "sports--sydney-marathon--2027",
+      "title": "Sydney Marathon 2027",
+      "type": "status",
+      "from": "tentative",
+      "to": "confirmed"
+    },
+    {
+      "at": "2026-12-24T16:49:44.751Z",
+      "topicId": "ns-events",
+      "eventId": "ns-events--nearly-new-years-youth--2026",
+      "title": "Nearly New Years Youth Event",
+      "type": "new",
+      "to": "2026-12-29"
+    },
+    {
+      "at": "2026-12-24T16:49:44.751Z",
+      "topicId": "metro-events",
+      "eventId": "metro-events--lunarfest-vancouver--2027",
+      "title": "LunarFest Vancouver",
+      "type": "new",
+      "to": "2027-02-01 to 2027-02-26"
+    },
+    {
+      "at": "2026-12-24T16:49:44.751Z",
+      "topicId": "economy",
+      "eventId": "economy--bc-budget--2027",
+      "title": "BC Budget 2027",
+      "type": "moved",
+      "from": "TBD (2027-02)",
+      "to": "2027-04-21"
+    },
+    {
+      "at": "2026-12-24T16:49:44.751Z",
+      "topicId": "money",
+      "eventId": "money--t4-t5-slip-deadline--2027",
+      "title": "T4 and T5 slip deadline",
+      "type": "new",
+      "to": "2027-03-01"
+    },
+    {
+      "at": "2026-12-24T16:49:44.751Z",
+      "topicId": "elections",
+      "eventId": "elections--italy-general-election--2027",
+      "title": "Italy general election",
+      "type": "new",
+      "to": "TBD (2027-09)"
+    },
+    {
+      "at": "2026-12-24T16:49:44.751Z",
+      "topicId": "travel",
+      "eventId": "travel--air-canada-vancouver-guangzhou-nonstop-starts--2027",
+      "title": "Air Canada Vancouver–Guangzhou nonstop starts",
+      "type": "new",
+      "to": "2027-05-04"
+    },
+    {
+      "at": "2026-12-24T16:49:44.751Z",
+      "topicId": "travel",
+      "eventId": "travel--eu-etias-travel-authorisation-starts--2027",
+      "title": "EU ETIAS travel authorisation starts",
+      "type": "new",
+      "to": "TBD (2027-04)"
+    },
+    {
+      "at": "2026-12-24T16:49:44.751Z",
+      "topicId": "entertainment",
+      "eventId": "entertainment--bafta-film-awards--2027",
+      "title": "BAFTA Film Awards 2027",
+      "type": "status",
+      "from": "tentative",
+      "to": "confirmed"
+    },
+    {
+      "at": "2026-12-24T16:49:44.751Z",
+      "topicId": "cars",
+      "eventId": "cars--daytona-500--2027",
+      "title": "Daytona 500 2027",
+      "type": "status",
+      "from": "tentative",
+      "to": "confirmed"
+    },
+    {
+      "at": "2026-12-24T16:49:44.751Z",
+      "topicId": "architecture-urban-design",
+      "eventId": "architecture-urban-design--venice-architecture-biennale--2027",
+      "title": "Venice Architecture Biennale 2027",
+      "type": "new",
+      "to": "2027-05-08"
+    },
+    {
+      "at": "2026-12-24T16:49:44.751Z",
+      "topicId": "ai",
+      "eventId": "ai--eu-ai-act-high-risk-annex-iii-obligations-apply--2027",
+      "title": "EU AI Act: high-risk (Annex III) obligations apply",
+      "type": "status",
+      "from": "tentative",
+      "to": "confirmed"
+    },
+    {
+      "at": "2026-12-24T16:49:44.751Z",
+      "topicId": "ai",
+      "eventId": "ai--eu-ai-act-older-general-purpose-ai-models-must-comply--2027",
+      "title": "EU AI Act: older general-purpose AI models must comply",
+      "type": "new",
+      "to": "2027-08-02"
+    },
+    {
+      "at": "2026-12-24T16:49:44.751Z",
+      "topicId": "ai",
+      "eventId": "ai--colorado-ai-decision-making-law-takes-effect-sb-26-189--2027",
+      "title": "Colorado AI decision-making law takes effect (SB 26-189)",
+      "type": "new",
+      "to": "2027-01-01"
+    },
+    {
+      "at": "2026-12-24T16:49:44.751Z",
+      "topicId": "ai",
+      "eventId": "ai--neurips--2027",
+      "title": "NeurIPS 2027",
+      "type": "new",
+      "to": "TBD (2027-12)"
+    },
+    {
+      "at": "2026-12-24T16:49:44.751Z",
+      "topicId": "science",
+      "eventId": "science--annular-solar-eclipse--2027",
+      "title": "Annular solar eclipse",
+      "type": "new",
+      "to": "2027-02-06"
+    },
+    {
+      "at": "2026-12-24T16:49:44.751Z",
+      "topicId": "science",
+      "eventId": "science--lucy-flyby-asteroid-eurybates--2027",
+      "title": "Lucy flyby of asteroid Eurybates",
+      "type": "new",
+      "to": "2027-08-11"
+    },
+    {
+      "at": "2026-12-24T16:49:44.751Z",
+      "topicId": "metro-events",
+      "eventId": "metro-events--holidays-robson-fleurs-de-villes-joyeux--2027",
+      "title": "Holidays on Robson and Fleurs de Villes JOYEUX",
+      "type": "new",
+      "to": "TBD (2027-12), rolled over from last year"
+    },
+    {
+      "at": "2026-12-24T16:49:44.751Z",
+      "topicId": "ns-events",
+      "eventId": "ns-events--deep-cove-holiday-bonfire-santa-ships--2027",
+      "title": "Deep Cove Holiday Bonfire & Santa Ships",
+      "type": "new",
+      "to": "TBD (2027-12), rolled over from last year"
+    },
+    {
+      "at": "2026-12-24T16:49:44.751Z",
+      "topicId": "ns-events",
+      "eventId": "ns-events--holiday-cheer-lynn-valley-village--2027",
+      "title": "Holiday Cheer at Lynn Valley Village",
+      "type": "new",
+      "to": "TBD (2027-12), rolled over from last year"
+    },
+    {
+      "at": "2026-12-24T16:49:44.751Z",
+      "topicId": "ns-events",
+      "eventId": "ns-events--north-pole-family-fest--2027",
+      "title": "North Pole Family Fest",
+      "type": "new",
+      "to": "TBD (2027-12), rolled over from last year"
+    },
+    {
+      "at": "2026-12-24T16:49:44.751Z",
+      "topicId": "money",
+      "eventId": "money--tax-instalment-due-december--2027",
+      "title": "Tax instalment due — December",
+      "type": "new",
+      "to": "TBD (2027-12), rolled over from last year"
+    },
     {
       "at": "2026-12-11T04:18:40.151Z",
       "topicId": "sports",

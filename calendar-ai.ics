@@ -7,36 +7,39 @@ X-WR-CALNAME:Horizon — AI
 REFRESH-INTERVAL;VALUE=DURATION:PT12H
 X-PUBLISHED-TTL:PT12H
 BEGIN:VEVENT
-UID:ai--neurips--2026@horizon
-DTSTAMP:20261211T184536Z
-DTSTART;VALUE=DATE:20261206
-DTEND;VALUE=DATE:20261214
-SUMMARY:NeurIPS 2026 · AI - Research conferences
-LOCATION:ICC Sydney\, Australia (plus Atlanta and Paris)
-DESCRIPTION:Sydney: expo 6 Dec\, tutorials 7 Dec\, main conference 8-10 Dec
- \, workshops 11-12 Dec. Satellite sites in Atlanta (main 9-11 Dec\, worksh
- ops 12-13 Dec) and Paris (main 9-11 Dec\, workshops 12-13 Dec).\nSource: h
- ttps://neurips.cc/Conferences/2026/Dates
-URL:https://neurips.cc/Conferences/2026/Dates
-STATUS:CONFIRMED
+UID:ai--colorado-ai-decision-making-law-takes-effect-sb-26-189--2027@horizo
+ n
+DTSTAMP:20261224T165026Z
+DTSTART;VALUE=DATE:20270101
+DTEND;VALUE=DATE:20270102
+SUMMARY:(Tentative) Colorado AI decision-making law takes effect (SB 26-189
+ ) · AI - Regulation
+LOCATION:Colorado\, USA
+DESCRIPTION:Tentative: Read in a legal news article\; the official bill pag
+ e could n.\nRules for automated decisions that significantly affect people
+ \; replaces Colorado's earlier AI Act.\nSource: https://natlawreview.com/a
+ rticle/colorado-rewrites-its-ai-law-it-takes-effect
+URL:https://natlawreview.com/article/colorado-rewrites-its-ai-law-it-takes-
+ effect
+STATUS:TENTATIVE
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:ai--nvidia-gtc--2027@horizon
-DTSTAMP:20261211T184536Z
+DTSTAMP:20261224T165026Z
 DTSTART;VALUE=DATE:20270315
 DTEND;VALUE=DATE:20270319
 SUMMARY:NVIDIA GTC 2027 · AI - Developer conferences
 LOCATION:San Jose\, California
-DESCRIPTION:Keynote day not yet published\, so the full conference dates ar
- e shown.\nSource: https://www.nvidia.com/gtc/
+DESCRIPTION:Keynote on 15 March\; workshops 14 March. Full conference dates
+  shown.\nSource: https://www.nvidia.com/gtc/
 URL:https://www.nvidia.com/gtc/
 STATUS:CONFIRMED
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:ai--iclr--2027@horizon
-DTSTAMP:20261211T184536Z
+DTSTAMP:20261224T165026Z
 DTSTART;VALUE=DATE:20270426
 DTEND;VALUE=DATE:20270501
 SUMMARY:ICLR 2027 · AI - Research conferences
@@ -49,7 +52,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:ai--cvpr--2027@horizon
-DTSTAMP:20261211T184536Z
+DTSTAMP:20261224T165026Z
 DTSTART;VALUE=DATE:20270620
 DTEND;VALUE=DATE:20270625
 SUMMARY:CVPR 2027 · AI - Research conferences
@@ -61,7 +64,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:ai--geneva-ai-summit--2027@horizon
-DTSTAMP:20261211T184536Z
+DTSTAMP:20261224T165026Z
 DTSTART;VALUE=DATE:20270621
 DTEND;VALUE=DATE:20270623
 SUMMARY:Geneva AI Summit 2027 · AI - AI summits
@@ -76,7 +79,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:ai--ai-engineer-world-s-fair--2027@horizon
-DTSTAMP:20261211T184536Z
+DTSTAMP:20261224T165026Z
 DTSTART;VALUE=DATE:20270629
 DTEND;VALUE=DATE:20270702
 SUMMARY:AI Engineer World's Fair 2027 · AI - Developer conferences
@@ -88,7 +91,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:ai--icml--2027@horizon
-DTSTAMP:20261211T184536Z
+DTSTAMP:20261224T165026Z
 DTSTART;VALUE=DATE:20270731
 DTEND;VALUE=DATE:20270807
 SUMMARY:ICML 2027 · AI - Research conferences
@@ -100,19 +103,32 @@ STATUS:CONFIRMED
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
-UID:ai--eu-ai-act-high-risk-annex-iii-obligations-apply--2027@horizon
-DTSTAMP:20261211T184536Z
-DTSTART;VALUE=DATE:20271202
-DTEND;VALUE=DATE:20271203
-SUMMARY:(Tentative) EU AI Act: high-risk (Annex III) obligations apply · A
- I - Regulation
+UID:ai--eu-ai-act-older-general-purpose-ai-models-must-comply--2027@horizon
+DTSTAMP:20261224T165026Z
+DTSTART;VALUE=DATE:20270802
+DTEND;VALUE=DATE:20270803
+SUMMARY:(Tentative) EU AI Act: older general-purpose AI models must comply 
+ · AI - Regulation
 LOCATION:European Union
-DESCRIPTION:Tentative: Fixed date from the provisional Digital Omnibus deal
-  (7 May.\nDate shown by the (unofficial) AI Act timeline site\, last updat
- ed 31 Aug 2026\; not read on an official EU page.\nSource: https://artific
- ialintelligenceact.eu/implementation-timeline/
+DESCRIPTION:Tentative: Read on an unofficial timeline site\, not an officia
+ l EU page.\nApplies to models placed on the market before 2 August 2025.\n
+ Source: https://artificialintelligenceact.eu/implementation-timeline/
 URL:https://artificialintelligenceact.eu/implementation-timeline/
 STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:ai--eu-ai-act-high-risk-annex-iii-obligations-apply--2027@horizon
+DTSTAMP:20261224T165026Z
+DTSTART;VALUE=DATE:20271202
+DTEND;VALUE=DATE:20271203
+SUMMARY:EU AI Act: high-risk (Annex III) obligations apply · AI - Regulati
+ on
+LOCATION:European Union
+DESCRIPTION:Date set by the AI Omnibus amendment\, now in force.\nSource: h
+ ttps://digital-strategy.ec.europa.eu/en/news/ai-omnibus-enters-force
+URL:https://digital-strategy.ec.europa.eu/en/news/ai-omnibus-enters-force
+STATUS:CONFIRMED
 TRANSP:TRANSPARENT
 END:VEVENT
 END:VCALENDAR

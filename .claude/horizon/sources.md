@@ -59,6 +59,7 @@ Listing, news and blog sites (opens):
 - **Vancouver Mom** https://www.vancouvermom.ca/ (weekend roundups, "Holiday Bucket List", North Shore category; the page text is mostly headlines, so follow its weekend posts).
 - **Vancouver for Kids** https://vancouverforkids.ca/childrens-festivals-events-vancouver-lower-mainland/ (festival and event guide; evergreen, check each date).
 - **Vancouver Sun family itineraries** (e.g. https://vancouversun.com/news/family-friendly-one-week-itinerary-for-vancouver-bc-events-activities-winter-holiday-2026/) for winter-break ideas.
+- **Active Vancouver** https://activevancouver.ca/lunar-new-year-vancouver/ (seasonal listing, found 24 Dec 2026).
 - Blocked: Vancouver Is Awesome (403), Todo Canada (403).
 
 ## Organiser sites for specific events (found by the 6 Dec 2026 update; opened)

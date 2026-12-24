@@ -8,7 +8,7 @@ REFRESH-INTERVAL;VALUE=DURATION:PT12H
 X-PUBLISHED-TTL:PT12H
 BEGIN:VEVENT
 UID:metro-events--astra-lumina-stanley-park--2026@horizon
-DTSTAMP:20261211T184536Z
+DTSTAMP:20261224T165026Z
 DTSTART;VALUE=DATE:20261022
 DTEND;VALUE=DATE:20270301
 SUMMARY:(Tentative) Astra Lumina at Stanley Park · Metro Events - Holiday 
@@ -26,7 +26,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:metro-events--holiday-splash-vancouver-aquarium--2026@horizon
-DTSTAMP:20261211T184536Z
+DTSTAMP:20261224T165026Z
 DTSTART;VALUE=DATE:20261112
 DTEND;VALUE=DATE:20270104
 SUMMARY:(Tentative) Holiday Splash at Vancouver Aquarium · Metro Events - 
@@ -45,7 +45,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:metro-events--vancouver-christmas-market--2026@horizon
-DTSTAMP:20261211T184536Z
+DTSTAMP:20261224T165026Z
 DTSTART;VALUE=DATE:20261116
 DTEND;VALUE=DATE:20261225
 SUMMARY:Vancouver Christmas Market · Metro Events - Markets
@@ -62,7 +62,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:ns-events--canyon-lights--2026@horizon
-DTSTAMP:20261211T184536Z
+DTSTAMP:20261224T165026Z
 DTSTART;VALUE=DATE:20261120
 DTEND;VALUE=DATE:20270111
 SUMMARY:Canyon Lights · NS events - Holiday
@@ -77,7 +77,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:ns-events--peak-christmas-grouse-mountain--2026@horizon
-DTSTAMP:20261211T184536Z
+DTSTAMP:20261224T165026Z
 DTSTART;VALUE=DATE:20261120
 DTEND;VALUE=DATE:20261225
 SUMMARY:The Peak of Christmas (Grouse Mountain) · NS events - Holiday
@@ -93,7 +93,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:metro-events--festive-village-burnaby-village-museum--2026@horizon
-DTSTAMP:20261211T184536Z
+DTSTAMP:20261224T165026Z
 DTSTART;VALUE=DATE:20261125
 DTEND;VALUE=DATE:20270104
 SUMMARY:Festive Village at Burnaby Village Museum · Metro Events - Holiday
@@ -110,7 +110,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:metro-events--christmas-canada-place--2026@horizon
-DTSTAMP:20261211T184536Z
+DTSTAMP:20261224T165026Z
 DTSTART;VALUE=DATE:20261127
 DTEND;VALUE=DATE:20270104
 SUMMARY:(Tentative) Christmas at Canada Place · Metro Events - Holiday lig
@@ -126,7 +126,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:ns-events--holiday-hi-light-festival-park-tilford--2026@horizon
-DTSTAMP:20261211T184536Z
+DTSTAMP:20261224T165026Z
 DTSTART;VALUE=DATE:20261127
 DTEND;VALUE=DATE:20270101
 SUMMARY:(Tentative) Holiday Hi-Light Festival at Park & Tilford · NS event
@@ -145,24 +145,23 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:metro-events--lights-lafarge--2026@horizon
-DTSTAMP:20261211T184536Z
+DTSTAMP:20261224T165026Z
 DTSTART;VALUE=DATE:20261127
 DTEND;VALUE=DATE:20270217
 SUMMARY:Lights at Lafarge · Metro Events - Holiday lights
 LOCATION:Lafarge Lake\, Town Centre Park\, Coquitlam
-DESCRIPTION:City page (opened 11 Dec): display nightly until Tue 16 Feb 202
- 7\; kick-off event Fri 27 Nov. Display hours not on the city page (a news 
- article said 4-11 p.m.)\; food vendors 4-10 p.m.\, New Year's Eve 4 p.m.-1
- 2:30 a.m.\; city suggests before 6 p.m. or after 8 p.m. to avoid crowds. F
- ree. Next to Lafarg\nSource: https://www.coquitlam.ca/784/Lights-at-Lafarg
- e
+DESCRIPTION:Free nightly display until Tue 16 Feb 2027\; on until midnight 
+ New Year's Eve. Light up the Lake lantern release Sat 9 Jan 5-8 p.m. (regi
+ stration required)\; lantern workshops 6 and 8 Jan. Food vendors 4-10 p.m.
+  daily (New Year's Eve 4 p.m.-12:30 a.m.).\nSource: https://www.coquitlam.
+ ca/784/Lights-at-Lafarge
 URL:https://www.coquitlam.ca/784/Lights-at-Lafarge
 STATUS:CONFIRMED
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:ns-events--shipyards-christmas-market--2026@horizon
-DTSTAMP:20261211T184536Z
+DTSTAMP:20261224T165026Z
 DTSTART;VALUE=DATE:20261127
 DTEND;VALUE=DATE:20261225
 SUMMARY:Shipyards Christmas Market · NS events - Markets
@@ -178,7 +177,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:metro-events--vandusen-festival-lights--2026@horizon
-DTSTAMP:20261211T184536Z
+DTSTAMP:20261224T165026Z
 DTSTART;VALUE=DATE:20261127
 DTEND;VALUE=DATE:20270104
 SUMMARY:(Tentative) VanDusen Festival of Lights · Metro Events - Holiday l
@@ -198,7 +197,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:metro-events--gingerbread-lane-hyatt-regency-vancouver--2026@horizon
-DTSTAMP:20261211T184536Z
+DTSTAMP:20261224T165026Z
 DTSTART;VALUE=DATE:20261203
 DTEND;VALUE=DATE:20261229
 SUMMARY:(Tentative) Gingerbread Lane at the Hyatt Regency Vancouver · Metr
@@ -216,194 +215,8 @@ STATUS:TENTATIVE
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
-UID:metro-events--holidays-robson-fleurs-de-villes-joyeux--2026@horizon
-DTSTAMP:20261211T184536Z
-DTSTART;VALUE=DATE:20261204
-DTEND;VALUE=DATE:20261214
-SUMMARY:Holidays on Robson and Fleurs de Villes JOYEUX · Metro Events - Fe
- stivals
-LOCATION:Robson Street (Burrard to Jervis)\, downtown Vancouver
-DESCRIPTION:Floral displays 4-13 Dec. Free family activities (carolers\, le
- tters to Santa\, crafts\, gift wrapping) Sat 5 and Sat 12 Dec\, 1-4 p.m.\,
-  at Bute Plaza and the Robson and Thurlow parklet. Only Sat 12 Dec still t
- o come. No booking.\nSource: https://robsonstreet.ca/2026/11/celebrate-the
- -holiday-season-on-robson-street/
-URL:https://robsonstreet.ca/2026/11/celebrate-the-holiday-season-on-robson-
- street/
-STATUS:CONFIRMED
-TRANSP:TRANSPARENT
-END:VEVENT
-BEGIN:VEVENT
-UID:ns-events--deep-cove-holiday-bonfire-santa-ships--2026@horizon
-DTSTAMP:20261211T184536Z
-DTSTART:20261206T020000Z
-DTEND:20261206T040000Z
-SUMMARY:Deep Cove Holiday Bonfire & Santa Ships · NS events - Holiday
-LOCATION:Panorama Park\, Deep Cove
-DESCRIPTION:Live music\, bonfire\, food and coffee trucks. Run by the North
-  Vancouver Recreation and Culture Commission.\nSource: https://www.nvrc.ca
- /notices-events-blog/whats-new/nvrc-holiday-events-activities-2026
-URL:https://www.nvrc.ca/notices-events-blog/whats-new/nvrc-holiday-events-a
- ctivities-2026
-STATUS:CONFIRMED
-TRANSP:TRANSPARENT
-END:VEVENT
-BEGIN:VEVENT
-UID:ns-events--dundarave-festival-nativity-paddle-songs--2026@horizon
-DTSTAMP:20261211T184536Z
-DTSTART:20261205T190000Z
-DTEND:20261205T210000Z
-SUMMARY:Dundarave Festival: Nativity & Paddle Songs · NS events - Holiday
-LOCATION:Festival Longhouse\, Dundarave Beach\, West Vancouver
-DESCRIPTION:Noon to dusk. Part of the Dundarave Festival\, four themed Satu
- rdays before Christmas (28 Nov\, 5\, 12 and 19 Dec). Free and fully access
- ible.\nSource: https://www.dundaravefestival.ca/
-URL:https://www.dundaravefestival.ca/
-STATUS:CONFIRMED
-TRANSP:TRANSPARENT
-END:VEVENT
-BEGIN:VEVENT
-UID:ai--neurips--2026@horizon
-DTSTAMP:20261211T184536Z
-DTSTART;VALUE=DATE:20261206
-DTEND;VALUE=DATE:20261214
-SUMMARY:NeurIPS 2026 · AI - Research conferences
-LOCATION:ICC Sydney\, Australia (plus Atlanta and Paris)
-DESCRIPTION:Sydney: expo 6 Dec\, tutorials 7 Dec\, main conference 8-10 Dec
- \, workshops 11-12 Dec. Satellite sites in Atlanta (main 9-11 Dec\, worksh
- ops 12-13 Dec) and Paris (main 9-11 Dec\, workshops 12-13 Dec).\nSource: h
- ttps://neurips.cc/Conferences/2026/Dates
-URL:https://neurips.cc/Conferences/2026/Dates
-STATUS:CONFIRMED
-TRANSP:TRANSPARENT
-END:VEVENT
-BEGIN:VEVENT
-UID:economy--bank-canada-rate-decision-december--2026@horizon
-DTSTAMP:20261211T184536Z
-DTSTART:20261209T144500Z
-DTEND:20261209T164500Z
-SUMMARY:Bank of Canada rate decision — December · Economy - Central bank
- s
-LOCATION:Ottawa
-DESCRIPTION:Source: https://www.bankofcanada.ca/2026/07/bank-canada-publish
- es-2027-schedule-policy-interest-rate-announcements-other-major-publicatio
- ns/
-URL:https://www.bankofcanada.ca/2026/07/bank-canada-publishes-2027-schedule
- -policy-interest-rate-announcements-other-major-publications/
-STATUS:CONFIRMED
-TRANSP:TRANSPARENT
-END:VEVENT
-BEGIN:VEVENT
-UID:economy--federal-reserve-rate-decision-december--2026@horizon
-DTSTAMP:20261211T184536Z
-DTSTART;VALUE=DATE:20261209
-DTEND;VALUE=DATE:20261210
-SUMMARY:Federal Reserve rate decision — December · Economy - Central ban
- ks
-LOCATION:Washington\, D.C.
-DESCRIPTION:Two-day meeting 8–9 December\; the decision is announced on t
- he second day.\nSource: https://www.federalreserve.gov/monetarypolicy/fomc
- calendars.htm
-URL:https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm
-STATUS:CONFIRMED
-TRANSP:TRANSPARENT
-END:VEVENT
-BEGIN:VEVENT
-UID:games--fide-world-championship-match-gukesh-vs-sindarov--2026@horizon
-DTSTAMP:20261211T184536Z
-DTSTART;VALUE=DATE:20261211
-DTEND;VALUE=DATE:20261213
-SUMMARY:FIDE World Championship Match 2026 (Gukesh vs Sindarov) · Games - 
- Chess
-LOCATION:Geneva\, Switzerland
-DESCRIPTION:Final scheduled game (game 14) on 11 Dec\; tiebreaks on 12 Dec 
- if level at 7–7. Match runs 22 Nov to 12 Dec 2026 at Fondation Martin Bo
- dmer\, Cologny\, Geneva. Not yet decided as of 6 Dec\; Sindarov reportedly
-  led after game 8.\nSource: https://www.fide.com/salesforce-fide-world-cha
- mpionship-match-2026-schedule-format-and-prize-fund-confirmed/
-URL:https://www.fide.com/salesforce-fide-world-championship-match-2026-sche
- dule-format-and-prize-fund-confirmed/
-STATUS:CONFIRMED
-TRANSP:TRANSPARENT
-END:VEVENT
-BEGIN:VEVENT
-UID:sports--world-tour-finals--2026@horizon
-DTSTAMP:20261211T184536Z
-DTSTART;VALUE=DATE:20261212
-DTEND;VALUE=DATE:20261214
-SUMMARY:(Tentative) BWF World Tour Finals 2026 · Sports - Badminton
-LOCATION:Hangzhou\, China
-DESCRIPTION:Tentative: BWF site blocked (403)\; 12–13 Dec derived from 9
- –13 Dec span.\nFinals weekend (Sat–Sun). Full event runs 9–13 Decemb
- er 2026.\nSource: https://bwfworldtourfinals.bwfbadminton.com/info/
-URL:https://bwfworldtourfinals.bwfbadminton.com/info/
-STATUS:TENTATIVE
-TRANSP:TRANSPARENT
-END:VEVENT
-BEGIN:VEVENT
-UID:ns-events--dundarave-festival-world-christmas--2026@horizon
-DTSTAMP:20261211T184536Z
-DTSTART:20261212T190000Z
-DTEND:20261212T210000Z
-SUMMARY:Dundarave Festival: The World Christmas · NS events - Holiday
-LOCATION:Festival Longhouse\, Dundarave Beach\, West Vancouver
-DESCRIPTION:Noon to dusk. Part of the Dundarave Festival\, four themed Satu
- rdays before Christmas (28 Nov\, 5\, 12 and 19 Dec). Free and fully access
- ible.\nSource: https://www.dundaravefestival.ca/
-URL:https://www.dundaravefestival.ca/
-STATUS:CONFIRMED
-TRANSP:TRANSPARENT
-END:VEVENT
-BEGIN:VEVENT
-UID:ns-events--holiday-cheer-lynn-valley-village--2026@horizon
-DTSTAMP:20261211T184536Z
-DTSTART:20261212T200000Z
-DTEND:20261212T220000Z
-SUMMARY:Holiday Cheer at Lynn Valley Village · NS events - Holiday
-LOCATION:Lynn Valley Village\, North Vancouver
-DESCRIPTION:Holiday crafts and cards in the Community Room (mobile printing
-  press from the Burnaby Art Gallery)\, roaming carolers\, and the LVCA Par
- ade of Trees in the plaza. Free\, no registration listed.\nSource: https:/
- /www.nvrc.ca/notices-events-blog/whats-new/nvrc-holiday-events-activities-
- 2026
-URL:https://www.nvrc.ca/notices-events-blog/whats-new/nvrc-holiday-events-a
- ctivities-2026
-STATUS:CONFIRMED
-TRANSP:TRANSPARENT
-END:VEVENT
-BEGIN:VEVENT
-UID:ns-events--north-pole-family-fest--2026@horizon
-DTSTAMP:20261211T184536Z
-DTSTART:20261213T180000Z
-DTEND:20261213T210000Z
-SUMMARY:North Pole Family Fest · NS events - Holiday
-LOCATION:Lynn Creek Community Recreation Centre
-DESCRIPTION:Photos with Santa\, holiday crafts\, hot chocolate and snacks f
- or purchase. FULL as of 11 Dec: join the waitlist. Registration is require
- d for every person attending\, parents included.\nSource: https://www.nvrc
- .ca/notices-events-blog/whats-new/nvrc-holiday-events-activities-2026
-URL:https://www.nvrc.ca/notices-events-blog/whats-new/nvrc-holiday-events-a
- ctivities-2026
-STATUS:CONFIRMED
-TRANSP:TRANSPARENT
-END:VEVENT
-BEGIN:VEVENT
-UID:money--tax-instalment-due-december--2026@horizon
-DTSTAMP:20261211T184536Z
-DTSTART;VALUE=DATE:20261215
-DTEND;VALUE=DATE:20261216
-SUMMARY:Tax instalment due — December · Money - Income tax
-DESCRIPTION:CRA lists 15 Dec for 2026 instalments.\nSource: https://www.can
- ada.ca/en/revenue-agency/services/payments/payments-cra/individual-payment
- s/income-tax-instalments/due-dates.html
-URL:https://www.canada.ca/en/revenue-agency/services/payments/payments-cra/
- individual-payments/income-tax-instalments/due-dates.html
-STATUS:CONFIRMED
-TRANSP:TRANSPARENT
-END:VEVENT
-BEGIN:VEVENT
 UID:travel--grouse-mountain-ski-season-opens--2026@horizon
-DTSTAMP:20261211T184536Z
+DTSTAMP:20261224T165026Z
 DTSTART;VALUE=DATE:20261218
 DTEND;VALUE=DATE:20261219
 SUMMARY:(Tentative) Grouse Mountain ski season opens · Travel - Ski
@@ -418,7 +231,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:ns-events--lynn-canyon-winter-celebration--2026@horizon
-DTSTAMP:20261211T184536Z
+DTSTAMP:20261224T165026Z
 DTSTART:20261218T170000Z
 DTEND:20261218T190000Z
 SUMMARY:Lynn Canyon Winter Celebration · NS events - Holiday
@@ -433,7 +246,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:sports--mls-cup--2026@horizon
-DTSTAMP:20261211T184536Z
+DTSTAMP:20261224T165026Z
 DTSTART;VALUE=DATE:20261218
 DTEND;VALUE=DATE:20261219
 SUMMARY:MLS Cup 2026 · Sports - Soccer
@@ -449,7 +262,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:ns-events--dundarave-festival-christmas-wassail-bonfire-night--2026@hor
  izon
-DTSTAMP:20261211T184536Z
+DTSTAMP:20261224T165026Z
 DTSTART:20261219T220000Z
 DTEND:20261220T040000Z
 SUMMARY:Dundarave Festival: Christmas Wassail & Bonfire Night · NS events 
@@ -465,7 +278,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:ns-events--ron-andrews-family-winterfest--2026@horizon
-DTSTAMP:20261211T184536Z
+DTSTAMP:20261224T165026Z
 DTSTART:20261219T170000Z
 DTEND:20261219T183000Z
 SUMMARY:Ron Andrews Family Winterfest · NS events - Holiday
@@ -481,7 +294,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:ns-events--skate-with-santa--2026@horizon
-DTSTAMP:20261211T184536Z
+DTSTAMP:20261224T165026Z
 DTSTART:20261219T180000Z
 DTEND:20261219T200000Z
 SUMMARY:Skate with Santa · NS events - Holiday
@@ -497,7 +310,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:ns-events--enchanted-delbrook-family-holiday--2026@horizon
-DTSTAMP:20261211T184536Z
+DTSTAMP:20261224T165026Z
 DTSTART:20261219T170000Z
 DTEND:20261219T210000Z
 SUMMARY:The Enchanted Delbrook Family Holiday Event · NS events - Holiday
@@ -513,7 +326,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:metro-events--cpkc-holiday-train-port-moody--2026@horizon
-DTSTAMP:20261211T184536Z
+DTSTAMP:20261224T165026Z
 DTSTART;VALUE=DATE:20261220
 DTEND;VALUE=DATE:20261221
 SUMMARY:CPKC Holiday Train\, Port Moody · Metro Events - Festivals
@@ -530,7 +343,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:metro-events--winter-solstice-lantern-festival--2026@horizon
-DTSTAMP:20261211T184536Z
+DTSTAMP:20261224T165026Z
 DTSTART;VALUE=DATE:20261221
 DTEND;VALUE=DATE:20261222
 SUMMARY:Winter Solstice Lantern Festival · Metro Events - Festivals
@@ -547,8 +360,23 @@ STATUS:CONFIRMED
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
+UID:ns-events--nearly-new-years-youth--2026@horizon
+DTSTAMP:20261224T165026Z
+DTSTART:20261230T020000Z
+DTEND:20261230T040000Z
+SUMMARY:Nearly New Years Youth Event · NS events - Holiday
+LOCATION:Karen Magnussen Community Recreation Centre\, North Vancouver
+DESCRIPTION:Youth evening\; registration open (not full) when checked 23 De
+ c.\nSource: https://www.nvrc.ca/notices-events-blog/whats-new/nvrc-holiday
+ -events-activities-2026
+URL:https://www.nvrc.ca/notices-events-blog/whats-new/nvrc-holiday-events-a
+ ctivities-2026
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
 UID:ns-events--new-year-s-eve-grouse-mountain--2026@horizon
-DTSTAMP:20261211T184536Z
+DTSTAMP:20261224T165026Z
 DTSTART;VALUE=DATE:20261231
 DTEND;VALUE=DATE:20270102
 SUMMARY:New Year's Eve at Grouse Mountain · NS events - Holiday
@@ -563,8 +391,26 @@ STATUS:CONFIRMED
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
+UID:ai--colorado-ai-decision-making-law-takes-effect-sb-26-189--2027@horizo
+ n
+DTSTAMP:20261224T165026Z
+DTSTART;VALUE=DATE:20270101
+DTEND;VALUE=DATE:20270102
+SUMMARY:(Tentative) Colorado AI decision-making law takes effect (SB 26-189
+ ) · AI - Regulation
+LOCATION:Colorado\, USA
+DESCRIPTION:Tentative: Read in a legal news article\; the official bill pag
+ e could n.\nRules for automated decisions that significantly affect people
+ \; replaces Colorado's earlier AI Act.\nSource: https://natlawreview.com/a
+ rticle/colorado-rewrites-its-ai-law-it-takes-effect
+URL:https://natlawreview.com/article/colorado-rewrites-its-ai-law-it-takes-
+ effect
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
 UID:metro-events--vancouver-polar-bear-swim--2027@horizon
-DTSTAMP:20261211T184536Z
+DTSTAMP:20261224T165026Z
 DTSTART:20270101T183000Z
 DTEND:20270101T230000Z
 SUMMARY:(Tentative) Vancouver Polar Bear Swim 2027 · Metro Events - Festiv
@@ -583,7 +429,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:tech--ces--2027@horizon
-DTSTAMP:20261211T184536Z
+DTSTAMP:20261224T165026Z
 DTSTART;VALUE=DATE:20270106
 DTEND;VALUE=DATE:20270110
 SUMMARY:CES 2027 · Tech - Trade shows
@@ -597,7 +443,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:entertainment--golden-globe-awards--2027@horizon
-DTSTAMP:20261211T184536Z
+DTSTAMP:20261224T165026Z
 DTSTART:20270111T003000Z
 DTEND:20270111T023000Z
 SUMMARY:Golden Globe Awards 2027 · Entertainment - Awards
@@ -613,7 +459,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:cars--detroit-auto-show--2027@horizon
-DTSTAMP:20261211T184536Z
+DTSTAMP:20261224T165026Z
 DTSTART;VALUE=DATE:20270116
 DTEND;VALUE=DATE:20270125
 SUMMARY:Detroit Auto Show 2027 · Cars - Auto shows
@@ -627,7 +473,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:elections--nigeria-presidential-national-assembly-elections--2027@horiz
  on
-DTSTAMP:20261211T184536Z
+DTSTAMP:20261224T165026Z
 DTSTART;VALUE=DATE:20270116
 DTEND;VALUE=DATE:20270117
 SUMMARY:Nigeria presidential & National Assembly elections · Elections
@@ -640,7 +486,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:metro-events--dine-out-vancouver--2027@horizon
-DTSTAMP:20261211T184536Z
+DTSTAMP:20261224T165026Z
 DTSTART;VALUE=DATE:20270119
 DTEND;VALUE=DATE:20270213
 SUMMARY:Dine Out Vancouver · Metro Events - Food
@@ -655,7 +501,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:entertainment--sundance-film-festival--2027@horizon
-DTSTAMP:20261211T184536Z
+DTSTAMP:20261224T165026Z
 DTSTART;VALUE=DATE:20270121
 DTEND;VALUE=DATE:20270201
 SUMMARY:Sundance Film Festival 2027 · Entertainment - Festivals
@@ -670,7 +516,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:economy--bank-canada-rate-decision-january--2027@horizon
-DTSTAMP:20261211T184536Z
+DTSTAMP:20261224T165026Z
 DTSTART:20270127T144500Z
 DTEND:20270127T164500Z
 SUMMARY:Bank of Canada rate decision — January · Economy - Central banks
@@ -685,7 +531,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:economy--federal-reserve-rate-decision-january--2027@horizon
-DTSTAMP:20261211T184536Z
+DTSTAMP:20261224T165026Z
 DTSTART;VALUE=DATE:20270127
 DTEND;VALUE=DATE:20270128
 SUMMARY:Federal Reserve rate decision — January · Economy - Central bank
@@ -699,7 +545,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:ns-events--love-lights--2027@horizon
-DTSTAMP:20261211T184536Z
+DTSTAMP:20261224T165026Z
 DTSTART;VALUE=DATE:20270129
 DTEND;VALUE=DATE:20270222
 SUMMARY:Love Lights · NS events - Holiday
@@ -714,7 +560,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:sports--australian-open-finals-weekend--2027@horizon
-DTSTAMP:20261211T184536Z
+DTSTAMP:20261224T165026Z
 DTSTART;VALUE=DATE:20270130
 DTEND;VALUE=DATE:20270201
 SUMMARY:Australian Open 2027 — finals weekend · Sports - Tennis
@@ -728,7 +574,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:sports--malaysia-open-super-1000--2027@horizon
-DTSTAMP:20261211T184536Z
+DTSTAMP:20261224T165026Z
 DTSTART;VALUE=DATE:20270130
 DTEND;VALUE=DATE:20270201
 SUMMARY:Malaysia Open (Super 1000) · Sports - Badminton
@@ -745,7 +591,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:games--tata-steel-chess-tournament--2027@horizon
-DTSTAMP:20261211T184536Z
+DTSTAMP:20261224T165026Z
 DTSTART:20270131T110000Z
 DTEND:20270131T130000Z
 SUMMARY:Tata Steel Chess Tournament 2027 · Games - Chess
@@ -759,8 +605,36 @@ STATUS:CONFIRMED
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
+UID:metro-events--lunarfest-vancouver--2027@horizon
+DTSTAMP:20261224T165026Z
+DTSTART;VALUE=DATE:20270201
+DTEND;VALUE=DATE:20270227
+SUMMARY:(Tentative) LunarFest Vancouver · Metro Events - Festivals
+LOCATION:Vancouver
+DESCRIPTION:Tentative: Dates from a listing site\; organiser page not opene
+ d.\nLunar New Year festival\; from a listing site\, organiser (lunarfestva
+ ncouver.ca) not opened.\nSource: https://activevancouver.ca/lunar-new-year
+ -vancouver/
+URL:https://activevancouver.ca/lunar-new-year-vancouver/
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:science--annular-solar-eclipse--2027@horizon
+DTSTAMP:20261224T165026Z
+DTSTART:20270206T160000Z
+DTEND:20270206T180000Z
+SUMMARY:Annular solar eclipse · Science & Space - Space
+LOCATION:South America\, Atlantic\, West Africa
+DESCRIPTION:A 'ring of fire' eclipse. Time shown is the moment of greatest 
+ eclipse.\nSource: https://eclipse.gsfc.nasa.gov/OH/OH2027.html
+URL:https://eclipse.gsfc.nasa.gov/OH/OH2027.html
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
 UID:entertainment--grammy-awards-69th--2027@horizon
-DTSTAMP:20261211T184536Z
+DTSTAMP:20261224T165026Z
 DTSTART;VALUE=DATE:20270207
 DTEND;VALUE=DATE:20270208
 SUMMARY:Grammy Awards 2027 (69th) · Entertainment - Awards
@@ -775,7 +649,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:sports--super-bowl-lxi--2027@horizon
-DTSTAMP:20261211T184536Z
+DTSTAMP:20261224T165026Z
 DTSTART;VALUE=DATE:20270214
 DTEND;VALUE=DATE:20270215
 SUMMARY:Super Bowl LXI · Sports - Football
@@ -789,37 +663,37 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:entertainment--bafta-film-awards--2027@horizon
-DTSTAMP:20261211T184536Z
+DTSTAMP:20261224T165026Z
 DTSTART;VALUE=DATE:20270221
 DTEND;VALUE=DATE:20270222
-SUMMARY:(Tentative) BAFTA Film Awards 2027 · Entertainment - Awards
-DESCRIPTION:Tentative: BAFTA pages returned 403\; Sun 21 Feb 2027 seen only
-  via sear.\nNominations reported for 19 Jan 2027.\nSource: https://www.baf
- ta.org/media-centre/press-releases/2027-film-awards-opens-for-entries/
+SUMMARY:BAFTA Film Awards 2027 · Entertainment - Awards
+LOCATION:London
+DESCRIPTION:Sunday 21 February 2027. Nominations announced 19 January 2027.
+ \nSource: https://www.bafta.org/media-centre/press-releases/2027-film-awar
+ ds-opens-for-entries/
 URL:https://www.bafta.org/media-centre/press-releases/2027-film-awards-open
  s-for-entries/
-STATUS:TENTATIVE
+STATUS:CONFIRMED
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:cars--daytona-500--2027@horizon
-DTSTAMP:20261211T184536Z
+DTSTAMP:20261224T165026Z
 DTSTART;VALUE=DATE:20270221
 DTEND;VALUE=DATE:20270222
-SUMMARY:(Tentative) Daytona 500 2027 · Cars - Motorsport
+SUMMARY:Daytona 500 2027 · Cars - Motorsport
 LOCATION:Daytona International Speedway\, Florida
-DESCRIPTION:Tentative: Official speedway/NASCAR pages returned 403 and coul
- d not be.\nMoved off Presidents' Day weekend to avoid the Super Bowl on 14
+DESCRIPTION:Moved off Presidents' Day weekend to avoid the Super Bowl on 14
   Feb.\nSource: https://www.daytonainternationalspeedway.com/2025/10/22/day
  tona-international-speedway-announces-2027-daytona-500-date/
 URL:https://www.daytonainternationalspeedway.com/2025/10/22/daytona-interna
  tional-speedway-announces-2027-daytona-500-date/
-STATUS:TENTATIVE
+STATUS:CONFIRMED
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:tech--mwc-barcelona--2027@horizon
-DTSTAMP:20261211T184536Z
+DTSTAMP:20261224T165026Z
 DTSTART;VALUE=DATE:20270301
 DTEND;VALUE=DATE:20270305
 SUMMARY:MWC Barcelona 2027 · Tech - Trade shows
@@ -831,7 +705,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:money--rrsp-contribution-deadline--2027@horizon
-DTSTAMP:20261211T184536Z
+DTSTAMP:20261224T165026Z
 DTSTART;VALUE=DATE:20270301
 DTEND;VALUE=DATE:20270302
 SUMMARY:RRSP contribution deadline · Money - Savings
@@ -846,8 +720,22 @@ STATUS:CONFIRMED
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
+UID:money--t4-t5-slip-deadline--2027@horizon
+DTSTAMP:20261224T165026Z
+DTSTART;VALUE=DATE:20270301
+DTEND;VALUE=DATE:20270302
+SUMMARY:(Tentative) T4 and T5 slip deadline · Money - Income tax
+DESCRIPTION:Tentative: CRA page stating the 2027 date not found.\nDue the l
+ ast day of February\, which is a Sunday in 2027\, so the next business day
+ . The page covers T4\; T5 follows the same rule.\nSource: https://lifemone
+ y.ca/blog/t4-deadline-2027-canada
+URL:https://lifemoney.ca/blog/t4-deadline-2027-canada
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
 UID:economy--bank-canada-rate-decision-march--2027@horizon
-DTSTAMP:20261211T184536Z
+DTSTAMP:20261224T165026Z
 DTSTART:20270303T144500Z
 DTEND:20270303T164500Z
 SUMMARY:Bank of Canada rate decision — March · Economy - Central banks
@@ -862,7 +750,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:metro-events--festival-du-bois--2027@horizon
-DTSTAMP:20261211T184536Z
+DTSTAMP:20261224T165026Z
 DTSTART;VALUE=DATE:20270305
 DTEND;VALUE=DATE:20270308
 SUMMARY:Festival du Bois · Metro Events - Festivals
@@ -878,7 +766,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:sports--tokyo-marathon--2027@horizon
-DTSTAMP:20261211T184536Z
+DTSTAMP:20261224T165026Z
 DTSTART;VALUE=DATE:20270307
 DTEND;VALUE=DATE:20270308
 SUMMARY:Tokyo Marathon 2027 · Sports - Athletics
@@ -890,7 +778,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:sports--all-england-open-super-1000--2027@horizon
-DTSTAMP:20261211T184536Z
+DTSTAMP:20261224T165026Z
 DTSTART;VALUE=DATE:20270313
 DTEND;VALUE=DATE:20270315
 SUMMARY:All England Open (Super 1000) · Sports - Badminton
@@ -907,7 +795,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:entertainment--academy-awards-99th-oscars--2027@horizon
-DTSTAMP:20261211T184536Z
+DTSTAMP:20261224T165026Z
 DTSTART:20270314T230000Z
 DTEND:20270315T010000Z
 SUMMARY:Academy Awards (99th Oscars) · Entertainment - Awards
@@ -922,7 +810,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:sports--bahrain--2027@horizon
-DTSTAMP:20261211T184536Z
+DTSTAMP:20261224T165026Z
 DTSTART;VALUE=DATE:20270314
 DTEND;VALUE=DATE:20270315
 SUMMARY:Bahrain Grand Prix · Sports - Formula 1
@@ -936,20 +824,20 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:ai--nvidia-gtc--2027@horizon
-DTSTAMP:20261211T184536Z
+DTSTAMP:20261224T165026Z
 DTSTART;VALUE=DATE:20270315
 DTEND;VALUE=DATE:20270319
 SUMMARY:NVIDIA GTC 2027 · AI - Developer conferences
 LOCATION:San Jose\, California
-DESCRIPTION:Keynote day not yet published\, so the full conference dates ar
- e shown.\nSource: https://www.nvidia.com/gtc/
+DESCRIPTION:Keynote on 15 March\; workshops 14 March. Full conference dates
+  shown.\nSource: https://www.nvidia.com/gtc/
 URL:https://www.nvidia.com/gtc/
 STATUS:CONFIRMED
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:money--tax-instalment-due-march--2027@horizon
-DTSTAMP:20261211T184536Z
+DTSTAMP:20261224T165026Z
 DTSTART;VALUE=DATE:20270315
 DTEND;VALUE=DATE:20270316
 SUMMARY:(Tentative) Tax instalment due — March · Money - Income tax
@@ -964,7 +852,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:economy--federal-reserve-rate-decision-march--2027@horizon
-DTSTAMP:20261211T184536Z
+DTSTAMP:20261224T165026Z
 DTSTART;VALUE=DATE:20270317
 DTEND;VALUE=DATE:20270318
 SUMMARY:Federal Reserve rate decision — March · Economy - Central banks
@@ -977,7 +865,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:sports--saudi-arabian--2027@horizon
-DTSTAMP:20261211T184536Z
+DTSTAMP:20261224T165026Z
 DTSTART;VALUE=DATE:20270321
 DTEND;VALUE=DATE:20270322
 SUMMARY:Saudi Arabian Grand Prix · Sports - Formula 1
@@ -992,13 +880,13 @@ END:VEVENT
 BEGIN:VEVENT
 UID:entertainment--godzilla-x-kong-supernova-theatrical-release--2027@horiz
  on
-DTSTAMP:20261211T184536Z
+DTSTAMP:20261224T165026Z
 DTSTART;VALUE=DATE:20270326
 DTEND;VALUE=DATE:20270327
 SUMMARY:(Tentative) Godzilla x Kong: Supernova (theatrical release) · Ente
  rtainment - Releases
-DESCRIPTION:Tentative: Studio date 26 Mar 2027 reported by trade press\; Wa
- rner Bros.\nSource: https://www.the-numbers.com/movies/release-schedule/20
+DESCRIPTION:Tentative: Listed for 26 Mar 2027 by The Numbers and trade pres
+ s\; no Wa.\nSource: https://www.the-numbers.com/movies/release-schedule/20
  27
 URL:https://www.the-numbers.com/movies/release-schedule/2027
 STATUS:TENTATIVE
@@ -1006,7 +894,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:sports--concacaf-nations-league-finals-final--2027@horizon
-DTSTAMP:20261211T184536Z
+DTSTAMP:20261224T165026Z
 DTSTART:20270329T003000Z
 DTEND:20270329T023000Z
 SUMMARY:Concacaf Nations League Finals: final · Sports - Soccer
@@ -1022,7 +910,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:money--bc-speculation-vacancy-tax-declaration--2027@horizon
-DTSTAMP:20261211T184536Z
+DTSTAMP:20261224T165026Z
 DTSTART;VALUE=DATE:20270331
 DTEND;VALUE=DATE:20270401
 SUMMARY:BC speculation and vacancy tax declaration · Money - Property
@@ -1036,7 +924,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:cars--vancouver-international-auto-show--2027@horizon
-DTSTAMP:20261211T184536Z
+DTSTAMP:20261224T165026Z
 DTSTART;VALUE=DATE:20270331
 DTEND;VALUE=DATE:20270405
 SUMMARY:Vancouver International Auto Show 2027 · Cars - Auto shows
@@ -1048,7 +936,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:sports--australian--2027@horizon
-DTSTAMP:20261211T184536Z
+DTSTAMP:20261224T165026Z
 DTSTART;VALUE=DATE:20270404
 DTEND;VALUE=DATE:20270405
 SUMMARY:Australian Grand Prix · Sports - Formula 1
@@ -1062,7 +950,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:entertainment--juno-awards--2027@horizon
-DTSTAMP:20261211T184536Z
+DTSTAMP:20261224T165026Z
 DTSTART;VALUE=DATE:20270404
 DTEND;VALUE=DATE:20270405
 SUMMARY:Juno Awards 2027 · Entertainment - Awards
@@ -1078,7 +966,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:entertainment--coachella--2027@horizon
-DTSTAMP:20261211T184536Z
+DTSTAMP:20261224T165026Z
 DTSTART;VALUE=DATE:20270409
 DTEND;VALUE=DATE:20270419
 SUMMARY:Coachella 2027 · Entertainment - Music festivals
@@ -1091,7 +979,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:entertainment--nickelback-rogers-arena--2027@horizon
-DTSTAMP:20261211T184536Z
+DTSTAMP:20261224T165026Z
 DTSTART:20270410T013000Z
 DTEND:20270410T033000Z
 SUMMARY:Nickelback at Rogers Arena · Entertainment - Concerts
@@ -1107,7 +995,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:sports--japanese--2027@horizon
-DTSTAMP:20261211T184536Z
+DTSTAMP:20261224T165026Z
 DTSTART;VALUE=DATE:20270411
 DTEND;VALUE=DATE:20270412
 SUMMARY:Japanese Grand Prix · Sports - Formula 1
@@ -1121,7 +1009,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:sports--chinese--2027@horizon
-DTSTAMP:20261211T184536Z
+DTSTAMP:20261224T165026Z
 DTSTART;VALUE=DATE:20270418
 DTEND;VALUE=DATE:20270419
 SUMMARY:Chinese Grand Prix · Sports - Formula 1
@@ -1135,7 +1023,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:elections--france-presidential-election-first-round--2027@horizon
-DTSTAMP:20261211T184536Z
+DTSTAMP:20261224T165026Z
 DTSTART;VALUE=DATE:20270418
 DTEND;VALUE=DATE:20270419
 SUMMARY:France presidential election — first round · Elections
@@ -1148,7 +1036,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:sports--boston-marathon--2027@horizon
-DTSTAMP:20261211T184536Z
+DTSTAMP:20261224T165026Z
 DTSTART;VALUE=DATE:20270419
 DTEND;VALUE=DATE:20270420
 SUMMARY:Boston Marathon 2027 · Sports - Athletics
@@ -1159,8 +1047,25 @@ STATUS:CONFIRMED
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
+UID:economy--bc-budget--2027@horizon
+DTSTAMP:20261224T165026Z
+DTSTART;VALUE=DATE:20270421
+DTEND;VALUE=DATE:20270422
+SUMMARY:(Tentative) BC Budget 2027 · Economy - Budgets
+LOCATION:Victoria\, BC
+DESCRIPTION:Tentative: Reported date\, not official.\nReported from a circu
+ lating 2027 legislature calendar\; not yet officially announced. The new g
+ overnment moved the budget from February to April.\nSource: https://www.we
+ sternstandard.news/bc/key-dates-set-for-bcs-2027-legislature-calendar/7952
+ 7
+URL:https://www.westernstandard.news/bc/key-dates-set-for-bcs-2027-legislat
+ ure-calendar/79527
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
 UID:sports--london-marathon--2027@horizon
-DTSTAMP:20261211T184536Z
+DTSTAMP:20261224T165026Z
 DTSTART;VALUE=DATE:20270425
 DTEND;VALUE=DATE:20270426
 SUMMARY:London Marathon 2027 · Sports - Athletics
@@ -1174,7 +1079,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:ai--iclr--2027@horizon
-DTSTAMP:20261211T184536Z
+DTSTAMP:20261224T165026Z
 DTSTART;VALUE=DATE:20270426
 DTEND;VALUE=DATE:20270501
 SUMMARY:ICLR 2027 · AI - Research conferences
@@ -1187,7 +1092,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:economy--bank-canada-rate-decision-april--2027@horizon
-DTSTAMP:20261211T184536Z
+DTSTAMP:20261224T165026Z
 DTSTART:20270428T134500Z
 DTEND:20270428T154500Z
 SUMMARY:Bank of Canada rate decision — April · Economy - Central banks
@@ -1202,7 +1107,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:economy--federal-reserve-rate-decision-april--2027@horizon
-DTSTAMP:20261211T184536Z
+DTSTAMP:20261224T165026Z
 DTSTART;VALUE=DATE:20270428
 DTEND;VALUE=DATE:20270429
 SUMMARY:Federal Reserve rate decision — April · Economy - Central banks
@@ -1215,7 +1120,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:money--income-tax-filing-payment-deadline--2027@horizon
-DTSTAMP:20261211T184536Z
+DTSTAMP:20261224T165026Z
 DTSTART;VALUE=DATE:20270430
 DTEND;VALUE=DATE:20270501
 SUMMARY:Income tax filing and payment deadline · Money - Income tax
@@ -1230,7 +1135,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:sports--sudirman-cup--2027@horizon
-DTSTAMP:20261211T184536Z
+DTSTAMP:20261224T165026Z
 DTSTART;VALUE=DATE:20270501
 DTEND;VALUE=DATE:20270503
 SUMMARY:(Tentative) Sudirman Cup · Sports - Badminton
@@ -1246,7 +1151,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:elections--france-presidential-election-runoff--2027@horizon
-DTSTAMP:20261211T184536Z
+DTSTAMP:20261224T165026Z
 DTSTART;VALUE=DATE:20270502
 DTEND;VALUE=DATE:20270503
 SUMMARY:France presidential election — runoff · Elections
@@ -1259,7 +1164,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:sports--miami--2027@horizon
-DTSTAMP:20261211T184536Z
+DTSTAMP:20261224T165026Z
 DTSTART;VALUE=DATE:20270502
 DTEND;VALUE=DATE:20270503
 SUMMARY:Miami Grand Prix · Sports - Formula 1
@@ -1272,8 +1177,24 @@ STATUS:CONFIRMED
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
+UID:travel--air-canada-vancouver-guangzhou-nonstop-starts--2027@horizon
+DTSTAMP:20261224T165026Z
+DTSTART;VALUE=DATE:20270504
+DTEND;VALUE=DATE:20270505
+SUMMARY:Air Canada Vancouver–Guangzhou nonstop starts · Travel - Flights
+LOCATION:Vancouver International Airport (YVR)
+DESCRIPTION:Three times a week\, year-round\; subject to government approva
+ l.\nSource: https://www.aircanada.com/media/ready-for-take-off-air-canada-
+ expands-global-reach-with-new-routes-and-flights-to-asia-europe-and-latin-
+ america/
+URL:https://www.aircanada.com/media/ready-for-take-off-air-canada-expands-g
+ lobal-reach-with-new-routes-and-flights-to-asia-europe-and-latin-america/
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
 UID:entertainment--metallica-bc-place--2027@horizon
-DTSTAMP:20261211T184536Z
+DTSTAMP:20261224T165026Z
 DTSTART:20270509T020000Z
 DTEND:20270509T040000Z
 SUMMARY:Metallica at BC Place · Entertainment - Concerts
@@ -1286,8 +1207,22 @@ STATUS:CONFIRMED
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
+UID:architecture-urban-design--venice-architecture-biennale--2027@horizon
+DTSTAMP:20261224T165026Z
+DTSTART;VALUE=DATE:20270508
+DTEND;VALUE=DATE:20270509
+SUMMARY:Venice Architecture Biennale 2027 · Architecture & Urban Design - 
+ Exhibitions
+LOCATION:Venice\, Italy
+DESCRIPTION:20th International Architecture Exhibition.\nSource: https://ww
+ w.labiennale.org/en/architecture/2027/information
+URL:https://www.labiennale.org/en/architecture/2027/information
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
 UID:entertainment--cannes-film-festival--2027@horizon
-DTSTAMP:20261211T184536Z
+DTSTAMP:20261224T165026Z
 DTSTART;VALUE=DATE:20270511
 DTEND;VALUE=DATE:20270523
 SUMMARY:Cannes Film Festival 2027 · Entertainment - Festivals
@@ -1301,7 +1236,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:entertainment--eurovision-song-contest-final--2027@horizon
-DTSTAMP:20261211T184536Z
+DTSTAMP:20261224T165026Z
 DTSTART;VALUE=DATE:20270515
 DTEND;VALUE=DATE:20270516
 SUMMARY:Eurovision Song Contest 2027 — Grand Final · Entertainment - Mus
@@ -1316,7 +1251,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:entertainment--calvin-harris-rogers-arena--2027@horizon
-DTSTAMP:20261211T184536Z
+DTSTAMP:20261224T165026Z
 DTSTART;VALUE=DATE:20270516
 DTEND;VALUE=DATE:20270518
 SUMMARY:Calvin Harris at Rogers Arena · Entertainment - Concerts
@@ -1331,7 +1266,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:entertainment--stray-kids-bc-place--2027@horizon
-DTSTAMP:20261211T184536Z
+DTSTAMP:20261224T165026Z
 DTSTART:20270520T020000Z
 DTEND:20270520T040000Z
 SUMMARY:Stray Kids at BC Place · Entertainment - Concerts
@@ -1345,7 +1280,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:sports--canadian--2027@horizon
-DTSTAMP:20261211T184536Z
+DTSTAMP:20261224T165026Z
 DTSTART;VALUE=DATE:20270523
 DTEND;VALUE=DATE:20270524
 SUMMARY:Canadian Grand Prix · Sports - Formula 1
@@ -1359,7 +1294,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:sports--cape-town-marathon--2027@horizon
-DTSTAMP:20261211T184536Z
+DTSTAMP:20261224T165026Z
 DTSTART;VALUE=DATE:20270523
 DTEND;VALUE=DATE:20270524
 SUMMARY:Cape Town Marathon 2027 · Sports - Athletics
@@ -1373,7 +1308,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:entertainment--star-wars-starfighter-theatrical-release--2027@horizon
-DTSTAMP:20261211T184536Z
+DTSTAMP:20261224T165026Z
 DTSTART;VALUE=DATE:20270528
 DTEND;VALUE=DATE:20270529
 SUMMARY:Star Wars: Starfighter (theatrical release) · Entertainment - Rele
@@ -1386,7 +1321,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:entertainment--niall-horan-rogers-arena--2027@horizon
-DTSTAMP:20261211T184536Z
+DTSTAMP:20261224T165026Z
 DTSTART:20270530T023000Z
 DTEND:20270530T043000Z
 SUMMARY:Niall Horan at Rogers Arena · Entertainment - Concerts
@@ -1401,7 +1336,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:cars--indianapolis-500--2027@horizon
-DTSTAMP:20261211T184536Z
+DTSTAMP:20261224T165026Z
 DTSTART;VALUE=DATE:20270530
 DTEND;VALUE=DATE:20270531
 SUMMARY:Indianapolis 500 2027 · Cars - Motorsport
@@ -1415,7 +1350,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:metro-events--vancouver-international-children-s-festival-50th--2027@ho
  rizon
-DTSTAMP:20261211T184536Z
+DTSTAMP:20261224T165026Z
 DTSTART;VALUE=DATE:20270531
 DTEND;VALUE=DATE:20270607
 SUMMARY:Vancouver International Children's Festival (50th) · Metro Events 
@@ -1430,19 +1365,20 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:tech--computex--2027@horizon
-DTSTAMP:20261211T184536Z
+DTSTAMP:20261224T165026Z
 DTSTART;VALUE=DATE:20270601
 DTEND;VALUE=DATE:20270605
 SUMMARY:Computex 2027 · Tech - Trade shows
-LOCATION:Taipei Nangang Exhibition Center\, Taipei
-DESCRIPTION:Source: https://www.computextaipei.com.tw/en/index.html
-URL:https://www.computextaipei.com.tw/en/index.html
+LOCATION:Taipei (Nangang Exhibition Center and World Trade Center)
+DESCRIPTION:Source: https://prtimes.jp/main/html/rd/p/000000001.000192086.h
+ tml
+URL:https://prtimes.jp/main/html/rd/p/000000001.000192086.html
 STATUS:CONFIRMED
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:economy--bank-canada-rate-decision-june--2027@horizon
-DTSTAMP:20261211T184536Z
+DTSTAMP:20261224T165026Z
 DTSTART:20270602T134500Z
 DTEND:20270602T154500Z
 SUMMARY:Bank of Canada rate decision — June · Economy - Central banks
@@ -1457,7 +1393,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:sports--french-open-finals-weekend--2027@horizon
-DTSTAMP:20261211T184536Z
+DTSTAMP:20261224T165026Z
 DTSTART;VALUE=DATE:20270605
 DTEND;VALUE=DATE:20270607
 SUMMARY:French Open 2027 — finals weekend · Sports - Tennis
@@ -1471,7 +1407,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:sports--indonesia-open-super-1000--2027@horizon
-DTSTAMP:20261211T184536Z
+DTSTAMP:20261224T165026Z
 DTSTART;VALUE=DATE:20270605
 DTEND;VALUE=DATE:20270607
 SUMMARY:Indonesia Open (Super 1000) · Sports - Badminton
@@ -1488,7 +1424,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:entertainment--luke-combs-bc-place--2027@horizon
-DTSTAMP:20261211T184536Z
+DTSTAMP:20261224T165026Z
 DTSTART:20270606T000000Z
 DTEND:20270606T020000Z
 SUMMARY:Luke Combs at BC Place · Entertainment - Concerts
@@ -1502,7 +1438,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:sports--uefa-champions-league-final--2027@horizon
-DTSTAMP:20261211T184536Z
+DTSTAMP:20261224T165026Z
 DTSTART;VALUE=DATE:20270605
 DTEND;VALUE=DATE:20270606
 SUMMARY:UEFA Champions League final · Sports - Soccer
@@ -1518,7 +1454,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:elections--mexico-federal-election-chamber-deputies--2027@horizon
-DTSTAMP:20261211T184536Z
+DTSTAMP:20261224T165026Z
 DTSTART;VALUE=DATE:20270606
 DTEND;VALUE=DATE:20270607
 SUMMARY:Mexico federal election (Chamber of Deputies) · Elections
@@ -1533,7 +1469,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:sports--monaco--2027@horizon
-DTSTAMP:20261211T184536Z
+DTSTAMP:20261224T165026Z
 DTSTART;VALUE=DATE:20270606
 DTEND;VALUE=DATE:20270607
 SUMMARY:Monaco Grand Prix · Sports - Formula 1
@@ -1547,7 +1483,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:economy--federal-reserve-rate-decision-june--2027@horizon
-DTSTAMP:20261211T184536Z
+DTSTAMP:20261224T165026Z
 DTSTART;VALUE=DATE:20270609
 DTEND;VALUE=DATE:20270610
 SUMMARY:Federal Reserve rate decision — June · Economy - Central banks
@@ -1560,7 +1496,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:tech--microsoft-build--2027@horizon
-DTSTAMP:20261211T184536Z
+DTSTAMP:20261224T165026Z
 DTSTART;VALUE=DATE:20270609
 DTEND;VALUE=DATE:20270611
 SUMMARY:(Tentative) Microsoft Build 2027 · Tech - Developer conferences
@@ -1576,7 +1512,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:cars--24-hours-le-mans--2027@horizon
-DTSTAMP:20261211T184536Z
+DTSTAMP:20261224T165026Z
 DTSTART;VALUE=DATE:20270612
 DTEND;VALUE=DATE:20270614
 SUMMARY:24 Hours of Le Mans 2027 · Cars - Motorsport
@@ -1592,7 +1528,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:planning--lgma-conference--2027@horizon
-DTSTAMP:20261211T184536Z
+DTSTAMP:20261224T165026Z
 DTSTART;VALUE=DATE:20270615
 DTEND;VALUE=DATE:20270618
 SUMMARY:LGMA Annual Conference 2027 · Planning - Conferences
@@ -1605,7 +1541,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:money--tax-filing-deadline-self-employed--2027@horizon
-DTSTAMP:20261211T184536Z
+DTSTAMP:20261224T165026Z
 DTSTART;VALUE=DATE:20270615
 DTEND;VALUE=DATE:20270616
 SUMMARY:(Tentative) Tax filing deadline for self-employed · Money - Income
@@ -1622,7 +1558,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:money--tax-instalment-due-june--2027@horizon
-DTSTAMP:20261211T184536Z
+DTSTAMP:20261224T165026Z
 DTSTART;VALUE=DATE:20270615
 DTEND;VALUE=DATE:20270616
 SUMMARY:(Tentative) Tax instalment due — June · Money - Income tax
@@ -1637,7 +1573,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:ai--cvpr--2027@horizon
-DTSTAMP:20261211T184536Z
+DTSTAMP:20261224T165026Z
 DTSTART;VALUE=DATE:20270620
 DTEND;VALUE=DATE:20270625
 SUMMARY:CVPR 2027 · AI - Research conferences
@@ -1649,7 +1585,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:sports--portuguese--2027@horizon
-DTSTAMP:20261211T184536Z
+DTSTAMP:20261224T165026Z
 DTSTART;VALUE=DATE:20270620
 DTEND;VALUE=DATE:20270621
 SUMMARY:Portuguese Grand Prix · Sports - Formula 1
@@ -1663,7 +1599,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:ai--geneva-ai-summit--2027@horizon
-DTSTAMP:20261211T184536Z
+DTSTAMP:20261224T165026Z
 DTSTART;VALUE=DATE:20270621
 DTEND;VALUE=DATE:20270623
 SUMMARY:Geneva AI Summit 2027 · AI - AI summits
@@ -1678,7 +1614,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:metro-events--concord-pacific-dragon-boat-festival--2027@horizon
-DTSTAMP:20261211T184536Z
+DTSTAMP:20261224T165026Z
 DTSTART;VALUE=DATE:20270625
 DTEND;VALUE=DATE:20270628
 SUMMARY:Concord Pacific Dragon Boat Festival · Metro Events - Festivals
@@ -1693,7 +1629,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:ai--ai-engineer-world-s-fair--2027@horizon
-DTSTAMP:20261211T184536Z
+DTSTAMP:20261224T165026Z
 DTSTART;VALUE=DATE:20270629
 DTEND;VALUE=DATE:20270702
 SUMMARY:AI Engineer World's Fair 2027 · AI - Developer conferences
@@ -1705,7 +1641,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:sports--british--2027@horizon
-DTSTAMP:20261211T184536Z
+DTSTAMP:20261224T165026Z
 DTSTART;VALUE=DATE:20270704
 DTEND;VALUE=DATE:20270705
 SUMMARY:British Grand Prix · Sports - Formula 1
@@ -1719,7 +1655,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:planning--pibc-cip-national-planning-conference-momentum--2027@horizon
-DTSTAMP:20261211T184536Z
+DTSTAMP:20261224T165026Z
 DTSTART;VALUE=DATE:20270706
 DTEND;VALUE=DATE:20270709
 SUMMARY:PIBC & CIP National Planning Conference (MOMENTUM) · Planning - Co
@@ -1734,7 +1670,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:sports--wimbledon-finals-weekend--2027@horizon
-DTSTAMP:20261211T184536Z
+DTSTAMP:20261224T165026Z
 DTSTART;VALUE=DATE:20270710
 DTEND;VALUE=DATE:20270712
 SUMMARY:Wimbledon 2027 — finals weekend · Sports - Tennis
@@ -1750,7 +1686,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:sports--austrian--2027@horizon
-DTSTAMP:20261211T184536Z
+DTSTAMP:20261224T165026Z
 DTSTART;VALUE=DATE:20270711
 DTEND;VALUE=DATE:20270712
 SUMMARY:Austrian Grand Prix · Sports - Formula 1
@@ -1764,7 +1700,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:sports--concacaf-gold-cup-final--2027@horizon
-DTSTAMP:20261211T184536Z
+DTSTAMP:20261224T165026Z
 DTSTART;VALUE=DATE:20270711
 DTEND;VALUE=DATE:20270712
 SUMMARY:Concacaf Gold Cup final · Sports - Soccer
@@ -1779,7 +1715,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:cars--goodwood-festival-speed--2027@horizon
-DTSTAMP:20261211T184536Z
+DTSTAMP:20261224T165026Z
 DTSTART;VALUE=DATE:20270715
 DTEND;VALUE=DATE:20270719
 SUMMARY:Goodwood Festival of Speed 2027 · Cars - Car festivals
@@ -1794,7 +1730,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:metro-events--vancouver-folk-music-festival--2027@horizon
-DTSTAMP:20261211T184536Z
+DTSTAMP:20261224T165026Z
 DTSTART;VALUE=DATE:20270716
 DTEND;VALUE=DATE:20270719
 SUMMARY:Vancouver Folk Music Festival · Metro Events - Music
@@ -1808,7 +1744,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:sports--world-aquatics-championships-swimming-finals--2027@horizon
-DTSTAMP:20261211T184536Z
+DTSTAMP:20261224T165026Z
 DTSTART;VALUE=DATE:20270718
 DTEND;VALUE=DATE:20270719
 SUMMARY:(Tentative) World Aquatics Championships 2027 — swimming finals 
@@ -1829,7 +1765,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:economy--bank-canada-rate-decision-july--2027@horizon
-DTSTAMP:20261211T184536Z
+DTSTAMP:20261224T165026Z
 DTSTART:20270721T134500Z
 DTEND:20270721T154500Z
 SUMMARY:Bank of Canada rate decision — July · Economy - Central banks
@@ -1844,21 +1780,22 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:sports--world-championships--2027@horizon
-DTSTAMP:20261211T184536Z
+DTSTAMP:20261224T165026Z
 DTSTART;VALUE=DATE:20270724
 DTEND;VALUE=DATE:20270726
-SUMMARY:(Tentative) BWF World Championships · Sports - Badminton
+SUMMARY:BWF World Championships · Sports - Badminton
 LOCATION:Mississauga\, Canada
-DESCRIPTION:Tentative: 14–25 July from press reports\; BWF says dates to 
- be confirme.\nFinals weekend (Sat–Sun). Full event runs 14–25 July 202
- 7.\nSource: https://www.sportcal.com/?p=155235
-URL:https://www.sportcal.com/?p=155235
-STATUS:TENTATIVE
+DESCRIPTION:Finals weekend (Sat–Sun). Full event runs 14–25 July 2027.\
+ nSource: https://bwfbadminton.com/news-single/2026/11/25/bwf-awards-major-
+ championships-through-2030/
+URL:https://bwfbadminton.com/news-single/2026/11/25/bwf-awards-major-champi
+ onships-through-2030/
+STATUS:CONFIRMED
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:sports--belgian--2027@horizon
-DTSTAMP:20261211T184536Z
+DTSTAMP:20261224T165026Z
 DTSTART;VALUE=DATE:20270725
 DTEND;VALUE=DATE:20270726
 SUMMARY:Belgian Grand Prix · Sports - Formula 1
@@ -1872,7 +1809,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:sports--fifa-women-s-world-cup-final--2027@horizon
-DTSTAMP:20261211T184536Z
+DTSTAMP:20261224T165026Z
 DTSTART;VALUE=DATE:20270725
 DTEND;VALUE=DATE:20270726
 SUMMARY:FIFA Women's World Cup final · Sports - Soccer
@@ -1888,7 +1825,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:sports--tour-de-france-final-stage--2027@horizon
-DTSTAMP:20261211T184536Z
+DTSTAMP:20261224T165026Z
 DTSTART;VALUE=DATE:20270725
 DTEND;VALUE=DATE:20270726
 SUMMARY:Tour de France 2027 — final stage · Sports - Cycling
@@ -1901,7 +1838,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:entertainment--zach-bryan-bc-place--2027@horizon
-DTSTAMP:20261211T184536Z
+DTSTAMP:20261224T165026Z
 DTSTART;VALUE=DATE:20270727
 DTEND;VALUE=DATE:20270729
 SUMMARY:Zach Bryan at BC Place · Entertainment - Concerts
@@ -1915,7 +1852,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:economy--federal-reserve-rate-decision-july--2027@horizon
-DTSTAMP:20261211T184536Z
+DTSTAMP:20261224T165026Z
 DTSTART;VALUE=DATE:20270728
 DTEND;VALUE=DATE:20270729
 SUMMARY:Federal Reserve rate decision — July · Economy - Central banks
@@ -1928,7 +1865,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:ai--icml--2027@horizon
-DTSTAMP:20261211T184536Z
+DTSTAMP:20261224T165026Z
 DTSTART;VALUE=DATE:20270731
 DTEND;VALUE=DATE:20270807
 SUMMARY:ICML 2027 · AI - Research conferences
@@ -1941,7 +1878,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:sports--hungarian--2027@horizon
-DTSTAMP:20261211T184536Z
+DTSTAMP:20261224T165026Z
 DTSTART;VALUE=DATE:20270801
 DTEND;VALUE=DATE:20270802
 SUMMARY:Hungarian Grand Prix · Sports - Formula 1
@@ -1954,8 +1891,23 @@ STATUS:CONFIRMED
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
+UID:ai--eu-ai-act-older-general-purpose-ai-models-must-comply--2027@horizon
+DTSTAMP:20261224T165026Z
+DTSTART;VALUE=DATE:20270802
+DTEND;VALUE=DATE:20270803
+SUMMARY:(Tentative) EU AI Act: older general-purpose AI models must comply 
+ · AI - Regulation
+LOCATION:European Union
+DESCRIPTION:Tentative: Read on an unofficial timeline site\, not an officia
+ l EU page.\nApplies to models placed on the market before 2 August 2025.\n
+ Source: https://artificialintelligenceact.eu/implementation-timeline/
+URL:https://artificialintelligenceact.eu/implementation-timeline/
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
 UID:science--total-solar-eclipse--2027@horizon
-DTSTAMP:20261211T184536Z
+DTSTAMP:20261224T165026Z
 DTSTART:20270802T100700Z
 DTEND:20270802T120700Z
 SUMMARY:Total solar eclipse · Science & Space - Space
@@ -1969,8 +1921,22 @@ STATUS:CONFIRMED
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
+UID:science--lucy-flyby-asteroid-eurybates--2027@horizon
+DTSTAMP:20261224T165026Z
+DTSTART:20270811T201600Z
+DTEND:20270811T221600Z
+SUMMARY:Lucy flyby of asteroid Eurybates · Science & Space - Space
+LOCATION:Jupiter Trojan asteroids
+DESCRIPTION:NASA mission's first Jupiter Trojan flyby\; one summary line on
+  the page says 12 August\, the encounter details say 11 August.\nSource: h
+ ttps://lucy.swri.edu/Eurybates.html
+URL:https://lucy.swri.edu/Eurybates.html
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
 UID:cars--pebble-beach-concours-d-elegance--2027@horizon
-DTSTAMP:20261211T184536Z
+DTSTAMP:20261224T165026Z
 DTSTART;VALUE=DATE:20270815
 DTEND;VALUE=DATE:20270816
 SUMMARY:Pebble Beach Concours d'Elegance 2027 · Cars - Car festivals
@@ -1986,7 +1952,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:sports--diamond-league-final--2027@horizon
-DTSTAMP:20261211T184536Z
+DTSTAMP:20261224T165026Z
 DTSTART;VALUE=DATE:20270825
 DTEND;VALUE=DATE:20270827
 SUMMARY:Diamond League Final 2027 · Sports - Athletics
@@ -2000,21 +1966,20 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:sports--sydney-marathon--2027@horizon
-DTSTAMP:20261211T184536Z
-DTSTART;VALUE=DATE:20270829
-DTEND;VALUE=DATE:20270830
-SUMMARY:(Tentative) Sydney Marathon 2027 · Sports - Athletics
+DTSTAMP:20261224T165026Z
+DTSTART:20270828T203000Z
+DTEND:20270828T223000Z
+SUMMARY:Sydney Marathon 2027 · Sports - Athletics
 LOCATION:Sydney
-DESCRIPTION:Tentative: Official site does not state the 2027 date\; date fr
- om marath.\nSource: https://therunningchannel.com/world-marathon-majors-20
- 27/
-URL:https://therunningchannel.com/world-marathon-majors-2027/
-STATUS:TENTATIVE
+DESCRIPTION:Mass start 6:30am\; start group timings to be confirmed closer 
+ to the day.\nSource: https://www.tcssydneymarathon.com/marathon
+URL:https://www.tcssydneymarathon.com/marathon
+STATUS:CONFIRMED
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:entertainment--venice-film-festival--2027@horizon
-DTSTAMP:20261211T184536Z
+DTSTAMP:20261224T165026Z
 DTSTART;VALUE=DATE:20270901
 DTEND;VALUE=DATE:20270912
 SUMMARY:Venice Film Festival 2027 · Entertainment - Festivals
@@ -2027,7 +1992,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:sports--italian--2027@horizon
-DTSTAMP:20261211T184536Z
+DTSTAMP:20261224T165026Z
 DTSTART;VALUE=DATE:20270905
 DTEND;VALUE=DATE:20270906
 SUMMARY:Italian Grand Prix · Sports - Formula 1
@@ -2041,7 +2006,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:economy--bank-canada-rate-decision-september--2027@horizon
-DTSTAMP:20261211T184536Z
+DTSTAMP:20261224T165026Z
 DTSTART:20270908T134500Z
 DTEND:20270908T154500Z
 SUMMARY:Bank of Canada rate decision — September · Economy - Central ban
@@ -2057,7 +2022,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:sports--china-open-super-1000--2027@horizon
-DTSTAMP:20261211T184536Z
+DTSTAMP:20261224T165026Z
 DTSTART;VALUE=DATE:20270911
 DTEND;VALUE=DATE:20270913
 SUMMARY:China Open (Super 1000) · Sports - Badminton
@@ -2074,24 +2039,21 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:sports--us-open-finals-weekend--2027@horizon
-DTSTAMP:20261211T184536Z
+DTSTAMP:20261224T165026Z
 DTSTART;VALUE=DATE:20270911
 DTEND;VALUE=DATE:20270913
-SUMMARY:(Tentative) US Open 2027 — finals weekend · Sports - Tennis
+SUMMARY:US Open 2027 — finals weekend · Sports - Tennis
 LOCATION:Flushing Meadows\, New York
-DESCRIPTION:Tentative: LTA calendar lists 22 Aug–12 Sep 2027\; usopen.org
-  unavailabl.\nFinals weekend (Sat–Sun) worked out from the 12 Sep end da
- te. LTA calendar lists 22 Aug–12 Sep 2027 (incl. qualifying)\; usopen.or
- g unavailable.\nSource: https://www.lta.org.uk/fan-zone/event-calendar/?ev
- enttype=Grand+Slam&sort=-
-URL:https://www.lta.org.uk/fan-zone/event-calendar/?eventtype=Grand+Slam&so
- rt=-
-STATUS:TENTATIVE
+DESCRIPTION:Finals weekend (Sat–Sun) worked out from the official dates. 
+ Tournament listed as 29 August–12 September 2027.\nSource: https://www.w
+ tatennis.com/tournaments/905/us-open/2027
+URL:https://www.wtatennis.com/tournaments/905/us-open/2027
+STATUS:CONFIRMED
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:sports--spanish--2027@horizon
-DTSTAMP:20261211T184536Z
+DTSTAMP:20261224T165026Z
 DTSTART;VALUE=DATE:20270912
 DTEND;VALUE=DATE:20270913
 SUMMARY:Spanish Grand Prix · Sports - Formula 1
@@ -2105,7 +2067,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:economy--federal-reserve-rate-decision-september--2027@horizon
-DTSTAMP:20261211T184536Z
+DTSTAMP:20261224T165026Z
 DTSTART;VALUE=DATE:20270915
 DTEND;VALUE=DATE:20270916
 SUMMARY:Federal Reserve rate decision — September · Economy - Central ba
@@ -2120,7 +2082,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:money--tax-instalment-due-september--2027@horizon
-DTSTAMP:20261211T184536Z
+DTSTAMP:20261224T165026Z
 DTSTART;VALUE=DATE:20270915
 DTEND;VALUE=DATE:20270916
 SUMMARY:(Tentative) Tax instalment due — September · Money - Income tax
@@ -2135,7 +2097,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:sports--world-athletics-championships-final-weekend--2027@horizon
-DTSTAMP:20261211T184536Z
+DTSTAMP:20261224T165026Z
 DTSTART;VALUE=DATE:20270918
 DTEND;VALUE=DATE:20270920
 SUMMARY:World Athletics Championships 2027 — final weekend · Sports - At
@@ -2153,7 +2115,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:planning--ubcm-convention--2027@horizon
-DTSTAMP:20261211T184536Z
+DTSTAMP:20261224T165026Z
 DTSTART;VALUE=DATE:20270920
 DTEND;VALUE=DATE:20270925
 SUMMARY:UBCM Convention 2027 · Planning - Conferences
@@ -2167,7 +2129,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:sports--azerbaijan--2027@horizon
-DTSTAMP:20261211T184536Z
+DTSTAMP:20261224T165026Z
 DTSTART;VALUE=DATE:20270926
 DTEND;VALUE=DATE:20270927
 SUMMARY:Azerbaijan Grand Prix · Sports - Formula 1
@@ -2181,7 +2143,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:sports--berlin-marathon--2027@horizon
-DTSTAMP:20261211T184536Z
+DTSTAMP:20261224T165026Z
 DTSTART;VALUE=DATE:20270926
 DTEND;VALUE=DATE:20270927
 SUMMARY:Berlin Marathon 2027 · Sports - Athletics
@@ -2194,7 +2156,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:sports--turkish--2027@horizon
-DTSTAMP:20261211T184536Z
+DTSTAMP:20261224T165026Z
 DTSTART;VALUE=DATE:20271003
 DTEND;VALUE=DATE:20271004
 SUMMARY:Turkish Grand Prix · Sports - Formula 1
@@ -2208,7 +2170,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:games--chess-tour-finals--2027@horizon
-DTSTAMP:20261211T184536Z
+DTSTAMP:20261224T165026Z
 DTSTART;VALUE=DATE:20271004
 DTEND;VALUE=DATE:20271005
 SUMMARY:Grand Chess Tour Finals 2027 · Games - Chess
@@ -2221,7 +2183,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:sports--chicago-marathon--2027@horizon
-DTSTAMP:20261211T184536Z
+DTSTAMP:20261224T165026Z
 DTSTART;VALUE=DATE:20271010
 DTEND;VALUE=DATE:20271011
 SUMMARY:Chicago Marathon 2027 · Sports - Athletics
@@ -2233,7 +2195,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:sports--singapore--2027@horizon
-DTSTAMP:20261211T184536Z
+DTSTAMP:20261224T165026Z
 DTSTART;VALUE=DATE:20271010
 DTEND;VALUE=DATE:20271011
 SUMMARY:Singapore Grand Prix · Sports - Formula 1
@@ -2247,7 +2209,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:entertainment--u2-bc-place--2027@horizon
-DTSTAMP:20261211T184536Z
+DTSTAMP:20261224T165026Z
 DTSTART:20271019T020000Z
 DTEND:20271019T040000Z
 SUMMARY:U2 at BC Place · Entertainment - Concerts
@@ -2261,7 +2223,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:sports--denmark-open-super-1000--2027@horizon
-DTSTAMP:20261211T184536Z
+DTSTAMP:20261224T165026Z
 DTSTART;VALUE=DATE:20271023
 DTEND;VALUE=DATE:20271025
 SUMMARY:Denmark Open (Super 1000) · Sports - Badminton
@@ -2278,7 +2240,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:elections--argentina-general-election--2027@horizon
-DTSTAMP:20261211T184536Z
+DTSTAMP:20261224T165026Z
 DTSTART;VALUE=DATE:20271024
 DTEND;VALUE=DATE:20271025
 SUMMARY:(Tentative) Argentina general election · Elections
@@ -2291,7 +2253,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:sports--united-states--2027@horizon
-DTSTAMP:20261211T184536Z
+DTSTAMP:20261224T165026Z
 DTSTART;VALUE=DATE:20271024
 DTEND;VALUE=DATE:20271025
 SUMMARY:United States Grand Prix · Sports - Formula 1
@@ -2305,7 +2267,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:economy--bank-canada-rate-decision-october--2027@horizon
-DTSTAMP:20261211T184536Z
+DTSTAMP:20261224T165026Z
 DTSTART:20271027T134500Z
 DTEND:20271027T154500Z
 SUMMARY:Bank of Canada rate decision — October · Economy - Central banks
@@ -2320,7 +2282,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:sports--mexico-city--2027@horizon
-DTSTAMP:20261211T184536Z
+DTSTAMP:20261224T165026Z
 DTSTART;VALUE=DATE:20271031
 DTEND;VALUE=DATE:20271101
 SUMMARY:Mexico City Grand Prix · Sports - Formula 1
@@ -2334,7 +2296,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:sports--new-york-city-marathon--2027@horizon
-DTSTAMP:20261211T184536Z
+DTSTAMP:20261224T165026Z
 DTSTART;VALUE=DATE:20271107
 DTEND;VALUE=DATE:20271108
 SUMMARY:(Tentative) New York City Marathon 2027 · Sports - Athletics
@@ -2347,7 +2309,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:sports--sao-paulo--2027@horizon
-DTSTAMP:20261211T184536Z
+DTSTAMP:20261224T165026Z
 DTSTART;VALUE=DATE:20271107
 DTEND;VALUE=DATE:20271108
 SUMMARY:São Paulo Grand Prix · Sports - Formula 1
@@ -2361,24 +2323,20 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:sports--wta-finals--2027@horizon
-DTSTAMP:20261211T184536Z
+DTSTAMP:20261224T165026Z
 DTSTART;VALUE=DATE:20271113
 DTEND;VALUE=DATE:20271115
-SUMMARY:(Tentative) WTA Finals 2027 · Sports - Tennis
-LOCATION:Spectrum Center\, Charlotte
-DESCRIPTION:Tentative: Dates from local news of the WTA announcement\; WTA 
- pages sho.\nFinals weekend (Sat–Sun). Full event runs 10–14 November 2
- 027 at Spectrum Center\, Charlotte.\nSource: https://www.wbtv.com/2026/09/
- 16/tennis-community-excited-womens-tennis-association-finals-move-queen-ci
- ty/
-URL:https://www.wbtv.com/2026/09/16/tennis-community-excited-womens-tennis-
- association-finals-move-queen-city/
-STATUS:TENTATIVE
+SUMMARY:WTA Finals 2027 · Sports - Tennis
+LOCATION:Charlotte\, USA
+DESCRIPTION:Finals weekend (Sat–Sun). Full event runs 10–14 November 20
+ 27.\nSource: https://www.wtatennis.com/tournaments/808/wta-finals/2027
+URL:https://www.wtatennis.com/tournaments/808/wta-finals/2027
+STATUS:CONFIRMED
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:economy--federal-reserve-rate-decision-november--2027@horizon
-DTSTAMP:20261211T184536Z
+DTSTAMP:20261224T165026Z
 DTSTART;VALUE=DATE:20271117
 DTEND;VALUE=DATE:20271118
 SUMMARY:Federal Reserve rate decision — November · Economy - Central ban
@@ -2393,7 +2351,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:architecture-urban-design--world-architecture-festival--2027@horizon
-DTSTAMP:20261211T184536Z
+DTSTAMP:20261224T165026Z
 DTSTART;VALUE=DATE:20271117
 DTEND;VALUE=DATE:20271120
 SUMMARY:World Architecture Festival 2027 · Architecture & Urban Design - F
@@ -2407,8 +2365,23 @@ STATUS:CONFIRMED
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
+UID:sports--atp-finals--2027@horizon
+DTSTAMP:20261224T165026Z
+DTSTART;VALUE=DATE:20271120
+DTEND;VALUE=DATE:20271122
+SUMMARY:(Tentative) ATP Finals 2027 · Sports - Tennis
+LOCATION:Turin\, Italy
+DESCRIPTION:Tentative: Official schedule is marked indicative.\nFinals week
+ end (semi-finals Sat\, final Sun 15:00 Turin time). Event runs 14–21 Nov
+ ember 2027\; the schedule is marked indicative.\nSource: https://tickets.n
+ ittoatpfinals.com/en/schedule
+URL:https://tickets.nittoatpfinals.com/en/schedule
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
 UID:sports--las-vegas--2027@horizon
-DTSTAMP:20261211T184536Z
+DTSTAMP:20261224T165026Z
 DTSTART;VALUE=DATE:20271120
 DTEND;VALUE=DATE:20271121
 SUMMARY:Las Vegas Grand Prix · Sports - Formula 1
@@ -2421,23 +2394,38 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:ai--eu-ai-act-high-risk-annex-iii-obligations-apply--2027@horizon
-DTSTAMP:20261211T184536Z
+DTSTAMP:20261224T165026Z
 DTSTART;VALUE=DATE:20271202
 DTEND;VALUE=DATE:20271203
-SUMMARY:(Tentative) EU AI Act: high-risk (Annex III) obligations apply · A
- I - Regulation
+SUMMARY:EU AI Act: high-risk (Annex III) obligations apply · AI - Regulati
+ on
 LOCATION:European Union
-DESCRIPTION:Tentative: Fixed date from the provisional Digital Omnibus deal
-  (7 May.\nDate shown by the (unofficial) AI Act timeline site\, last updat
- ed 31 Aug 2026\; not read on an official EU page.\nSource: https://artific
- ialintelligenceact.eu/implementation-timeline/
-URL:https://artificialintelligenceact.eu/implementation-timeline/
-STATUS:TENTATIVE
+DESCRIPTION:Date set by the AI Omnibus amendment\, now in force.\nSource: h
+ ttps://digital-strategy.ec.europa.eu/en/news/ai-omnibus-enters-force
+URL:https://digital-strategy.ec.europa.eu/en/news/ai-omnibus-enters-force
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:sports--world-tour-finals--2027@horizon
+DTSTAMP:20261224T165026Z
+DTSTART;VALUE=DATE:20271204
+DTEND;VALUE=DATE:20271206
+SUMMARY:BWF World Tour Finals 2027 · Sports - Badminton
+LOCATION:Venue to be confirmed
+DESCRIPTION:Finals weekend (Sat–Sun). Full event runs 1–5 December 2027
+ .\nSource: https://res.cloudinary.com/badminton/images/v1782784055/wordpre
+ ss_assets_test/BWF-World-Tour-Calendar-2027-2028/BWF-World-Tour-Calendar-2
+ 027-2028.pdf
+URL:https://res.cloudinary.com/badminton/images/v1782784055/wordpress_asset
+ s_test/BWF-World-Tour-Calendar-2027-2028/BWF-World-Tour-Calendar-2027-2028
+ .pdf
+STATUS:CONFIRMED
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:sports--qatar--2027@horizon
-DTSTAMP:20261211T184536Z
+DTSTAMP:20261224T165026Z
 DTSTART;VALUE=DATE:20271205
 DTEND;VALUE=DATE:20271206
 SUMMARY:Qatar Grand Prix · Sports - Formula 1
@@ -2451,7 +2439,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:economy--bank-canada-rate-decision-december--2027@horizon
-DTSTAMP:20261211T184536Z
+DTSTAMP:20261224T165026Z
 DTSTART:20271208T144500Z
 DTEND:20271208T164500Z
 SUMMARY:Bank of Canada rate decision — December · Economy - Central bank
@@ -2466,8 +2454,32 @@ STATUS:CONFIRMED
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
+UID:sports--abu-dhabi--2027@horizon
+DTSTAMP:20261224T165026Z
+DTSTART;VALUE=DATE:20271212
+DTEND;VALUE=DATE:20271213
+SUMMARY:Abu Dhabi Grand Prix · Sports - Formula 1
+LOCATION:Abu Dhabi\, United Arab Emirates
+DESCRIPTION:Race day is the Sunday ending the 10–12 December race weekend
+ \; no start time published yet.\nSource: https://www.formula1.com/en/racin
+ g/2027
+URL:https://www.formula1.com/en/racing/2027
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:metro-events--lights-lafarge--2026--deadline-0@horizon
+DTSTAMP:20261224T165026Z
+DTSTART;VALUE=DATE:20270109
+DTEND;VALUE=DATE:20270110
+SUMMARY:Light up the Lake lantern release (registration required) · Lights
+  at Lafarge
+URL:https://www.coquitlam.ca/784/Lights-at-Lafarge
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
 UID:ns-events--lynn-canyon-winter-celebration--2026--deadline-0@horizon
-DTSTAMP:20261211T184536Z
+DTSTAMP:20261224T165026Z
 DTSTART;VALUE=DATE:20261216
 DTEND;VALUE=DATE:20261217
 SUMMARY:Winter 2027 programs: member early registration · Lynn Canyon Wint
@@ -2477,7 +2489,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:ns-events--lynn-canyon-winter-celebration--2026--deadline-1@horizon
-DTSTAMP:20261211T184536Z
+DTSTAMP:20261224T165026Z
 DTSTART;VALUE=DATE:20270101
 DTEND;VALUE=DATE:20270102
 SUMMARY:Winter 2027 programs: public registration opens · Lynn Canyon Wint
@@ -2486,8 +2498,18 @@ URL:https://ecologycentre.ca
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
+UID:metro-events--dine-out-vancouver--2027--deadline-0@horizon
+DTSTAMP:20261224T165026Z
+DTSTART;VALUE=DATE:20270112
+DTEND;VALUE=DATE:20270113
+SUMMARY:Menus and restaurant reservations open · Dine Out Vancouver
+URL:https://www.destinationvancouver.com/events/listings/Dine-Out-Vancouver
+ -Festival-2701182300
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
 UID:metro-events--festival-du-bois--2027--deadline-0@horizon
-DTSTAMP:20261211T184536Z
+DTSTAMP:20261224T165026Z
 DTSTART;VALUE=DATE:20270305
 DTEND;VALUE=DATE:20270306
 SUMMARY:Advance tickets on sale until midnight (page labelled 2026\, may be
@@ -2496,9 +2518,40 @@ URL:https://www.festivaldubois.ca
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
+UID:cars--vancouver-international-auto-show--2027--deadline-0@horizon
+DTSTAMP:20261224T165026Z
+DTSTART;VALUE=DATE:20261226
+DTEND;VALUE=DATE:20261227
+SUMMARY:20% off all tickets ends (code SANTA) · Vancouver International Au
+ to Show 2027
+URL:https://vancouverinternationalautoshow.com/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:cars--indianapolis-500--2027--deadline-0@horizon
+DTSTAMP:20261224T165026Z
+DTSTART;VALUE=DATE:20270103
+DTEND;VALUE=DATE:20270104
+SUMMARY:Last day before ticket service fee returns (waived for purchases be
+ fore 4 Jan) · Indianapolis 500 2027
+URL:https://www.indycar.com/news/2026/10/10-28-monthmay-tickets
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:metro-events--concord-pacific-dragon-boat-festival--2027--deadline-0@ho
+ rizon
+DTSTAMP:20261224T165026Z
+DTSTART;VALUE=DATE:20261231
+DTEND;VALUE=DATE:20270101
+SUMMARY:Team registration early-bird discount ends (only if entering a team
+ \; page gives  · Concord Pacific Dragon Boat Festival
+URL:https://concorddragonboatfestival.ca/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
 UID:planning--pibc-cip-national-planning-conference-momentum--2027--deadlin
  e-0@horizon
-DTSTAMP:20261211T184536Z
+DTSTAMP:20261224T165026Z
 DTSTART;VALUE=DATE:20270111
 DTEND;VALUE=DATE:20270112
 SUMMARY:Inclusion Fund applications close (11:59 PM PT) · PIBC & CIP Natio
@@ -2508,7 +2561,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:planning--ubcm-convention--2027--deadline-0@horizon
-DTSTAMP:20261211T184536Z
+DTSTAMP:20261224T165026Z
 DTSTART;VALUE=DATE:20270615
 DTEND;VALUE=DATE:20270616
 SUMMARY:Resolutions submission deadline · UBCM Convention 2027

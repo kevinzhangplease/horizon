@@ -7,8 +7,21 @@ X-WR-CALNAME:Horizon — Science & Space
 REFRESH-INTERVAL;VALUE=DURATION:PT12H
 X-PUBLISHED-TTL:PT12H
 BEGIN:VEVENT
+UID:science--annular-solar-eclipse--2027@horizon
+DTSTAMP:20261224T165026Z
+DTSTART:20270206T160000Z
+DTEND:20270206T180000Z
+SUMMARY:Annular solar eclipse · Science & Space - Space
+LOCATION:South America\, Atlantic\, West Africa
+DESCRIPTION:A 'ring of fire' eclipse. Time shown is the moment of greatest 
+ eclipse.\nSource: https://eclipse.gsfc.nasa.gov/OH/OH2027.html
+URL:https://eclipse.gsfc.nasa.gov/OH/OH2027.html
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
 UID:science--total-solar-eclipse--2027@horizon
-DTSTAMP:20261211T184536Z
+DTSTAMP:20261224T165026Z
 DTSTART:20270802T100700Z
 DTEND:20270802T120700Z
 SUMMARY:Total solar eclipse · Science & Space - Space
@@ -18,6 +31,20 @@ DESCRIPTION:Up to about 6 min 23 s of totality\; not visible from North Ame
   varies by location along the path.\nSource: https://eclipse.gsfc.nasa.gov
  /OH/OH2027.html
 URL:https://eclipse.gsfc.nasa.gov/OH/OH2027.html
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:science--lucy-flyby-asteroid-eurybates--2027@horizon
+DTSTAMP:20261224T165026Z
+DTSTART:20270811T201600Z
+DTEND:20270811T221600Z
+SUMMARY:Lucy flyby of asteroid Eurybates · Science & Space - Space
+LOCATION:Jupiter Trojan asteroids
+DESCRIPTION:NASA mission's first Jupiter Trojan flyby\; one summary line on
+  the page says 12 August\, the encounter details say 11 August.\nSource: h
+ ttps://lucy.swri.edu/Eurybates.html
+URL:https://lucy.swri.edu/Eurybates.html
 STATUS:CONFIRMED
 TRANSP:TRANSPARENT
 END:VEVENT
