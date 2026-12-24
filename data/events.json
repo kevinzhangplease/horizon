@@ -1,18 +1,18 @@
 {
-  "generatedAt": "2026-12-24T16:49:44.751Z",
+  "generatedAt": "2026-12-24T18:02:31.937Z",
   "window": {
     "start": "2026-12-24",
     "end": "2027-12-24"
   },
   "topics": {
     "tech": {
-      "lastSuccess": "2026-12-24T16:49:44.751Z",
+      "lastSuccess": "2026-12-24T18:02:31.937Z",
       "lastError": null,
       "count": 11,
       "lastFull": "2026-12-11T04:18:40.151Z"
     },
     "elections": {
-      "lastSuccess": "2026-12-24T16:49:44.751Z",
+      "lastSuccess": "2026-12-24T18:02:31.937Z",
       "lastError": null,
       "count": 7,
       "lastFull": "2026-12-11T04:18:40.151Z"
@@ -30,7 +30,7 @@
       "lastFull": "2026-12-11T04:18:40.151Z"
     },
     "sports": {
-      "lastSuccess": "2026-12-24T16:49:44.751Z",
+      "lastSuccess": "2026-12-24T18:02:31.937Z",
       "lastError": null,
       "count": 62,
       "lastFull": "2026-12-11T04:18:40.151Z"
@@ -48,10 +48,10 @@
       "count": 3
     },
     "metro-events": {
-      "lastSuccess": "2026-12-24T16:49:44.751Z",
+      "lastSuccess": "2026-12-24T18:02:31.937Z",
       "lastFull": "2026-12-11T04:18:40.151Z",
       "lastError": null,
-      "count": 27
+      "count": 28
     },
     "economy": {
       "lastSuccess": "2026-12-24T16:49:44.751Z",
@@ -90,7 +90,7 @@
       "count": 11
     },
     "travel": {
-      "lastSuccess": "2026-12-24T16:49:44.751Z",
+      "lastSuccess": "2026-12-24T18:02:31.937Z",
       "lastFull": "2026-12-11T04:18:40.151Z",
       "lastError": null,
       "count": 5
@@ -306,33 +306,6 @@
       "missedRuns": 0
     },
     {
-      "id": "metro-events--christmas-canada-place--2026",
-      "topicId": "metro-events",
-      "title": "Christmas at Canada Place",
-      "status": "tentative",
-      "start": "2026-11-27",
-      "end": "2027-01-03",
-      "timeUtc": null,
-      "expectedMonth": "2026-11",
-      "windowLabel": "Dates from 604 Now listing; canadaplace.ca blocked automated",
-      "location": "Canada Place, Vancouver",
-      "sourceUrl": "https://www.canadaplace.ca/events/christmas/",
-      "sourceName": "Canada Place",
-      "notes": "Free holiday display and tree. Past seasons were open about 8 a.m.-10 p.m. daily (unconfirmed for 2026). From a listing site.",
-      "sub": "Holiday lights",
-      "kids": true,
-      "annual": true,
-      "cost": "Free (past seasons)",
-      "ages": "All ages",
-      "setting": "outdoor",
-      "firstSeen": "2026-12-06T05:40:29.772Z",
-      "lastSeen": "2026-12-11T04:18:40.151Z",
-      "missedRuns": 0,
-      "verifiedAt": null,
-      "linkCheckedAt": "2026-12-11T04:19:16.718Z",
-      "linkState": "ok"
-    },
-    {
       "id": "ns-events--holiday-hi-light-festival-park-tilford--2026",
       "topicId": "ns-events",
       "title": "Holiday Hi-Light Festival at Park & Tilford",
@@ -429,7 +402,7 @@
       "id": "metro-events--vandusen-festival-lights--2026",
       "topicId": "metro-events",
       "title": "VanDusen Festival of Lights",
-      "status": "tentative",
+      "status": "confirmed",
       "start": "2026-11-27",
       "end": "2027-01-03",
       "timeUtc": "23:00",
@@ -438,7 +411,7 @@
       "timeZone": "America/Vancouver",
       "endTime": "22:00",
       "expectedMonth": "2026-11",
-      "windowLabel": "City of Vancouver page returned 403 again; dates read on the",
+      "windowLabel": null,
       "location": "VanDusen Botanical Garden, Vancouver",
       "sourceUrl": "https://vancouver.ca/news-calendar/vandusen-festival-of-lights-returns-nov-2026.aspx",
       "sourceName": "City of Vancouver",
@@ -457,12 +430,10 @@
           "checked": true
         }
       ],
+      "verifiedAt": "2026-12-24T18:02:31.937Z",
       "firstSeen": "2026-11-28T19:35:22.474Z",
-      "lastSeen": "2026-12-11T04:18:40.151Z",
-      "missedRuns": 0,
-      "verifiedAt": null,
-      "linkCheckedAt": "2026-12-11T04:19:16.718Z",
-      "linkState": "ok"
+      "lastSeen": "2026-12-24T18:02:31.937Z",
+      "missedRuns": 0
     },
     {
       "id": "metro-events--gingerbread-lane-hyatt-regency-vancouver--2026",
@@ -1019,12 +990,10 @@
       "sourceUrl": "https://inecnigeria.org/",
       "sourceName": "INEC (Nigeria)",
       "notes": "Some sites still show the earlier February date; INEC's own site shows 16 Jan.",
-      "verifiedAt": "2026-12-11T04:18:40.151Z",
+      "verifiedAt": "2026-12-24T18:02:31.937Z",
       "firstSeen": "2026-11-28T15:42:07.434Z",
-      "lastSeen": "2026-12-11T04:18:40.151Z",
-      "missedRuns": 0,
-      "linkCheckedAt": "2026-12-11T04:19:16.718Z",
-      "linkState": "ok"
+      "lastSeen": "2026-12-24T18:02:31.937Z",
+      "missedRuns": 0
     },
     {
       "id": "metro-events--dine-out-vancouver--2027",
@@ -1353,12 +1322,10 @@
       "sourceName": "NFL",
       "notes": null,
       "sub": "Football",
-      "verifiedAt": "2026-12-11T04:18:40.151Z",
+      "verifiedAt": "2026-12-24T18:02:31.937Z",
       "firstSeen": "2026-11-29T03:22:17.796Z",
-      "lastSeen": "2026-12-11T04:18:40.151Z",
-      "missedRuns": 0,
-      "linkCheckedAt": "2026-12-11T04:19:16.718Z",
-      "linkState": "ok"
+      "lastSeen": "2026-12-24T18:02:31.937Z",
+      "missedRuns": 0
     },
     {
       "id": "entertainment--bafta-film-awards--2027",
@@ -1598,12 +1565,10 @@
       "notes": null,
       "sub": "Athletics",
       "annual": true,
-      "verifiedAt": "2026-12-11T04:18:40.151Z",
+      "verifiedAt": "2026-12-24T18:02:31.937Z",
       "firstSeen": "2026-11-29T03:22:17.796Z",
-      "lastSeen": "2026-12-11T04:18:40.151Z",
-      "missedRuns": 0,
-      "linkCheckedAt": "2026-12-11T04:19:16.718Z",
-      "linkState": "ok"
+      "lastSeen": "2026-12-24T18:02:31.937Z",
+      "missedRuns": 0
     },
     {
       "id": "sports--all-england-open-super-1000--2027",
@@ -1800,12 +1765,10 @@
       "notes": "Final on Sunday 28 March 2027 (USA v Mexico and Canada v Panama semi-finals are on 25 March).",
       "sub": "Soccer",
       "annual": true,
-      "verifiedAt": "2026-12-11T04:18:40.151Z",
+      "verifiedAt": "2026-12-24T18:02:31.937Z",
       "firstSeen": "2026-11-29T03:22:17.796Z",
-      "lastSeen": "2026-12-11T04:18:40.151Z",
-      "missedRuns": 0,
-      "linkCheckedAt": "2026-12-11T04:19:16.718Z",
-      "linkState": "ok"
+      "lastSeen": "2026-12-24T18:02:31.937Z",
+      "missedRuns": 0
     },
     {
       "id": "money--bc-speculation-vacancy-tax-declaration--2027",
@@ -1960,6 +1923,27 @@
       "missedRuns": 0
     },
     {
+      "id": "travel--vancouver-cruise-season-starts--2027",
+      "topicId": "travel",
+      "title": "Vancouver cruise season 2027 starts",
+      "status": "tentative",
+      "start": "2027-04-07",
+      "end": null,
+      "timeUtc": null,
+      "expectedMonth": "2027-04",
+      "windowLabel": "From a listing site, not the port",
+      "location": "Canada Place, Vancouver",
+      "sourceUrl": "https://fanvancouver.com/vancouver/cruises/2027-surge-report/",
+      "sourceName": "FanVancouver (listing)",
+      "notes": "First cruise day of the season per FanVancouver (a listing site); not confirmed with the port.",
+      "sub": "Cruises",
+      "annual": true,
+      "firstSeen": "2026-11-29T04:06:35.537Z",
+      "lastSeen": "2026-12-24T18:02:31.937Z",
+      "missedRuns": 0,
+      "verifiedAt": null
+    },
+    {
       "id": "entertainment--coachella--2027",
       "topicId": "entertainment",
       "title": "Coachella 2027",
@@ -2093,12 +2077,10 @@
       "notes": null,
       "sub": "Athletics",
       "annual": true,
-      "verifiedAt": "2026-12-11T04:18:40.151Z",
+      "verifiedAt": "2026-12-24T18:02:31.937Z",
       "firstSeen": "2026-11-29T03:22:17.796Z",
-      "lastSeen": "2026-12-11T04:18:40.151Z",
-      "missedRuns": 0,
-      "linkCheckedAt": "2026-12-11T04:19:16.718Z",
-      "linkState": "ok"
+      "lastSeen": "2026-12-24T18:02:31.937Z",
+      "missedRuns": 0
     },
     {
       "id": "economy--bc-budget--2027",
@@ -2126,23 +2108,22 @@
       "topicId": "sports",
       "title": "London Marathon 2027",
       "status": "confirmed",
-      "start": "2027-04-25",
-      "end": null,
+      "start": "2027-04-24",
+      "end": "2027-04-25",
       "timeUtc": null,
       "expectedMonth": "2027-04",
       "windowLabel": null,
       "location": "London",
       "sourceUrl": "https://www.londonmarathonevents.co.uk/london-marathon",
       "sourceName": "London Marathon Events",
-      "notes": "Race day (Sunday). One-off two-day \"Double\" event: Saturday 24 and Sunday 25 April 2027.",
+      "notes": "One-off two-day edition: races on both Saturday 24 and Sunday 25 April 2027.",
       "sub": "Athletics",
       "annual": true,
-      "verifiedAt": "2026-12-11T04:18:40.151Z",
+      "verifiedAt": "2026-12-24T18:02:31.937Z",
       "firstSeen": "2026-11-29T03:22:17.796Z",
-      "lastSeen": "2026-12-11T04:18:40.151Z",
+      "lastSeen": "2026-12-24T18:02:31.937Z",
       "missedRuns": 0,
-      "linkCheckedAt": "2026-12-11T04:19:16.718Z",
-      "linkState": "ok"
+      "previousStart": "2027-04-25"
     },
     {
       "id": "ai--iclr--2027",
@@ -2253,30 +2234,6 @@
       "verifiedAt": null
     },
     {
-      "id": "travel--vancouver-cruise-season-starts--2027",
-      "topicId": "travel",
-      "title": "Vancouver cruise season 2027 starts",
-      "status": "tbd",
-      "start": null,
-      "end": null,
-      "timeUtc": null,
-      "expectedMonth": "2027-04",
-      "windowLabel": "No official date; unofficial schedule snapshot lists first c",
-      "location": "Canada Place, Vancouver",
-      "sourceUrl": "https://fanvancouver.com/vancouver/cruises/2027-surge-report/",
-      "sourceName": "FanVancouver (unofficial)",
-      "notes": null,
-      "sub": "Cruises",
-      "annual": true,
-      "expectedBasis": "FanVancouver schedule snapshot 7 Dec 2026: 7 Apr to 19 Oct 2027 (unofficial); 2026 season opened 26 Feb (CruiseMapper)",
-      "firstSeen": "2026-11-29T04:06:35.537Z",
-      "lastSeen": "2026-12-11T04:18:40.151Z",
-      "missedRuns": 0,
-      "verifiedAt": null,
-      "linkCheckedAt": "2026-12-11T04:19:16.718Z",
-      "linkState": "ok"
-    },
-    {
       "id": "metro-events--vancouver-vaisakhi-parade--2027",
       "topicId": "metro-events",
       "title": "Vancouver Vaisakhi Parade",
@@ -2321,11 +2278,9 @@
       "sub": "Badminton",
       "derived": true,
       "firstSeen": "2026-11-28T15:52:29.609Z",
-      "lastSeen": "2026-12-11T04:18:40.151Z",
+      "lastSeen": "2026-12-24T18:02:31.937Z",
       "missedRuns": 0,
-      "verifiedAt": "2026-11-28T20:20:58.283Z",
-      "linkCheckedAt": "2026-12-11T04:19:16.718Z",
-      "linkState": "ok"
+      "verifiedAt": "2026-11-28T20:20:58.283Z"
     },
     {
       "id": "elections--france-presidential-election-runoff--2027",
@@ -2568,12 +2523,10 @@
       "notes": "Race day (Sunday 23 May, derived); the official page gives the event as 22–23 May. Confirmed as the first African World Marathon Major.",
       "sub": "Athletics",
       "annual": true,
-      "verifiedAt": "2026-12-11T04:18:40.151Z",
+      "verifiedAt": "2026-12-24T18:02:31.937Z",
       "firstSeen": "2026-11-29T03:22:17.796Z",
-      "lastSeen": "2026-12-11T04:18:40.151Z",
-      "missedRuns": 0,
-      "linkCheckedAt": "2026-12-11T04:19:16.718Z",
-      "linkState": "ok"
+      "lastSeen": "2026-12-24T18:02:31.937Z",
+      "missedRuns": 0
     },
     {
       "id": "entertainment--star-wars-starfighter-theatrical-release--2027",
@@ -2784,16 +2737,14 @@
       "location": null,
       "sourceUrl": "https://www.mlssoccer.com/news/2027-mls-sprint-season-schedule-unveiled",
       "sourceName": "MLS",
-      "notes": null,
+      "notes": "MLS says Memorial Day weekend (late May); exact date not announced.",
       "sub": "Soccer",
       "annual": true,
       "expectedBasis": "MLS: the 2027 Sprint Season regular season runs 19 February–8 May, and MLS Cup is set for Memorial Day weekend in May",
       "firstSeen": "2026-11-29T03:40:25.394Z",
-      "lastSeen": "2026-12-11T04:18:40.151Z",
+      "lastSeen": "2026-12-24T18:02:31.937Z",
       "missedRuns": 0,
-      "verifiedAt": null,
-      "linkCheckedAt": "2026-12-11T04:19:16.718Z",
-      "linkState": "ok"
+      "verifiedAt": null
     },
     {
       "id": "ns-events--shipyards-night-market--2027",
@@ -2882,15 +2833,13 @@
       "sourceName": "Roland-Garros",
       "notes": "Finals weekend (Sat–Sun) worked out from the official end date. Tournament runs 17 May–6 June 2027.",
       "sub": "Tennis",
+      "series": "Tennis Grand Slams",
       "annual": true,
       "derived": true,
-      "verifiedAt": "2026-12-11T04:18:40.151Z",
+      "verifiedAt": "2026-12-24T18:02:31.937Z",
       "firstSeen": "2026-11-29T02:51:35.940Z",
-      "lastSeen": "2026-12-11T04:18:40.151Z",
-      "missedRuns": 0,
-      "linkCheckedAt": "2026-12-11T04:19:16.718Z",
-      "linkState": "ok",
-      "series": "Tennis Grand Slams"
+      "lastSeen": "2026-12-24T18:02:31.937Z",
+      "missedRuns": 0
     },
     {
       "id": "sports--indonesia-open-super-1000--2027",
@@ -2954,12 +2903,10 @@
       "notes": "Saturday 5 June 2027. UEFA has not published a kick-off time yet.",
       "sub": "Soccer",
       "annual": true,
-      "verifiedAt": "2026-12-11T04:18:40.151Z",
+      "verifiedAt": "2026-12-24T18:02:31.937Z",
       "firstSeen": "2026-11-29T03:22:17.796Z",
-      "lastSeen": "2026-12-11T04:18:40.151Z",
-      "missedRuns": 0,
-      "linkCheckedAt": "2026-12-11T04:19:16.718Z",
-      "linkState": "ok"
+      "lastSeen": "2026-12-24T18:02:31.937Z",
+      "missedRuns": 0
     },
     {
       "id": "elections--mexico-federal-election-chamber-deputies--2027",
@@ -3603,12 +3550,10 @@
       "notes": "Final on Sunday 11 July 2027; the tournament runs 17 June to 11 July.",
       "sub": "Soccer",
       "annual": true,
-      "verifiedAt": "2026-12-11T04:18:40.151Z",
+      "verifiedAt": "2026-12-24T18:02:31.937Z",
       "firstSeen": "2026-11-29T03:22:17.796Z",
-      "lastSeen": "2026-12-11T04:18:40.151Z",
-      "missedRuns": 0,
-      "linkCheckedAt": "2026-12-11T04:19:16.718Z",
-      "linkState": "ok"
+      "lastSeen": "2026-12-24T18:02:31.937Z",
+      "missedRuns": 0
     },
     {
       "id": "cars--goodwood-festival-speed--2027",
@@ -3669,24 +3614,22 @@
       "id": "sports--world-aquatics-championships-swimming-finals--2027",
       "topicId": "sports",
       "title": "World Aquatics Championships 2027 — swimming finals",
-      "status": "tentative",
+      "status": "confirmed",
       "start": "2027-07-18",
       "end": null,
       "timeUtc": null,
       "expectedMonth": "2027-07",
-      "windowLabel": "Last swimming day per World Aquatics; individual finals sess",
+      "windowLabel": null,
       "location": "Budapest, Hungary",
       "sourceUrl": "https://www.worldaquatics.com/news/4441229/world-aquatics-announces-competition-schedule-for-the-world-aquatics-championships-and-world-aquatics-masters-championships-budapest-2027",
       "sourceName": "World Aquatics",
       "notes": "Championships run 26 June to 18 July 2027; elite swimming runs 10–18 July and 18 July is the last swimming day. The exact finals sessions are not listed on the official page.",
       "sub": "Swimming",
       "derived": true,
+      "verifiedAt": "2026-12-24T18:02:31.937Z",
       "firstSeen": "2026-11-29T04:06:35.537Z",
-      "lastSeen": "2026-12-11T04:18:40.151Z",
-      "missedRuns": 0,
-      "verifiedAt": null,
-      "linkCheckedAt": "2026-12-11T04:19:16.718Z",
-      "linkState": "ok"
+      "lastSeen": "2026-12-24T18:02:31.937Z",
+      "missedRuns": 0
     },
     {
       "id": "economy--bank-canada-rate-decision-july--2027",
@@ -4137,12 +4080,10 @@
       "notes": "Two-day final.",
       "sub": "Athletics",
       "annual": true,
-      "verifiedAt": "2026-12-11T04:18:40.151Z",
+      "verifiedAt": "2026-12-24T18:02:31.937Z",
       "firstSeen": "2026-11-29T03:22:17.796Z",
-      "lastSeen": "2026-12-11T04:18:40.151Z",
-      "missedRuns": 0,
-      "linkCheckedAt": "2026-12-11T04:19:16.718Z",
-      "linkState": "ok"
+      "lastSeen": "2026-12-24T18:02:31.937Z",
+      "missedRuns": 0
     },
     {
       "id": "sports--sydney-marathon--2027",
@@ -4436,12 +4377,10 @@
       "sourceName": "World Athletics",
       "notes": "Championships run 10–19 September 2027; timetable page lists the final weekend 18–19 September (4x400m finals Sat; men's marathon and 11 finals Sun).",
       "sub": "Athletics",
-      "verifiedAt": "2026-12-11T04:18:40.151Z",
+      "verifiedAt": "2026-12-24T18:02:31.937Z",
       "firstSeen": "2026-11-29T03:22:17.796Z",
-      "lastSeen": "2026-12-11T04:18:40.151Z",
-      "missedRuns": 0,
-      "linkCheckedAt": "2026-12-11T04:19:16.718Z",
-      "linkState": "ok"
+      "lastSeen": "2026-12-24T18:02:31.937Z",
+      "missedRuns": 0
     },
     {
       "id": "planning--ubcm-convention--2027",
@@ -4525,12 +4464,10 @@
       "notes": "Title sponsor changes to Generali in 2027.",
       "sub": "Athletics",
       "annual": true,
-      "verifiedAt": "2026-12-11T04:18:40.151Z",
+      "verifiedAt": "2026-12-24T18:02:31.937Z",
       "firstSeen": "2026-11-29T03:22:17.796Z",
-      "lastSeen": "2026-12-11T04:18:40.151Z",
-      "missedRuns": 0,
-      "linkCheckedAt": "2026-12-11T04:19:16.718Z",
-      "linkState": "ok"
+      "lastSeen": "2026-12-24T18:02:31.937Z",
+      "missedRuns": 0
     },
     {
       "id": "tech--apple-september-iphone--2027",
@@ -4724,12 +4661,10 @@
       "notes": null,
       "sub": "Athletics",
       "annual": true,
-      "verifiedAt": "2026-12-11T04:18:40.151Z",
+      "verifiedAt": "2026-12-24T18:02:31.937Z",
       "firstSeen": "2026-11-29T03:22:17.796Z",
-      "lastSeen": "2026-12-11T04:18:40.151Z",
-      "missedRuns": 0,
-      "linkCheckedAt": "2026-12-11T04:19:16.718Z",
-      "linkState": "ok"
+      "lastSeen": "2026-12-24T18:02:31.937Z",
+      "missedRuns": 0
     },
     {
       "id": "sports--singapore--2027",
@@ -4778,6 +4713,27 @@
       "missedRuns": 0
     },
     {
+      "id": "travel--vancouver-cruise-season-ends--2027",
+      "topicId": "travel",
+      "title": "Vancouver cruise season 2027 ends",
+      "status": "tentative",
+      "start": "2027-10-19",
+      "end": null,
+      "timeUtc": null,
+      "expectedMonth": "2027-10",
+      "windowLabel": "From a listing site, not the port",
+      "location": "Canada Place, Vancouver",
+      "sourceUrl": "https://fanvancouver.com/vancouver/cruises/2027-surge-report/",
+      "sourceName": "FanVancouver (listing)",
+      "notes": "Last cruise day of the season per FanVancouver (a listing site); not confirmed with the port.",
+      "sub": "Cruises",
+      "annual": true,
+      "firstSeen": "2026-11-29T04:06:35.537Z",
+      "lastSeen": "2026-12-24T18:02:31.937Z",
+      "missedRuns": 0,
+      "verifiedAt": null
+    },
+    {
       "id": "sports--denmark-open-super-1000--2027",
       "topicId": "sports",
       "title": "Denmark Open (Super 1000)",
@@ -4811,11 +4767,11 @@
       "expectedMonth": "2027-10",
       "windowLabel": "Fixed by Argentina's Electoral Code; no official call yet",
       "location": "Argentina",
-      "sourceUrl": null,
-      "sourceName": null,
-      "notes": "Date from the Electoral Code as reported by election calendars; not yet formally called.",
+      "sourceUrl": "https://aljazeera.com/news/2026/12/17/argentina-suspends-2027-primaries-boosting-mileis-reelection-prospects",
+      "sourceName": "Al Jazeera",
+      "notes": "Primaries were suspended in December 2026; the general election is still set for October 2027.",
       "firstSeen": "2026-11-28T15:42:07.434Z",
-      "lastSeen": "2026-12-11T04:18:40.151Z",
+      "lastSeen": "2026-12-24T18:02:31.937Z",
       "missedRuns": 0,
       "verifiedAt": null
     },
@@ -5004,30 +4960,6 @@
       "verifiedAt": null
     },
     {
-      "id": "travel--vancouver-cruise-season-ends--2027",
-      "topicId": "travel",
-      "title": "Vancouver cruise season 2027 ends",
-      "status": "tbd",
-      "start": null,
-      "end": null,
-      "timeUtc": null,
-      "expectedMonth": "2027-10",
-      "windowLabel": "Last sailing expected in October; no official date",
-      "location": "Canada Place, Vancouver",
-      "sourceUrl": "https://fanvancouver.com/vancouver/cruises/2027-surge-report/",
-      "sourceName": "FanVancouver (unofficial)",
-      "notes": null,
-      "sub": "Cruises",
-      "annual": true,
-      "expectedBasis": "FanVancouver schedule snapshot 7 Dec 2026 lists last call 19 Oct 2027 (unofficial)",
-      "firstSeen": "2026-11-29T04:06:35.537Z",
-      "lastSeen": "2026-12-11T04:18:40.151Z",
-      "missedRuns": 0,
-      "verifiedAt": null,
-      "linkCheckedAt": "2026-12-11T04:19:16.718Z",
-      "linkState": "ok"
-    },
-    {
       "id": "sports--world-series-game--2027",
       "topicId": "sports",
       "title": "World Series — Game 1",
@@ -5068,11 +5000,9 @@
       "sub": "Athletics",
       "annual": true,
       "firstSeen": "2026-11-29T03:22:17.796Z",
-      "lastSeen": "2026-12-11T04:18:40.151Z",
+      "lastSeen": "2026-12-24T18:02:31.937Z",
       "missedRuns": 0,
-      "verifiedAt": null,
-      "linkCheckedAt": "2026-12-11T04:19:16.718Z",
-      "linkState": "ok"
+      "verifiedAt": null
     },
     {
       "id": "sports--sao-paulo--2027",
@@ -5210,25 +5140,22 @@
       "id": "tech--aws-re-invent--2027",
       "topicId": "tech",
       "title": "AWS re:Invent 2027",
-      "status": "tbd",
-      "start": null,
-      "end": null,
+      "status": "confirmed",
+      "start": "2027-11-29",
+      "end": "2027-12-03",
       "timeUtc": null,
       "expectedMonth": "2027-11",
-      "windowLabel": "Usually the week after US Thanksgiving; 2027 date not announ",
+      "windowLabel": null,
       "location": "Las Vegas",
       "sourceUrl": "https://aws.amazon.com/events/reinvent/",
       "sourceName": "AWS",
       "notes": null,
       "sub": "Developer conferences",
       "annual": true,
-      "expectedBasis": "2026 edition: 30 Nov to 4 Dec, Las Vegas",
+      "verifiedAt": "2026-12-24T18:02:31.937Z",
       "firstSeen": "2026-12-11T04:18:40.151Z",
-      "lastSeen": "2026-12-11T04:18:40.151Z",
-      "missedRuns": 0,
-      "verifiedAt": null,
-      "linkCheckedAt": "2026-12-11T04:19:16.718Z",
-      "linkState": "ok"
+      "lastSeen": "2026-12-24T18:02:31.937Z",
+      "missedRuns": 0
     },
     {
       "id": "sports--davis-cup-finals--2027",

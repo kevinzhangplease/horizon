@@ -1,6 +1,60 @@
 {
-  "updatedAt": "2026-12-24T16:49:44.751Z",
+  "updatedAt": "2026-12-24T18:02:31.937Z",
   "changes": [
+    {
+      "at": "2026-12-24T18:02:31.937Z",
+      "topicId": "sports",
+      "eventId": "sports--world-aquatics-championships-swimming-finals--2027",
+      "title": "World Aquatics Championships 2027 — swimming finals",
+      "type": "status",
+      "from": "tentative",
+      "to": "confirmed"
+    },
+    {
+      "at": "2026-12-24T18:02:31.937Z",
+      "topicId": "sports",
+      "eventId": "sports--london-marathon--2027",
+      "title": "London Marathon 2027",
+      "type": "moved",
+      "from": "2027-04-25",
+      "to": "2027-04-24 to 2027-04-25"
+    },
+    {
+      "at": "2026-12-24T18:02:31.937Z",
+      "topicId": "metro-events",
+      "eventId": "metro-events--vandusen-festival-lights--2026",
+      "title": "VanDusen Festival of Lights",
+      "type": "status",
+      "from": "tentative",
+      "to": "confirmed"
+    },
+    {
+      "at": "2026-12-24T18:02:31.937Z",
+      "topicId": "tech",
+      "eventId": "tech--aws-re-invent--2027",
+      "title": "AWS re:Invent 2027",
+      "type": "moved",
+      "from": "TBD (2027-11)",
+      "to": "2027-11-29 to 2027-12-03"
+    },
+    {
+      "at": "2026-12-24T18:02:31.937Z",
+      "topicId": "travel",
+      "eventId": "travel--vancouver-cruise-season-starts--2027",
+      "title": "Vancouver cruise season 2027 starts",
+      "type": "moved",
+      "from": "TBD (2027-04)",
+      "to": "2027-04-07"
+    },
+    {
+      "at": "2026-12-24T18:02:31.937Z",
+      "topicId": "travel",
+      "eventId": "travel--vancouver-cruise-season-ends--2027",
+      "title": "Vancouver cruise season 2027 ends",
+      "type": "moved",
+      "from": "TBD (2027-10)",
+      "to": "2027-10-19"
+    },
     {
       "at": "2026-12-24T16:49:44.751Z",
       "topicId": "sports",

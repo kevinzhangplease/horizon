@@ -8,7 +8,7 @@ REFRESH-INTERVAL;VALUE=DURATION:PT12H
 X-PUBLISHED-TTL:PT12H
 BEGIN:VEVENT
 UID:travel--grouse-mountain-ski-season-opens--2026@horizon
-DTSTAMP:20261224T165026Z
+DTSTAMP:20261224T180244Z
 DTSTART;VALUE=DATE:20261218
 DTEND;VALUE=DATE:20261219
 SUMMARY:(Tentative) Grouse Mountain ski season opens · Travel - Ski
@@ -22,8 +22,23 @@ STATUS:TENTATIVE
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
+UID:travel--vancouver-cruise-season-starts--2027@horizon
+DTSTAMP:20261224T180244Z
+DTSTART;VALUE=DATE:20270407
+DTEND;VALUE=DATE:20270408
+SUMMARY:(Tentative) Vancouver cruise season 2027 starts · Travel - Cruises
+LOCATION:Canada Place\, Vancouver
+DESCRIPTION:Tentative: From a listing site\, not the port.\nFirst cruise da
+ y of the season per FanVancouver (a listing site)\; not confirmed with the
+  port.\nSource: https://fanvancouver.com/vancouver/cruises/2027-surge-repo
+ rt/
+URL:https://fanvancouver.com/vancouver/cruises/2027-surge-report/
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
 UID:travel--air-canada-vancouver-guangzhou-nonstop-starts--2027@horizon
-DTSTAMP:20261224T165026Z
+DTSTAMP:20261224T180244Z
 DTSTART;VALUE=DATE:20270504
 DTEND;VALUE=DATE:20270505
 SUMMARY:Air Canada Vancouver–Guangzhou nonstop starts · Travel - Flights
@@ -35,6 +50,21 @@ DESCRIPTION:Three times a week\, year-round\; subject to government approva
 URL:https://www.aircanada.com/media/ready-for-take-off-air-canada-expands-g
  lobal-reach-with-new-routes-and-flights-to-asia-europe-and-latin-america/
 STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:travel--vancouver-cruise-season-ends--2027@horizon
+DTSTAMP:20261224T180244Z
+DTSTART;VALUE=DATE:20271019
+DTEND;VALUE=DATE:20271020
+SUMMARY:(Tentative) Vancouver cruise season 2027 ends · Travel - Cruises
+LOCATION:Canada Place\, Vancouver
+DESCRIPTION:Tentative: From a listing site\, not the port.\nLast cruise day
+  of the season per FanVancouver (a listing site)\; not confirmed with the 
+ port.\nSource: https://fanvancouver.com/vancouver/cruises/2027-surge-repor
+ t/
+URL:https://fanvancouver.com/vancouver/cruises/2027-surge-report/
+STATUS:TENTATIVE
 TRANSP:TRANSPARENT
 END:VEVENT
 END:VCALENDAR
